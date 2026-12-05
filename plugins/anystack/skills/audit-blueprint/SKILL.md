@@ -1,0 +1,203 @@
+---
+name: audit-blueprint
+description: Con el blueprint ya escrito —por /blueprint o a mano—, repasa que nada del original se pierda y que cada regla llegue a una unidad que la prueba (vertical), y que cada fichero cumpla su molde y los ficheros cuadren entre sí (horizontal). Arregla lo que es un hecho, pregunta o decide lo que es intención, y se relanza hasta que sale en verde. Se ejecuta en sesión nueva, después de /blueprint y antes de /init-build.
+disable-model-invocation: true
+argument-hint: "[entera = otra pasada de cero, aunque ya haya una]"
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *)
+---
+
+# /audit-blueprint
+
+Esto no mira el producto construido —eso es `/audit-product`—: mira el producto escrito.
+Antes de construir sobre el blueprint hay que saber dos cosas que ninguna unidad va a comprobar
+después:
+
+```
+   VERTICAL     ¿llega todo de punta a punta?    lo que dijo la persona → PRODUCT.md → la
+                                                 regla → la unidad que la hace cierta → el
+                                                 criterio que la prueba. Lo que se cae por
+                                                 el camino no lo echa de menos nadie
+
+   HORIZONTAL   ¿está bien cada fichero, y       cada uno contra su molde, y los que hablan
+                cuadran entre sí?                de lo mismo, diciendo lo mismo
+```
+
+La lista de abajo es cerrada: lo que no está en ella no se busca. **La primera pasada es
+entera; las siguientes, de repaso**, para que termine: muchas casillas son de juicio, y
+juzgadas de cero cada vez siempre dan algo distinto.
+
+```
+   no hay evidence/BLUEPRINT-* anterior            pasada ENTERA
+   la anterior cerró (tiene línea de veredicto     REPASO: sus hallazgos —que estén cerrados
+   y su commit existe)                             de verdad— y lo que cambió en blueprint/
+                                                   desde su commit, con la lista entera sobre
+                                                   eso. Lo que dio por bueno y nadie ha tocado
+                                                   no se vuelve a juzgar: un juicio suyo solo
+                                                   lo reabre un hecho, con su fichero:línea
+   la anterior se cortó (sin línea de veredicto)   se RETOMA, en su carpeta, por donde su
+                                                   result.txt dice que iba
+   la persona escribe «entera»                     pasada entera de cero
+```
+
+Su momento es antes de `/init-build`. Si ya hay unidades con evidencia, se puede lanzar igual
+salvo con un `AHORA.md` que nombre una unidad en curso: entonces para y dilo. Y lo que cambies
+de una regla que cita una unidad con evidencia le retira la prueba, como dice
+`${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §4.
+
+**Escribe según avanzas.** Abre `evidence/BLUEPRINT-<AAAA-MM-DD>/result.txt` al empezar —si ya
+existe y no es la pasada que se retoma, con sufijo `-b`—, di en la primera línea si es entera o
+repaso y de qué pasada, y deja ahí cada punto según lo compruebas: es la única memoria de por
+dónde ibas.
+
+Abre con `Read` antes de empezar: `blueprint/README.md`,
+`${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` y `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md`.
+
+---
+
+## 1. Vertical: que no se pierda nada por el camino
+
+**a. Del original al blueprint.** Si `ORIGINAL.md` tiene algo de la persona, o nombra un
+documento, pártelo en afirmaciones: cada cosa que pide, prohíbe, limita o da por hecho,
+numerada (`O-1`, `O-2`…), con su línea. Y por cada una, dónde quedó. La tabla va a
+`result.txt`: es la prueba de que se miró.
+
+```
+   recogida            con su ID, y dice lo mismo que la persona
+   recogida distinta   el fichero dice otra cosa: gana quien diga decidir.md §1. Si gana el
+                       fichero, no es hallazgo; si gana el original, se corrige
+   perdida             no está en ninguna parte: es el hallazgo que más importa
+   fuera, a propósito  está en el fuera de alcance, o en una decisión que la deja fuera
+   para /init-build    es técnica —stack, entornos, despliegue, operación—: no va al
+                       blueprint. No es hallazgo
+```
+
+Y al revés: un actor, un `BR-*` o una línea de fuera de alcance que no sale de ninguna línea
+del original ni tiene su decisión. Cambian lo que se construye sin que nadie haya dicho con
+qué apoyo: se registra su decisión, y la persona la verá al aprobar.
+
+Sin original —un blueprint escrito a mano desde cero—, este punto empieza en el b.
+
+**b. De `PRODUCT.md` a las unidades.**
+
+- cada actor, con al menos una unidad o un recorrido que sea suyo;
+- cada `BR-*`, con una unidad que lo cite, un criterio de esa unidad que haga visible que se
+  cumple, y **su contraejemplo** con un criterio que lo rechace;
+- cada cosa del fuera de alcance, sin ninguna unidad que la construya;
+- cada número de calidad y cada métrica, con algo que de verdad lo mida o una decisión que diga
+  por qué no.
+
+**c. De la unidad a su prueba.** Por cada unidad:
+
+- «Qué usa y por qué», contestado línea a línea. La que debería aplicar y dice «no aplica»
+  sin poder —guarda datos y no nombra su dato, está tras una sesión y no cita un `PERM-*`,
+  puede fallar y no tiene ningún `ERR-n`— es el hueco peligroso;
+- cada criterio pasa el test de la frase (`blueprint/README.md`);
+- cada variante de «Cómo ocurre», con su criterio: una variante sin criterio no tiene test
+  ni prueba en vivo, y se firma sin existir;
+- **cada `ERR-n`, cada transición prohibida y cada permiso que cita, con un criterio que lo
+  provoque**: lo citado y nunca provocado sale en verde;
+- sus `ui_states`, cada uno descrito, y en su «Cómo se comprueba», lo que se espera;
+- algo que se vea, pronto, como manda `cortar.md`.
+
+## 2. Horizontal: cada fichero, y los ficheros entre sí
+
+**a. Cada fichero contra su molde** —el de `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/` que le
+toca—:
+
+- ningún `<…>` sin rellenar, salvo los nombres de orden `<COMMAND_*>`, los parámetros de una
+  ruta y los huecos marcados «la fija /init-build» o «la fija /build-unit»;
+- los campos de aprobación de `PRODUCT.md`, vacíos hasta que una persona lo aprueba: vacíos no
+  son un hallazgo, y rellenarlos no es tuyo;
+- ninguna pregunta abierta de `PRODUCT.md` pendiente: cada `Q-n` está contestada, decidida con
+  su entrada, o fuera de la v1; una que espera a la persona no cuenta como verde;
+- cada sección del molde, presente o con su «no aplica» y su porqué;
+- la lista «Antes de darlo por bueno» del final de su molde, casilla a casilla, juzgada por ti:
+  una casilla que no se cumple es un hallazgo con su `fichero:línea`.
+
+**b. Los punteros.** Cada fichero nombrado en un `uses` existe; cada ID citado existe una sola
+vez; cada unidad de un `after` o de un `pantallas:` existe, y `after` no tiene ciclos. Y al
+revés: un fichero de `compartido/` que nadie usa, o una regla que nadie cita —¿falta la unidad
+que la usa, o sobra?—; y uno que usa una sola unidad, que debería vivir en ella, en su sección
+«Lo propio» —salvo que se gane una fundación propia, o sea un recorrido—. Y el criterio que
+habla de reintentos, de permisos o de un estado sin citar la regla que lo gobierna.
+
+**c. Los que hablan de lo mismo.** Una pregunta por pareja, la que más rompe:
+
+```
+   una entidad   ↔ todos         cada término, con un solo significado y un solo nombre
+   el dato       ↔ la pantalla   cada dato visible con su fila de valor único, y esa fila
+                                 citada en «Lo que se ve» de quien lo pinta
+   el dato       ↔ la acción     lo que una acción deja o una transición produce, el almacén
+                                 lo puede guardar; y lo que se conserva y se borra, lo mismo
+                                 en la entidad, en la unidad y en sus criterios
+   acceso        ↔ recorridos    ningún paso que un permiso haga imposible; cada permiso con
+                                 su caso de negación
+   ciclo de vida ↔ errores       cada transición prohibida con su error, y ese error existe
+   un error      ↔ su condición  el mensaje no afirma lo que la condición no sostiene
+   motor, flujo  ↔ quien los usa lo que escriben lo lee alguien
+   el dato       ↔ flujo, motor  la clave de idempotencia de cada flujo es una restricción
+                                 única en la entidad donde aterriza; y la exactitud de cada
+                                 motor coincide con el tipo con que la entidad lo guarda
+   integración   ↔ errores       cada integración con su fallo, su espera y su reintento
+   arnés         ↔ motores       si un motor llama a un modelo, va por el arnés
+   armazón       ↔ pantallas     el inventario compartido es el que usan las pantallas
+   PRODUCT       ↔ pantallas     las palabras obligatorias y las prohibidas, respetadas
+   DECISIONS     ↔ todo          cada trip_wire nombra una comprobación que existe
+```
+
+**d. Palabras-señal y cifras sin origen.** Con `Grep`, una a una, las palabras-señal de
+`blueprint/README.md` dentro de una regla o un criterio. Y cada límite, volumen o plazo, con su
+origen: una línea de la persona o una decisión.
+
+**e. Lo que falta siempre**: los puntos de producto de la lista de `cortar.md`.
+
+**f. El detalle.** Una respuesta que existe pero se queda en la generalidad —«se validan los
+datos», «se informa al usuario»— es un hueco con forma de respuesta. Donde el molde tiene sitio
+para ello: un ejemplo concreto, con valores, y en las reglas un caso que vale y uno que se
+rechaza.
+
+**Si el blueprint es grande**, el mapa del 1a y las listas del 2a se pueden repartir en
+lectores —agentes `Explore`, uno por zona o por apartado del original, lanzados en un mismo
+mensaje—: cada uno devuelve hechos con su `fichero:línea`, y **compruebas cada puntero antes de
+usarlo**, porque también inventan. Los cruces del 2c y el juicio de lo que sale son tuyos:
+necesitan el blueprint entero en una sola cabeza.
+
+## 3. Lo que salga
+
+**Un hallazgo es una tarea, no un informe.**
+
+```
+   un HECHO —se puede señalar: una cita rota, un ID    arréglalo ahora, y si cambia una regla,
+   que falta, un <…>, dos nombres para lo mismo,       su rastro en DECISIONS.md
+   una regla que se contradice, lo que la persona
+   dijo y se perdió—
+
+   INTENCIÓN que la persona puede contestar            pregúntala: de una en una, con su
+   —lo perdido que no se entiende, un hueco que        explicación en el chat, las que más
+   cambia lo que se construye—                         cambian primero. La respuesta, a
+                                                       ORIGINAL.md y de ahí a su fichero.
+                                                       Con la obra empezada, a DECISIONS.md
+                                                       a su nombre, con su `reopens:`
+
+   INTENCIÓN de detalle, que la finalidad contesta     decídela con decidir.md, con su apoyo
+                                                       dicho, a DECISIONS.md
+```
+
+Si la persona todavía no lo sabe, no se queda pendiente: se decide igual —`juicio:`, con su
+`trip_wire`— o se deja fuera de la v1 con su decisión. Lo perdido del original vuelve a su
+fichero citando la línea de la persona. **No reescribas lo que la persona escribió o aprobó**
+para que encaje con otro fichero: si dos ficheros suyos chocan, es una pregunta, no un arreglo.
+
+## 4. Cerrar
+
+- **`result.txt`**: si fue entera o repaso, la tabla del 1a, cada punto con lo que salió, qué
+  arreglaste, qué preguntaste y qué decidiste. Y una línea que empiece por `en verde` o por
+  `no en verde`, con lo que queda. En verde quiere decir que ningún punto deja un hallazgo
+  abierto.
+- Un commit `blueprint: repaso <AAAA-MM-DD>` con lo que tocaste en `blueprint/` y la carpeta de
+  evidencia, a mano.
+- Di, corto: si está en verde; lo perdido que recuperaste; lo que preguntaste y lo que
+  decidiste —las irreversibles y las de `juicio` primero—; y el siguiente paso. Si no está en
+  verde, contestar lo que queda y relanzarla, que será un repaso. Si lo está y no hay
+  unidades construidas, `/anystack:init-build`. Si las hay, `/anystack:reslice`.
+- **Para.** No construyas nada.

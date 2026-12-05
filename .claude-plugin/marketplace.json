@@ -1,0 +1,13 @@
+{
+  "name": "anystack-marketplace",
+  "owner": {
+    "name": "sergiolr"
+  },
+  "plugins": [
+    {
+      "name": "anystack",
+      "source": "./plugins/anystack",
+      "description": "Orquestador en prosa que construye productos de cualquier stack unidad a unidad, desde un blueprint en tres zonas."
+    }
+  ]
+}

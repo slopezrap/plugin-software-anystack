@@ -1,0 +1,85 @@
+# Infraestructura y registros, por extenso
+
+> Un hueco aquí no impide construir; impide juzgar nada de lo desplegado.
+
+Es el compañero frío de `obra/stack.md`, y se lee con `Read` cuando hace falta. La duda se
+resuelve así: **¿lo necesita la obra para correr una orden, o lo necesita una persona para
+entender el despliegue?** Lo primero va en `stack.md`; lo segundo, aquí.
+
+## Despliegue y entornos
+
+- Entornos que existen y para qué: `<LOCAL / DESARROLLO / PRE / PRODUCCIÓN — y quién toca cada uno>`
+- Cómo sale: `<CONTENEDORES, IMÁGENES, ORQUESTADOR O NINGUNO, CI>`
+- El único objetivo contra el que la obra construye, migra y siembra: `<LOCAL O DESARROLLO — el de «URLs locales» de stack.md>`
+- Versiones fijadas en producción: `<CÓMO, o «no aplica»>`
+- Inquilinos, regiones o residencia del dato, si condicionan algo: `<… o «no aplica»>`
+
+## Credenciales y secretos
+
+- Dónde viven y qué se commitea: `<p. ej. solo .env.example>`
+- Cómo consigue la obra un valor local que funcione: `<…>`
+- Nunca un secreto real aquí, en `stack.md` ni en `evidence/`.
+
+## Lo que hay que pedir fuera
+
+Lo que el producto necesita y no se consigue desde este repo, y tarda días: cuentas, permisos,
+credenciales, una aprobación de una tienda o de un proveedor. Pedido tarde, deja parada una
+unidad terminada que no se puede firmar sin ello.
+
+- `<QUÉ — QUIÉN LO DA — QUÉ UNIDADES LO ESPERAN — sin pedir / pedido el <fecha> / concedido>` — o «nada»
+
+## Observabilidad, compromisos y presupuesto
+
+- Métricas, trazas, paneles: `<… o «todavía ninguno»>`
+- Cómo te enteras de que algo se ha roto en producción: `<…>`
+- Compromisos de servicio: `<los números de PRODUCT.md §10, y dónde se miden>`
+- Topes de coste que conviene saber antes de correr algo caro: `<… o «ninguno»>`
+
+## Trampas medidas
+
+> Una entrada por trampa: qué pasó, qué parecía desde fuera, cuándo se midió y qué la cierra.
+> Es la forma larga, para una persona; la corta va donde muerde (`trampas.md` de `/build-unit`).
+
+Las de abajo vienen con el molde, por los servidores que trae `.mcp.json` y las skills de
+terceros. Las del producto se añaden detrás, con su fecha.
+
+- **Espejo corporativo de npm → `ETARGET` al actualizar una skill de terceros.** Se corre esa
+  orden con `npm_config_registry=https://registry.npmjs.org`; la configuración global no se toca.
+- **Proxy corporativo de npm → el servidor MCP no arranca**, y Claude Code dice
+  `CONNECTION_CLOSED`. Por eso los servidores de `.mcp.json` fijan `npm_config_registry` al
+  registro público, solo para esos procesos.
+- **zsh: `PIPESTATUS` no existe.** Es `pipestatus`, en minúscula y desde 1. Mejor no usar
+  tubería: salida a fichero y `echo "exit=$?"` detrás.
+- **Dos proyectos, un perfil de Chrome → «el navegador está ocupado».** `chrome-devtools-mcp`
+  usa por defecto un solo perfil compartido. Aquí va con `--isolated`: un perfil temporal y un
+  navegador limpio en cada corrida. Si el producto pide una sesión que no se quiere repetir en
+  cada prueba, se cambia por `--user-data-dir=${HOME}/.cache/chrome-devtools-mcp/<este-proyecto>`,
+  aceptando que la segunda corrida hereda las cookies de la primera.
+- **El mismo servidor MCP en dos ámbitos → gana el que no querías.** Se declara en uno solo.
+  Con el mismo nombre en el ámbito de usuario y en `.mcp.json`, la app de escritorio usa el de
+  usuario, que no lleva `--isolated` ni el registro fijado. Se quita el de usuario
+  (`claude mcp remove <nombre> -s user`).
+- **`npx skills install` e `impeccable install` dejan además un árbol duplicado en `.agents/`**,
+  que Claude Code no lee. Va en `.gitignore`.
+
+## Cómo se escriben los guiones de preparación y captura
+
+Los guiones con los que un producto se prepara, se corre y se captura son código, y fallan de
+tres formas que no se parecen a su causa:
+
+- **Un control puesto en un camino que el infractor no toma no es un control.** El guarda que
+  comprueba que no sale un secreto va en el cuello de botella por el que pasa todo lo que sale.
+- **Lo que se arranca en segundo plano lleva candado de instancia única y muere solo.**
+- **Un reintento no puede pisar lo bueno**: se escribe a un temporal y solo se promueve si vale.
+
+## Dónde leer los registros, en detalle
+
+`stack.md` guarda una línea por fuente. Aquí, la orden entera, cómo es una línea sana y cómo
+es una que engaña.
+
+- consola del navegador: `<…>`
+- servidor: `<…>`
+- trabajos: `<…>`
+- almacén: `<…>`
+- proveedores: `<…>`
+- Android / iOS: `<… o «no aplica»>`

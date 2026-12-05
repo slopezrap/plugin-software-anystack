@@ -1,0 +1,68 @@
+---
+id: INT-<sistema>
+uses: []
+redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
+---
+
+# INT-<sistema> — `<NOMBRE_DEL_SISTEMA_DE_FUERA>`
+
+> El contrato con algo que no controlas: una API de terceros, un webhook, una cola, pagos,
+> correo, almacenamiento, un proveedor de modelos. Lo que más importa es qué pasa cuando el
+> otro lado falla, tarda o responde raro.
+
+**Para qué se usa:** `<…>` · **De dónde sale:** `<BR-n, o la línea de ORIGINAL.md>`
+
+```yaml
+direccion: "<saliente | entrante | las dos>"
+protocolo: "<http | webhook | cola | sdk | fichero>"
+tiempo_de_espera_ms: <NÚMERO>
+reintentos: { politica: "<ninguna | lineal | exponencial | cola>", maximo: <NÚMERO> }
+idempotencia: "<la clave con la que se reconoce una repetición, o «no aplica» y por qué>"
+limites: "<peticiones por unidad de tiempo, tamaño, cuota — con número — y qué se hace al llegar>"
+es_fuente_de_la_verdad_de: "<nada | qué dato>"
+```
+
+## Lo que se manda y lo que vuelve
+
+| Se manda | Tipo lógico | Obligatorio | Regla |
+|---|---|:-:|---|
+| `<campo>` | `<tipo>` | sí/no | `<…>` |
+
+| Vuelve | Tipo lógico | Para qué se usa dentro |
+|---|---|---|
+| `<campo>` | `<tipo>` | `<…>` |
+
+**Qué dato sale del producto hacia fuera:** `<QUÉ, y si es personal>`
+
+## Secretos y entornos
+
+- **Secreto:** el nombre de la variable, `<NOMBRE>` — nunca su valor.
+- **Entorno de pruebas del proveedor:** `<su sandbox o modo de prueba, y cómo se obtiene una
+  credencial de él>`. Contra qué se comprueba lo dice `obra/stack.md`, «Integraciones».
+
+## Si es un webhook
+
+- **Cómo se sabe que es de quien dice ser:** `<la firma y con qué se verifica>`
+- **Si llega dos veces o desordenado:** `<REGLA>`
+- **Qué se responde y en cuánto tiempo:** `<…>`
+
+## Cuando falla
+
+| ID | Fallo | Qué hace el producto | Error que se ve | Reintenta | Qué queda guardado |
+|---|---|---|---|:-:|---|
+| F-1 | tiempo agotado | `<…>` | `<ERR-integracion — el tipo>` | sí/no | `<…>` |
+| F-2 | rechazo del proveedor | `<…>` | `<…>` | sí/no | `<…>` |
+| F-3 | límite alcanzado | `<…>` | `<…>` | sí/no | `<…>` |
+
+El error es un tipo de `comun/errores.md`; el mensaje lo pone la unidad en su `ERR-n`, citando
+este `F-n`.
+
+**Qué se registra:** `<QUÉ, y con qué identificador de correlación>`
+
+## Antes de darlo por bueno
+
+- Hay contrato de ida y de vuelta, tiempo de espera y reintentos con número.
+- La idempotencia está dicha si la llamada se puede repetir.
+- Ningún secreto escrito.
+- Cada fallo lleva a un error con su salida.
+- Está dicho contra qué se comprueba de verdad.

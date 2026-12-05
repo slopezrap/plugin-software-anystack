@@ -1,0 +1,30 @@
+# /build-unit — escribir una trampa (paso 10)
+
+Lo abren el paso 10, `bloquear.md` y `retirar-prueba.md` cuando un fallo se llevó dos intentos o
+más y la causa no fue producto sino herramienta o entorno: un servidor rancio, dos suites que se
+pisan, una captura que sale tarde. La siguiente unidad va a caer en ella igual.
+
+Primero: ¿se cierra de clase? Si cambiar la orden o la configuración hace que no pueda volver a
+pasar, cámbiala y no escribas nada: está cerrada.
+
+Si no, escríbela donde muerde, en tres líneas —síntoma → comprobación → regla—:
+
+```
+   muerde al correr una orden canónica    una línea de comentario junto a esa orden, en
+                                          obra/stack.md. Una por orden: si ya tiene la
+                                          suya, se funden, o la vieja pasa a stack-infra.md
+   muerde al escribir o leer tests        junto a la orden de test de esa capa, en
+                                          obra/stack.md. No en .claude/rules/testing.md:
+                                          escribir en .claude/ pide permiso a una persona
+   muerde al conducir la app              la apunta validate-runtime, en su memoria. Si la
+                                          descubriste tú, pásasela a validate-runtime en su
+                                          siguiente encargo para que la apunte en su memoria
+```
+
+Y el relato largo —qué pasó, qué parecía, qué la cerró— en `obra/stack-infra.md`, en «Trampas
+medidas», con su fecha.
+
+- Sin orden o hecho que la cierre no es una trampa: es una opinión, y no entra.
+- Lo que salió bien no se escribe: está en el código, en los tests y en las órdenes.
+- Si con la línea nueva `obra/stack.md` pasa de ~200 líneas, haz lo que dice el paso 10 de
+  `SKILL.md`.

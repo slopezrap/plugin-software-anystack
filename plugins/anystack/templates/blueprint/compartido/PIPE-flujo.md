@@ -1,0 +1,86 @@
+---
+id: PIPE-<flujo>
+uses: [DOM-<entidad>]     # lo que escribe, y el ENG-* cuyas reglas aplica al transformar
+redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
+---
+
+# PIPE-<flujo> — `<NOMBRE>`
+
+> El camino real por el que un dato llega al almacén: qué lo dispara, de dónde sale, en qué se
+> transforma y dónde aterriza. Es dueño del **cómo y cuándo** se mueve el dato; no del esquema
+> de lo que escribe (`DOM-*`) ni de las reglas que aplica (`ENG-*`).
+>
+> Todo lo que escribe sale por un camino real —uno de los de `como_se_genera` de su `DOM-*`—, y
+> un flujo que no puede demostrar que corrió no ha corrido.
+
+**Qué mueve y para qué:** `<…>` · **De dónde sale:** `<BR-n, o la línea de ORIGINAL.md>`
+
+```yaml
+disparo: { clase: "<horario | evento>", cuando: "<la expresión del horario, o el evento o tema>" }
+origen: ["<la tabla, el flujo de eventos, el endpoint o el INT-* del que lee>"]
+transformacion: ["<normalizar>", "<agregar>", "<aplicar ENG-<motor>>"]
+destino: { almacen: "<clase de almacén>", recurso: "<tabla, colección o proyección>" }
+garantias:
+  orden: "<ninguno | por clave | global>"
+  entrega: "<al menos una vez | exactamente una vez>"
+  clave_de_idempotencia: "<campo o clave compuesta>"    # una restricción ÚNICA real en su DOM-*
+relleno:
+  soportado: true
+  procedimiento: "<la orden o los pasos para reprocesar un rango — o por qué no se soporta>"
+  repetirlo_es_seguro: true
+reintentos:
+  politica: "<ninguna | lineal | exponencial>"
+  maximo: 3
+  cola_muerta: "<dónde aterriza lo que agota los intentos>"
+  como_provocar_un_fallo: "<cómo se fuerza en una prueba un fallo que se recupera y otro que agota los intentos: apuntar el destino a algo inalcanzable, cortar el trabajo a medias, una bandera solo de pruebas. Nunca una dependencia real>"
+frescura:
+  maximo: "<la edad máxima del valor que una pantalla puede enseñar — un número>"
+  retraso_tolerado: "<antes de avisar — un número>"
+  se_mide_con: "<el campo de fecha o la métrica>"
+volumen:
+  perfil: "<registros por corrida y cómo crece>"
+  tamano_de_lote: 500
+  concurrencia: 1
+  se_rompe_en: "<qué se rompe con diez veces más — con la ORDEN que lo midió, o el literal «sin medir»>"
+como_se_demuestra_que_corrio: "<el identificador de corrida o la consulta que enseña la última buena>"
+```
+
+| Etapa | Entra | Sale | Cómo falla |
+|---|---|---|---|
+| `<extraer>` | `<origen>` | `<lote crudo>` | `<…>` |
+| `<transformar>` | `<lote crudo>` | `<registros>` | `<…>` |
+| `<cargar>` | `<registros>` | `<destino>` | `<…>` |
+
+- **Las correcciones:** `<un evento nunca se cambia: se corrige con otro · …>`
+
+**Frescura por pantalla:**
+
+| Dato | Edad máxima | Qué se ve si está pasado |
+|---|---|---|
+| `<VU-n>` | `<número>` | `<una marca · un tipo de error: ERR-<tipo>>` |
+
+**Cuando falla:**
+
+| Síntoma | Causa probable | Qué se hace | Cuándo se escala |
+|---|---|---|---|
+| `<la corrida falló>` | `<…>` | `<…>` | `<…>` |
+| `<llega tarde>` | `<…>` | `<…>` | `<…>` |
+| `<escribió a medias>` | `<…>` | `<reprocesar el rango>` | `<…>` |
+
+## Cómo se prueba
+
+| Qué se guarda en `evidence/<ID>/` | Qué demuestra |
+|---|---|
+| `logs/pipeline-run.txt` | Que corrió de verdad: disparo, corrida, registros que entran y salen, duración, salida |
+| `logs/backfill.txt` | Que el relleno se ejecutó sobre un rango real y acabó limpio |
+| `db/pipeline-output-check.txt` | Que el almacén tiene lo producido, con recuentos y valores de muestra |
+
+## Antes de darlo por bueno
+
+- El disparo tiene su expresión, no solo su clase.
+- Origen, transformación y destino nombrados; el destino existe en un `DOM-*`.
+- Entrega, orden y clave de idempotencia cuadran con la política de reintentos.
+- Con reintentos, hay `como_provocar_un_fallo`; `maximo`, `frescura.maximo` y
+  `retraso_tolerado` son números.
+- `se_rompe_en` trae la orden que lo midió o dice «sin medir».
+- `como_se_demuestra_que_corrio` es una consulta o una orden de verdad.

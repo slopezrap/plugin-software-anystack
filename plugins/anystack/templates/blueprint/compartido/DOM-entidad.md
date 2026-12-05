@@ -1,0 +1,115 @@
+---
+id: DOM-<entidad>
+uses: []                 # otros ficheros de compartido/ que éste necesita para entenderse
+redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
+---
+
+# DOM-<entidad> — `<NOMBRE_EN_EL_NEGOCIO>`
+
+> Una entidad del negocio, entera en un fichero: qué es, qué no puede dejar de ser cierto, por
+> qué estados pasa y dónde vive su dato. Sin pantallas y sin endpoints.
+
+## Qué es
+
+`<LA_DEFINICIÓN_COMO_LA_ENTIENDE_EL_NEGOCIO>`
+
+- **Se llama:** `<singular>` / `<plural>`. **No se llama:** `<alias ambiguos, prohibidos>`.
+- **De dónde sale:** `<BR-n, o la línea de ORIGINAL.md>`
+
+| Atributo | Qué significa | Obligatorio | Un valor que vale |
+|---|---|:-:|---|
+| `<atributo>` | `<significado>` | sí/no | `<ejemplo>` |
+
+**Relaciones:** `<A pertenece a B cuando…>`
+
+## Lo que nunca deja de ser cierto
+
+### INV-1 — `<NOMBRE>`
+
+**Invariante:** `<LO_QUE_NUNCA_PUEDE_SER_FALSO>`
+
+**Un caso que vale:** `<…>` · **Uno que no se permite:** `<…>`
+
+**Cómo se impone:** `<una restricción del almacén, una validación del servicio — sin implementarla aquí>`
+
+## Ciclo de vida
+
+Sin estados, la sección se queda solo con: «No tiene: solo se crea y se lee».
+
+**Nace en:** `<el estado inicial>`.
+
+| Estado | Qué significa | Lo ve el usuario | Se guarda | Final |
+|---|---|:-:|:-:|:-:|
+| `<estado>` | `<significado único>` | sí/no | sí/no | sí/no |
+
+**Transiciones permitidas** — quien ejecuta una cita su `TR-n`:
+
+| ID | De | Con | A | Quién | Condición | Efecto |
+|---|---|---|---|---|---|---|
+| TR-1 | `<a>` | `<evento>` | `<b>` | `<rol o sistema>` | `<condición>` | `<efecto>` |
+
+**Transiciones prohibidas** — cada una es una prueba negativa, con el error que debe dar:
+
+| ID | De | A | Por qué | Error |
+|---|---|---|---|---|
+| TP-1 | `<a>` | `<c>` | `<motivo>` | `<ERR-conflicto — el TIPO; el mensaje concreto lo pone la unidad que la intenta>` |
+
+**A la vez y a destiempo:** si dos acciones tocan lo mismo a la vez, `<REGLA>`; si el cliente
+va atrasado o sin conexión, `<REGLA>`.
+
+## Dato
+
+**El almacén es la fuente de la verdad tras cada escritura.**
+
+```yaml
+almacen:
+  clase: "<base de datos relacional | documental | registro de eventos | almacén de estado | libro mayor | sistema externo | ficheros>"
+  recursos: ["<tabla_o_colección>"]
+  propiedad: "<usuario | inquilino | global | sistema>"
+  datos_personales: false        # si true: qué campos, y qué pasa al borrar y al exportar
+  conservacion: "<CUÁNTO_Y_QUÉ_PASA_DESPUÉS>"
+camino_de_escritura: ["<la acción o el PIPE-* que escribe>", "<recurso>"]
+como_se_genera: "<migración | semilla | relleno | trabajo | escritura por la API | acción de usuario | reproducción de eventos>"
+```
+
+| Campo | Tipo lógico | Obligatorio | Único | Por defecto | Regla |
+|---|---|:-:|:-:|---|---|
+| `id` | identificador | sí | sí | generado | `<…>` |
+| `<campo>` | `<tipo>` | sí/no | sí/no | `<…>` | `<…>` |
+
+**Un valor calculado dice dónde queda guardado**, o «se recalcula» y qué `ENG-*` lo hace: un
+segundo cálculo casi nunca coincide con el primero.
+
+**Contrato de valor único** — cada dato que alguien ve, con sus coordenadas. Dónde aparece en
+cada pantalla lo dice esa pantalla, citando el `VU`:
+
+| ID | Dato de negocio | En el almacén | En la API | Invariante |
+|---|---|---|---|---|
+| VU-1 | `<dato>` | `<recurso>.<campo>` | `<ruta.de.la.respuesta — la fija /build-unit>` | el mismo valor para el mismo usuario y los mismos permisos |
+
+**Consultas que se van a hacer:**
+
+| Consulta | Para qué | Filtro | Orden |
+|---|---|---|---|
+| `<nombre>` | `<uso>` | `<filtro>` | `<orden>` |
+
+**Semilla mínima para comprobar** —se escribe por el camino real, nunca desde el cliente—:
+
+```yaml
+escenarios:
+  - nombre: vacio
+    registros: []
+  - nombre: lleno
+    registros: [{ id: "<id>", dueno: "<usuario>", campo: "<valor>" }]
+  - nombre: de_otro          # lo que la segunda identidad no debe ver
+    registros: [{ id: "<id>", dueno: "<otro>", campo: "<valor>" }]
+```
+
+## Antes de darlo por bueno
+
+- Un solo nombre para el concepto, y los alias ambiguos, prohibidos.
+- Cada invariante tiene su contraejemplo.
+- Cada estado tiene un significado único, y solo existen las transiciones escritas.
+- Cada transición prohibida tiene su error, y ese error existe.
+- Lo que se conserva y lo que se borra está dicho, con número.
+- Cada dato visible tiene su fila de valor único.

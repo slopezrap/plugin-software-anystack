@@ -1,0 +1,139 @@
+---
+name: reslice
+description: Reconcilia lo construido con un blueprint que cambió — retira la prueba de las unidades cuyo contrato cambió, archiva las borradas, conserva la firma de las renombradas y apaga la señal, sin perder nada. La invocan /build-loop, /design-ref, /new-unit y /audit-product; también la lanza una persona.
+argument-hint: "[motivo]"
+allowed-tools: Read, Grep, Glob, Bash(git *)
+---
+
+# /reslice
+
+Reconciliar es una sola cosa: **que ninguna unidad siga contando como hecha con una evidencia
+que ya no prueba lo que dice.** `$ARGUMENTS`, si lo hay, es el motivo: va en el mensaje del
+commit del paso 6.
+
+Abre con `Read`: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md` —el estado de una unidad y la señal de
+blueprint sin reconciliar— y `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/retirar-prueba.md` —cómo
+se retira una prueba, que no se reescribe aquí—.
+
+## 1. Qué cambió
+
+- Sin obra empezada (`estado.md` §2), no hay nada construido que reconciliar: es
+  `/init-build`, o nada. Dilo, deja el commit del paso 6 y para.
+- **Lo que haya sin commitear en `blueprint/`**: si te lanzó una persona a mano y no es de una
+  unidad en curso, es suyo y lo sabe: commitéalo antes, solo esas rutas, `blueprint:
+  encontrado sin commitear`. **Si te invocó otra skill, no lo toques**: puede ser de alguien
+  que aún está escribiendo, y un fichero cortado para pegarlo en otro sitio parece una unidad
+  borrada. Reconcilia lo commiteado, y di lo que quedó fuera.
+- **Lo que cambió está en los commits que encendieron la señal** (`estado.md` §4): los que
+  tocan `blueprint/` desde el último `reslice:` o `init-build:` y no empiezan por el ID de una
+  unidad. Lo que una unidad cambió en su propio commit ya lo reconcilió ella, y tomarlo por un
+  contrato cambiado le quitaría la prueba a lo recién firmado. De cada uno de esos commits:
+
+```
+   git show <commit> -- blueprint/
+```
+
+## 2. Las órdenes: `reopens:`
+
+Antes que ningún diff, los `reopens:` de `blueprint/DECISIONS.md`. **Un `reopens:` es una
+orden, no una candidatura**: esas unidades se reabren sin comprobar si su contrato cambió —un
+rediseño reabre pantallas con el contrato intacto, a propósito—.
+
+Una orden cumplida está gastada, unidad a unidad. De cada `reopens:` obedece solo la unidad que
+no se ha vuelto a firmar después de la decisión, por el orden de los commits, no por la fecha:
+
+```
+   la decisión   git log --reverse --format=%H -S "id: <DEC-ID>" -- blueprint/DECISIONS.md | head -1
+   la firma      git log -1 --format=%H --grep='^<ID>: firmada'
+   ¿va detrás?   git merge-base --is-ancestor <decisión> <firma>
+```
+
+- La firma va detrás de la decisión: orden cumplida. Se deja.
+- No hay firma, o va antes: se obedece, si la unidad tiene `evidence/<ID>/`. Sin evidencia no
+  hay nada que retirar.
+- Si la primera orden no encuentra la decisión, está sin commitear: commitéala antes.
+
+`DECISIONS.md` no se limpia nunca: sin esta salida, cada `/reslice` futuro volvería a desfirmar
+lo mismo.
+
+## 3. Lo demás, unidad a unidad
+
+De los commits del paso 1:
+
+**Unidades nuevas** —un fichero nuevo en `unidades/`—: no hay nada que hacer. El mapa las ve.
+Comprueba solo que su `after` y su `uses` resuelven.
+
+**Unidades que ya no están** —su fichero se borró—: archiva su evidencia como dice
+`retirar-prueba.md`, mirando antes qué de su `result.txt` sirve fuera de ella: ésta no va a
+volver a abrirse nunca. Su código no lo borra esta skill: si sobra, lo dirá la higiene de la
+oleada, y se dice en el resumen.
+
+**Un ID que desaparece mientras aparece otro** con los mismos criterios y las mismas reglas es
+la misma unidad **renombrada**: `git mv evidence/<viejo> evidence/<nuevo>`, y se le deja su
+firma. Tratado como borrar y crear, se pierde una unidad firmada. Dilo: el mensaje de su commit
+de firma lleva el ID viejo, y `retirar-prueba.md` lo buscará por el nuevo.
+
+**Unidades cuyo fichero cambió.** Compara criterio a criterio, no que siga pareciéndose. Cambia
+el contrato si cambia: un criterio, un error o un estado; una regla citada; la plataforma o la
+ruta; una dependencia nueva en `after`; o un `design_ref` que apunta a otro sitio —el caso de
+quien lo reescribe a mano, saltándose `/design-ref`—. Redacción, erratas o una aclaración que
+no cambia ningún hecho observable, no.
+
+**Reglas de `compartido/` que cambiaron.** Por el ID de la regla —`DOM-pedido/INV-2`,
+`INT-pasarela/F-1`—, no por el fichero: `Grep` de ese ID en `blueprint/unidades/`. Quien usa el
+fichero y cita otra regla no cae. Una regla que solo se amplió no cambió: una fila más en una
+tabla, una entrada nueva en la navegación, un campo que nadie usaba. Cambia el contrato de quien
+la cita si lo que ya decía dice ahora otra cosa; se compara como los criterios, frase a frase.
+Una regla que solo se mudó —de una unidad a `compartido/`, con el mismo contenido— no cambia
+ningún contrato.
+
+**Reglas de `comun/` que cambiaron.** Las que tienen ID y alguien cita —`PERM-2`, `ARM-3`,
+`CORE-1`—, igual: por el ID. Lo que no cita nadie porque vale para todas —la forma común de un
+error, lo que cumple toda pantalla— no se deduce: **hace falta un `reopens:` escrito.** Si el
+cambio no trae su decisión, nombra tú las unidades con evidencia que ese cambio alcanza de
+verdad en la entrada de esta pasada (abajo), con el apoyo que tengas —casi siempre `juicio:`—,
+y dilo en el resumen.
+
+**Lo que no cambió, no se toca.**
+
+**Lo que retires sin que una decisión lo ordenara deja su rastro**: una entrada en
+`DECISIONS.md` por pasada, con `trigger: /reslice`, las unidades en su `reopens:` y, por cada
+una, qué regla cambió y en qué commit. Es lo que cita la línea `reconstrucción:` de cada una al
+rehacerse.
+
+## 4. Retirar
+
+A cada unidad de los pasos 2 y 3 con contrato cambiado, según su estado:
+
+```
+   firmada, o con evidencia sin firmar   retírale la prueba, con retirar-prueba.md.
+                                         Que no esté firmada no la salva: esa evidencia
+                                         probaba la regla vieja igual
+   sin empezar                           nada: leerá el blueprint ya cambiado
+   bloqueada                             nada que retirar; su código apartado sigue en su
+                                         stash. Si el cambio resuelve lo que la bloqueaba,
+                                         dilo
+   en curso —la nombra AHORA.md—         el cambio también le aplica. Si te invocó la
+                                         oleada, la unidad en curso es suya y lo sabe: díselo
+                                         y que la rehaga desde el paso de leer. Si la sesión
+                                         que la construye es otra, no muevas su evidencia:
+                                         dilo, y que esa sesión pare y relance
+```
+
+## 5. Comprobar el plan
+
+Con lo que quedó: cada `after` y cada `uses` resuelven, no hay ciclos, y cada `id` casa con su
+fichero. Lo roto es un hecho y se arregla aquí.
+
+## 6. Cerrar
+
+Un commit con lo movido y lo escrito —`history/`, `evidence/`, `blueprint/DECISIONS.md`—, ruta
+a ruta, con un mensaje que empiece por **`reslice:`** —`reslice: <motivo>` si te dieron uno—.
+**Si no había nada que reconciliar, commitea igual, vacío** (`git commit --allow-empty`): ese
+commit es lo que dice que este blueprint ya se miró. Sin él la señal sigue encendida, y
+`/build-loop` reconciliaría lo mismo antes de cada unidad.
+
+Di, corto: qué unidades perdieron la prueba y por qué —por una orden, por su contrato, por una
+regla—; cuáles se archivaron; cuáles se renombraron; y qué hay que reconstruir. **No firmes
+nada.** Si te invocó otra skill, dile qué retiraste y por qué, y devuélvele el control: lo
+reabierto vuelve a ser «sin empezar», y entra en un frente cuando le toque.

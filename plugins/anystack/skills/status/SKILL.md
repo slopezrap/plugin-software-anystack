@@ -1,0 +1,85 @@
+---
+name: status
+description: Dice en qué punto está el producto — lo que hay en curso, el mapa de unidades, los avisos pendientes y la siguiente orden. Solo lectura. Úsala cuando la persona pregunte dónde vamos o qué toca.
+disable-model-invocation: true
+allowed-tools: Read, Grep, Glob, Bash(wc *), Bash(grep *), Bash(git status *), Bash(git log *)
+---
+
+# /status
+
+Dice dónde está el producto y qué toca ahora. **No escribe nada.**
+
+Cómo se guarda el estado, cómo se calcula el mapa y qué se lee de `DECISIONS.md` está en
+`${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`: **ábrelo con `Read` antes de nada**.
+
+## 1. El cursor
+
+Lee `AHORA.md`, si existe. Di:
+
+- si hay una **oleada abierta**: de qué fecha, en qué fase, qué unidades entraban y cuántas
+  van. Si es de otro día, dilo: se cortó sin cerrarse, y `/build-loop` la retoma donde iba;
+- si hay una **unidad en curso**: cuál, en qué fase y en qué paso, y cuántas vueltas de
+  arreglos lleva. Si el cursor y la bitácora de esa unidad no dicen lo mismo, dilo: manda la
+  bitácora.
+
+Sin `AHORA.md` no hay nada en curso.
+
+## 2. El mapa
+
+Con las tres búsquedas de `estado.md` §3 —el `after:` de `blueprint/unidades/`, las líneas
+terminales de `evidence/*/result.txt` y lo que haya sin commitear en `evidence/`—, una por
+llamada y sin encadenar: `Grep` para las dos primeras y un `git status` suelto para la tercera.
+Cuenta, corto:
+
+- cuántas unidades hay y cuántas están firmadas;
+- cuáles están **bloqueadas**, cada una con la razón de su línea `bloqueada:` — son las que
+  esperan a una persona;
+- cuáles están **a medias** y no las nombra el cursor —también las que tienen `retomada:`
+  como última línea—: una sesión murió con ellas abiertas. `/build-unit <ID>` las retoma;
+- **el frente**: cuáles se pueden construir ahora;
+- qué pantallas del frente esperan a `/design-ref` porque no tienen contrato visual.
+
+Si `blueprint/unidades/` no existe o está vacío, no hay plan: lo siguiente es `/blueprint`, o
+`/audit-blueprint` y `/init-build` si el blueprint ya está escrito. Dilo y termina.
+
+## 3. Lo que hay que saber antes de seguir
+
+- Si `blueprint/PRODUCT.md` **no está aprobado** —el `status` de su cabecera no dice
+  `approved`—: dilo. Lo preguntará `/build-loop` al abrir, o `/init-build` si aún no corrió.
+- Si **el blueprint cambió sin reconciliar** —la señal de `estado.md` §4, o cambios sin
+  commitear en `blueprint/`—: dilo. `/build-loop` lo reconcilia solo; a mano, `/reslice`.
+- Si hay un **rediseño abierto** (`estado.md` §5): si quedan unidades de su `lote:` sin firmar
+  después de esa decisión, dilo con ellas; si ya están todas, **toca su pasada de cierre:
+  `/design-ref`**, que nadie más la lanza.
+- Si dos o más unidades firmadas no aparecen en ningún `evidence/AUDIT-*/result.txt`:
+  nómbralas —si pasan de diez, di cuántas y de cuál a cuál—. No las ha mirado nadie juntas, y
+  `/audit-product` con sus IDs es candidato a siguiente orden.
+- Si hay unidades **pendientes de repaso** (`estado.md` §5): el candidato para ésas es
+  **`/audit-product repaso <IDs>`**, no otra pasada entera.
+
+## 4. Lo que se paga en cada turno
+
+Las líneas de abajo las corre Claude Code antes de que leas esta skill: lo que ves son los
+números de ahora. No las repitas.
+
+```!
+wc -l "${CLAUDE_PROJECT_DIR}"/CLAUDE.md "${CLAUDE_PROJECT_DIR}"/obra/stack.md 2>/dev/null || true
+wc -l "${CLAUDE_PROJECT_DIR}"/obra/stack-infra.md 2>/dev/null || true
+grep -c '^| DEC-' "${CLAUDE_PROJECT_DIR}"/blueprint/DECISIONS.md 2>/dev/null || true
+grep -cE '^\| DEC-.{195}' "${CLAUDE_PROJECT_DIR}"/blueprint/DECISIONS.md 2>/dev/null || true
+```
+
+Las dos últimas cifras son las filas del índice de `DECISIONS.md` y, de ellas, las que pasan
+de 200 caracteres.
+
+```
+   ¿CLAUDE.md o stack.md pasa de ~200 líneas?    dilo, con su tamaño: cargan en cada sesión
+   ¿stack-infra.md pasa de 2.000?                dilo: es más de lo que enseña un Read
+   ¿hay filas largas en el índice de decisiones? dilo, con cuántas: el índice deja de caber
+```
+
+Si nada pasa del listón, no digas nada de esto.
+
+---
+
+Termina con **la siguiente orden que tiene sentido**, una sola.

@@ -1,0 +1,120 @@
+# Cómo se cortan las unidades
+
+Lo citan `/blueprint`, `/audit-blueprint`, `/init-build`, `/new-unit`, `/build-unit` y
+`/audit-product`. Dice qué es una unidad, qué va en cada zona del blueprint y en qué orden se
+construye.
+
+## Qué es una unidad
+
+Una capacidad que un actor completa de principio a fin. No un control, ni un campo, ni un
+paso de un flujo más largo, ni tres capacidades juntas para ahorrar un fichero.
+
+```
+   no se pueden escribir sus criterios sin contar lo que hace otra pantalla   es un trozo: se junta
+   sus criterios cuentan más de un objetivo de un actor                       son dos: se parte
+```
+
+Su `kind`: `ui` si un actor la ve; `backend` si es una capacidad sin pantalla; `foundation` si
+es lo que otras necesitan para existir. Cada `BR-*` lo hace cierto al menos una unidad que lo
+cita. Lo que nadie cita no se construye.
+
+## Qué va en cada zona
+
+```
+   ¿vale para TODO el producto?                    comun/        se lee en cada unidad: corto
+   ¿lo usan DOS unidades o más?                    compartido/   un fichero por cosa
+   ¿es de una sola?                                en su fichero de unidad
+```
+
+Ante la duda, en la unidad: sube a `compartido/` el día que lo necesite una segunda, y eso es
+una mudanza —mismo ID de regla, otro fichero—, no un cambio de contrato.
+
+## Algo que se vea, cuanto antes
+
+Primero lo mínimo que sostiene; en cuanto haya una unidad visible que se pueda construir, va.
+Un motor o un flujo sin consumidor no va antes que él: nada caza un contrato equivocado hasta
+que llega quien lo usa.
+
+## Las fundaciones
+
+No son pantallas, pero se construyen y se firman antes que quien depende de ellas.
+
+- **El esquema base.** Crea el almacén desde cero. Cita `comun/reglas.md`, pero no el dato
+  de una entidad: todavía no hay API ni cliente, así que no puede cumplir honestamente un
+  contrato de valor único. Ese contrato lo llevan las unidades que leen y escriben por él.
+- **Identidad y sesión**, si hay usuarios: construye la identidad, la sesión y sus servicios, y
+  los prueba sin pantalla. Cita `PERM-*` y el `DOM-*` que guarda identidad y sesión.
+- **El armazón**, si el producto tiene más de una pantalla: el marco, la navegación, el
+  inventario de componentes y el enganche de los tokens, una vez. Cita los `ARM-*`, y toda
+  unidad `ui` la lleva en su `after`.
+- **Las pantallas de sesión**, si hay una sesión en la que se entra desde una pantalla: entrar,
+  salir, que caduque y recuperar el acceso. No es una fundación: es una unidad `kind: ui`,
+  con la identidad y el armazón en su `after`, y pasa por `/design-ref` como cualquier
+  pantalla. Es la mitad visible de la fundación de identidad: llama a sus servicios y no los
+  reimplementa. Sin ella, el inicio de sesión se construye dentro
+  de la primera pantalla que lo necesita, y salir, caducar y recuperar, dentro de ninguna. Sus
+  controles obligatorios son los del método de entrada que fija `comun/acceso.md`. Crear una
+  cuenta y administrar usuarios son otros objetivos: sus propias unidades.
+- **Un motor o un flujo**, solo si se gana la fundación:
+
+```
+   lo consume más de una unidad                                    fundación propia
+   tiene criterios que se comprueban aparte de la pantalla:
+     · motor de reglas con dos reglas o más
+     · cálculo con ventana, o con varias transformaciones
+     · cualquier motor con modelo
+     · flujo con reintentos                                        fundación propia
+   nada de eso                                                     vive dentro de la unidad
+                                                                   que lo usa
+```
+
+  Lo que decide es un valor de su fichero, no que el campo exista: los moldes traen todos
+  los campos. Con un solo consumidor, la fundación va justo delante de él en `order`, y ese
+  consumidor ya es su camino real.
+
+- **El arnés de agentes** se cuenta por los motores con modelo que corren sobre él: si son de
+  más de una unidad, es fundación, y su camino real es el primero de esos motores corriendo por
+  él. Con uno solo, vive en esa unidad, en su sección «Lo propio».
+- **La pantalla de revisión del bucle de evaluación** no se cuenta así: siempre es una unidad
+  `ui` propia, justo detrás del primer motor que produce ejecuciones reales.
+
+## El esqueleto andante
+
+Por cada fundación de motor o de flujo con varios consumidores se declara, en la misma
+pasada, la unidad real más fina que la atraviesa de punta a punta —origen → flujo → motor →
+valor comprobable → una ruta—, con su `order` justo detrás. Deliberadamente fina: sin pulir más
+estados que los suyos. Puede pintarse en una ruta de depuración y no esperar al armazón ni a
+un diseño: entonces su decisión la nombra en `sin_design_ref:`, que es lo único que deja a
+una pantalla sin contrato visual entrar en una oleada. En cuanto use una ruta que los usuarios
+verán, lleva el armazón en su `after` y pasa por `/design-ref`. Si el producto aún
+no tiene superficie, es `kind: backend` y prueba la misma cadena por el almacén y la API.
+
+Si la capacidad no se puede probar así de fina, no la cortes como fundación: nunca fue
+separable del producto.
+
+## Lo que falta siempre
+
+Lo que nadie escribió no lo cita ninguna regla y sale sin hacer, con todo en verde. Esta lista
+es corta y fija. La repasan `/audit-blueprint` e `/init-build` antes de construir, y
+`/audit-product` después; cada punto es «sí» o «no aplica», y el «no aplica» también se
+escribe:
+
+- **la sesión entera**: salir, que caduque, recuperar el acceso;
+- **los otros estados de cada pantalla**: `cargando`, `vacio` y `error`, además de `lleno`; y
+  lo que ve quien no tiene permiso, que lo dice el «Al denegar» de su `PERM-*`;
+- **qué pasa cuando el servicio no responde**, y qué ve el usuario mientras tanto;
+- **el borrado**: qué desaparece cuando alguien borra su cuenta o un registro, y qué se conserva;
+- **idioma y accesibilidad**, si este producto los necesita;
+- **el despliegue de verdad**: dónde vive, con qué variables, quién lo lanza;
+- **cómo te enteras de que algo se ha roto** en producción;
+- **lo que hay que pedir fuera**: cuentas, permisos, credenciales, una aprobación — lo que no se
+  consigue desde este repo y tarda días.
+
+Un «sí, hace falta» se escribe en su fichero —`comun/acceso.md` para la sesión, la unidad
+para sus estados, `comun/errores.md` para la caída del servicio, la sección «Dato» de su
+`DOM-*` para el borrado— y, si hay que construirlo, como unidad. Una decisión que se
+queda solo en `DECISIONS.md` no la construye nadie. El despliegue, cómo te enteras de que
+algo se rompe y lo que hay que pedir fuera no son del blueprint: los resuelve `/init-build`.
+
+Es la lista que más `juicio:` produce, porque por definición nadie escribió nada sobre ella. Se
+dice así en cada entrada; no se fuerza una cita para que parezca `derivada`.

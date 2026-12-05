@@ -1,0 +1,20 @@
+.DS_Store
+
+# El cursor de la obra: es de esta máquina y de este momento
+AHORA.md
+
+# Configuración local y secretos
+.env
+.env.*
+!.env.example
+.secrets/
+.claude/settings.local.json
+
+# El árbol duplicado que dejan los instaladores de skills de terceros; Claude Code no lo lee
+.agents/
+
+# Copias sueltas de editor o de refactor
+*.bak
+
+# evidence/ e history/ son verdad de ejecución: van al repo, no se ignoran.
+# Las dependencias y la salida de build de este stack las añade /init-build debajo.

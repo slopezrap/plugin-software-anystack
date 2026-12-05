@@ -1,0 +1,14 @@
+{
+  "disableClaudeAiConnectors": true,
+  "enabledPlugins": { "claude-for-nonprofits@synced": false },
+  "deniedMcpServers": [
+    { "serverName": "jira" },
+    { "serverName": "geppetto" },
+    { "serverName": "geppetto-api" },
+    { "serverName": "sewing-docs" },
+    { "serverName": "playwright" },
+    { "serverName": "dart" },
+    { "serverName": "chrome-devtools" },
+    { "serverName": "browser-mcp" }
+  ]
+}
