@@ -145,8 +145,8 @@ persona.
 - **La cadena de verificación de cada plataforma que declare el producto.** No se decide: se
   comprueba. Escribe solo lo que tu listado de herramientas o `ToolSearch` confirme conectado
   en esta sesión, o «sin verificación automática, revisión manual». Si la cadena depende de un
-  servidor MCP, va en `.mcp.json`, solo los que el producto necesite —la tabla de `/arranque`:
-  `dart` si resulta ser Flutter—; y si está en el `deniedMcpServers` de
+  servidor MCP, va en `.mcp.json` —la tabla de `/arranque`: `browser-mcp` y `dart` siempre,
+  `chrome-devtools` con web—; y si está en el `deniedMcpServers` de
   `.claude/settings.local.json`, se quita de ahí. Uno que el producto deja de necesitar, al
   revés: fuera de `.mcp.json` y a esa lista.
 - **Los `paths:` de `.claude/rules/testing.md` y `engines-pipelines.md`**: a las carpetas donde
