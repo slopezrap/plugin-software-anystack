@@ -56,15 +56,26 @@ que se funde es `settings.json`, `settings.local.json` y `.gitignore`, como dice
   carpeta de este plugin es `${CLAUDE_PLUGIN_ROOT}`: **si no cuelga de `~/.claude/plugins/`**
   —se cargó con `--plugin-dir`—, añade a `permissions.allow` una segunda regla con su ruta
   absoluta, que se escribe con dos barras al principio: `Read(//ruta/absoluta/al/plugin/**)`.
-- `.mcp.json`, según las pantallas: con web, los dos servidores de navegador; con móvil, el
-  de Dart solo si la persona ya dice que es Flutter —si no, lo añade `/init-build`—; lo que no
-  vaya a usar, fuera. Sin pantallas no se crea.
-- `.claude/settings.local.json`: que cada sesión cargue solo los servidores MCP de este
-  producto. Apaga los conectores de claude.ai, los plugins que traen MCP y no se usan, y en
-  `deniedMcpServers` los servidores de esta máquina. **Quita de esa lista los que se quedan en
-  `.mcp.json`**; y si tu listado de herramientas trae otro servidor MCP que el producto no usa,
-  añádelo. Si ya existe, se le añaden las entradas que falten. Es de esta máquina: no se
-  commitea.
+- **Los servidores con los que se verifica**, según las pantallas:
+
+  ```
+     web                  chrome-devtools y browser-mcp, en .mcp.json; y Claude in Chrome
+     móvil en Flutter     dart, en .mcp.json —si aún no se sabe que es Flutter, lo añade
+                          /init-build cuando lo decida—
+     web y móvil          los tres de .mcp.json, y Claude in Chrome
+     sin pantallas        ninguno: no se crea .mcp.json
+  ```
+
+  Claude in Chrome no va en `.mcp.json`: es la extensión de Chrome, y un proyecto no la puede
+  encender. Se enciende por máquina —`/chrome`, eligiendo que esté siempre— o por sesión, con
+  `claude --chrome`. Si este producto tiene web y no está encendida, díselo a la persona.
+- `.claude/settings.local.json`: que cada sesión cargue solo los servidores de este producto.
+  El molde apaga los conectores de claude.ai, los plugins que traen MCP y no se usan, y los
+  servidores de esta máquina que ningún producto necesita. **Añade a su `deniedMcpServers` los
+  de la tabla que este producto no lleva** —`dart` en uno solo web; `chrome-devtools`,
+  `browser-mcp` y `claude-in-chrome` en uno solo móvil; los cuatro sin pantallas—, y cualquier otro servidor MCP de
+  tu listado de herramientas que el producto no use. Si ya existe, se le añaden las entradas
+  que falten. Es de esta máquina: no se commitea.
 - `.gitignore`: si ya existe, se le añaden las líneas del molde que no tenga.
 
 ## 3. El blueprint en blanco
