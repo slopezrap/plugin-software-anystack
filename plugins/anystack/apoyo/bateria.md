@@ -1,7 +1,8 @@
 # La batería declarada
 
 La leen las skills que provocan algo, cada una con su alcance: `/build-unit` al probar,
-`/fit-unit`, `/design-ref` y `/audit-product`; y el agente `validate-runtime`.
+`/fit-unit`, `/design-ref` y `/audit-product`. El agente `validate-runtime` la recibe ya
+derivada.
 
 La batería no se escribe: se deriva. Ya está en el blueprint, en el idioma del producto. Cada
 error dice cuándo ocurre —que es cómo se provoca— y qué no puede pasar; cada entidad lista sus
@@ -79,7 +80,8 @@ el mismo aviso dos veces.
   medido; si no hay con qué, «sin medir» es una respuesta honesta y un número inventado no.
 
 **Un motor (`ENG-*`)**: precedencia y conflictos, el resultado por defecto, sus casos de borde,
-sus invariantes, y qué hace al fallar. Si declara un conjunto de referencia con umbral, córrelo:
+sus invariantes, y qué hace al fallar. Si promete determinismo, la misma entrada dos veces da lo
+mismo; si promete explicar su decisión, la traza nombra la regla que ganó. Si declara un conjunto de referencia con umbral, córrelo:
 su prueba no es que una llamada salga bien, es la evaluación en el umbral o por encima.
 
 **El arnés (`AGT-*`), sobre todo motor con modelo** — sale de sus guardas, de lo que cierra del

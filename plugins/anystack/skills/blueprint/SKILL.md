@@ -2,7 +2,7 @@
 name: blueprint
 description: Convierte la idea de un producto, en las palabras de quien lo quiere, en el blueprint —PRODUCT.md, DECISIONS.md y las zonas comun/, compartido/ y unidades/— desde los moldes. Se ejecuta después de /arranque y antes de /audit-blueprint.
 disable-model-invocation: true
-argument-hint: "[ruta a la idea, a un brief o a una carpeta de notas]"
+argument-hint: "[ruta a la idea, a un brief, a las respuestas de las preguntas o a una carpeta de notas]"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *)
 ---
 
@@ -24,7 +24,9 @@ Antes de escribir, abre con `Read`:
 
 - `blueprint/README.md` — qué va en cada zona;
 - `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md` — qué es una unidad, las fundaciones y lo que falta siempre;
-- `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` — con qué apoyo se decide lo que nadie dijo.
+- `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` — con qué apoyo se decide lo que nadie dijo;
+- `${CLAUDE_PLUGIN_ROOT}/apoyo/preguntas.md` — las preguntas que contesta un blueprint completo,
+  y a qué fichero va cada apartado.
 
 ## 1. Antes de empezar
 
@@ -54,8 +56,10 @@ Antes de escribir, abre con `Read`:
 
 ## 2. Preguntar lo que no se puede decidir
 
-**Lo que el documento ya contesta no se pregunta.** Solo lo que falta y no se puede decidir
-desde la finalidad, empezando por lo que más cambia lo que se construye:
+Si no hay documento, lo primero es pedir que la persona describa el producto como quiera, sin
+orden. Después, las preguntas son las de `preguntas.md`, apartado a apartado: **lo que el
+documento ya contesta no se pregunta**, y tampoco lo que se puede decidir desde la finalidad. De
+lo que queda, primero lo que más cambia lo que se construye:
 
 1. qué hace y para quién: cada actor, con su objetivo;
 2. qué entra en la primera versión y qué queda fuera, aunque parezca útil;
@@ -64,6 +68,9 @@ desde la finalidad, empezando por lo que más cambia lo que se construye:
    qué hace cuando eso no responde;
 5. qué dato es privado o está regulado, y qué pasa cuando alguien borra lo suyo;
 6. cómo se sabrá que la primera versión funciona, con número donde lo haya.
+
+Lo técnico de `preguntas.md` —lo de §2 que su «Va a» manda a `/init-build`, y §19— no se
+pregunta aquí: si el documento lo trae, se queda en `ORIGINAL.md` para `/init-build`.
 
 **De una en una**: explica en el chat lo que hace falta para contestarla y qué cambia con cada
 respuesta, y después haz la pregunta sola, sin vistas previas. Lo que la persona contesta va a

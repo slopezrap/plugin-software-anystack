@@ -17,7 +17,7 @@ redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
 |---|---|---|---|---|
 | VU-1 | `<campo>` | `DOM-<entidad>/VU-n` | `<ninguna · suma · formato…>` | `<PERM-n>` |
 
-- **Filtros y orden:** `<…>`
+- **Filtros, orden y paginación:** `<…>` · **Volumen esperado:** `<cuántos>`
 - **Qué registros ve cada rol:** `<…>`
 - **Si se guarda o se calcula al leer:** `<una proyección con su regla de invalidación · se
   calcula>`. Un agregado lo produce su `ENG-*`; aquí no se repite la fórmula.

@@ -34,7 +34,10 @@ mirarlas de cero.
 **No produce ningún documento, pero escribe según avanza**: abre
 `evidence/AUDIT-<AAAA-MM-DD>/result.txt` al empezar —con sufijo `-b` si ya existe— y deja ahí
 los dos flujos una vez aprobados, los valores anotados, qué recorridos llevas y los intentos.
-El contexto se compacta a mitad y sin avisar.
+El contexto se compacta a mitad y sin avisar. Por eso, si la carpeta `evidence/AUDIT-*` más
+reciente no está en ningún commit —`git log --oneline -- <carpeta>` no da nada— y su
+`result.txt` ya tiene los flujos aprobados, es una pasada que se cortó: se retoma en ella, y lo
+aprobado y los recorridos ya hechos no se vuelven a pedir ni a andar.
 
 Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`,
 `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`,
@@ -151,7 +154,8 @@ Lo que un instrumento no ve, porque no sabe qué se declaró:
    módulos      los motores y flujos sin ningún consumidor construido ni planeado: ninguna
                 unidad sin construir los nombra en su `uses`
    trampas      las de stack.md que ya no pueden pasar: su línea sale de donde mordía y
-                su relato se queda en stack-infra.md, marcado «retirada <fecha>»
+                su relato se queda en stack-infra.md, marcado «retirada <fecha>: lo
+                cierra <la orden o el hecho>» —no porque alguien opine que ya no pasa—
 ```
 
 Lo huérfano **se borra, no se rodea**: parece autoridad y no obliga a nada. Un estado
@@ -184,11 +188,14 @@ deciden y no arreglan.
   en lo construido, y qué la prueba. Una regla que ninguna unidad hace verdadera es alcance
   declarado y no construido. Y al revés: comportamiento que ninguna regla pide.
 - **¿Cuadra el flujo?** Cada recorrido, seguido en el código: cada paso, cada rama con su
-  salida, cada error que cita.
+  salida, cada error que cita, y lo que se conserva si se deja a medias.
 - **¿Están terminados los motores y los flujos?** No si el módulo existe: si cada propiedad que
   declara está implementada o solo escrita. De un motor: precedencia, resultado por defecto,
-  versión, explicación, qué hace al fallar; y si llama a un modelo, que toda llamada pase por el
-  arnés, que lo ligado sea lo declarado y que el bucle de evaluación gire entero. De un flujo:
+  determinismo, versión, explicación, qué hace al fallar; y si llama a un modelo, que toda
+  llamada pase por el arnés, que lo ligado sea lo declarado y que el bucle de evaluación gire
+  entero —cada alias reapuntado desde la firma sigue en otro fabricante que el juez, el conjunto
+  de referencia solo perdió casos por su retirada, cada sitio de su `donde` corre de verdad la
+  compuerta, y la cola de revisión no lleva parada más de su `caduca_a`—. De un flujo:
   idempotencia, orden, reproceso, lotes, frescura, reintentos y cola muerta. Y si el producto
   llama a un modelo, **las listas y expresiones hechas a mano que deciden sobre lenguaje libre**
   y han ido creciendo fallo a fallo: salen como candidatas a un motor, con el caso que lo
@@ -203,7 +210,8 @@ Sin runtime no hay veredicto.
   sirve (§4).
 - **Anota tú los valores antes**: el almacén y la API de cada dato del cruce 3.
 - **`anystack:validate-runtime` por recorrido y plataforma**, con el recorrido entero —el
-  actor, de dónde parte, los pasos, las ramas, cómo termina—, que guarde en
+  actor, de dónde parte, los pasos, las ramas, cómo termina y qué se conserva si lo deja a
+  medias—, que guarde en
   `evidence/AUDIT-<fecha>/` y no en la carpeta de ninguna unidad, y:
   - **el valor anotado de cada dato que aparece en más de una pantalla**: el mismo valor, igual
     en todas. Es la comprobación que solo existe aquí;

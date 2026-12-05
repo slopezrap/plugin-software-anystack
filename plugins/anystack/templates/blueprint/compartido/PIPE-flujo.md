@@ -16,7 +16,7 @@ redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
 **Qué mueve y para qué:** `<…>` · **De dónde sale:** `<BR-n, o la línea de ORIGINAL.md>`
 
 ```yaml
-disparo: { clase: "<horario | evento>", cuando: "<la expresión del horario, o el evento o tema>" }
+disparo: { clase: "<horario | evento | acción de usuario | API | manual | reproceso>", cuando: "<la expresión del horario, el evento o tema, o quién lo lanza>" }
 origen: ["<la tabla, el flujo de eventos, el endpoint o el INT-* del que lee>"]
 transformacion: ["<normalizar>", "<agregar>", "<aplicar ENG-<motor>>"]
 destino: { almacen: "<clase de almacén>", recurso: "<tabla, colección o proyección>" }
@@ -26,7 +26,7 @@ garantias:
   clave_de_idempotencia: "<campo o clave compuesta>"    # una restricción ÚNICA real en su DOM-*
 relleno:
   soportado: true
-  procedimiento: "<la orden o los pasos para reprocesar un rango — o por qué no se soporta>"
+  procedimiento: "<la orden o los pasos para reprocesar un rango: con el disparo en pausa mientras corre, un recuento contra el origen al acabar, y el disparo de vuelta dentro de la frescura — o por qué no se soporta>"
   repetirlo_es_seguro: true
 reintentos:
   politica: "<ninguna | lineal | exponencial>"
@@ -74,6 +74,7 @@ como_se_demuestra_que_corrio: "<el identificador de corrida o la consulta que en
 | `logs/pipeline-run.txt` | Que corrió de verdad: disparo, corrida, registros que entran y salen, duración, salida |
 | `logs/backfill.txt` | Que el relleno se ejecutó sobre un rango real y acabó limpio |
 | `db/pipeline-output-check.txt` | Que el almacén tiene lo producido, con recuentos y valores de muestra |
+| `db/rebuild-check.txt` | Si escribe una proyección: que reconstruida de cero da los mismos valores que la corrida incremental |
 
 ## Antes de darlo por bueno
 
@@ -84,3 +85,4 @@ como_se_demuestra_que_corrio: "<el identificador de corrida o la consulta que en
   `retraso_tolerado` son números.
 - `se_rompe_en` trae la orden que lo midió o dice «sin medir».
 - `como_se_demuestra_que_corrio` es una consulta o una orden de verdad.
+- El relleno y la tabla «Cuando falla» dicen qué se hace, no solo que se puede.

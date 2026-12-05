@@ -6,6 +6,17 @@ Es el compañero frío de `obra/stack.md`, y se lee con `Read` cuando hace falta
 resuelve así: **¿lo necesita la obra para correr una orden, o lo necesita una persona para
 entender el despliegue?** Lo primero va en `stack.md`; lo segundo, aquí.
 
+## Arquitectura
+
+En responsabilidades y consecuencias, no como lista de tecnologías.
+
+- Qué queda dentro del sistema y qué sistemas, proveedores o equipos quedan fuera: `<…>`
+- La estrategia —web, móvil, API, procesos de fondo, eventos— y por qué: `<…>`
+- Los grandes bloques y qué responsabilidad tiene cada uno: `<…>`
+- Los escenarios que más importan en ejecución —la operación normal, un fallo de proveedor, un
+  pico de carga, una actualización de datos, la recuperación tras un error— y qué hace el
+  sistema en cada uno: `<…>`
+
 ## Despliegue y entornos
 
 - Entornos que existen y para qué: `<LOCAL / DESARROLLO / PRE / PRODUCCIÓN — y quién toca cada uno>`
@@ -18,6 +29,12 @@ entender el despliegue?** Lo primero va en `stack.md`; lo segundo, aquí.
 
 - Dónde viven y qué se commitea: `<p. ej. solo .env.example>`
 - Cómo consigue la obra un valor local que funcione: `<…>`
+- Cómo se rotan: `<… o «no aplica»>`
+- El proveedor del juez, si hay evaluación en vivo: `<SU CREDENCIAL, aparte de la del modelo que juzga — o «no aplica»>`
+
+| Variable de configuración | Para qué | Valor seguro por defecto | Dónde se define | Cómo se valida |
+|---|---|---|---|---|
+| `<NOMBRE>` | `<…>` | `<…>` | `<…>` | `<…>` |
 - Nunca un secreto real aquí, en `stack.md` ni en `evidence/`.
 
 ## Lo que hay que pedir fuera
@@ -33,7 +50,17 @@ unidad terminada que no se puede firmar sin ello.
 - Métricas, trazas, paneles: `<… o «todavía ninguno»>`
 - Cómo te enteras de que algo se ha roto en producción: `<…>`
 - Compromisos de servicio: `<los números de PRODUCT.md §10, y dónde se miden>`
-- Topes de coste que conviene saber antes de correr algo caro: `<… o «ninguno»>`
+- Topes de coste que conviene saber antes de correr algo caro: `<… o «ninguno» — con el
+  presupuesto del juez, si hay evaluación en vivo: su conjunto de casos solo crece>`
+
+## Operación
+
+- Quién opera el sistema: `<…>`
+- Copias de seguridad, y cómo se prueba que se puede restaurar: `<… o «no aplica»>`
+
+| Riesgo técnico o de operación | Impacto | Probabilidad | Qué lo mitiga | La señal de que ha pasado |
+|---|---|---|---|---|
+| `<RIESGO>` | `<…>` | `<…>` | `<…>` | `<…>` |
 
 ## Trampas medidas
 

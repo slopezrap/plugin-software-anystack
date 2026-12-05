@@ -134,4 +134,5 @@ diciendo qué sustituye. Uno que costó poco puede quedarse sin propuesta. Cinco
   propuestas, y para.** Elige ella.
 
 Aplicar una propuesta no es de esta skill: se hace en el repo del plugin, no en este producto,
-un cambio por commit, y recorrido sobre un producto de prueba antes de darlo por bueno.
+un cambio por commit, revisado por alguien que no lo escribió y recorrido sobre un producto de
+prueba antes de darlo por bueno.

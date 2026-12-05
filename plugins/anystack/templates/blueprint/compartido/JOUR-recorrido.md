@@ -25,12 +25,18 @@ redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
 |---|---|---|---|---|
 | A1 | `<condición>` | `<…>` | `<…>` | `<ERR-…>` |
 
+Las que suele tener —cada una, una fila o «no aplica»—: cancelar, no hay datos, permiso
+denegado, un error, se pierde la red, un conflicto con otro cambio.
+
 **Termina bien cuando:** `<EL_RESULTADO_OBSERVABLE>`
 
 **Si el actor lo deja a medias:** `<QUÉ_SE_CONSERVA_Y_QUÉ_NO>`
+
+**Cómo se comprueba:** se anda de punta a punta en la app real, con el dato que dice «De dónde
+parte» creado por el camino real: cada paso, cada rama y el abandono.
 
 ## Antes de darlo por bueno
 
 - Empieza y acaba en estados claros.
 - Cada paso nombra una pantalla que existe, y ningún permiso lo hace imposible.
-- Cada rama de error cita su error.
+- Cada rama de error cita su error, y el abandono dice qué se conserva.

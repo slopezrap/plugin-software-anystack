@@ -36,7 +36,8 @@ es_fuente_de_la_verdad_de: "<nada | qué dato>"
 
 ## Secretos y entornos
 
-- **Secreto:** el nombre de la variable, `<NOMBRE>` — nunca su valor.
+- **Secreto:** el nombre de la variable, `<NOMBRE>` — nunca su valor —, y cómo se autentica:
+  `<CLAVE · OAUTH · FIRMA…>`.
 - **Entorno de pruebas del proveedor:** `<su sandbox o modo de prueba, y cómo se obtiene una
   credencial de él>`. Contra qué se comprueba lo dice `obra/stack.md`, «Integraciones».
 
@@ -57,7 +58,8 @@ es_fuente_de_la_verdad_de: "<nada | qué dato>"
 El error es un tipo de `comun/errores.md`; el mensaje lo pone la unidad en su `ERR-n`, citando
 este `F-n`.
 
-**Qué se registra:** `<QUÉ, y con qué identificador de correlación>`
+**Qué se registra:** `<QUÉ, y con qué identificador de correlación>` · **Qué se guarda y se
+audita cuando sale bien:** `<…>`
 
 ## Antes de darlo por bueno
 
@@ -65,4 +67,5 @@ este `F-n`.
 - La idempotencia está dicha si la llamada se puede repetir.
 - Ningún secreto escrito.
 - Cada fallo lleva a un error con su salida.
+- Qué se registra lleva su identificador de correlación.
 - Está dicho contra qué se comprueba de verdad.

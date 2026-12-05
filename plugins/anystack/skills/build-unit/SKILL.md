@@ -56,14 +56,18 @@ repite; los intentos gastados cuentan.
 
 `git status --porcelain`, menos `evidence/`, `history/`, `blueprint/`, `design/`, `obra/` y
 `.claude/`. Como se construye en serie y se firma en un commit, lo que queda sin commitear ahí
-es el código y los tests de esta unidad. Las usan el paso 6 y `bloquear.md`.
+es el código y los tests de esta unidad. Las usan el paso 6 y `bloquear.md`. Por eso, si la
+unidad está sin empezar y ya hay algo ahí, no es suyo —un arreglo a mano, lo que dejó una sesión
+cortada—: dilo y para, antes de escribir nada.
 
 ## Lo que no hace falta pedirte en cada unidad
 
 - Esta skill decide. Una duda de producto o de cómo no para la unidad: abre `apoyo/decidir.md`
   antes de la primera decisión, resuélvela con él y escríbela con el apoyo que tuvo.
 - Lo mínimo que cumpla los criterios. Ni capas ni opciones para un futuro que nadie pidió.
-- **Tres intentos reales contra el mismo fallo; al cuarto, la unidad se bloquea.** El mismo
+- **Tres intentos reales contra el mismo fallo; al cuarto, la unidad se bloquea.** Si la causa
+  es de herramienta o de entorno —un runner que falla a ratos, un servidor rancio—, antes del
+  cuarto abre `trampas.md`: si se cierra de clase, ciérrala una vez y vuelve a probar. El mismo
   fallo es la misma comprobación cayendo por la misma causa: un lint que salta en otra línea por
   otra regla es otro. Antes del segundo intento, escribe una línea `causa:` con lo que crees que
   falla y qué lo sostiene. Un verde que no prueba lo que dice cuenta como un rojo y gasta
@@ -116,9 +120,9 @@ Comprobaciones baratas, antes de leer nada:
   `apoyo/cortar.md`—: escribe su fichero de unidad desde el molde, con su `order` justo delante
   de ésta; mete su ID en el `after` de ésta y de toda unidad que lo necesite; commitea solo eso,
   `<ID>: abre <ID de la fundación>`; y para. No la construyas de paso ni la sustituyas por una
-  semilla local. Si dependiera de esta unidad, sería un ciclo: bloquea ésta y dilo. Si lo
-  descubres más tarde —al leer o al construir, que es cuando se ve el valor que la hace
-  fundación—, haz lo mismo, pero esta unidad ya dejó cosas: después del commit `abre`, bloquéala
+  semilla local. Si dependiera, directa o indirectamente, de ésta o de alguna que dependa de
+  ella, sería un ciclo: bloquea ésta y dilo. Si lo descubres más tarde —al leer o al
+  construir, que es cuando se ve el valor que la hace fundación—, haz lo mismo, pero esta unidad ya dejó cosas: después del commit `abre`, bloquéala
   con `bloquear.md` y la razón «espera a <ID de la fundación>». Un formateador de cuatro líneas
   no es una unidad: va al sitio compartido que ya exista.
 
@@ -193,7 +197,9 @@ verificar, nunca un dato privado.
 - Colores, tipografía y espaciado, de la fuente de tokens que nombra `ARM-6`, nunca inventados.
   Lo que el diseño no contrata —cómo se mueve y cómo responde— lo rellenan las skills de diseño
   que el stack deja encendidas; estructura, estados y controles siguen saliendo del `design_ref`.
-- Lo que genere dato —migración, semilla, relleno— se puede correr dos veces sin duplicar.
+- Lo que genere dato —migración, semilla, relleno— se puede correr dos veces sin duplicar. Una
+  migración que cambia una tabla con datos trae su vuelta atrás, o una decisión que diga por qué
+  no.
 - Si el proyecto no existe, esta unidad crea el esqueleto, solo lo que ella necesita, en las
   carpetas que fijó `/init-build`.
 - Si al escribir tests, un motor o un flujo sus reglas —`.claude/rules/testing.md`,

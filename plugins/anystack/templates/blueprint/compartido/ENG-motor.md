@@ -172,7 +172,8 @@ Un fichero de nombre fijo, no un párrafo: quien revisa lo abre y recalcula una 
 
 ## Antes de darlo por bueno
 
-- Frontera con lo suyo y lo que no; entradas y salidas con contrato.
+- Frontera con lo suyo y lo que no; entradas y salidas con contrato, y la traza de decisión
+  dice dónde queda.
 - La forma de su prueba, la que le toca por su `kind`.
 - Reglas con cita, precedencia y resultado por defecto, sin ambigüedad.
 - Cálculo con representación, redondeo, etapa de redondeo y al menos una invariante.

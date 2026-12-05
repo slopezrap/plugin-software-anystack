@@ -66,16 +66,16 @@ almacen:
   clase: "<base de datos relacional | documental | registro de eventos | almacén de estado | libro mayor | sistema externo | ficheros>"
   recursos: ["<tabla_o_colección>"]
   propiedad: "<usuario | inquilino | global | sistema>"
-  datos_personales: false        # si true: qué campos, y qué pasa al borrar y al exportar
+  datos_personales: false        # si true: qué campos, quién los ve, si van cifrados, qué queda auditado y qué pasa al borrar y al exportar
   conservacion: "<CUÁNTO_Y_QUÉ_PASA_DESPUÉS>"
 camino_de_escritura: ["<la acción o el PIPE-* que escribe>", "<recurso>"]
 como_se_genera: "<migración | semilla | relleno | trabajo | escritura por la API | acción de usuario | reproducción de eventos>"
 ```
 
-| Campo | Tipo lógico | Obligatorio | Único | Por defecto | Regla |
-|---|---|:-:|:-:|---|---|
-| `id` | identificador | sí | sí | generado | `<…>` |
-| `<campo>` | `<tipo>` | sí/no | sí/no | `<…>` | `<…>` |
+| Campo | Tipo lógico | Obligatorio | Único | Cambia | Por defecto | Regla |
+|---|---|:-:|:-:|:-:|---|---|
+| `id` | identificador | sí | sí | no | generado | `<…>` |
+| `<campo>` | `<tipo — con su unidad, precisión, moneda o zona si es una fecha, un importe o una medida>` | sí/no | sí/no | sí/no | `<…>` | `<…, y su límite o caducidad>` |
 
 **Un valor calculado dice dónde queda guardado**, o «se recalcula» y qué `ENG-*` lo hace: un
 segundo cálculo casi nunca coincide con el primero.
@@ -89,9 +89,9 @@ cada pantalla lo dice esa pantalla, citando el `VU`:
 
 **Consultas que se van a hacer:**
 
-| Consulta | Para qué | Filtro | Orden |
-|---|---|---|---|
-| `<nombre>` | `<uso>` | `<filtro>` | `<orden>` |
+| Consulta | Para qué | Quién la ve | Filtro | Orden | Paginación | Volumen esperado | Caché |
+|---|---|---|---|---|---|---|---|
+| `<nombre>` | `<uso>` | `<PERM-n>` | `<filtro>` | `<orden>` | `<tamaño de página, o «ninguna»>` | `<cuántos>` | `<cuándo se invalida, o «ninguna»>` |
 
 **Semilla mínima para comprobar** —se escribe por el camino real, nunca desde el cliente—:
 
@@ -103,6 +103,8 @@ escenarios:
     registros: [{ id: "<id>", dueno: "<usuario>", campo: "<valor>" }]
   - nombre: de_otro          # lo que la segunda identidad no debe ver
     registros: [{ id: "<id>", dueno: "<otro>", campo: "<valor>" }]
+  # y los que provoquen algo de esta entidad: el que hace fallar una regla, el de conflicto
+  # —dos cambios a la vez—, el desactualizado —un dato que llega tarde—; o «no aplica»
 ```
 
 ## Antes de darlo por bueno
@@ -113,3 +115,6 @@ escenarios:
 - Cada transición prohibida tiene su error, y ese error existe.
 - Lo que se conserva y lo que se borra está dicho, con número.
 - Cada dato visible tiene su fila de valor único.
+- Lo que se guarda y lo que se ve de cada estado no se contradicen.
+- La semilla crea cada escenario que una unidad tiene que provocar: vacío, lleno, de otro, y el
+  de error, conflicto o desactualizado si los tiene.

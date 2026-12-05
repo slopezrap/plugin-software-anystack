@@ -44,7 +44,11 @@ Antes de nada:
   barato antes de arrancar que aquí— y sigue.
 
 **Se lee completo:** `PRODUCT.md`; `comun/`, los cuatro; `ORIGINAL.md` y el documento que
-nombre —de ahí sale la diferencia entre `derivada` y `juicio`—.
+nombre —de ahí sale la diferencia entre `derivada` y `juicio`: un hueco que aquí sale `juicio:`
+es casi siempre uno que no se leyó bien, y antes de llamarlo así se vuelve a buscar en el
+original—. Y lo técnico del original lo baja el paso 4, línea a línea: lo marcado «para
+/init-build» en la tabla del 1a de la última pasada entera de `/audit-blueprint`, o, sin ella,
+lo que encuentres tú en el original.
 
 **Se indexa:** la cabecera de cada unidad —`Grep` de `^(id|kind|order|after|uses|design_ref):`
 en `blueprint/unidades/`— y los ID de cada fichero de `compartido/`. El cuerpo de las unidades
@@ -63,7 +67,8 @@ por cambiar.
 - cada fichero nombrado en un `uses` —de una unidad o de otro fichero de `compartido/`— existe;
 - cada ID citado en el cuerpo de una unidad existe en el fichero que nombra;
 - cada unidad de un `after` y de un `pantallas:` existe, y `after` no tiene ciclos;
-- cada `id` de cabecera coincide con el nombre de su fichero, con sus mayúsculas, y es único.
+- cada `id` de cabecera coincide con el nombre de su fichero, con sus mayúsculas, y es único;
+- si hay armazón, toda unidad `ui` lo tiene en su `after`.
 
 Y al revés: qué existe y no lo usa nadie. Un fichero de `compartido/` que ninguna unidad
 nombra, o una regla que ninguna cita: o sobra, o falta la unidad que la usa. Cada huérfano baja
@@ -140,7 +145,8 @@ persona.
   muerto de este lenguaje, las dos con salida a fichero y sin umbrales.
 - **Dónde leer los registros**, una línea por fuente.
 - **Los huecos marcados «la fija /init-build»**: el fichero de tokens y la convención de la API
-  en `comun/armazon.md`, dónde vivirá cada componente compartido. Los marcados «la fija
+  en `comun/armazon.md`, dónde vivirá cada componente compartido, y cada número `sin fijar` de
+  la calidad de `PRODUCT.md`, con su entrada en `DECISIONS.md`. Los marcados «la fija
   /build-unit» —la consulta, la sonda, el selector de cada unidad— los fija quien la construye.
 - **La cadena de verificación de cada plataforma que declare el producto.** No se decide: se
   comprueba. Escribe solo lo que tu listado de herramientas o `ToolSearch` confirme conectado
@@ -181,12 +187,14 @@ alternativa y su `trip_wire`. Decídelas mirando: qué hay ya en el repo, qué d
 qué exige el almacén que declara el blueprint. Y si una depende de algo que todavía no existe
 —una plantilla que crea otro equipo—, su `trip_wire` es ese hecho.
 
-Una orden sale del proyecto o de lo que el blueprint declare (`obra/stack.md`, «Política de
-evidencia»). Si el proyecto todavía no existe, dilo: la primera unidad creará el esqueleto, y
+Una orden sale del proyecto, de lo que diga el original o de lo que el blueprint declare
+(`obra/stack.md`, «Política de evidencia»). Si el proyecto todavía no existe, dilo: la primera unidad creará el esqueleto, y
 las órdenes que dependan de él se fijan como decisión y se confirman allí.
 
-Lo frío va a `obra/stack-infra.md`: despliegue y entornos, credenciales, lo que hay que pedir
-fuera, observabilidad y el detalle de cada registro.
+**`obra/stack-infra.md`, entero también**: cada `<…>` resuelto o «no aplica» con su porqué.
+Lo técnico del original va ahí —lo marcado «para /init-build», línea a línea: cada una aterriza
+en `stack-infra.md`, en `stack.md` o en `DECISIONS.md`, o se dice por qué no—. Sin original que
+lo diga, se decide con su apoyo como lo demás.
 
 ## 5. Cerrar
 

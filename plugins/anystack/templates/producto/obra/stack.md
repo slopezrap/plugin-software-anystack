@@ -131,6 +131,8 @@ sitio: `trampas.md` de `/build-unit`).
   tests saltados no prueba nada.
 - Ninguna prueba se cierra con constantes locales, JSON de demostración ni respuestas
   simuladas: lo que se ve sale del almacén por el camino real.
+- `<COMMAND_RESET>` no es evidencia: es para una unidad que se bloquea. Una prueba que solo
+  sale en verde tras vaciar el almacén no prueba lo que afirma.
 - **Se comprueba desde donde vive quien lo consume, no desde donde es cómodo.** Si desde ese
   lado no se puede, la evidencia lo dice pendiente.
 - Lo que un despliegue o una reinstalación borra se restablece en cada corrida: permisos,

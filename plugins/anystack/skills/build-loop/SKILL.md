@@ -170,9 +170,13 @@ herramienta `Skill`, con el ID, y síguelo de principio a fin.
                                              se reintenta ni se rodea
    abrió una fundación y paró —su commit     no tiene ningún defecto: le falta algo que ahora
    `<ID>: abre <otra>` está en el log—       está en el plan. Al resumen
-   paró sin dejar nada, con el árbol         no tiene ningún defecto: una dependencia sin
-   limpio                                    firmar, una unidad mal cortada. Al resumen, con
-                                             lo que dijo
+   paró sin dejar nada, con el árbol         si fue una dependencia sin firmar, no tiene
+   limpio                                    ningún defecto: al resumen, con lo que dijo. Si
+                                             está mal cortada —nada usable de punta a punta—,
+                                             bloquéala con bloquear.md y esa razón: si no,
+                                             vuelve a cada oleada sin que la mire nadie
+   dijo que lo sin commitear no es suyo      no la bloquees ni apartes nada: lo que hay es de
+   —estaba sin empezar—                      una persona. Para la oleada y di qué rutas son
    nada de eso, y hay cosas suyas en el      se quedó a medias sin decirlo: bloquéala tú, con
    árbol                                     ${CLAUDE_PLUGIN_ROOT}/skills/build-unit/bloquear.md
                                              y la razón literal
@@ -281,8 +285,9 @@ acabe.
 
 **Cierra**: borra `AHORA.md`. Y la siguiente orden:
 
-- con dos unidades o más firmadas por primera vez, `/anystack:audit-product` con sus ID: cada
-  una se firmó mirando la suya, y lo que la oleada dejó entre ellas no lo ha mirado nadie. Para
+- con dos unidades o más firmadas por primera vez —o firmadas otra vez porque cambió una regla
+  o por un bug—, `/anystack:audit-product` con sus ID: cada una se firmó mirando la suya, y lo
+  que la oleada dejó entre ellas no lo ha mirado nadie. Para
   las que volvían de una pasada de conjunto, `/anystack:audit-product repaso <IDs>`;
 - si no, `/anystack:build-loop` otra vez, si se desbloqueó algo; o `/anystack:status`.
 

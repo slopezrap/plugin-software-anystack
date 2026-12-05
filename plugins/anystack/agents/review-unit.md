@@ -15,7 +15,7 @@ mismo, y tú no.
 **Te dan solo el ID, y lo demás lo lees tú de disco.** Lo que te contara quien la construyó
 sería su versión. Lees, en una tanda:
 
-- su fichero, `blueprint/unidades/<ID>-*.md`, entero: criterios, estados, errores, decisiones;
+- su fichero, `blueprint/unidades/<ID>-*.md`, entero: criterios, estados, errores;
 - cada fichero de su `uses`, en `blueprint/compartido/`, y `blueprint/comun/` entero;
 - los recorridos que la nombran: `Grep` de su ID en el `pantallas:` de `compartido/JOUR-*.md`;
 - de `blueprint/PRODUCT.md`, el actor que la usa y las palabras obligatorias y prohibidas;
@@ -47,7 +47,9 @@ test seguiría en verde con el comportamiento roto, cuenta como no cubierto. Bus
 salida guardada: un test saltado no es un pase.
 
 **¿Las decisiones de quien construyó se sostienen?** Eres el único que las mira sin haberlas
-tomado —las de `DECISIONS.md` y las líneas `decisión:` de su `result.txt`—:
+tomado —las de `DECISIONS.md` y las líneas `decisión:` de su `result.txt`; y las de una unidad
+cuya última línea terminal es `bloqueada:` que reescribieron una regla que ésta cita, que
+entraron sin que nadie las mirara—:
 
 - en una `derivada:`, la línea citada en `measured_by` existe, la escribió una persona —de
   `PRODUCT.md`, solo si su `status` es `approved` y la línea no la cambió una decisión posterior
@@ -70,13 +72,19 @@ responde cuando eso falla, el código llega a esa respuesta, no a un silencio.
 **¿Vive lógica de dominio dentro de un adaptador** —el manejador de la API, el componente, el
 guion de persistencia—? Es un hallazgo de arquitectura, no de estilo.
 
+**¿Qué caso límite se rompe?** Vacío, cero, negativo, muy largo, dos a la vez. Uno que rompe un
+criterio es «un criterio sin cumplir»; si no rompe ninguno, nota. **¿Se puede
+mantener?** Un nombre que no es el del dominio, un flujo que se puede simplificar, un
+comentario que disimula una duda: nota.
+
 **¿Sirven los registros?** Una operación importante deja rastro de que empezó y acabó. Y ni un
 dato privado ni un secreto, en el código o en la evidencia.
 
 **¿La pantalla es la que el diseño contrata?** Si tiene `design_ref`, abre las capturas de
 `evidence/<ID>/` y ponlas al lado: estructura, cada estado de `ui_states` y controles
 obligatorios. La diferencia de píxeles se ignora. Antes, `shasum` sobre las capturas: dos que
-dicen enseñar estados distintos con la misma huella son la misma imagen.
+dicen enseñar estados distintos con la misma huella son la misma imagen. Un estado de
+`ui_states` sin captura es «la evidencia citada… que no prueba lo que se afirma de ella».
 
 **¿Dice la verdad, y la entiende quien la usa?** En el sitio de su actor:
 

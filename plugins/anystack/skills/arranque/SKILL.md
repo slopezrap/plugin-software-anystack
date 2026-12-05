@@ -26,7 +26,8 @@ que se funde es `settings.json`, `settings.local.json` y `.gitignore`, como dice
 - ¿Ya está arrancado? Si existen `blueprint/README.md`, `obra/stack.md` y
   `.claude/settings.json`, esto ya corrió: completa lo que falte de los pasos 2 y 3, dilo, y
   sigue en el 4.
-- ¿Hay ya código de producto? Dilo y sigue: qué se hace con él lo decide `/blueprint`.
+- ¿Hay ya código de producto? Dilo y sigue: qué se hace con él lo decide `/blueprint`. Y
+  apunta lo que haya sin commitear: va a su propio commit en el paso 5.
 - ¿Habrá pantallas? Si `$ARGUMENTS` no lo dice, pregúntalo, y solo eso: web, móvil, las dos o
   ninguna. De ello depende si va `chrome-devtools` y si se instalan las skills de diseño.
 
@@ -106,7 +107,11 @@ Sin pantallas, este paso no corre.
 
 ## 5. Cerrar
 
-Un commit `arranque: molde de anystack` con lo que escribiste, ruta a ruta —nunca `-A`—:
+Primero, si en el paso 1 había algo sin commitear, un commit `punto de partida` con eso y nada
+más, ya con el `.gitignore` de este molde para que no entren secretos ni dependencias: si no,
+la primera unidad lo tomaría por suyo.
+
+Después, un commit `arranque: molde de anystack` con lo que escribiste, ruta a ruta —nunca `-A`—:
 `CLAUDE.md`, `obra/`, `.claude/rules/`, `.claude/settings.json`, `.mcp.json`, `.gitignore`,
 `blueprint/`, y `skills-lock.json`, `.claude/skills/` y los agentes que su instalación deje
 en `.claude/agents/`, si se instalaron. `.claude/settings.local.json`, no: es de esta máquina.

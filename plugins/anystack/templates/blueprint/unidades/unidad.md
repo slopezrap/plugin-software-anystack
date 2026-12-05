@@ -2,11 +2,11 @@
 id: SCR-000
 kind: ui                  # foundation · ui · backend
 platforms: [web]          # web · android · ios · cli · desktop — o [all] si no tiene superficie
-route: /<ruta>            # null si no tiene
+route: /<ruta>            # null si no tiene. Con móvil, una por plataforma: { web: /<ruta>, android: <enlace profundo>, ios: <enlace profundo> }
 order: 10
 after: [SCR-000]          # en una sola línea: de ella sale el mapa. Las unidades que tienen que estar firmadas antes
 uses: [DOM-<entidad>]     # los ficheros de compartido/ que hay que leer para construirla
-ui_states: [cargando, vacio, error, lleno]    # [] si no tiene pantalla
+ui_states: [cargando, vacio, error, lleno]    # y obsoleto si el dato puede llegar tarde; [] si no tiene pantalla
 design_ref:               # lo escribe /design-ref. Vacío en kind: ui = todavía sin contrato visual
 redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
 ---
@@ -18,7 +18,8 @@ redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
 Como `<ACTOR>`, `<QUÉ_CONSIGUE>`, para `<BENEFICIO>`. Hace cierta: `<BR-n>`.
 
 - **Llega desde:** `<pantalla, evento o enlace>`, con `<el dato que ya tiene que existir>`.
-- **Al terminar:** queda guardado `<QUÉ_CAMBIA>`, se ve `<QUÉ_AVISO>` y se va a `<DESTINO>`.
+- **Al terminar:** queda guardado `<QUÉ_CAMBIA>`, responde `<QUÉ>`, deja en el registro `<QUÉ,
+  o «nada»>`, se ve `<QUÉ_AVISO>` y se va a `<DESTINO>`.
 
 ## Cómo ocurre
 
@@ -37,7 +38,8 @@ Como `<ACTOR>`, `<QUÉ_CONSIGUE>`, para `<BENEFICIO>`. Hace cierta: `<BR-n>`.
 |---|---|:-:|---|
 | `<campo>` | `<tipo>` | sí/no | `<regla, o DOM-x/INV-n>` |
 
-La acción `<es / no es>` una sola transacción, y repetirla `<es / no es>` seguro.
+La acción `<es / no es>` una sola transacción, y repetirla `<es / no es>` seguro: una repetición
+se reconoce por `<LA_CLAVE, o el CORE-n que la fija>`.
 
 ## Qué usa y por qué
 
@@ -67,6 +69,10 @@ de prueba: `<QUÉ>`.
 | error | `<mensaje>` | `<reintentar…>` |
 | lleno | `<contenido>` | `<acciones>` |
 
+Se abre en `<ESTADO>`. Si el dato puede llegar tarde, también `obsoleto`. Y cada acción que se
+deshabilita, con cuándo. Lo que ve quien no tiene permiso no es un estado: lo dice el «Al
+denegar» de su `PERM-*`.
+
 ## Qué puede fallar
 
 Los errores propios de esta unidad, cada uno con su tipo de `comun/errores.md`.
@@ -80,9 +86,16 @@ Los errores propios de esta unidad, cada uno con su tipo de `comun/errores.md`.
 - **Qué queda en el registro:** `<la línea que tiene que aparecer, o «la del tipo»>`
 - **Qué no pasa:** `<lo que se comprueba mirando>`
 
+## Lo propio: `<qué>`
+
+> Solo si esta unidad tiene algo que no usa ninguna otra; cómo se escribe lo dice
+> `blueprint/README.md`. Si no tiene nada, se borra.
+
 ## Lo que se ve
 
 - **Diseño:** el de `design_ref`. **Componentes que reutiliza:** `<ARM-3: …>`
+- **Controles obligatorios:** `<los que el diseño no puede perder: la acción principal, el campo
+  que exige una regla, la salida de un error>`
 - **Dónde aparece cada dato:**
 
 | Dato | Dónde en la pantalla | Formato |
@@ -91,10 +104,12 @@ Los errores propios de esta unidad, cada uno con su tipo de `comun/errores.md`.
 
 - **Textos:** `<los literales que fija el producto>`
 - **Adaptación y accesibilidad propias:** `<lo que se salga de ARM-7, o «las de ARM-7»>`
+- **Diferencias entre plataformas:** `<lo que cambia entre web, Android e iOS, o «ninguna»>`
 
 ## Criterios
 
-Numerados, y cada uno con un hecho observable.
+Numerados, y cada uno con un hecho observable. Las formas: «Cuando…», «Si…», «Mientras
+`<estado>`…», «Donde `<contexto o rol>`…».
 
 - **AC1:** Cuando `<…>`, el sistema `<…>`.
 - **AC2:** Si `<la condición de ERR-1>`, el sistema `<lo que ERR-1 promete>`.
@@ -106,6 +121,8 @@ Las órdenes llevan el nombre que les da `stack.md`; aquí no se inventa ninguna
 
 ```yaml
 tests: ["<COMMAND_TEST_UI>", "<COMMAND_TEST_API>"]
+semilla: "<el dato que tiene que existir antes de probarla, y cómo se crea cada vez igual: <COMMAND_SEED>, una escritura por la API…>"
+ordenes_propias: []       # la que solo vale para esta unidad —la de su flujo, el registro de su servicio—; la añade /build-unit
 comprobacion_del_dato:
   consulta_al_almacen: "<la consulta real que enseña lo que se ve — la fija /build-unit>"
   sonda_de_la_api: "<el endpoint o servicio real — la fija /build-unit>"

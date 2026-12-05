@@ -105,9 +105,9 @@ la redacción, lo que es de gusto.
 ### Quién pone la etiqueta
 
 - `review-unit` trae la suya —`bloqueo`, con su condición de cierre, o `nota`—. Cópiala; no la
-  rebajes. Sus líneas `pendiente — <qué> — <por qué>` van a `result.txt` con el prefijo
+  rebajes: solo cambia de dueño, abajo, un fallo que no escribió esta unidad. Sus líneas `pendiente — <qué> — <por qué>` van a `result.txt` con el prefijo
   `pendiente:` y al resumen; no abren vuelta.
-- Lo que `/security-review` informa en una ruta de la unidad es siempre un bloqueo.
+- Lo que `/security-review` informa en lo que esta unidad escribió es siempre un bloqueo.
 - `/code-review` no trae etiqueta. Pónsela tú con la lista, y solo con ella: un fallo de
   corrección en una ruta de la unidad, con un caso concreto que lo dispara, casi siempre cae en
   «un criterio sin cumplir», «el dato que no cuadra» o «un fallo que el código se traga»; una
@@ -117,9 +117,13 @@ la redacción, lo que es de gusto.
   autenticación o permisos, secretos, datos de otro usuario—, es un bloqueo igual; si el
   contexto que tú tienes lo desmiente —el fichero no se monta, la entrada no llega de fuera—,
   discútelo. Lo demás, nota.
-- Un hallazgo en un fichero que esta unidad no tocó no se arregla aquí: nota, con el ID de la
-  unidad dueña si se sabe.
-- `/fit-unit`: un dato que no coincide con el de una firmada es «el dato que no cuadra».
+- Un hallazgo en un fichero que esta unidad no tocó, o en líneas que ya estaban en uno que
+  tocó —un fallo antiguo de un fichero compartido al que añadió una línea—, no se arregla aquí,
+  lo traiga quien lo traiga: nota, con el ID de la unidad dueña si se sabe. Salvo que el cambio
+  de esta unidad lo haga alcanzable: entonces es suyo.
+- `/fit-unit`: un dato que no coincide con el de una firmada es «el dato que no cuadra». Lo
+  que no pudo comparar —una vecina sin construir, un valor sin firmada que lo saque— no es
+  «encaja»: va a `result.txt` como `pendiente:` y al resumen, como los de `review-unit`.
 
 ### Cómo se escribe
 

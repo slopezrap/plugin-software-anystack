@@ -146,12 +146,13 @@ revision_humana:
   quien: "<PERM-n — el rol que puede ver entradas y salidas reales>"
   cola: "todo lo que el juez suspende, más la parte de lo que aprueba que fija cada motor"   # lo aprobado también, para medir al juez
   veredicto: "<confirmar | corregir>"
-  estados: "<el DOM-*: juzgado → cerrado | pendiente de revisión → confirmado o corregido → promovido → retirado>"
+  estados: "<el DOM-*: juzgado → cerrado | pendiente de revisión → confirmado o corregido → promovido → retirado; un promovido vuelve a pendiente de revisión si cambia la rúbrica que lo etiquetó>"
   caduca_a: "<DURACIÓN → qué error o aviso>"     # una cola que nadie trabaja para el círculo sin ruido
+  auditada_por: "<CORE-n>"          # quien revisa ve entradas reales: cada veredicto deja rastro
 promocion:
   hacia: "el conjunto de referencia del motor"
   etiqueta_de: persona              # el veredicto y la referencia de la persona, nunca los del juez
-  el_caso_conserva: [version_de_rubrica, version_de_instrucciones, modelo_resuelto]
+  el_caso_conserva: [version_de_rubrica, version_de_instrucciones, modelo_resuelto]   # un cambio de rúbrica no anula las etiquetas: los devuelve a revisión
   retirar: "una transición de estado, con motivo, permiso y auditoría — nunca un borrado"
   borrar: "la regla de conservación del DOM-* con datos personales, que manda sobre «solo se añade»"
 compuerta:

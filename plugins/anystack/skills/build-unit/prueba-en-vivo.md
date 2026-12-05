@@ -53,7 +53,8 @@ salida a `evidence/<ID>/`: mide lo que la captura no dice —un contraste que no
 que desborda—. Tras un inicio de sesión, engánchalo a un navegador que ya esté dentro, o
 escaneará en verde la pantalla de entrada; enganchado no cambia de página ni de ancho, así que
 lleva tú la página a esa pantalla y a ese tamaño antes de cada corrida. Si no pudo escanear, no
-es un verde. Lo que marque como gusto no se toca aquí: lo decidió el diseño aprobado.
+es un verde. Lo de calidad que marque —un contraste, un desborde— se arregla aquí, como lo de
+la captura; lo que marque como gusto no se toca: lo decidió el diseño aprobado.
 
 ## 4. `validate-runtime`, uno por plataforma
 

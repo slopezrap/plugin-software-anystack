@@ -20,6 +20,8 @@ inquilino»—: así no se confunde con lo olvidado.
 
 **Protege de:** `<EL_RIESGO>`
 
+**Un caso que vale:** `<…>` · **Uno que se rechaza:** `<…>`
+
 **Cómo se ve que se cumple:** `<UN_TEST, UN_REGISTRO, UNA_RESTRICCIÓN_DEL_ALMACÉN O_UN_COMPORTAMIENTO_VISIBLE>`
 
 ## Para rellenar — bórralo al escribir los CORE-n
@@ -40,5 +42,5 @@ Lo que suele faltar en cada área:
 ## Antes de darlo por bueno
 
 - Cada regla es de todo el sistema, no de una pantalla.
-- Cada regla dice cómo se observa.
+- Cada regla dice cómo se observa, con un caso que vale y uno que se rechaza.
 - Identidad y aislamiento no descansan solo en la interfaz.

@@ -50,7 +50,8 @@ repaso y de qué pasada, y deja ahí cada punto según lo compruebas: es la úni
 dónde ibas.
 
 Abre con `Read` antes de empezar: `blueprint/README.md`,
-`${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` y `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md`.
+`${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md` y
+`${CLAUDE_PLUGIN_ROOT}/apoyo/preguntas.md`.
 
 ---
 
@@ -110,16 +111,24 @@ toca—:
   son un hallazgo, y rellenarlos no es tuyo;
 - ninguna pregunta abierta de `PRODUCT.md` pendiente: cada `Q-n` está contestada, decidida con
   su entrada, o fuera de la v1; una que espera a la persona no cuenta como verde;
-- cada sección del molde, presente o con su «no aplica» y su porqué;
+- cada sección del molde, presente o con su «no aplica» y su porqué —salvo «Lo propio» de una
+  unidad, que solo está si tiene algo—;
 - la lista «Antes de darlo por bueno» del final de su molde, casilla a casilla, juzgada por ti:
   una casilla que no se cumple es un hallazgo con su `fichero:línea`.
+
+Y sobre el blueprint entero, la lista del §20 de `preguntas.md`, **menos su último punto** —aquí
+lo que no se sabe se decide con su apoyo dicho—: cada casilla, cumplida, con su porqué si no
+aplica, o hallazgo.
 
 **b. Los punteros.** Cada fichero nombrado en un `uses` existe; cada ID citado existe una sola
 vez; cada unidad de un `after` o de un `pantallas:` existe, y `after` no tiene ciclos. Y al
 revés: un fichero de `compartido/` que nadie usa, o una regla que nadie cita —¿falta la unidad
 que la usa, o sobra?—; y uno que usa una sola unidad, que debería vivir en ella, en su sección
 «Lo propio» —salvo que se gane una fundación propia, o sea un recorrido—. Y el criterio que
-habla de reintentos, de permisos o de un estado sin citar la regla que lo gobierna.
+habla de reintentos, de permisos o de un estado sin citar la regla que lo gobierna. Y las
+fundaciones de `cortar.md`: si hay armazón, toda unidad `ui` lo tiene en su `after`; si hay
+pantallas de sesión, ninguna otra unidad dibuja su propio inicio de
+sesión.
 
 **c. Los que hablan de lo mismo.** Una pregunta por pareja, la que más rompe:
 
@@ -151,14 +160,25 @@ origen: una línea de la persona o una decisión.
 
 **e. Lo que falta siempre**: los puntos de producto de la lista de `cortar.md`.
 
-**f. El detalle.** Una respuesta que existe pero se queda en la generalidad —«se validan los
-datos», «se informa al usuario»— es un hueco con forma de respuesta. Donde el molde tiene sitio
-para ello: un ejemplo concreto, con valores, y en las reglas un caso que vale y uno que se
-rechaza.
+**f. Las preguntas, contestadas.** Cada pregunta de `preguntas.md` §1–§19, contra el fichero
+que dice su «Va a»:
 
-**Si el blueprint es grande**, el mapa del 1a y las listas del 2a se pueden repartir en
-lectores —agentes `Explore`, uno por zona o por apartado del original, lanzados en un mismo
-mensaje—: cada uno devuelve hechos con su `fichero:línea`, y **compruebas cada puntero antes de
+```
+   contestada         con el fichero:línea donde está
+   no aplica          con su porqué
+   para /init-build   es técnica —lo de §2 que su «Va a» manda a /init-build, y §19—: aquí
+                      no se mira
+   hueco              no está, o está en la generalidad
+```
+
+Contestada quiere decir con el detalle que piden sus instrucciones: un ejemplo concreto, con
+valores realistas, y en las reglas un caso que vale y uno que se rechaza. Una respuesta que
+existe pero se queda en la generalidad —«se validan los datos», «se informa al usuario»— es un
+hueco con forma de respuesta. La tabla va a `result.txt`, apartado a apartado.
+
+**Si el blueprint es grande**, el mapa del 1a, las listas del 2a y las preguntas del 2f se
+pueden repartir en lectores —agentes `Explore`, uno por zona o por apartado del original,
+lanzados en un mismo mensaje—: cada uno devuelve hechos con su `fichero:línea`, y **compruebas cada puntero antes de
 usarlo**, porque también inventan. Los cruces del 2c y el juicio de lo que sale son tuyos:
 necesitan el blueprint entero en una sola cabeza.
 

@@ -137,7 +137,8 @@ estados se pueden contestar de forma incompatible sin que se note.
 ## 3. El alcance se calcula, y lo confirma la persona
 
 `Grep` sobre `blueprint/unidades/`: las `kind: ui`, las que tienen en su `after` una fundación
-que entra en el lote, y las que apuntan al mismo fichero de `design/`. **Enséñale la lista.**
+que entra en el lote, y las que apuntan al mismo fichero de `design/` o comparten su hoja o sus
+tokens. **Enséñale la lista.**
 Ella la amplía o la recorta; tú no la recortas nunca: una pantalla que se escape se queda
 firmada sobre evidencia que ya no prueba nada.
 

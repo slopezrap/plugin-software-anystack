@@ -51,6 +51,9 @@ Si `blueprint/unidades/` no existe o está vacío, no hay plan: lo siguiente es 
 - Si hay un **rediseño abierto** (`estado.md` §5): si quedan unidades de su `lote:` sin firmar
   después de esa decisión, dilo con ellas; si ya están todas, **toca su pasada de cierre:
   `/design-ref`**, que nadie más la lanza.
+- Si una unidad tiene dos retiradas o más en `history/<ID>/`: nómbrala, con las reglas que
+  las causaron —el `reopens:` que las nombra—. Dos reglas que se pisan la reconstruyen por
+  turnos, y cuál gana lo decide una persona.
 - Si dos o más unidades firmadas no aparecen en ningún `evidence/AUDIT-*/result.txt`:
   nómbralas —si pasan de diez, di cuántas y de cuál a cuál—. No las ha mirado nadie juntas, y
   `/audit-product` con sus IDs es candidato a siguiente orden.

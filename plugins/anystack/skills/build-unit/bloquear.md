@@ -81,6 +81,9 @@ Su última línea terminal es `bloqueada:`. ¿Está resuelto lo que la bloqueaba
    tras la segunda vuelta          que no era un bloqueo, o que la regla cambia. Sin eso, no
                                    está resuelta: volver a intentarlo sin nada nuevo es una
                                    tercera vuelta con otro nombre
+   un fallo de herramienta o de    lo que lo causaba ya no está, comprobado: el commit que
+   entorno agotó los intentos      cambió la orden o la configuración, o el servicio que
+                                   vuelve a responder
    la abandonó una persona         ella dice que se retoma
 ```
 

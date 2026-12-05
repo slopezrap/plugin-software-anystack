@@ -43,16 +43,22 @@ No son pantallas, pero se construyen y se firman antes que quien depende de ella
   de una entidad: todavía no hay API ni cliente, así que no puede cumplir honestamente un
   contrato de valor único. Ese contrato lo llevan las unidades que leen y escriben por él.
 - **Identidad y sesión**, si hay usuarios: construye la identidad, la sesión y sus servicios, y
-  los prueba sin pantalla. Cita `PERM-*` y el `DOM-*` que guarda identidad y sesión.
+  los prueba sin pantalla. Cita `PERM-*` y el `DOM-*` que guarda identidad y sesión. Además
+  de cada `PERM-*`, prueba que la API rechaza una sesión caducada o cerrada aunque la pantalla
+  aún la tenga, que la credencial no sale nunca en una URL, un registro ni la evidencia, y que
+  un intento fallido deja rastro.
 - **El armazón**, si el producto tiene más de una pantalla: el marco, la navegación, el
   inventario de componentes y el enganche de los tokens, una vez. Cita los `ARM-*`, y toda
-  unidad `ui` la lleva en su `after`.
+  unidad `ui` la lleva en su `after`. Prueba que la navegación enseña a cada rol exactamente
+  lo que sus permisos dejan, y que ningún color, tamaño o espacio va escrito a mano fuera de los
+  tokens.
 - **Las pantallas de sesión**, si hay una sesión en la que se entra desde una pantalla: entrar,
   salir, que caduque y recuperar el acceso. No es una fundación: es una unidad `kind: ui`,
   con la identidad y el armazón en su `after`, y pasa por `/design-ref` como cualquier
   pantalla. Es la mitad visible de la fundación de identidad: llama a sus servicios y no los
-  reimplementa. Sin ella, el inicio de sesión se construye dentro
-  de la primera pantalla que lo necesita, y salir, caducar y recuperar, dentro de ninguna. Sus
+  reimplementa, y ninguna otra unidad dibuja su propio inicio de sesión. Sin ella, el inicio
+  de sesión se construye dentro de la primera pantalla que lo necesita, y salir, caducar y
+  recuperar, dentro de ninguna. Sus
   controles obligatorios son los del método de entrada que fija `comun/acceso.md`. Crear una
   cuenta y administrar usuarios son otros objetivos: sus propias unidades.
 - **Un motor o un flujo**, solo si se gana la fundación:
@@ -97,7 +103,8 @@ separable del producto.
 Lo que nadie escribió no lo cita ninguna regla y sale sin hacer, con todo en verde. Esta lista
 es corta y fija. La repasan `/audit-blueprint` e `/init-build` antes de construir, y
 `/audit-product` después; cada punto es «sí» o «no aplica», y el «no aplica» también se
-escribe:
+escribe, con su porqué, donde iría el «sí» —el párrafo de abajo—: sin él, lo decidido no se
+distingue de lo olvidado.
 
 - **la sesión entera**: salir, que caduque, recuperar el acceso;
 - **los otros estados de cada pantalla**: `cargando`, `vacio` y `error`, además de `lleno`; y

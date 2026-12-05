@@ -27,9 +27,9 @@ resultado observable obtiene quien lo usa y en qué se diferencia de hacerlo a m
 
 ## 3. Para quién
 
-| Actor | Quién es | Qué quiere conseguir | Qué lo limita |
-|---|---|---|---|
-| `<ACTOR>` | `<QUIÉN>` | `<OBJETIVO>` | `<LÍMITES>` |
+| Actor | Quién es | Qué quiere conseguir | Qué resultado ve | Cómo lo hace hoy | Qué lo limita |
+|---|---|---|---|---|---|
+| `<ACTOR>` | `<QUIÉN>` | `<OBJETIVO>` | `<RESULTADO_OBSERVABLE>` | `<A_MANO_O_CON_QUÉ>` | `<LÍMITES>` |
 
 Los roles y lo que puede cada uno se detallan en `comun/acceso.md`.
 
@@ -53,7 +53,7 @@ Cada una con su ID estable. Las citan las unidades y los ficheros de `compartido
 
 **Regla:** `<EN_LENGUAJE_DE_NEGOCIO>`
 
-**Por qué existe:** `<MOTIVO>`
+**Por qué existe:** `<MOTIVO>` · **Cuándo se aplica:** `<SIEMPRE, O EN QUÉ CONTEXTO>`
 
 **Un caso que vale:** `<EJEMPLO_CON_VALORES>`
 
@@ -71,18 +71,22 @@ Cada una con su ID estable. Las citan las unidades y los ficheros de `compartido
 - **Palabras que se usan siempre:** `<…>`
 - **Palabras que no se usan nunca:** `<…>`
 
-## 9. Restricciones legales, de cumplimiento o de seguridad
+## 9. Restricciones
 
-- `<RESTRICCIÓN>`
+Lo innegociable: legal, de cumplimiento, de privacidad, de seguridad o de accesibilidad; y una
+tecnología impuesta, un presupuesto, una región, una conexión intermitente, unos dispositivos,
+un plazo o el equipo que hay.
+
+- `<RESTRICCIÓN, Y DE DÓNDE VIENE>`
 
 ## 10. Calidad, con número
 
 Lo que el producto promete medido, no adjetivado. Sin número todavía: `sin fijar`, y lo fija
-`/init-build` con su entrada en `DECISIONS.md`.
+`/init-build` con su entrada en `DECISIONS.md`. El orden dice cuál gana cuando dos chocan.
 
-| Qué | Número | Cómo se mide |
-|---|---|---|
-| `<TIEMPO_DE_RESPUESTA · DISPONIBILIDAD · VOLUMEN · FRESCURA_DE_UN_DATO…>` | `<NÚMERO_Y_UNIDAD>` | `<DÓNDE_SE_LEE>` |
+| Orden | Qué | Número | Cómo se mide |
+|---:|---|---|---|
+| 1 | `<PRIVACIDAD · DISPONIBILIDAD · TIEMPO_DE_RESPUESTA · VOLUMEN · FRESCURA_DE_UN_DATO · COSTE…>` | `<NÚMERO_Y_UNIDAD>` | `<DÓNDE_SE_LEE>` |
 
 ## 11. Cómo se sabrá que funciona
 
@@ -90,9 +94,15 @@ Lo que el producto promete medido, no adjetivado. Sin número todavía: `sin fij
 |---|---|---|
 | `<MÉTRICA>` | `<DEFINICIÓN>` | `<EVENTO_O_COMPROBACIÓN>` |
 
-## 12. Supuestos
+## 12. Supuestos y riesgos
 
 - `<SUPUESTO>`
+
+| Riesgo de producto | Impacto | Probabilidad | Qué lo mitiga | La señal de que ha pasado |
+|---|---|---|---|---|
+| `<RIESGO>` | `<…>` | `<…>` | `<…>` | `<…>` |
+
+Los riesgos técnicos y de operación van a `obra/stack-infra.md`, que rellena `/init-build`.
 
 ## 13. Preguntas abiertas
 
