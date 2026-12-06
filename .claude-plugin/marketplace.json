@@ -1,13 +1,16 @@
 {
   "name": "anystack-marketplace",
   "owner": {
-    "name": "sergiolr"
+    "name": "Sergio López Rapado"
   },
   "plugins": [
     {
       "name": "anystack",
       "source": "./plugins/anystack",
-      "description": "Orquestador en prosa que construye productos de cualquier stack unidad a unidad, desde un blueprint en tres zonas."
+      "description": "Orquestador en prosa que construye productos de cualquier stack unidad a unidad, desde un blueprint en tres zonas.",
+      "author": {
+        "name": "Sergio López Rapado"
+      }
     }
   ]
 }
