@@ -53,6 +53,11 @@ No hay tabla de unidades: el mapa se calcula del blueprint y de `evidence/`.
   en un Mac da igual, y el fallo sale después, en Linux o en el CI.
 - Nada importante vive solo en la conversación más de un paso: va a `AHORA.md` o al
   `result.txt` de la unidad según ocurre.
+- **Una orden por llamada a la consola**: sin `&&`, `;`, `|`, bucles ni `<<EOF`, y sin
+  scripts de comprobación hechos a mano. Una orden encadenada pide permiso aunque cada parte
+  esté permitida, y sin nadie delante se queda sin correr. Para mirar ficheros, `Read`, `Grep`
+  y `Glob`; para escribirlos, `Write` y `Edit`. La única excepción es la forma de la evidencia,
+  `<orden> > evidence/<ID>/<orden>.log 2>&1; echo "exit=$?"` (`obra/stack.md`).
 - Sin ramas: todo va a `main` local, que sube una vez por oleada. **Nunca `git add -A` ni
   `--amend`**: se commitea ruta a ruta lo propio, y un commit hecho no se reescribe.
 
