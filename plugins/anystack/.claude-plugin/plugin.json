@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Orquestador en prosa que construye productos de cualquier stack unidad a unidad, desde un blueprint en tres zonas.",
   "author": {
-    "name": "Sergio López Rapado"
+    "name": "Sergio López Rapado",
+    "email": "s.lopezrap@gmail.com"
   }
 }
