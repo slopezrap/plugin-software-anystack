@@ -17,7 +17,7 @@ Si no, escríbela donde muerde, en tres líneas —síntoma → comprobación �
                                           suya, se funden, o la vieja pasa a stack-infra.md
    muerde al escribir o leer tests        junto a la orden de test de esa capa, en
                                           obra/stack.md. No en .claude/rules/testing.md:
-                                          escribir en .claude/ pide permiso a una persona
+                                          .claude/ es de la persona: la obra no escribe ahí
    muerde al conducir la app              la apunta validate-runtime, en su memoria. Si la
                                           descubriste tú, pásasela en su siguiente encargo
                                           para que la apunte

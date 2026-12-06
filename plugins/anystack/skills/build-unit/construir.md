@@ -60,5 +60,5 @@ en ella.
   carpetas que fijó `/init-build`.
 - Si al escribir tests, un motor o un flujo sus reglas —`.claude/rules/testing.md`,
   `engines-pipelines.md`— no se cargaron solas, ábrelas con `Read` y deja `pendiente:` con el
-  glob que no casa. **Esta skill no escribe en `.claude/`**: pide permiso a una persona y
-  pararía la oleada.
+  glob que no casa. **Esta skill no escribe en `.claude/`**: es la configuración de la
+  persona; lo que aprende va a `obra/`.

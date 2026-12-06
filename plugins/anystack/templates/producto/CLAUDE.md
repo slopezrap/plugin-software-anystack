@@ -19,6 +19,14 @@ vivo. Lo construye el plugin **anystack**: sus skills se lanzan con `/anystack:<
 Un cambio al blueprint hecho fuera de una unidad no lleva delante el ID de una unidad: ese
 prefijo es de las unidades, y escondería el cambio a `/reslice`.
 
+**La sesión se abre con los permisos saltados**: `claude --dangerously-skip-permissions`. La
+obra corre sola, y a la persona se le pregunta lo que las skills preguntan, como aprobar
+`PRODUCT.md`, el diseño, las irreversibles antes de subir o lo que desbloquea una unidad. Lo más
+destructivo de git —`git add -A`, `--amend`, forzar la subida, reescribir el historial— lo
+rechaza `deny` en `.claude/settings.json`, también con los permisos saltados, y el hook del
+plugin bloquea `rm -rf`; lo demás que no se hace nunca lo dicen estas reglas, y que algo no se
+rechace no quiere decir que se pueda.
+
 ## Dónde está cada cosa
 
 - `blueprint/` — la intención de producto. `README.md` dice qué va en cada zona.
@@ -44,8 +52,9 @@ No hay tabla de unidades: el mapa se calcula del blueprint y de `evidence/`.
 - Un hallazgo es una tarea, no un informe; dentro de una unidad, el triaje de `/build-unit`
   dice cuál se arregla.
 - Un ayudante de cuatro líneas no es una unidad: va al sitio compartido que ya exista.
-- **La obra no escribe en `.claude/` ni en `.mcp.json`**: cada escritura pide permiso a una
-  persona y pararía la oleada. Las órdenes y las trampas que aprende van a `obra/`.
+- **La obra no escribe en `.claude/` ni en `.mcp.json`**: son la configuración de la máquina y
+  de la persona, y fuera de una sesión con los permisos saltados cada escritura le pide permiso.
+  Las órdenes y las trampas que aprende van a `obra/`.
 - **Ante una duda sobre una herramienta, un framework o un proveedor, su documentación oficial
   de la versión fijada antes de actuar**, nunca la memoria; un esquema legible por máquina manda
   sobre la prosa. Adivinar una opción de configuración no falla: se aplica mal y no lo dice.
@@ -58,14 +67,15 @@ No hay tabla de unidades: el mapa se calcula del blueprint y de `evidence/`.
 - **Una orden por llamada a la consola**: sin `&&`, `;`, `|`, `$(…)`, bucles ni `<<EOF`, sin
   `cd`, `git -C` ni una variable delante (`VAR=… orden`), y sin guiones de usar y tirar para
   comprobar lo que ya comprueban una orden de `stack.md`, `Read` o `Grep`; el de un paso que
-  pide la prueba en vivo va a `var/vivo/` (`apoyo/bateria.md` del plugin). De una cadena se
-  comprueba cada parte, y un bucle, un `$(…)` o un `<<EOF` no se pueden comprobar: con una parte
-  sin permitir la orden entera pide permiso, y sin nadie delante se queda sin correr. Para mirar
-  ficheros, `Read`, `Grep` y `Glob`; para escribirlos, `Write` y `Edit`. Lo que no termina o
-  tarda —el runtime, la espera del CI— va en segundo plano con la propia herramienta, no con
+  pide la prueba en vivo va a `var/vivo/` (`apoyo/bateria.md` del plugin). Así cada orden queda
+  legible y repetible tal cual en la evidencia, su código de salida es el suyo, y la que
+  necesita otra configuración vive en `stack.md`, no en una línea suelta; fuera de una sesión
+  con los permisos saltados, además, una cadena con una parte sin permitir pide permiso. Para
+  mirar ficheros, `Read`, `Grep` y `Glob`; para escribirlos, `Write` y `Edit`. Lo que no termina
+  o tarda —el runtime, la espera del CI— va en segundo plano con la propia herramienta, no con
   `&`, y se espera con órdenes sueltas. La única excepción es la forma de la evidencia,
-  `<orden> > evidence/<ID>/<orden>.log 2>&1; echo "exit=$?"` (`obra/stack.md`), entera en una
-  llamada: un `echo` suelto ya no da el código de esa orden.
+  `<orden> > evidence/<ID>/<orden>.log 2>&1; echo "exit=$?"`
+  (`obra/stack.md`), entera en una llamada: un `echo` suelto ya no da el código de esa orden.
 - Sin ramas: todo va a `main` local, que sube una vez por oleada. **Nunca `git add -A` ni
   `--amend`**: se commitea ruta a ruta lo propio, y un commit hecho no se reescribe.
 

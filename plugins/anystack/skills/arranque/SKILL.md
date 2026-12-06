@@ -49,7 +49,8 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
   otra vía: di cuáles faltan y que se relance en una sesión interactiva; como no pisa lo que ya
   existe, copiará solo ésos.
 - **`.claude/settings.json`**, si ya existe, no se sustituye: se le añaden las claves del molde
-  que le falten —y, en `permissions.allow`, las reglas que le falten—, sin tocar las suyas.
+  que le falten —y, en `permissions.allow` y `permissions.deny`, las reglas que le falten—, sin
+  tocar las suyas.
 - **La regla de lectura.** Las skills leen sus ficheros de apoyo y sus moldes de la carpeta del
   plugin, que queda fuera del repo; sin permiso, esa lectura se deniega en cuanto la sesión se
   reanuda. El molde trae `Read(~/.claude/plugins/**)`, que cubre un plugin instalado. **Si
@@ -120,8 +121,10 @@ en `.claude/agents/`, si se instalaron. `.claude/settings.local.json`, no: es de
 
 Di, corto: qué se copió y qué ya estaba, si las skills de diseño quedaron instaladas, y:
 
-- **Sal de la sesión y vuelve a entrar**: `CLAUDE.md`, las reglas, los permisos, los
-  servidores de `.mcp.json` y los que apaga `.claude/settings.local.json` se cargan al arrancar.
+- **Sal de la sesión y vuelve a entrar, con los permisos saltados**:
+  `claude --dangerously-skip-permissions` (el `CLAUDE.md` del producto dice por qué).
+  `CLAUDE.md`, las reglas, los permisos, los servidores de `.mcp.json` y los que apaga
+  `.claude/settings.local.json` se cargan al arrancar.
 - Con web, el plugin `modern-web-guidance` queda activado en `.claude/settings.json`, pero no
   carga hasta instalarlo, una vez por clon: `claude plugin install
   modern-web-guidance@googlechrome --scope project`.

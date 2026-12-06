@@ -147,11 +147,11 @@ Revisa los `order` con «Algo que se vea, cuanto antes» de `cortar.md`.
 
 Rellena `obra/stack.md` entero —todo lo que lleva un `<…>`— y lo que cuelga de él.
 
-Cuatro de estos ficheros piden permiso a la persona al escribirlos —las reglas de
-`.claude/rules/`, `.claude/settings.json`, `.claude/settings.local.json` y `.mcp.json`— y no se
-puede aprobar de antemano: se ajustan aquí, con la persona delante, y no durante una oleada. Si
-la sesión los deniega, no se escriben por otra vía: se dice cuáles quedaron, con el cambio
-exacto, para que lo aplique la persona.
+Cuatro de estos ficheros son la configuración de la persona —las reglas de `.claude/rules/`,
+`.claude/settings.json`, `.claude/settings.local.json` y `.mcp.json`— y se ajustan aquí, con
+ella delante, y no durante una oleada. Fuera de una sesión con los permisos saltados, cada
+escritura le pide permiso; si la deniega, no se escriben por otra vía: se dice cuáles quedaron,
+con el cambio exacto, para que lo aplique la persona.
 
 - **Stack**: runtime, frameworks, estado en cliente, enrutado, almacén, tests, URLs, despliegue,
   el framework de agentes con su versión exacta si algún motor llama a un modelo, y el soporte

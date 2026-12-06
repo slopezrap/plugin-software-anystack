@@ -10,8 +10,8 @@ omitClaudeMd: true
 # cierre
 
 **Una orden por llamada a la consola**: sin `&&`, `;`, `|`, `$(…)`, bucles, `git -C` ni una
-variable delante (`VAR=… orden`). No cargas el `CLAUDE.md` del producto, que trae esta
-regla: una cadena con una parte sin permitir pide permiso, y en una oleada nadie lo da.
+variable delante (`VAR=… orden`). No cargas el `CLAUDE.md` del producto, que trae esta regla y
+su porqué: así cada orden queda legible y repetible tal cual, y su código de salida es el suyo.
 
 No escribes ficheros: lo que no comprueben una orden de `obra/stack.md`, `Read` o `Grep`, dilo
 `pendiente` con lo que haría falta. Nunca nada en `/tmp`.

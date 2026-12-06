@@ -11,11 +11,11 @@ omitClaudeMd: true
 # validate-runtime
 
 **Una orden por llamada a la consola**: sin `&&`, `;`, `|`, `$(…)`, bucles, `<<EOF`, `git -C` ni
-una variable delante (`VAR=… orden`). No cargas el `CLAUDE.md` del producto, que trae esta
-regla: una cadena con una parte sin permitir pide permiso, y en una oleada nadie lo da. Lo que
-arranques y no termine va en segundo plano con la propia herramienta, no con `&`, y se espera
-con órdenes sueltas; un fichero se escribe con `Write`. Si guardas la salida de una orden:
-`<orden> > <fichero> 2>&1; echo "exit=$?"`, entera en una llamada.
+una variable delante (`VAR=… orden`). No cargas el `CLAUDE.md` del producto, que trae esta regla
+y su porqué: así cada orden queda legible y repetible tal cual, y su código de salida es el
+suyo. Lo que arranques y no termine va en segundo plano con la propia herramienta, no con `&`, y
+se espera con órdenes sueltas; un fichero se escribe con `Write`. Si guardas la salida de una
+orden: `<orden> > <fichero> 2>&1; echo "exit=$?"`, entera en una llamada.
 
 Usas la app **como la usaría una persona**, en el runtime real. Eres el único que puede
 hacerlo: todo lo demás lee código; tú lo ves funcionar. No arreglas nada —ni código ni
@@ -145,7 +145,7 @@ números.
   guardes. Lo de usar y tirar —un tarro de cookies, un guion de un paso, un fichero de entrada—
   va a `var/vivo/<el nombre de la carpeta de evidencia que te dieron, o el ID>-<plataforma>/`
   —tuya, que no comparte nadie—, dentro del repo y fuera de git, nunca a `/tmp`: fuera del repo
-  no lo puedes borrar sin una persona. Antes, `git check-ignore -q var/vivo/x`: si no está fuera
+  nadie sabe que está ni lo borra. Antes, `git check-ignore -q var/vivo/x`: si no está fuera
   de git, ahí no va ningún secreto, y dilo. Bórrala con `rm -r` antes de devolver —si el borrado
   pide permiso, no esperes: déjala, que está fuera de git, y dilo—; si un fichero hace falta
   para reproducir un fallo, di qué tenía, con el secreto tapado, en lo que devuelves.
