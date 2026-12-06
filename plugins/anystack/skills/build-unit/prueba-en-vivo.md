@@ -1,7 +1,11 @@
 # /build-unit — probar en vivo (paso 5)
 
 Lo abren el paso 5 —cuándo, lo dice allí— y el paso 8, sobre lo que cambió un arreglo:
-recórrelo entero. `/build-loop`, `/design-ref` y `/audit-product` abren solo la sección que
+recórrelo entero. En el paso 5 de una reconstrucción acotada (`retirar-prueba.md` §Rehacer),
+igual, pero sobre lo que nombran sus líneas `reconstrucción: en vivo:` —sus criterios, sus
+valores, lo que escriben y su batería, que trae, si le toca, lo caro de un motor con modelo o
+de un flujo—, más una captura de cada estado (§4) y, siempre, el `result.json` de un motor
+determinista (§7). `/build-loop`, `/design-ref` y `/audit-product` abren solo la sección que
 citan por su número.
 
 Tres cosas no se negocian: **sin runtime vivo no hay prueba**, aunque los tests pasen; lo que se
@@ -84,15 +88,18 @@ Empieza sin contexto: lo que no le pases, no lo sabe. Dale:
 - el ID, la plataforma, la ruta de la unidad y las URLs locales;
 - el asidero del runtime que arrancaste —el puerto de depuración o el DTD, no la orden de
   arranque—, y que trae el código de esta unidad;
-- los criterios numerados, menos los anulados, y los estados de `ui_states`, exactamente ésos;
+- los criterios numerados, menos los anulados, y los estados de `ui_states`, exactamente ésos.
+  En una reconstrucción acotada, solo los criterios de sus líneas `en vivo:`, y los estados
+  todos, para capturar cada uno sin comparar valores;
 - los valores que anotaste, el recuento de filas y la fila que debe estar ausente;
 - el bloque «Cómo se comprueba» de la unidad, entero: la consulta, la sonda, dónde se ve, los
   anchos y la evidencia que pide;
 - cómo se obtiene la identidad de prueba —de `comun/acceso.md`; nunca una contraseña en el
   encargo ni en la evidencia—, y la segunda identidad, si un permiso distingue usuarios;
 - lo que hay que provocar, ya derivado: el punto 6;
-- si trae un flujo con reintentos, su `como_provocar_un_fallo` y los números de frescura o
-  volumen que se vayan a medir: `validate-runtime` lo busca por ese nombre y, sin él, para.
+- si trae un flujo con reintentos —salvo en una reconstrucción acotada que no toca el flujo—,
+  su `como_provocar_un_fallo` y los números de frescura o volumen que se vayan a medir:
+  `validate-runtime` lo busca por ese nombre y, sin él, para.
 
 Mientras conduce, no edites lo que ese runtime sirve: una recarga a mitad deja en la misma
 evidencia capturas de dos versiones, y un criterio que falla ya no se sabe contra cuál. Lo que
@@ -125,8 +132,9 @@ donde debía.
 ## 6. Lo declarado: el camino infeliz
 
 Deriva la batería de `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md` con su alcance de `/build-unit`
-(«Alcance según quién la corre») y pásasela a `validate-runtime` junto a los criterios, sobre el
-runtime que ya está vivo: son unas acciones más, no otro arranque.
+—o el de una reconstrucción acotada— («Alcance según quién la corre») y pásasela a
+`validate-runtime` junto a los criterios, sobre el runtime que ya está vivo: son unas acciones
+más, no otro arranque.
 
 ## 7. Si trae un motor o un flujo
 
@@ -134,16 +142,22 @@ Su prueba no es que una llamada salga bien: es que su evidencia declarada quede 
 `evidence/<ID>/` con la salida real.
 
 - Si declara un `ejemplo_resuelto`, recalcúlalo a mano antes de lanzar nada. Si no da lo que el
-  fichero dice, la regla o el motor están mal: para aquí.
-- Motor determinista: `evidence/<ID>/result.json` con `engine_assertions` —los tres literales
-  observados y `same_value`—, escrito por la corrida de verificación que pasa la tabla por el
-  motor y lee el almacén, con su orden en `produced_by`. Nunca a mano: un literal copiado es
-  donde se cuela o se esconde un descuadre. Esa corrida escribe en `evidence/<ID>/` solo cuando
-  la lanzas aquí, no en cada suite: si no, la suite de otra unidad ensuciaría la evidencia de
-  ésta ya firmada y la haría pasar por «a medias».
+  fichero dice, la regla o el motor están mal: para aquí. Si es la regla, `decidir.md` §5; si
+  es el motor, es un fallo de código, con los tres intentos de `SKILL.md`.
+- Motor determinista: `evidence/<ID>/result.json` con su entrada en `engine_assertions` —una
+  por motor: los tres literales observados y `same_value`; en un motor de fundación sin quien
+  guarde aún su salida, `input_value` y `engine_value` (su `ENG-*`, «Cómo se prueba»)—, escrita
+  por la corrida de verificación que pasa la tabla por el motor y lee el almacén, con su orden
+  en `produced_by`. Nunca a mano: un literal copiado es donde se cuela o se esconde un
+  descuadre. Esa corrida escribe en `evidence/<ID>/` solo cuando la lanzas aquí, no en cada
+  suite: si no, la suite de otra unidad ensuciaría la evidencia de ésta ya firmada y la haría
+  pasar por «a medias». Y si esta unidad guarda la salida de un motor de fundación que le dejó
+  esa deuda, su entrada con `stored_value` y `same_value`, por la misma corrida.
 - Motor con modelo: su evaluación —conjunto, umbral, `passed/total`—, el punto de control leído
   del almacén, la alternativa disparada y el perímetro leído del agente en ejecución. Y si esta
-  unidad cierra el bucle de evaluación, su `eval_loop`.
+  unidad cierra el bucle de evaluación, su `eval_loop`. Las ejecuciones que cuentan en
+  `passed/total`, y las de un valor comparado, acabaron en `hecha`, leído del almacén; una que
+  acabó en `alternativa` solo cuenta para probar la alternativa.
 - Flujo: su sección de `bateria.md`, entera, en la unidad que lo trae.
 
 `result.json` es lo que abre `review-unit`: sin él, no hay motor probado.
@@ -171,9 +185,9 @@ animación que termina, una recarga.
   orden—: bloquea la unidad. Un `BD == API` sin la pantalla no es una unidad terminada.
 - Una integración de mentira tampoco es runtime. Si un criterio depende de algo de fuera —un
   correo que sale, un pago— y la prueba corre contra un modo local que lo imita, ese criterio no
-  está probado: vale el entorno de pruebas del propio proveedor. Sin él, bloquéala, diciendo qué
-  falta y a quién se pide; si ya está en «Lo que hay que pedir fuera» de `obra/stack-infra.md`,
-  di desde cuándo se espera.
+  está probado: vale el proveedor real o su entorno de pruebas, el que nombre su `INT-*`. Sin
+  él, bloquéala, diciendo qué falta y a quién se pide; si ya está en «Lo que hay que pedir
+  fuera» de `obra/stack-infra.md`, di desde cuándo se espera.
 - Un trabajo programado se prueba disparado por su programador, no llamando a su función: el
   que nunca corre donde está desplegado pasa todos los tests.
 - Lo que no se pudo comprobar por algo que no es de esta unidad —una vecina del recorrido que

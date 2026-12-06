@@ -44,10 +44,10 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
 | `mcp.json` | `.mcp.json` |
 | `gitignore` | `.gitignore` |
 
-- **Escribir en `.claude/` y `.mcp.json` pide permiso a la persona fichero a fichero**, y no se
-  puede aprobar de antemano. Si la sesión lo deniega, no lo escribas por otra vía: di cuáles
-  faltan y que se relance en una sesión interactiva; como no pisa lo que ya existe, copiará solo
-  ésos.
+- **Escribir con `Write` o `Edit` en `.claude/` y `.mcp.json` pide permiso a la persona fichero
+  a fichero**, y no se puede aprobar de antemano. Si la sesión lo deniega, no lo escribas por
+  otra vía: di cuáles faltan y que se relance en una sesión interactiva; como no pisa lo que ya
+  existe, copiará solo ésos.
 - **`.claude/settings.json`**, si ya existe, no se sustituye: se le añaden las claves del molde
   que le falten, sin tocar las suyas.
 - **La regla de lectura.** Las skills leen sus ficheros de apoyo y sus moldes de la carpeta del
@@ -91,7 +91,9 @@ no se copian: los abre quien escribe cada fichero —`/blueprint`, o una persona
 ## 4. Las skills de diseño, si habrá pantallas
 
 Son de terceros y se instalan en el repo; no vienen en el plugin. Sin pantallas, este paso no
-corre.
+corre. Las instala `npx` en `.claude/skills/`, y sus agentes en `.claude/agents/`: no las
+escribas a mano, y que `.claude/` pida permiso para `Write` y `Edit` (paso 2) no es motivo para
+saltarte este paso.
 
 1. Copia `templates/producto/skills-lock.json` a la raíz del repo.
 2. `npx skills install -a claude-code` — las restaura desde ese fichero.

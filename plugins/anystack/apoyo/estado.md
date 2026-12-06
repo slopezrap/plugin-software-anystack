@@ -18,7 +18,7 @@ escribe aquí según ocurre, y quien retoma lee el disco, no su memoria.
 ## 1. El cursor: `AHORA.md`
 
 En la raíz del producto, fuera de git —va en `.gitignore`—: es de esta máquina y de este
-momento. Quince líneas como mucho; se reescribe, nunca crece.
+momento. Dieciséis líneas como mucho; se reescribe, nunca crece.
 
 ```markdown
 ---
@@ -27,6 +27,7 @@ desde: a1b2c3d
 tope: 5
 frente: [SCR-012, SCR-013, SCR-014]
 hechas: [SCR-012]
+fuera: []
 unidad: SCR-013
 fase: construir
 paso: capa API
@@ -41,22 +42,26 @@ Detalle: evidence/SCR-013/result.txt
 - **Cuándo**: antes de empezar cada paso, no al terminarlo. Si la sesión muere a mitad, el
   cursor dice lo que se estaba haciendo, no lo último que salió bien. El primer paso de una
   unidad, que es mirar, no lo escribe: el cursor de una unidad se escribe cuando ya se sabe que
-  sigue. La excepción es el contrato de una unidad lanzada a mano, que va dentro de ese primer
+  sigue. La excepción es el contrato que hace la propia unidad, que va dentro de ese primer
   paso y lo escribe al empezar (`criterios.md` §5).
 - **De quién es cada línea**: las de oleada —`oleada` (la fecha en que se abrió), `desde` (el
-  commit, con `git rev-parse --short HEAD`), `tope`, `frente` y `hechas`— son de `/build-loop`;
-  una unidad lanzada a mano no las lleva. Las de unidad —`unidad`, `fase`, `paso`, `vuelta` y
-  las cuatro de prosa— son de `/build-unit`. Entre dos unidades de una oleada, `unidad: —`.
+  commit, con `git rev-parse --short HEAD`), `tope`, `frente`, `hechas` y `fuera`— son de
+  `/build-loop`; una unidad lanzada a mano no las lleva. Las de unidad —`unidad`, `fase`,
+  `paso`, `vuelta` y las cuatro de prosa— son de `/build-unit`. Entre dos unidades de una
+  oleada, `unidad: —`.
 - **`fase`**, con una unidad nombrada, es su paso de `/build-unit`, del 2 al 10: `leer ·
   construir · correr · probar · evaluar · triaje · arreglar · cierre · firmar`; `leer` con
-  `paso: contrato` es el contrato de una unidad lanzada a mano sin criterios (`criterios.md` §5).
+  `paso: contrato` es el contrato que hace la propia unidad (`criterios.md` §5).
   Con `unidad: —`, es la de la oleada: `abrir · contrato · construir · higiene · subir`.
 - **`vuelta`** es la vuelta de arreglos empezada: 0 antes de la primera, y se escribe al
   empezarla. 1 o 2 en una obra seguida; cada retomada de una unidad bloqueada en una vuelta de
   arreglos empieza la siguiente.
-- **`frente`** se calcula una vez, al abrir la oleada, y se congela ahí: entre unidad y unidad
-  no se recalcula el mapa entero. **`hechas`** es un resumen: qué unidades están hechas lo dice
-  el disco (§2), que es quien manda.
+- **`frente`** se calcula una vez, al abrir la oleada, y se congela ahí, en el orden en que se
+  construye (§3): entre unidad y unidad no se recalcula el mapa entero. **`hechas`** es un
+  resumen: qué unidades están hechas lo dice el disco (§2), que es quien manda.
+- **`fuera`**, `[<ID> — <por qué>, …]`: lo que el contrato sacó del frente (`criterios.md` §2
+  y §4) y la que paró sin dejar nada, con lo que dijo (`/build-loop` §3d). No queda en ningún
+  otro sitio del disco: el resumen lo lee de aquí.
 - Una oleada abierta se retoma siempre, sea de hoy o de otro día: no se abre otra encima.
 - **Es el candado.** Mientras nombra una unidad, `/higiene` espera. Mientras existe, otra
   sesión no empieza otra unidad —solo la oleada que lo abrió lanza las suyas—, y esperan también
@@ -81,7 +86,7 @@ libre, pero cada línea que importa empieza por un prefijo fijo, para que una b�
 encuentre. Se escribe según ocurre, no al final.
 
 ```
-   contrato:        empezó el contrato de una unidad lanzada a mano (criterios.md §5)
+   contrato:        empezó el contrato que hace la propia unidad (criterios.md §5)
    capa:            una capa cerrada, y con qué orden pasó
    intento:         un intento gastado contra un fallo
    causa:           lo que crees que falla y qué lo sostiene; obligatoria antes del segundo intento
@@ -91,14 +96,13 @@ encuentre. Se escribe según ocurre, no al final.
    decisión:        una decisión, de producto o de cómo, que no sale de la unidad; en una vuelta
                     de arreglos, cualquiera, con su DEC-nnn si va también a DECISIONS.md
    pendiente:       lo que no se pudo comprobar, dicho como pendiente
-   reconstrucción:  la unidad ya estuvo firmada: de qué firma viene y qué la reabrió
+   reconstrucción:  la unidad ya estuvo firmada: de qué firma viene, qué la reabrió y si se
+                    rehace entera o acotada; las siguientes, qué se prueba en vivo o que pasó
+                    a entera (skills/build-unit/retirar-prueba.md §Rehacer)
    retomada:        TERMINAL. Una unidad bloqueada que se vuelve a abrir
    bloqueada:       TERMINAL. Su formato, en skills/build-unit/bloquear.md, «3. La línea terminal»
    firmada:         TERMINAL. La fecha y qué se construyó
 ```
-
-En las carpetas de una pasada (`evidence/AUDIT-*`, `HIGIENE-*`): `alcance:` —los ID que
-audita, que leen `/status` y §5—, `parado:` y `cerrada:`.
 
 ### El estado de una unidad
 
@@ -120,8 +124,33 @@ que case:
 «Obra empezada» quiere decir que alguna unidad tiene carpeta: una `evidence/<ID>/` o una
 `history/<ID>/` cuyo nombre es el `id` de una unidad. Las carpetas de las pasadas
 —`BLUEPRINT-`, `OLEADA-`, `HIGIENE-`, `AUDIT-`, `DESIGN-`, `RETRO-`, `history/design-`— no
-cuentan, ni para esto ni para el mapa. Lo de una oleada que no es de una unidad —lo que
-devolvió su contrato— va en `evidence/OLEADA-<fecha>-<desde>/`.
+cuentan, ni para esto ni para el mapa.
+
+### Las carpetas de las pasadas
+
+Lo que no es de una unidad va en una carpeta cuyo nombre dice de qué es y en qué momento:
+
+```
+   evidence/OLEADA-<fecha>-<desde>/      una oleada: la fecha en que se abrió y su `desde`
+                                         —dos del mismo día no comparten carpeta—. Dentro,
+                                         contrato.md, higiene/ y resumen.md (/build-loop)
+   evidence/HIGIENE-<fecha>-<commit>/    una /higiene lanzada a mano, fuera de una oleada
+   evidence/BLUEPRINT-<fecha>-<commit>/  una pasada de /audit-blueprint, de /audit-product
+   evidence/AUDIT-<fecha>-<commit>/      o de /retro
+   evidence/RETRO-<fecha>-<commit>/
+   evidence/DESIGN-<DEC-ID>/             la pasada de cierre de un rediseño (/design-ref)
+```
+
+`<commit>` es el commit sobre el que corrió, `git rev-parse --short HEAD` al empezar; con
+sufijo `-b` solo si esa carpeta ya existe y no es la que se retoma: la misma pasada, otra vez
+sobre el mismo commit. La primera línea de su `result.txt` —también en la `higiene/` de una
+oleada— es `alcance: <lo que mira> — <fecha>, sobre <commit>`; en una de `/audit-product`, lo
+que mira son los ID de las unidades que audita, no las vecinas —los que se pidieron; sin ID,
+todas las firmadas; con un `JOUR-*`, las de sus `pantallas:`; en un repaso sin ID, las que
+repasa—, y es lo que leen `/status` y §5. Más líneas con prefijo: `parado:` y `cerrada:`.
+Dentro de un mismo día el nombre no ordena dos pasadas: la más reciente es la del último commit
+que tocó una de ellas, `git log -1 --name-only --format=%h -- 'evidence/AUDIT-*'` —entre
+comillas: sin ellas, la shell expande el comodín, o falla si no casa con nada—.
 
 ---
 
@@ -131,7 +160,7 @@ Qué unidades hay, en qué orden y cuáles están hechas no se guarda en ningún
 tres búsquedas, tenga el producto 30 unidades o 500.
 
 ```
-   el plan      Grep  ^after:                              en blueprint/unidades/*.md
+   el plan      Grep  ^(order|after):                      en blueprint/unidades/*.md
    lo hecho     Grep  ^(firmada|bloqueada|retomada):       en evidence/*/result.txt
    lo abierto   git status --porcelain evidence/
 ```
@@ -139,14 +168,30 @@ tres búsquedas, tenga el producto 30 unidades o 500.
 Por eso `after:` va en una sola línea en la cabecera de cada unidad, y el nombre del fichero
 empieza por su ID. De «lo hecho» cuenta, en cada fichero, la última línea que devuelve.
 
-El frente —lo que se puede construir ahora— son las unidades cuyo `after` está entero firmado y
-que están a medias —que van las primeras—, sin empezar, o bloqueadas con su razón ya resuelta:
-la credencial llegó, la decisión está en `DECISIONS.md`, se firmó la fundación que esperaba (la
-tabla entera, en `skills/build-unit/bloquear.md` §Retomar). De ésas, una `kind: ui` con el
-`design_ref` vacío espera a `/design-ref` —construida sin contrato visual, se reconstruye entera
-cuando llegue—, salvo que una entrada de `DECISIONS.md` la nombre en su `sin_design_ref:`. Para
-ese filtro basta la cabecera de las candidatas: `Grep ^(kind|design_ref):` en sus ficheros, no
-en todos.
+El frente —lo que construiría una oleada abierta ahora— es una lista, y su orden es el de
+construcción. Las candidatas son las unidades a medias, sin empezar, o bloqueadas con su razón
+ya resuelta: la credencial llegó, la decisión está en `DECISIONS.md`, se firmó la fundación que
+esperaba (la tabla entera, en `skills/build-unit/bloquear.md` §Retomar). De ésas, una `kind: ui`
+con el `design_ref` vacío espera a `/design-ref` —construida sin contrato visual, se reconstruye
+entera cuando llegue—, salvo que una entrada de `DECISIONS.md` la nombre en su
+`sin_design_ref:`. Para ese filtro basta la cabecera de las candidatas:
+`Grep ^(kind|design_ref):` en sus ficheros, no en todos.
+
+Se recorren las candidatas —las a medias primero, después las demás por su `order` y, a igual
+`order`, por su ID— y entra cada una cuyo `after` esté entero firmado o ya en la lista, por
+delante de ella. El recorrido se repite con las que no entraron hasta que no entra ninguna más:
+una cuyo `order` va por delante del de su `after` entra en el recorrido siguiente, no se queda
+fuera. Así una cadena entra entera en una oleada, en vez de una oleada por eslabón, y cada
+unidad se construye después de lo que necesita. Lo que se queda fuera —sin diseño, bloqueada
+sin resolver— deja fuera también a lo que la lleva en su `after`. Una bloqueada que solo espera
+a que se firme otra unidad —la fundación, la que se rehacía— cuenta como resuelta si esa otra
+entra por delante: es un `after` más. Con tope, el frente son las primeras de la lista: el corte
+no deja a ninguna sin su base.
+
+Si una del frente sale de él —el contrato la saca (`criterios.md` §2 y §4)— o no llega a
+firmarse —se bloquea, para, abre una fundación—, las que dependen de ella dentro del frente,
+directa o indirectamente, se quedan para la siguiente oleada, sin bloquearse: el contrato las
+saca con ella del `frente` del cursor, y en la obra `/build-loop` §3 no las lanza.
 
 ---
 
@@ -157,19 +202,23 @@ en todos.
    <ID>: bloqueada — <razón>      todo lo suyo menos el código de producto a medias
    <ID>: <otra cosa>              un arreglo posterior de esa unidad
    <ID>: abre <otro ID>           la unidad descubrió una fundación que faltaba, y paró
-   <ID>: contrato                 sus criterios, escritos a mano sin tocar reglas de otros
+   <ID>: revertida — <DEC>        su código, deshecho por un «no» a una irreversible
+                                  (/build-loop §6); lo lee build-unit/retirar-prueba.md §Rehacer
+   <ID>: contrato                 sus criterios, escritos por ella sin tocar reglas de otros
    reslice:                       el blueprint quedó reconciliado
    init-build:                    el plan inicial
    contrato:                      el contrato: `contrato: criterios <ID>`, los criterios de una
                                   unidad; `contrato: oleada <fecha>`, lo que corrigió al abrir
-                                  una oleada; `contrato: <ID>`, el de una unidad a mano que
-                                  tocó reglas compartidas (apoyo/criterios.md)
-   higiene:                       la pasada de todo el repo al cerrar una oleada
+                                  una oleada; `contrato: <ID>`, el que hizo una unidad y
+                                  tocó reglas compartidas (apoyo/criterios.md §5)
+   higiene:                       la pasada de todo el repo, al cerrar una oleada o lanzada a mano
    punto de partida               lo que había en la carpeta antes del molde
    arranque:                      el molde
    blueprint:                     el blueprint escrito, repasado, aprobado o encontrado sin commitear
-   design-ref:  new-unit:  AUDIT-<fecha>   cambios del blueprint hechos por esas skills
-   RETRO-<fecha>                  la pasada sobre el método; no toca el blueprint
+   design-ref:  new-unit:         cambios del blueprint hechos por esas skills
+   AUDIT-<fecha>-<commit>         lo de una pasada de /audit-product, con el nombre de su carpeta
+   RETRO-<fecha>-<commit>         la pasada sobre el método; no toca el blueprint
+   oleada: <fecha> — resumen      el resumen de una oleada, con lo que contestó la persona (§5)
 ```
 
 ### El blueprint cambió sin reconciliar
@@ -212,6 +261,30 @@ mismo día:
   firmado después de esa decisión, faltan ésas; cuando están todas, toca su pasada de cierre.
   Se mide por `lote:`, no por `reopens:`.
 - **Repaso pendiente**: las unidades del `reopens:` de una entrada cuyo `trigger` nombra una
-  pasada `AUDIT-…`, que se han firmado después, y que ninguna pasada posterior lleva en la línea
-  `alcance:` de su `result.txt` —salir como vecina no cuenta—: a ésas les toca `/audit-product repaso`, no
-  otra pasada entera.
+  pasada `AUDIT-…`, que se han firmado después, y que ninguna pasada `AUDIT-` posterior lleva en
+  la línea `alcance:` de su `result.txt` —salir como vecina no cuenta—: a ésas les toca
+  `/audit-product repaso`, no otra pasada entera.
+
+**Lo que va a subir**, de lo que `/build-loop` enseña antes de subir (§5 y §6 de esa skill):
+lo que no ha visto aún una persona.
+
+```
+   git branch -r --list origin/main    ¿hay origin/main? La devuelve, o no devuelve nada
+   la devuelve                         git diff origin/main..HEAD -- blueprint/DECISIONS.md
+   nada —no hay remoto, o nunca        git diff <su commit>..HEAD -- blueprint/DECISIONS.md
+   recibió nada— y hay una oleada
+   cerrada
+   nada, y ninguna oleada cerrada      las entradas que van detrás de la de `approved_through`
+                                       de PRODUCT.md en el fichero —cada una nueva va al
+                                       final; todas, si es «—»—. Cuáles son, sin leerlo
+                                       entero, con sus líneas:
+                                       Grep -n -E '^(## DEC-|irreversible: true|decided_by: "?juicio)'
+```
+
+**La última oleada cerrada** es la del último commit que tocó un `resumen.md` de oleada:
+`git log -1 --format=%h -- 'evidence/OLEADA-*/resumen.md'`. `/build-loop` §6 lo commitea con lo
+que contestó la persona, antes de subir: hasta ese commit, lo que sube lo vio una persona.
+
+Medido desde `desde`, las de `/init-build`, del diseño o de un contrato anterior subirían sin
+que una persona las hubiera visto. Y sin la marca de la oleada cerrada, un repo sin remoto, que
+nunca tiene `origin/main`, volvería a enseñar en cada oleada todas las ya aprobadas.

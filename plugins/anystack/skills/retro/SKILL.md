@@ -32,8 +32,9 @@ orquestador funcionó. Del periodo:
 
 ```
    firmadas               git log --grep ': firmada —'                       por unidad
-   re-firmas              las unidades con más de un commit de firma, y qué las reabrió:
-                          su línea `reconstrucción:`
+   re-firmas              las unidades con más de un commit de firma, qué las reabrió y
+                          cuánto se rehizo: sus líneas `reconstrucción:` —entera o acotada, y
+                          cuáles pasaron a entera por código compartido—
    pruebas retiradas      lo que entró en history/, y por qué: una regla reescrita, un
                           rediseño, un «no» a una irreversible, una pasada de conjunto; y
                           si las mismas unidades caen en pasadas seguidas
@@ -51,8 +52,8 @@ orquestador funcionó. Del periodo:
    decisiones             en DECISIONS.md, por unidad y por apoyo —irreversibles,
                           juicio—; y las líneas `decisión:` de los result.txt
    contrato               qué corrigió cada `contrato: oleada` —o `<ID>: contrato` y
-                          `contrato: <ID>`, a mano—, y cuántos de sus hallazgos volvieron a
-                          salir como bloqueo en esa oleada
+                          `contrato: <ID>`, el de una sola unidad—, y cuántos de sus hallazgos
+                          volvieron a salir como bloqueo en esa oleada
    higiene                qué aplicó y qué revirtió cada commit `higiene:`
    oleadas                cuántas, de cuántas unidades, y cuántas murieron sin cerrarse
    lo que pesa            líneas de CLAUDE.md y de obra/stack.md, al principio y al final
@@ -73,7 +74,10 @@ Las fuentes, de más a menos fiable:
   revisiones de una unidad que se reabrió se archivaron con ella, y son las que enseñan qué se
   dejó pasar—: los intentos con su causa, lo que trajo cada revisor, lo que dijo `cierre`, lo
   pendiente, por qué se retiró una prueba;
-- **`evidence/AUDIT-*`, `evidence/HIGIENE-*`, `evidence/BLUEPRINT-*`**: lo que encontró cada pasada;
+- **`evidence/AUDIT-*`, `evidence/HIGIENE-*`, `evidence/BLUEPRINT-*`**: lo que encontró cada
+  pasada; y **`evidence/OLEADA-*/`**, de cada oleada: lo que devolvió su contrato
+  (`contrato.md`), su higiene (`higiene/`) y su resumen, con lo que contestó la persona
+  (`resumen.md`);
 - **la carpeta de este proyecto en Claude Code**, bajo `~/.claude/projects/` —su nombre es la
   ruta del repo con cada carácter que no es letra ni número cambiado por `-`; ese formato no
   está documentado, y si no casa, es la que guarda la `memory/` de este proyecto—:
@@ -144,10 +148,12 @@ en orden:
 
 ## 4. Escribir y parar
 
-- **`evidence/RETRO-<AAAA-MM-DD>/result.txt`**: el periodo —desde qué commit hasta cuál, y qué
-  fechas cubren las sesiones—, los números con sus órdenes, los patrones y las propuestas. Es lo
-  que leerá la siguiente `/retro`.
-- **Un commit**, solo con esa carpeta, con un mensaje que empiece por `RETRO-<AAAA-MM-DD>`.
+- **`evidence/RETRO-<AAAA-MM-DD>-<commit>/result.txt`**, con el commit del principio: su
+  primera línea, la `alcance:` de `estado.md` §2 —lo que mira es el periodo, `<desde>..<ese
+  commit>`—; después, qué fechas cubren las sesiones, los números con sus órdenes, los patrones
+  y las propuestas. Es lo que leerá la siguiente `/retro`.
+- **Un commit**, solo con esa carpeta, con un mensaje que empiece por su nombre,
+  `RETRO-<AAAA-MM-DD>-<commit>`.
 - **Enséñale a la persona los números** —al lado de los de la vez anterior— **y las
   propuestas, y para.** Elige ella.
 

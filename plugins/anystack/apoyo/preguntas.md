@@ -319,7 +319,7 @@ Para cada unidad, indica:
 - Qué evidencia debe quedar: salida de pruebas, logs, consultas, respuesta de API, capturas, grabaciones o trazas de decisión.
 - Qué datos reales se necesitan antes de verificarla y cómo se crearán de forma repetible.
 
-Incluye como cimientos separados, cuando apliquen, el esquema inicial, autenticación, shell compartido y cualquier motor o pipeline que vaya a ser usado por más de una unidad o que tenga reglas o garantías propias que se puedan comprobar aparte (dos reglas o más con su precedencia, un cálculo por ventanas, un grafo de agente, o reintentos). No crees cimientos especulativos: si algo solo lo usa una pantalla y no tiene criterios propios, puede construirse dentro de esa pantalla.
+Incluye como cimientos separados, cuando apliquen, el esquema inicial, autenticación, shell compartido y cualquier motor o pipeline que vaya a ser usado por más de una unidad o que tenga reglas o garantías propias que se puedan comprobar aparte (dos reglas o más con su precedencia, un cálculo por ventanas o con más de una transformación, un grafo de agente, o reintentos). No crees cimientos especulativos: si algo solo lo usa una pantalla y no tiene criterios propios, puede construirse dentro de esa pantalla.
 
 ## 19. Stack, comandos y operación local
 

@@ -2,8 +2,8 @@
 
 > Cuándo y cómo se escriben «Criterios» y «Cómo se comprueba» de una unidad: la marca que los
 > deja para su oleada, de qué se derivan, cómo se numeran, el contrato que los escribe —el de
-> una oleada (`/build-loop` §2) o el de una unidad lanzada a mano (`/build-unit` paso 1)— y
-> cómo se retoma. Es el único sitio donde se dice; los demás ficheros apuntan aquí.
+> una oleada (`/build-loop` §2) o el que hace una unidad en su `/build-unit` (paso 1)— y cómo
+> se retoma. Es el único sitio donde se dice; los demás ficheros apuntan aquí.
 
 Un criterio es el detalle comprobable de lo que la unidad ya declara. Escrito al cortar el
 plan, llega antes de saber lo bastante —sin diseño, sin las vecinas que se construyen a la
@@ -45,6 +45,11 @@ afirmado sin criterio no tiene test ni prueba en vivo, y se firma sin existir.
 - cada lado de cada `BR-*` que hace cierto: el caso que vale, y el que no se permite, rechazado;
 - cada estado de `ui_states`, y cada acción que se deshabilita;
 - cada número que se le asignó en «Mide»;
+- lo que cita de `compartido/` sin copiarlo: cada regla de motor —`R-n`, `T-n`— con su
+  precedencia, su resultado por defecto y sus casos de borde, y el `ejemplo_resuelto`, o el
+  `umbral` y la `alternativa`, del motor; cada garantía, reintento, frescura y volumen del flujo
+  que trae; las `guardas` del arnés por el que corre; los filtros, el orden y la paginación de
+  la vista que pinta;
 - en una `ui`, lo que dibuja su `design_ref`: sus estados, sus controles obligatorios y sus
   textos.
 
@@ -52,8 +57,10 @@ Cada uno con las formas del molde —«Cuando…», «Si…», «Mientras…», 
 de la frase (`blueprint/README.md`), sin palabras-señal ni cifras sin origen, y acabado en su
 origen entre paréntesis: el ID de la regla de la que sale —`(ERR-2)`, `(DOM-pedido/TP-1)`,
 `(PERM-3)`, `(BR-4)`—, o, lo que no tiene ID, una de estas formas fijas: `(Al terminar)`, `(Lo
-que valida)`, `(Cómo ocurre)` para una variante, `(ui_states)`, `(Mide)`, `(design_ref)`. Por esa cita se sabe qué criterios toca
-un cambio de regla o de diseño (§3), y quien revisa ve de dónde viene cada uno.
+que valida)`, `(Cómo ocurre)` para una variante, `(ui_states)`, `(Mide)`, `(design_ref)`; y lo
+de `compartido/` sin ID propio, su fichero y su campo: `(ENG-<motor>/umbral)`,
+`(PIPE-<flujo>/reintentos)`. Por esa cita se sabe qué criterios toca un cambio de regla o de
+diseño (§3), y quien revisa ve de dónde viene cada uno.
 
 Lo que no se puede escribir como hecho es intención: se decide con `decidir.md` y se escribe en
 el fichero. Si la decides con `juicio:`, va además a `DECISIONS.md` con `unidad: <ID>`, aunque
@@ -61,9 +68,10 @@ no la herede nadie: es intención que nadie escribió y que se va a construir, y
 que el resumen enseña aparte y lo que `review-unit` comprueba.
 
 Si al escribirlos la unidad resulta tener dos objetivos de un actor (`cortar.md`), no los
-escribas: sale del frente y del `frente` del cursor —con las que la llevan en su `after`— y el
-resumen la nombra. Partirla es de la persona: edita el blueprint a mano y `/reslice`.
-`/new-unit` no parte una unidad que ya existe.
+escribas: sale del frente y del `frente` del cursor —con las que dependen de ella dentro del
+frente (`estado.md` §3)—, cada una con su porqué al `fuera:` del cursor, de donde la nombra el
+resumen. Partirla es de la persona: edita el blueprint a mano y `/reslice`. `/new-unit` no
+parte una unidad que ya existe.
 
 «Cómo se comprueba», desde el molde: en `tests`, los nombres de orden de `obra/stack.md` de las
 capas que tiene; en `semilla`, los escenarios que piden sus criterios, de su `DOM-*` o de «Lo
@@ -89,7 +97,9 @@ los que cita una regla que cambió después de su último contrato:
 ```
    su último contrato   git log -1 --format=%h -E
                           --grep='^(contrato: (criterios )?<ID>|<ID>: contrato)$'
-                        Sin ninguno —sus criterios los trajo una persona—, desde el principio
+                        Sin ninguno —sus criterios los trajo una persona—, desde el principio.
+                        De una unidad del frente de una oleada abierta, el `contrato: oleada`
+                        de esa oleada si es posterior: lo de antes ya lo miró ese contrato
    las entradas         las que salen de «lo que la nombra» (decidir.md §6): su ID en un
                         `reopens:`, o una regla que cita
    posteriores          git log --format=%h -S 'id: <DEC-ID>' <su último contrato>..HEAD
@@ -101,9 +111,10 @@ los que cita una regla que cambió después de su último contrato:
 Con una entrada así, se re-derivan los criterios que llevan esa regla entre paréntesis, con este
 mismo apartado, y lo que la regla nueva pida va al final. Una entrada de `/design-ref`
 posterior que la nombra en su `lote:` o en su `reopens:` re-deriva igual los que citan
-`(design_ref)`. Un fallo encontrado después no cambia ninguna regla: no re-deriva nada. Y el
-commit de contrato que la re-deriva deja esas entradas detrás: si ya hay uno posterior a la
-entrada, no se re-deriva otra vez.
+`(design_ref)`. Un fallo encontrado después —también un hallazgo de `/audit-product` que cita
+una regla que el código incumple— no cambia ninguna regla: no re-deriva nada. Y el commit de
+contrato que la re-deriva deja esas entradas detrás: si ya hay uno posterior a la entrada, no
+se re-deriva otra vez.
 
 ---
 
@@ -113,15 +124,16 @@ Lo corre `/build-loop` en su paso 2, con `fase: contrato` en el cursor. Tres pas
 commits dicen dónde se cortó.
 
 **1. Los criterios, una unidad cada vez.** Las del frente que llevan la marca y las que piden
-re-derivar (§3), en su `order`. Lee una vez, enteros, `PRODUCT.md`, `comun/`,
+re-derivar (§3), en el orden del frente. Lee una vez, enteros, `PRODUCT.md`, `comun/`,
 `blueprint/README.md` —el test de la frase— y el molde
 `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/unidades/unidad.md`; y por cada unidad, su fichero,
 sus `uses`, lo que apunte su `design_ref`, los `JOUR-*` que la nombran en `pantallas:` y lo que
-la toca de `DECISIONS.md`, con las búsquedas de `decidir.md` §6. Escribe sus criterios y su
-«Cómo se comprueba» y repásalos contra la lista del §2, línea a línea: lo que falte se escribe
-ahora. Solo entonces quita la marca de las dos secciones, y commit `contrato: criterios <ID>`
-con su fichero y las entradas de `DECISIONS.md` que escribiste para ella, ruta a ruta; de un
-fichero con cambios de otro, solo tus trozos (`commit-a-trozos.md`).
+la toca de `DECISIONS.md`, con las búsquedas de `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §6.
+Escribe sus criterios y su «Cómo se comprueba» y repásalos contra la lista del §2, línea a
+línea: lo que falte se escribe ahora. Solo entonces quita la marca de las dos secciones, y
+commit `contrato: criterios <ID>` con su fichero y las entradas de `DECISIONS.md` que
+escribiste para ella, ruta a ruta; de un fichero con cambios de otro, solo tus trozos
+(`${CLAUDE_PLUGIN_ROOT}/apoyo/commit-a-trozos.md`).
 
 **2. El agente lee el frente.** Lanza `anystack:contrato` con los ID del frente. Devuelve
 hallazgos y no escribe nada. En cuanto vuelva, su respuesta tal cual a
@@ -129,13 +141,15 @@ hallazgos y no escribe nada. En cuanto vuelva, su respuesta tal cual a
 
 Con más de cinco unidades en el frente, una sola lectura de todas no cabe en una cabeza: tandas
 de cinco como mucho, agrupadas por los `uses` y los `JOUR-*` que comparten —lo que dos unidades
-pueden decir distinto de lo mismo va en la misma tanda—, un `contrato` por tanda con sus ID, y
-otro con todos los ID y la orden «pasada cruzada», que mira entre tandas sobre el mapa. Todos en
-un mismo mensaje; cada respuesta, según vuelve, a `contrato.md`, bajo `## tanda <n>: <IDs>` o
-`## pasada cruzada`.
+pueden decir distinto de lo mismo va en la misma tanda—, y cada una, si cabe, con la del frente
+que lleva en su `after`, que deja hecho lo que ella da por hecho; un `contrato` por tanda con
+sus ID, y otro con todos los ID y la orden «pasada cruzada», que mira entre tandas sobre el
+mapa. Todos en un mismo mensaje; cada respuesta, según vuelve, a `contrato.md`, bajo
+`## tanda <n>: <IDs>` o `## pasada cruzada`.
 
-**3. Las correcciones.** Con su lista, decides tú y corriges los ficheros, con `decidir.md`.
-Comprueba cada puntero antes de usarlo: el agente también se equivoca.
+**3. Las correcciones.** Con su lista, decides tú y corriges los ficheros, con
+`${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`. Comprueba cada puntero antes de usarlo: el agente
+también se equivoca.
 
 ```
    un hecho —un puntero roto, un ID que falta,    se arregla en su fichero, ahora, y deja su
@@ -156,10 +170,13 @@ Lo que escribas en `DECISIONS.md` lleva `trigger: contrato de oleada`.
   `trip_wire`— y llévalo al resumen.
 - La batería no crece aquí: el contrato escribe reglas en su fichero, y la batería las provoca
   porque ya están declaradas.
+- Si una corrección cambia una regla que citan criterios de otra unidad del frente, re-deriva
+  ésos ahora (§3): después de este commit, su `/build-unit` mide desde él.
 - El contrato rellena y arregla las unidades del frente. Si cerrar un hallazgo pide cambiar una
   regla que ya cita una unidad firmada, decídelo igual, con su `reopens:`, y saca del frente
-  —y del `frente` del cursor— las que tienen a esa firmada en su `after`: se quedarían sin base
-  cuando se le retire la prueba. Dilo en el resumen.
+  —y del `frente` del cursor— las que tienen a esa firmada en su `after`, con las que dependen
+  de ellas (`estado.md` §3): se quedarían sin base cuando se le retire la prueba. Cada una, con
+  su porqué, al `fuera:` del cursor: el resumen lo lee de ahí.
 
 Commit `contrato: oleada <fecha>` con lo tocado en `blueprint/` y la carpeta de la oleada, ruta
 a ruta; de un fichero con cambios de otro, solo tus trozos.
@@ -181,12 +198,14 @@ De arriba abajo; vale la primera fila que case:
    ninguna                                      el agente nunca se lanzó: lánzalo
 ```
 
-## 5. Una unidad lanzada a mano
+## 5. El contrato de una sola unidad
 
-`/build-unit` sobre una unidad que lleva la marca, o que pide re-derivar (§3), no tiene sus
-criterios al día, y no la cubre el contrato de ninguna oleada. Lo hace ella, antes de lo que en
-su paso 1 mira criterios, con `fase: leer` y `paso: contrato` en el cursor. Antes de escribir
-nada más, una línea `contrato: <AAAA-MM-DD>` en `evidence/<ID>/result.txt` —detrás de su
+`/build-unit` lanzada a mano sobre una unidad que lleva la marca, o que pide re-derivar (§3), no
+tiene sus criterios al día, y no la cubre el contrato de ninguna oleada. Tampoco, en una
+oleada, la del frente que pide re-derivar: una regla que cita cambió después del contrato de la
+oleada —casi siempre, la reescribió una unidad de antes en el frente—. Lo hace ella, antes de
+lo que en su paso 1 mira criterios, con `fase: leer` y `paso: contrato` en el cursor. Antes de
+escribir nada más, una línea `contrato: <AAAA-MM-DD>` en `evidence/<ID>/result.txt` —detrás de su
 `reconstrucción:`, si la lleva—: con ella la unidad ya está a medias, y si la sesión se corta,
 `/build-loop` §1 la retoma en vez de commitear sus criterios como «encontrado sin commitear».
 

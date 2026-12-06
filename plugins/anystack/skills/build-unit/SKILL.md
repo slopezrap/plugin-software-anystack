@@ -110,15 +110,18 @@ Comprobaciones baratas, en este orden, antes de la tanda del paso 2:
                                  `retirar-prueba.md` §Rehacer, antes de seguir
 ```
 
-- ¿Están firmadas las de su `after`? Si no, para, sin bloquearla: no tiene ningún defecto.
+- ¿Están firmadas todas las de su `after`? Si no, para, sin bloquearla: no tiene ningún defecto.
+  En una oleada, la de su `after` que entró en el frente por delante de ella sin estar firmada
+  ya tuvo su turno: si no firmó, para igual. Las demás del frente no cuentan.
 - ¿Es una pantalla sin contrato visual? `kind: ui`, el `design_ref` vacío y ninguna decisión
   que la nombre en `sin_design_ref:`. Dilo —sin contrato, se reconstruye entera cuando llegue el
   diseño— y, si te lanzaron a mano, sigue contra `comun/armazon.md`.
 - ¿Cambió el blueprint sin reconciliar? La señal de `estado.md` §4. Lanzada a mano: dilo y
   para, que la persona lance `/reslice`. En una oleada ya lo miró `/build-loop`.
 - ¿Sin criterios —la marca «lo rellena el contrato de su oleada», o una unidad que pide
-  re-derivarlos (`criterios.md` §3)—? A mano, su contrato va ahora, antes de lo que sigue:
-  `${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §5. En una oleada, si aún lleva la marca, no la
+  re-derivarlos (`criterios.md` §3)—? Su contrato va ahora, antes de lo que sigue:
+  `${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §5. En una oleada, solo si pide re-derivar —una
+  regla que cita cambió después del contrato de la oleada—; si aún lleva la marca, no la
   construyas: el contrato de la oleada no la escribió, y no se repite por ella. Para sin
   bloquearla y dilo.
 - ¿Espera algo de fuera? Si `obra/stack-infra.md` dice que esta unidad espera algo no
@@ -202,7 +205,8 @@ cierto; uno «anulado» no lleva test, y el que tenía se quita.
 La comprobación de conjunto: `<COMMAND_TEST>`, `<COMMAND_BUILD>`, `<COMMAND_LINT>` y
 `<COMMAND_SMOKE>`, cada una con su salida como manda la «Política de evidencia» de `stack.md`.
 El código de salida es el hecho. Lo que falle aquí sin haber fallado capa a capa es de
-integración: arréglalo donde esté, con los tres intentos.
+integración: arréglalo donde esté, con los tres intentos. En una reconstrucción acotada, al
+acabar, el código compartido y qué se prueba en vivo: `retirar-prueba.md` §Rehacer.
 
 ## 5. Probar en vivo
 
@@ -213,14 +217,16 @@ vista— o trae un motor o un flujo, abre
 un módulo interno.
 
 Si en este paso cambió código, corre la suite entera otra vez antes de evaluar, a un fichero
-nuevo: lo que se revisa y se firma es código con su última suite en verde.
+nuevo: lo que se revisa y se firma es código con su última suite en verde. En una acotada,
+mira otra vez el código compartido.
 
 ## 6. Evaluar — una vez, todos a la vez, unidad congelada
 
 Abre `evaluar.md` y síguelo de aquí al paso 9: dice cómo se lanzan, en un solo mensaje,
-`anystack:review-unit`, `/code-review`, `/security-review` si toca una frontera y `/fit-unit`,
-que aquí solo mira; y qué se hace con lo que vuelve. **Mientras leen, no toques la unidad**, y
-espera a todos antes del triaje (`evaluar.md` §Mientras leen).
+`anystack:review-unit`, `/code-review`, `/security-review` si toca una frontera y `/fit-unit`
+—no en una reconstrucción acotada—, que aquí solo mira; y qué se hace con lo que vuelve.
+**Mientras leen, no toques la unidad**, y espera a todos antes del triaje (`evaluar.md`
+§Mientras leen).
 
 ## 7. Triaje
 

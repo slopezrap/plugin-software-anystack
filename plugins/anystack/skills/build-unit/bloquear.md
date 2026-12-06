@@ -160,7 +160,7 @@ pasada de conjunto, no su obra—, por el paso 2.
 - La evaluación del paso 6 no se repite si ya ocurrió —sus hallazgos están en `revisiones/`,
   en `review-unit.md`, `code-review.md`, `security-review.md` o `fit-unit.md`;
   `revisiones/contrato.md` no cuenta: es de su contrato—, salvo en tres casos, y entonces sí,
-  entera y una vez:
+  de nuevo y una sola vez, con lo que `evaluar.md` lanza para su alcance:
   - cambió una regla que la unidad cita, o un criterio de su fichero —al volver, su contrato
     re-deriva los que citan una regla cambiada (`apoyo/criterios.md` §3)—;
   - cambió su `design_ref`;

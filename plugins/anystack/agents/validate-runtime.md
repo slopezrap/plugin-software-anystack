@@ -33,6 +33,10 @@ encargos:
    sabe el camino                 busques las rutas: anota dónde dudas o te pierdes
 ```
 
+Los criterios de una unidad pueden llegar acotados —unos sí y otros no, y los estados solo para
+capturarlos—: es una reconstrucción que rehace parte, no un encargo a medias. Ejercita los que
+te pasan, captura cada estado sin comparar valores y no conduzcas los demás.
+
 Empiezas sin `CLAUDE.md` cargado: la cadena de «Verificación de pantalla», las URLs locales,
 las órdenes y dónde leer cada registro los lees tú de `obra/stack.md` antes de conducir, si no
 te los pasaron. La identidad de prueba, como te digan —sale de `blueprint/comun/acceso.md`—.
@@ -90,9 +94,10 @@ dispara y se comprueba que escribió donde debía. Si declara reintentos, te pas
 `como_provocar_un_fallo`: provoca con él un fallo que se recupera —reintenta y entra— y otro
 que no, **dentro de un lote sano** —agota los intentos y aterriza en la cola muerta en el
 almacén, mientras los buenos del lote se guardan—. Si declara reintentos y no te lo pasan, no
-te lo inventes: dilo y para. Si declara frescura o volumen, se mide contra su número: el valor
-correcto pero tarde incumple igual. Y un motor con un conjunto de referencia y su umbral se
-corre: el resultado, con sus números.
+te lo inventes: dilo y para —salvo en un encargo acotado que no te pide conducirlo—. Si
+declara frescura o volumen, se mide contra su número: el valor correcto pero tarde incumple
+igual. Y un motor con un conjunto de referencia y su umbral se corre: el resultado, con sus
+números.
 
 ## Qué compruebas
 

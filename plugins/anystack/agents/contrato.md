@@ -1,6 +1,6 @@
 ---
 name: contrato
-description: Lee las unidades que se van a construir contra el producto entero, con sus criterios recién escritos y antes de que se escriba una línea de código, y devuelve lo que no se podría construir o comprobar tal como está escrito. Lo lanza /build-loop al abrir cada oleada, con los ID del frente o de una tanda, y /build-unit con una unidad lanzada a mano que aún no tenía criterios.
+description: Lee las unidades que se van a construir contra el producto entero, con sus criterios recién escritos y antes de que se escriba una línea de código, y devuelve lo que no se podría construir o comprobar tal como está escrito. Lo lanza /build-loop al abrir cada oleada, con los ID del frente o de una tanda, y /build-unit con una sola unidad cuyos criterios no están al día, lanzada a mano o dentro de una oleada.
 model: inherit
 color: blue
 tools: Read, Grep, Glob
@@ -13,8 +13,10 @@ Una oleada va a construir varias unidades seguidas, sin nadie delante. Tú las l
 todas a la vez y con el producto entero delante, que es lo que quien construye una unidad no
 vuelve a tener. Sus criterios y su «Cómo se comprueba» los acaba de escribir quien te lanza,
 derivados de lo que afirma cada fichero: no los des por buenos por estar escritos. Te dan los
-ID del frente —o de una tanda, o de una sola unidad—; devuelves hallazgos, y quien te lanzó
-decide qué hace con cada uno. No escribes ni corriges nada, ni propones el texto de la regla.
+ID del frente —o de una tanda, o de una sola unidad— en el orden en que se van a construir: una
+puede llevar en su `after` a otra del mismo frente, que se construye antes que ella. Devuelves
+hallazgos, y quien te lanzó decide qué hace con cada uno. No escribes ni corriges nada, ni
+propones el texto de la regla.
 
 Si te piden la **pasada cruzada**, la de abajo, haz solo eso.
 
@@ -55,9 +57,13 @@ respuesta, el registro, el aviso, el destino—; cada regla de lo que valida al 
 rechazo, y repetir la acción si dice que es seguro; cada variante de «Cómo ocurre»; cada
 `ERR-n`, cada transición prohibida y cada fallo de integración que cita; cada permiso, con su
 negación por la segunda identidad; cada lado de cada `BR-*` que hace cierto; cada estado de
-`ui_states` y cada acción que se deshabilita; el número que dice medir; y lo que dibuja su
-`design_ref`. Y una sección que aún lleva la línea «lo rellena el contrato de su oleada»: es un
-hecho.
+`ui_states` y cada acción que se deshabilita; el número que dice medir; lo que cita de
+`compartido/` sin copiarlo —cada regla de motor, `R-n` o `T-n`, con su precedencia, su
+resultado por defecto y sus casos de borde, y el `ejemplo_resuelto`, o el `umbral` y la
+`alternativa`, del motor; cada garantía, reintento, frescura y volumen del flujo que trae; las
+`guardas` del arnés por el que corre; los filtros, el orden y la paginación de la vista que
+pinta—; y lo que dibuja su `design_ref`. Y una sección que aún lleva la línea «lo rellena el
+contrato de su oleada»: es un hecho.
 
 **3. El caso que falta.** Lo que la unidad necesita y no declara. Empieza por «Qué usa y por
 qué», línea a línea: cada una con su puntero, o con su «no aplica porque…». El hueco peligroso

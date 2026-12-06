@@ -28,7 +28,10 @@ de él.
 
 La lista de abajo es cerrada: lo que no está en ella no se busca. **La primera pasada es
 entera; las siguientes, de repaso**, para que termine: muchas casillas son de juicio, y
-juzgadas de cero cada vez siempre dan algo distinto.
+juzgadas de cero cada vez siempre dan algo distinto. La anterior es la carpeta
+`evidence/BLUEPRINT-*` sin commitear, si la hay; si no, la del último commit que tocó una
+(`${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md` §2). Su commit, abajo, es el que la cerró, no el
+`<commit>` de su nombre, que es de antes de sus arreglos.
 
 ```
    no hay evidence/BLUEPRINT-* anterior            pasada ENTERA
@@ -38,9 +41,11 @@ juzgadas de cero cada vez siempre dan algo distinto.
                                                    eso. Lo que dio por bueno y nadie ha tocado
                                                    no se vuelve a juzgar: un juicio suyo solo
                                                    lo reabre un hecho, con su fichero:línea
-   la anterior se cortó (sin línea de veredicto)   se RETOMA, en su carpeta, por donde su
-                                                   result.txt dice que iba
-   la persona escribe «entera»                     pasada entera de cero
+   la anterior se cortó (sin línea de veredicto,   se RETOMA, en su carpeta, por donde su
+   o con ella y sin su commit: solo falta el       result.txt dice que iba
+   paso 4)
+   la persona escribe «entera»                     pasada entera, desde cero: en la carpeta
+                                                   de la cortada, si la hay
 ```
 
 Su momento es antes de `/init-build`. Con unidades ya construidas se puede lanzar igual, salvo
@@ -48,10 +53,11 @@ con un `AHORA.md` —una unidad en curso o una oleada abierta—: entonces para 
 cambies de una regla que cita una unidad con evidencia le retira la prueba, como dice
 `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §4.
 
-**Escribe según avanzas.** Abre `evidence/BLUEPRINT-<AAAA-MM-DD>/result.txt` al empezar —si ya
-existe y no es la pasada que se retoma, con sufijo `-b`—, di en la primera línea si es entera o
-repaso y de qué pasada, y deja ahí cada punto según lo compruebas: el contexto se compacta, y
-ese fichero es la única memoria de por dónde ibas.
+**Escribe según avanzas.** Abre `evidence/BLUEPRINT-<AAAA-MM-DD>-<commit>/result.txt` al
+empezar —el nombre, como dice `estado.md` §2—, con su primera línea `alcance: entera — <fecha>,
+sobre <commit>` o `alcance: repaso de <la carpeta de la anterior> — <fecha>, sobre <commit>`, y
+deja ahí cada punto según lo compruebas: el contexto se compacta, y ese fichero es la única
+memoria de por dónde ibas.
 
 Abre con `Read` antes de empezar: `blueprint/README.md`,
 `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md` y
@@ -140,10 +146,11 @@ aplica, o hallazgo.
 vez; cada unidad de un `after` o de un `pantallas:` existe, y `after` no tiene ciclos. Y al
 revés: un fichero de `compartido/` que nadie usa, o una regla que nadie cita —¿falta la unidad
 que la usa, o sobra?—; y uno que usa una sola unidad, que debería vivir en ella, en su sección
-«Lo propio» —salvo que se gane una fundación propia, o sea un recorrido—. Y el paso, la
-variante o el criterio que habla de reintentos, de permisos o de un estado sin citar la regla
-que lo gobierna. Y las fundaciones de `cortar.md`: si hay armazón, toda unidad `ui` lo tiene en
-su `after`; si hay pantallas de sesión, ninguna otra unidad dibuja su propio inicio de sesión.
+«Lo propio» —salvo que se gane una fundación propia, sea un recorrido o lo nombre en su `uses`
+otro fichero de `compartido/`—. Y el paso, la variante o el criterio que habla de reintentos, de
+permisos o de un estado sin citar la regla que lo gobierna. Y las fundaciones de `cortar.md`:
+si hay armazón, toda unidad `ui` lo tiene en su `after`; si hay pantallas de sesión, ninguna
+otra unidad dibuja su propio inicio de sesión.
 
 **c. Los que hablan de lo mismo.** Una pregunta por pareja, la que más rompe:
 
@@ -234,8 +241,8 @@ un arreglo.
 
 ## 4. Cerrar
 
-- **`result.txt`**: si fue entera o repaso, la tabla del 1a, cada punto con lo que salió, qué
-  arreglaste, qué preguntaste y qué decidiste. Y una línea que empiece por `en verde` o por
+- **`result.txt`**: la tabla del 1a, cada punto con lo que salió, qué arreglaste, qué
+  preguntaste y qué decidiste. Y una línea que empiece por `en verde` o por
   `no en verde`, con lo que queda. En verde quiere decir que ningún punto deja un hallazgo
   abierto.
 - Un commit `blueprint: repaso <AAAA-MM-DD>` con lo que tocaste en `blueprint/`, la carpeta de

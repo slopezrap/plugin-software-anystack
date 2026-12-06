@@ -28,18 +28,23 @@ Lee `AHORA.md`, si existe. Sin él, no hay nada en curso. Con él, di:
 Si `blueprint/unidades/` no existe o está vacío, no hay plan: lo siguiente es `/blueprint`, o
 `/audit-blueprint` e `/init-build` si el blueprint ya está escrito. Dilo y termina.
 
-Si no, con las tres búsquedas de `estado.md` §3 —el `after:` de `blueprint/unidades/`, las
-líneas terminales de `evidence/*/result.txt` y lo que haya sin commitear en `evidence/`—, una
-por llamada y sin encadenar: `Grep` para las dos primeras y un `git status` suelto para la
-tercera. Cuenta, corto:
+Si no, con las tres búsquedas de `estado.md` §3 —el `order:` y el `after:` de
+`blueprint/unidades/`, las líneas terminales de `evidence/*/result.txt` y lo que haya sin
+commitear en `evidence/`—, una por llamada y sin encadenar: `Grep` para las dos primeras y un
+`git status` suelto para la tercera. Las carpetas de las pasadas no son unidades (`estado.md`
+§2). Cuenta, corto:
 
 - cuántas unidades hay y cuántas están firmadas;
 - cuáles están **bloqueadas**, cada una con la razón de su línea `bloqueada:`. Las que la
-  tienen sin resolver esperan a algo de fuera o a una persona; las que no, ya están en el frente;
+  tienen sin resolver esperan a algo de fuera o a una persona; las que no, ya están en el
+  frente, y también la que solo espera a que se firme otra que entra por delante en él
+  (`estado.md` §3);
 - cuáles están **a medias** y no las nombra el cursor —también las que tienen `retomada:` como
   última línea—: una sesión murió con ellas abiertas. `/build-unit <ID>` las retoma;
-- **el frente**: cuáles se pueden construir ahora;
-- qué pantallas del frente esperan a `/design-ref` porque no tienen contrato visual.
+- **el frente**: qué construiría una oleada abierta ahora, en su orden —también las que solo
+  esperan a otra del mismo frente—;
+- qué pantallas se quedan fuera esperando a `/design-ref` porque no tienen contrato visual, y
+  cuántas unidades esperan detrás de ellas.
 
 ## 3. Lo que hay que saber antes de seguir
 
@@ -53,10 +58,10 @@ tercera. Cuenta, corto:
 - Si una unidad tiene dos retiradas o más en `history/<ID>/`: nómbrala, con las reglas que las
   causaron —el `reopens:` que las nombra—. Dos reglas que se pisan la reconstruyen por turnos, y
   cuál gana lo decide una persona.
-- Si dos o más unidades firmadas no aparecen en la línea `alcance:` de ningún
-  `evidence/AUDIT-*/result.txt` —salir como vecina en una comparación no cuenta—:
-  nómbralas —si pasan de diez, di cuántas y de cuál a cuál—. No las ha mirado nadie juntas, y
-  `/audit-product` con sus IDs es candidato a siguiente orden.
+- Si dos o más unidades firmadas no aparecen en la línea `alcance:` de ninguna pasada
+  `evidence/AUDIT-*` (`estado.md` §2): nómbralas —si pasan de diez, di cuántas y de cuál a
+  cuál—. No las ha mirado nadie juntas, y `/audit-product` con sus IDs es candidato a siguiente
+  orden.
 - Si hay unidades **pendientes de repaso** (`estado.md` §5): el candidato para ésas es
   **`/audit-product repaso <IDs>`**, no otra pasada entera.
 

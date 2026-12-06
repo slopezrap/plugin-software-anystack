@@ -142,34 +142,40 @@ alternativa: "<el camino determinista cuando el grafo falla o no llega al umbral
 ## Cómo se prueba — `evidence/<ID>/result.json`, campo `engine_assertions`
 
 Un fichero de nombre fijo, no un párrafo en `result.txt`: quien revisa lo abre y rehace a mano
-el valor del motor desde la entrada, con las reglas y la versión declaradas.
+el valor del motor desde la entrada, con las reglas y la versión declaradas. `engine_assertions`
+es una lista con una entrada por motor que prueba la unidad, cada una con la forma de su
+`kind`: con dos motores, dos entradas en el mismo fichero.
 
 **Determinista** — igualdad literal:
 
 ```json
-{ "engine": "ENG-<motor>", "kind": "rules_engine",
-  "produced_by": "<la orden de la corrida de verificación que escribió este fichero — nunca a mano>",
-  "input_value": "<observado>", "engine_value": "<observado>", "stored_value": "<observado>",
-  "input_evidence": "<ruta>", "engine_evidence": "<ruta>", "stored_evidence": "<ruta>",
-  "same_value": true }
+{ "engine_assertions": [
+  { "engine": "ENG-<motor>", "kind": "rules_engine",
+    "produced_by": "<la orden de la corrida de verificación que escribió esta entrada — nunca a mano>",
+    "input_value": "<observado>", "engine_value": "<observado>", "stored_value": "<observado>",
+    "input_evidence": "<ruta>", "engine_evidence": "<ruta>", "stored_evidence": "<ruta>",
+    "same_value": true }
+] }
 ```
 
 **Con modelo** — evaluación, no igualdad:
 
 ```json
-{ "engine": "ENG-<motor>", "kind": "agent_graph",
-  "eval_result": { "golden_set": "<ruta>", "passed": 18, "total": 20, "threshold": 0.9 },
-  "checkpoint_value": "<leído del almacén>", "checkpoint_evidence": "<ruta>",
-  "fallback_tested": true, "fallback_evidence": "<ruta>",
-  "tool_perimeter": { "declared": { "<motor>": ["<herramienta>"], "<subagente>": ["<herramienta>"] },
-                      "bound":    { "<motor>": ["<herramienta>"], "<subagente>": ["<herramienta>"] },
-                      "evidence": "<ruta>" },
-  "eval_loop": { "agent_providers": ["<leído de la traza>"],
-                 "judge_provider": "<leído de la traza; ninguno de agent_providers>",
-                 "judge_verdict_stored": "<leído del almacén>", "human_verdict": "correct",
-                 "promoted_case": "<id>", "promoted_label": "<leída del conjunto; distinta de judge_verdict_stored>",
-                 "gate_failed_cases": ["<copiados de la salida de la compuerta; incluyen promoted_case>"],
-                 "retired": "<el estado del caso tras retirarlo>", "evidence": "<ruta>" } }
+{ "engine_assertions": [
+  { "engine": "ENG-<motor>", "kind": "agent_graph",
+    "eval_result": { "golden_set": "<ruta>", "passed": 18, "total": 20, "threshold": 0.9 },
+    "checkpoint_value": "<leído del almacén>", "checkpoint_evidence": "<ruta>",
+    "fallback_tested": true, "fallback_evidence": "<ruta>",
+    "tool_perimeter": { "declared": { "<motor>": ["<herramienta>"], "<subagente>": ["<herramienta>"] },
+                        "bound":    { "<motor>": ["<herramienta>"], "<subagente>": ["<herramienta>"] },
+                        "evidence": "<ruta>" },
+    "eval_loop": { "agent_providers": ["<leído de la traza>"],
+                   "judge_provider": "<leído de la traza; ninguno de agent_providers>",
+                   "judge_verdict_stored": "<leído del almacén>", "human_verdict": "correct",
+                   "promoted_case": "<id>", "promoted_label": "<leída del conjunto; distinta de judge_verdict_stored>",
+                   "gate_failed_cases": ["<copiados de la salida de la compuerta; incluyen promoted_case>"],
+                   "retired": "<el estado del caso tras retirarlo>", "evidence": "<ruta>" } }
+] }
 ```
 
 - `bound` se lee **del agente en ejecución**, no del código, y no contiene nada fuera de
@@ -177,6 +183,10 @@ el valor del motor desde la entrada, con las reglas y la versión declaradas.
 - `eval_loop` lo debe **la unidad que cierra el bucle** (`AGT-<arnes>`, sección EVAL). Un motor
   construido antes que su pantalla de revisión debe todo lo demás y dice que su `eval_loop` lo
   debe esa pantalla.
+- `stored_value` y `same_value` los debe **la unidad que guarda el valor**: si la corrida lo
+  inserta ella misma para leerlo, `same_value` sale `true` por construcción. Un motor de
+  fundación que aún no tiene quien guarde su salida debe `input_value` y `engine_value`, con su
+  evidencia, y dice qué unidad debe los otros dos.
 - Datos reales por el camino declarado: una salida simulada del motor no prueba nada.
 
 ## Antes de darlo por bueno

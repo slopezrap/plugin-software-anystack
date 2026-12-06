@@ -31,8 +31,9 @@ Cada pantalla dice de dónde saca su dato; nadie dice que dos pantallas lo saque
 
 - Los datos que pinta: sus `VU-n`, de «Qué usa y por qué» y «Lo que se ve». Los de «Lo propio» no
   los pinta nadie más.
-- `Grep` de cada `DOM-…/VU-n` en `blueprint/unidades/`: quién más pinta ese dato. De ésas, las
-  firmadas; las construidas sin firmar, nómbralas como pendientes.
+- `Grep` de cada `DOM-…/VU-n` y de cada `DATA-…/VU-n` en `blueprint/unidades/` —de un
+  `DATA-…/VU-n`, también el `DOM-…/VU-n` de su columna «Origen» en el `DATA-*`—: quién más
+  pinta ese dato. De ésas, las firmadas; las construidas sin firmar, nómbralas como pendientes.
 - Compara el mismo campo de la API y el mismo dato pintado con la misma forma. En vivo, la
   firmada que enseña el mismo origen tiene que enseñar el valor de las líneas `valor:` de esta
   unidad, con el mismo formato: `1.234,50 €` en una y `1234.5` en otra es la incoherencia entre

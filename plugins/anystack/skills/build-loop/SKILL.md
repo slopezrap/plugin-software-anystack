@@ -7,40 +7,41 @@ allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *)
 
 # /build-loop
 
-Una **oleada** son las unidades que ya se pueden construir, de principio a fin y sin nadie
-delante entre una y otra. `$ARGUMENTS` es el tope de unidades; sin él, el frente entero.
+Una **oleada** son las unidades que ya se pueden construir —y las que solo esperan a otra de
+ellas—, de principio a fin y sin nadie delante entre una y otra. `$ARGUMENTS` es el tope de
+unidades; sin él, el frente entero.
 
 ```
    1 abrir       el cursor; el mapa y el frente; el blueprint, reconciliado
    2 contrato    escribes los criterios del frente, un agente lo lee contra el producto
                  entero, y corriges lo que encuentre, antes de construir nada
    3 construir   cada unidad con /build-unit, en serie
-   4 higiene     todo el repo: duplicación y código muerto                    /higiene
+   4 higiene     todo el repo, con /higiene: duplicación y código muerto
    5 resumen     lo firmado, lo bloqueado, lo decidido
    6 subir       si hay algo irreversible, espera el visto bueno; git push; el CI
 ```
 
 Cada unidad pasa su `/build-unit` entero, igual que lanzada a mano: la oleada no relaja nada.
-Una oleada por llamada. El frente se congela al abrir: lo que se desbloquee al firmar, y la
+Una oleada por llamada. El frente se congela al abrir: lo que se quedó fuera, y la
 fundación que abra una unidad —su fichero lo acaba de escribir una máquina y no lo ha leído
 nadie—, entran en la siguiente, que abre una persona después de leer el resumen de ésta.
 
 Cómo se guarda y se lee el estado está en `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`: ábrelo con
-`Read` al empezar. Antes de cada fase, reescribe las líneas de oleada de `AHORA.md`; con
-`unidad: —`, la `fase` es la de la oleada. Lo que la oleada necesita recordar y no es de una
-unidad va a `evidence/OLEADA-<fecha>-<desde>/`: la fecha en que se abrió y su commit `desde`,
-para que dos oleadas del mismo día no compartan carpeta.
+`Read` al empezar. Antes de cada fase, reescribe las líneas de oleada de `AHORA.md`. Lo que es
+de la oleada y no de una unidad va a su carpeta, `evidence/OLEADA-<fecha>-<desde>/`:
+`contrato.md` (§2), `higiene/` (§4) y `resumen.md` (§5).
 
 ## Si se retoma
 
-`AHORA.md` existe: léelo antes de nada. Una oleada abierta se retoma siempre, y `hechas` es solo
-un resumen (`estado.md` §1).
+`AHORA.md` existe: léelo antes de nada. Una oleada abierta se retoma siempre (`estado.md` §1).
 
 ```
-   lleva `oleada:`           es esta oleada, sea de hoy o de otro día —si es de otro día,
-                             dilo, con lo que le queda—. Sigue por su `fase`, con su
-                             `desde`, su `frente` y su `tope`. Si nombra una unidad,
-                             retómala lo primero: /build-unit <ID>, y al volver, el paso 3d
+   lleva `oleada:`           es esta oleada —si es de otro día, dilo, con lo que le queda—.
+                             Con `frente: []`, `fuera: []` y una `fase` que no es `higiene`
+                             ni `subir`, el paso 1 no terminó: vuelve a él. Si no, sigue por
+                             su `fase` —`subir` entra por el paso 5—, con su `desde`, su
+                             `frente` y su `tope`; si nombra una unidad, retómala lo
+                             primero: /build-unit <ID>, y al volver, el paso 3d
    no lleva `oleada:`        es una unidad lanzada a mano que se quedó a medias: el paso 1
    y nombra una unidad       la retoma, ya dentro de la oleada
 ```
@@ -59,61 +60,63 @@ si ya es `higiene` o `subir`.
 ## 1. Abrir
 
 - **¿Corrió `/init-build`?** `git log -1 --format=%h --grep='^init-build:'` devuelve un commit.
-  Si no, para: lo siguiente es `/blueprint`, `/audit-blueprint` e `/init-build`. Sin él no hay
-  punteros comprobados ni órdenes en `obra/stack.md`.
+  Si no, para: lo siguiente es `/blueprint`, `/audit-blueprint` e `/init-build`.
 - **¿Está aprobado `PRODUCT.md`?** Si su cabecera no dice `status: approved`, enséñale a la
-  persona lo que cambió desde que se aprobó, si lo estuvo, y pregunta si lo aprueba. Con su sí,
-  `status: approved` y los tres campos que escribe la aprobación (`approved_by`,
-  `last_reviewed`, `approved_through`), y commit `blueprint: PRODUCT.md aprobado por <quien>`.
-  Sin él, para.
+  persona lo que cambió desde que se aprobó, si lo estuvo, y las irreversibles posteriores a su
+  `approved_through` anterior, y pregunta si lo aprueba. Con su sí, `status: approved` y los
+  tres campos que escribe la aprobación (`approved_by`, `last_reviewed`, `approved_through`), y
+  commit `blueprint: PRODUCT.md aprobado por <quien>`. Sin él, para.
 - **El cursor, ya**, si no venías de uno: `oleada: <hoy>`, `desde: <git rev-parse --short
-  HEAD>`, `tope`, `frente: []`, `hechas: []`, `fase: abrir`; si `AHORA.md` nombraba una unidad
-  lanzada a mano, conserva su `unidad`. Escríbelo antes de retomar nada: si la sesión se corta
-  dentro de esa unidad, lo que se reanuda es la oleada.
+  HEAD>`, `tope`, `frente: []`, `hechas: []`, `fuera: []`, `fase: abrir`; si `AHORA.md`
+  nombraba una unidad lanzada a mano, conserva su `unidad`. Escríbelo antes de retomar nada: si
+  la sesión se corta dentro de esa unidad, lo que se reanuda es la oleada.
 - **¿Hay una unidad a medias?** Con las búsquedas de `estado.md` §3. Va la primera, antes que
   nada de lo de abajo: lo que haya sin commitear en `blueprint/` es casi seguro suyo, y
   commitearlo como «de fuera» haría que `/reslice` le retirara la prueba. Retómala con
   `/build-unit <ID>` —si hay varias, de una en una— y sigue aquí cuando firme o se bloquee.
 - **¿Hay otra skill a medias en otra sesión?** Un `/new-unit`: un fichero sin commitear con
-  `redactado_por: /new-unit`, o una entrada sin commitear de `blueprint/DECISIONS.md` con
-  `trigger: /new-unit`. Un `/design-ref` o un `/audit-product`: una entrada sin commitear con
-  `trigger: conversación (/design-ref…)` o `/audit-product AUDIT-…`, un fichero con
-  `redactado_por: /audit-product`, o una carpeta `evidence/AUDIT-*` o `evidence/DESIGN-*` sin
-  commitear. No lo commitees, ni nada de lo que haya sin commitear en `blueprint/` o `design/`
-  mientras eso exista —un trozo o una regla ampliada no llevan marca—. Dilo; las unidades que
-  toca esperan a otra oleada.
+  `redactado_por: /new-unit`, o una entrada sin commitear de `DECISIONS.md` con
+  `trigger: /new-unit`. Un `/design-ref`, un `/audit-product` o un `/audit-blueprint`: una
+  entrada sin commitear con `trigger: conversación (/design-ref…)` o `/audit-product AUDIT-…`,
+  un fichero con `redactado_por: /audit-product`, o una carpeta `evidence/AUDIT-*`, `DESIGN-*`
+  o `BLUEPRINT-*` sin commitear. No lo commitees, ni nada de lo que haya sin commitear en
+  `blueprint/` o `design/` mientras eso exista —un trozo o una regla ampliada no llevan marca—.
+  Dilo; las unidades que toca esperan a otra oleada.
 - **El resto de lo que haya sin commitear en `blueprint/` o en `design/`** es lo que quien
-  lanza esto quiere construir: commitéalo tal cual, solo esas rutas, `blueprint: encontrado sin commitear
-  al abrir la oleada`.
+  lanza esto quiere construir: commitéalo tal cual, solo esas rutas, `blueprint: encontrado
+  sin commitear al abrir la oleada`.
 - **¿Cambió el blueprint sin reconciliar?** La señal de `estado.md` §4. Si se enciende, invoca
   `anystack:reslice` con la herramienta `Skill` y síguelo entero antes de calcular el frente: un
   reslice lo cambia.
-- **El frente**: el que define `estado.md` §3, en su `order` y hasta el tope. Las bloqueadas
-  sin resolver no se reintentan solas. Di lo que queda fuera y por qué.
-- **Si el frente está vacío** y hay commits sin subir —`git log origin/main..HEAD`; sin remoto,
-  los de después del último cierre de higiene—, la oleada no construye pero sigue: directa al
-  paso 4. Si no los hay, borra el cursor y para.
+- **El frente**: el que define `estado.md` §3, en su orden y hasta el tope. La fundación que
+  abrió la unidad retomada arriba —su `<ID>: abre <otra>` ya está en `desde`..HEAD— no entra:
+  entra en la siguiente. Las bloqueadas sin resolver no se reintentan solas. Di lo que queda
+  fuera y por qué.
+- **Si el frente está vacío** y hay commits sin subir —`git log origin/main..HEAD`; con remoto
+  y sin `origin/main`, todos; sin remoto, los de después de la última oleada cerrada, o todos
+  si no hay ninguna (`estado.md` §5)—, la oleada no construye pero sigue: directa al paso 4. Si
+  no los hay, borra el cursor y para.
 - **El cursor**, ahora con su `frente` y `fase: contrato`.
 
 ## 2. El contrato de la oleada
 
 Los criterios de una unidad se escriben aquí, justo antes de construirla, con el diseño y el
-frente entero delante. Tres pasos: escribes los de cada unidad del frente que lleva la marca «lo
-rellena el contrato de su oleada» o pide re-derivarlos, de una en una, con su commit `contrato:
-criterios <ID>`; `anystack:contrato` lee el frente contra el producto entero; y corriges lo que
-encuentre, con `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`, y commit `contrato: oleada <fecha>`
-—de un fichero ajeno, solo tus trozos: `${CLAUDE_PLUGIN_ROOT}/apoyo/commit-a-trozos.md`—. Cómo,
-y cómo se retoma con `fase: contrato`, en `${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §4: ábrelo
-con `Read` y síguelo entero.
+frente entero delante. Tres pasos: escribes los de cada unidad del frente que lleva la marca o
+pide re-derivarlos, cada una con su commit `contrato: criterios <ID>`; `anystack:contrato` lee
+el frente contra el producto entero; y corriges lo que encuentre, commit `contrato: oleada
+<fecha>`. Cómo, y cómo se retoma con `fase: contrato`, en
+`${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §4: ábrelo con `Read` y síguelo entero.
 
 Esos commits tocan `blueprint/` y encienden la señal a propósito: la apaga el `/reslice` de
 antes de la primera unidad (3a), que además obedece los `reopens:`. El contrato va una vez por
-oleada: no se repite al retomarla ni entre unidades.
+oleada: no se repite al retomarla ni entre unidades. Si después cambia una regla que cita una
+del frente, la re-deriva su `/build-unit`.
 
 ## 3. Construir, en serie
 
-Por cada unidad del `frente`, en su `order`. Antes de cada una, mira en disco su estado
-(`estado.md` §2) y el de su `after`, que son quienes mandan:
+Por cada unidad del `frente`, en su orden. Antes de cada una, mira en disco su estado
+(`estado.md` §2) y el de su `after`, que son quienes mandan; de arriba abajo, vale la primera
+fila que case:
 
 ```
    firmada                               ya está: añádela a `hechas` si falta, y la siguiente
@@ -123,8 +126,9 @@ Por cada unidad del `frente`, en su `order`. Antes de cada una, mira en disco su
    sin evidencia, pero su commit         se le retiró la prueba dentro de esta oleada: no se
    `<ID>: firmada` está en               rehace aquí. Al resumen, y entra en la siguiente
    `desde`..HEAD
-   alguna de su `after` ya no está       espera a otra oleada, sin bloquearse: al resumen, con
-   firmada                               la que le falta
+   alguna de su `after` no está          espera a otra oleada, sin bloquearse ni lanzarla: al
+   firmada —no firmó en esta oleada,     resumen, con la que le falta
+   o perdió la prueba—
    a medias, o bloqueada de antes        retómala: /build-unit <ID>
    sin empezar                           constrúyela
 ```
@@ -150,17 +154,16 @@ herramienta `Skill`, con su ID, y síguelo de principio a fin.
                                              se reintenta ni se rodea
    abrió una fundación y paró —su commit     no tiene ningún defecto: le falta algo que ahora
    `<ID>: abre <otra>` está en el log—       está en el plan. Al resumen
-   paró sin dejar nada, con el árbol         si fue una dependencia sin firmar, o aún llevaba
-   limpio                                    la marca, no tiene ningún defecto: al resumen, con
-                                             lo que dijo. Si está mal cortada —nada usable de
-                                             punta a punta—, bloquéala con bloquear.md y esa
-                                             razón: si no, vuelve a cada oleada sin que la
-                                             mire nadie
+   paró sin dejar nada, con el árbol         si fue una dependencia sin firmar, aún llevaba la
+   limpio                                    marca o tiene dos objetivos, no tiene ningún
+                                             defecto: a `fuera:`, con lo que dijo. Si está mal
+                                             cortada —nada usable de punta a punta—, bloquéala
+                                             con bloquear.md y esa razón: si no, vuelve a cada
+                                             oleada sin que la mire nadie
    dijo que lo sin commitear no es suyo      no la bloquees ni apartes nada: lo que hay es de
    —estaba sin empezar—                      una persona. Para la oleada y di qué rutas son
    nada de eso, y hay cosas suyas en el      se quedó a medias sin decirlo: bloquéala tú, con
-   árbol                                     ${CLAUDE_PLUGIN_ROOT}/skills/build-unit/bloquear.md
-                                             y la razón literal
+   árbol                                     bloquear.md y la razón literal
 ```
 
 Después, en el cursor: `unidad: —`, `fase: construir`, y las cuatro líneas de prosa con el
@@ -185,26 +188,32 @@ firmado. Las que faltan quedan para otra oleada.
 `fase: higiene`. Si desde el último `higiene: … — cierre` —o en todo el historial, si no lo
 hay— ningún commit toca código, fuera de `evidence/`, `history/`, `blueprint/`, `design/`,
 `obra/` y `.claude/`, no corre: al paso 5. Si alguno lo toca, invoca `anystack:higiene` con la
-herramienta `Skill` y síguela entera; si se cortó a medias, ella misma se retoma. Si se niega
-porque la suite está en rojo, la oleada no sube así: el paso 6 lo dice.
+herramienta `Skill` y síguela entera: deja lo suyo en la `higiene/` de la oleada, y si se cortó
+a medias, ella misma se retoma. Si se niega porque la suite está en rojo, la oleada no sube así:
+el paso 6 lo dice.
 
 ## 5. Resumen
 
-`fase: subir`. La señal, una última vez: si algo cambió en el blueprint mientras se construía la
-última unidad, `/reslice` ahora, y lo que reabra entra en este resumen.
+`fase: subir`. Si el `resumen.md` de esta oleada ya está commiteado, la persona ya contestó: a
+las tres lecturas del paso 6. Si en `desde`..HEAD hay un `blueprint: … sustituye a …` sin un
+`reslice:` detrás, un «no» se cortó: sigue por el punto que le falte de
+`${CLAUDE_PLUGIN_ROOT}/skills/build-loop/rechazo.md` —el 3 si a esa entrada la tomó una unidad
+firmada y no hay `<ID>: revertida` detrás; si no, el 4—. Si no, la señal, una última vez: si
+algo cambió en el blueprint mientras se construía la última unidad, `/reslice` ahora, y lo que
+reabra entra en este resumen.
 
-Di, corto, de todo lo que va a subir —lo que va por delante del remoto, sea de esta oleada o de
-una que se quedó sin subir—:
+Escríbelo en `resumen.md` y dilo, corto, de todo lo que va a subir —lo que va por delante del
+remoto, sea de esta oleada o de una que se quedó sin subir—:
 
-- qué se firmó, qué se bloqueó y por qué, y qué quedó fuera —«`/design-ref` primero», una
-  dependencia que perdió su prueba, lo que paró sin defecto, la que el contrato sacó del frente
-  porque tenía dos objetivos: partirla es de la persona, a mano y con `/reslice`—;
+- qué se firmó, qué se bloqueó y por qué, y qué quedó fuera —«`/design-ref` primero», lo que
+  esperó a una de su `after` que no firmó o perdió la prueba, y lo que guarda el `fuera:` del
+  cursor: lo que sacó el contrato y lo que paró sin defecto. Partir la que tenía dos objetivos
+  es de la persona, a mano y con `/reslice`—;
 - las decisiones irreversibles, primero y aparte, cada una con qué se decidió, con qué apoyo y
   su `trip_wire`; después, aparte, los `juicio:` del contrato —`trigger: contrato de oleada`—:
   intención que nadie escribió y que ya está construida, para que la vea una persona antes de
-  subir; después los demás `juicio:`; de las demás, un recuento. Salen de lo que cambió en
-  `blueprint/DECISIONS.md` desde lo último que subió: `git diff origin/main..HEAD --
-  blueprint/DECISIONS.md`, o desde `desde` si no hay remoto;
+  subir; después los demás `juicio:`; de las demás, un recuento. Salen de lo que va a subir de
+  `blueprint/DECISIONS.md` (`estado.md` §5);
 - lo que cambió el contrato, lo que retiró cada `/reslice` y por qué, y lo que tocó la higiene;
 - las notas de los revisores que nadie arregló, con su `fichero:línea`;
 - lo pendiente: lo que no se pudo comprobar, dicho como pendiente;
@@ -223,34 +232,18 @@ intentos al mismo fallo; si cambia lo que afirma su evidencia, se le retira la p
 tiene que estar en verde. Si no, arréglalo —`<ID>: arreglo — <qué>`—; si no se consigue, la
 oleada se queda en `fase: subir`, dicho con la unidad y el fallo, para que lo mire una persona.
 
-Si lo que va a subir trae alguna decisión irreversible, **espera el visto bueno de la persona**:
-enséñaselas y pregunta, una sola vez, si suben así. Es la única pregunta de esta fase. Mientras
-contesta, el cursor sigue en `fase: subir`: si la sesión se cierra, al relanzar se retoma aquí.
+Si lo que va a subir —lo que no ha visto una persona, `estado.md` §5— trae alguna decisión
+irreversible, **espera el visto bueno de la persona**: enséñaselas y pregunta, una sola vez, si
+suben así. Es la única pregunta de esta fase. Mientras contesta, el cursor sigue en
+`fase: subir`: si la sesión se cierra, al relanzar `subir` entra por el paso 5, que sabe si ya
+contestó.
 
 - Con su sí, o sin ninguna irreversible: se sube.
-- Con un «no» a una, lo rechazado no sube, ni su código:
-  1. Qué va en su lugar lo dice la persona con su «no», o se le pide entonces: es parte de la
-     misma respuesta.
-  2. Una entrada nueva en `DECISIONS.md`, a su nombre, que sustituye a la rechazada
-     —`supersedes`—, con el qué reescrito en su fichero —su `written_to`— y en su `reopens:` la
-     unidad que la tomó. Una del contrato que implementa una firmada en esta oleada cuenta como
-     tomada por ella: si no, su código subiría. Si no la tomó ninguna firmada —una de
-     `/init-build`, de `/new-unit`, de una bloqueada, o del contrato sin eso—, las firmadas que
-     cumplen esa regla. Commit `blueprint: <DEC nueva> sustituye a <DEC rechazada>`.
-  3. Si la tomó una unidad firmada, se deshace su código, no su registro: `git revert
-     --no-commit` de su commit de firma, y lo
-     que ese commit tocó en `blueprint/`, `evidence/`, `history/` y `obra/`, de vuelta a como
-     está —`git checkout HEAD -- <esas rutas>`—: la decisión rechazada se queda, sustituida, y
-     la evidencia la retira `/reslice`. Commit `<ID>: revertida — <DEC rechazada>`: un commit
-     nuevo, sin reescribir la historia. Después, la suite entera. Si queda en rojo porque otra
-     unidad firmada después se apoyaba en ese código, revierte ésa igual y escribe otra entrada
-     que la nombre en su `reopens:` —una entrada commiteada no se edita—, hasta verde. Si no la
-     tomó ninguna unidad firmada, no hay código que revertir: directo al 4.
-  4. `/reslice`, que retira la prueba de las del `reopens:`. Vuelven en la siguiente oleada, y
-     leerán la regla ya corregida.
-  5. Lo demás sube.
+- Con un «no» a una, lo rechazado no sube, ni su código: qué va en su lugar y cómo se deshace,
+  en `${CLAUDE_PLUGIN_ROOT}/skills/build-loop/rechazo.md`. Ábrelo con `Read` y síguelo entero.
 
-Antes de `git push`, tres lecturas:
+Después, lo que contestó al final de `resumen.md` —o nada, si no hubo pregunta—, y commit
+`oleada: <fecha> — resumen` con él (`estado.md` §5). Antes de `git push`, tres lecturas:
 
 ```
    remoto   `git remote get-url origin` no está vacío. Sin remoto: dilo y cierra la oleada
@@ -261,8 +254,9 @@ Antes de `git push`, tres lecturas:
             commits
 ```
 
-Y `git push`, nunca `--force`. Si falla —rechazado, sin red—, dilo tal cual y no lo reintentes a
-ciegas: el cursor se queda en `fase: subir`.
+Y `git push origin main` —la primera vez, `main` no sigue a ninguna rama—, nunca `--force`. Si
+falla —rechazado, sin red—, dilo tal cual y no lo reintentes a ciegas: el cursor se queda en
+`fase: subir`.
 
 Después, el CI, si `<COMMAND_CI_WAIT>` no es «no aplica»: en segundo plano, y espera su salida.
 En rojo, arréglalo —`<ID>: arreglo de CI — <qué>`— y vuelve a subir; si tocó código de

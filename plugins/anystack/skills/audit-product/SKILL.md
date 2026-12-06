@@ -23,14 +23,14 @@ da por hecho que otra corrió no corre cuando hace falta.
 
 **No produce ningún documento, pero escribe según avanza**: el contexto se compacta a mitad y
 sin avisar, y esta pasada no tiene cursor. Al empezar abre
-`evidence/AUDIT-<AAAA-MM-DD>/result.txt` —con sufijo `-b` si ya existe— y ve dejando ahí los
-dos flujos una vez aprobados, los valores anotados, los recorridos hechos, los intentos, y cada
-arreglo y cada retirada al hacerlos; tras
-compactar, o si te relanzan, léelo antes de seguir. Si la carpeta `evidence/AUDIT-*` más
-reciente no está en ningún commit —`git log --oneline -- <carpeta>` no da nada—, la pasada se
-cortó y se retoma en ella. Si su `result.txt` ya tiene los flujos aprobados —en un repaso, la
-lista copiada—, lo aprobado y los recorridos hechos no se vuelven a pedir ni a andar; si no, se
-empieza de nuevo en esa carpeta.
+`evidence/AUDIT-<AAAA-MM-DD>-<commit>/result.txt` —el nombre, y su primera línea `alcance:` con
+los ID que audita, no las vecinas, como dice `estado.md` §2— y ve dejando ahí los dos
+flujos una vez aprobados, los valores anotados, los recorridos hechos, los intentos, y cada
+arreglo y cada retirada al hacerlos; tras compactar, o si te relanzan, léelo antes de seguir.
+Si hay una carpeta `evidence/AUDIT-*` sin commitear —sale en `git status --porcelain
+evidence/`; su commit va al final—, la pasada se cortó y se retoma en ella. Si su `result.txt`
+ya tiene los flujos aprobados —en un repaso, la lista copiada—, lo aprobado y los recorridos
+hechos no se vuelven a pedir ni a andar; si no, se empieza de nuevo en esa carpeta.
 
 Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`,
 `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`,
@@ -120,15 +120,17 @@ cómo se escribe una unidad nueva.
 
 ## 4. Los hechos antes que las opiniones
 
-Con las órdenes de `obra/stack.md`, cada una con su salida a `evidence/AUDIT-<fecha>/`:
+Con las órdenes de `obra/stack.md`, cada una con su salida a `evidence/AUDIT-<fecha>-<commit>/`:
 
 - **la suite entera**, que es la regresión sobre lo firmado; el lint y el build;
 - **el smoke contra lo desplegado**, si lo hay: lo que funciona en local y no donde vive quien
   lo consume sale aquí;
-- **lo que dejó la última `/higiene`** (el `evidence/HIGIENE-*/result.txt` más reciente): lo que
-  no tocó por cambiar la evidencia de una unidad firmada entra en el triaje. Si no hay ninguna
-  posterior a la última firma del alcance, dilo: lo que sobra en el código queda sin mirar hasta
-  que corra `/anystack:higiene`;
+- **lo que dejó la última `/higiene`** —el `result.txt` de una `evidence/OLEADA-*/higiene*/` o
+  de una `evidence/HIGIENE-*/`, el que tocó el último commit: `git log -1 --name-only --format=%h
+  -- 'evidence/OLEADA-*/higiene*/result.txt' 'evidence/HIGIENE-*/result.txt'`—: lo que no
+  tocó por cambiar la evidencia de una unidad firmada entra en el triaje. Si no hay ninguna
+  posterior a la última firma del alcance, dilo: lo que sobra en el código queda sin mirar
+  hasta que corra `/anystack:higiene`;
 - si es web y está `impeccable`, su detector sobre todas las pantallas, como dice
   `prueba-en-vivo.md` §3. **La misma regla saltando en varias** es un componente compartido, y
   se arregla una vez en él. Lo que marque como gusto no entra al triaje: el diseño está
@@ -194,7 +196,7 @@ Sin runtime no hay veredicto.
 - **Anota tú los valores antes**: el almacén y la API de cada dato del cruce 3.
 - **`anystack:validate-runtime` por recorrido y plataforma**, con el recorrido entero —el
   actor, de dónde parte, los pasos, las ramas, cómo termina y qué se conserva si lo deja a
-  medias—, que guarde en `evidence/AUDIT-<fecha>/` y no en la carpeta de ninguna unidad, y:
+  medias—, que guarde en `evidence/AUDIT-<fecha>-<commit>/` y no en la de ninguna unidad, y:
   - **el valor anotado de cada dato que aparece en más de una pantalla**: el mismo valor, igual
     en todas. Es la comprobación que solo existe aquí;
   - **que el recorrido escriba**: lo que se deja en una pantalla aparece en la siguiente y
@@ -239,13 +241,16 @@ nueva.
   (`${CLAUDE_PLUGIN_ROOT}/skills/new-unit/SKILL.md`, abierta con `Read`), pero con
   `redactado_por: /audit-product <AAAA-MM-DD>`: con el `redactado_por` de `/new-unit`,
   `/build-loop` la tomaría por un `/new-unit` a medias. Del paso 6, solo las entradas de
-  `DECISIONS.md`, con `unidad:` y `trigger: /audit-product AUDIT-<fecha>`. El commit y el
-  `/reslice` son los del paso 10 de esta pasada. Si se ve, dilo en el resumen: pasa por
+  `DECISIONS.md`, con `unidad:` y `trigger: /audit-product AUDIT-<fecha>-<commit>`. El commit
+  y el `/reslice` son los del paso 10 de esta pasada. Si se ve, dilo en el resumen: pasa por
   `/design-ref` antes de construirse.
 - **Toda prueba retirada deja su entrada en `DECISIONS.md`**, una por pasada: `trigger:
-  /audit-product AUDIT-<fecha>`, su `reopens:` con los ID, y en el cuerpo, por cada unidad,
-  **cada hallazgo que la reabre, con su `fichero:línea`**. Esa lista es lo que la unidad cierra
-  al reconstruirse y lo único que mide después un repaso.
+  /audit-product AUDIT-<fecha>-<commit>`, su `reopens:` con los ID, y en el cuerpo, por cada
+  unidad, **cada hallazgo que la reabre, con su `fichero:línea` y la regla que cita o el
+  criterio suyo que incumple**: el hallazgo que no traiga ninguno hace que esa unidad se rehaga
+  entera (`retirar-prueba.md` §Rehacer). Esa lista es lo que la unidad cierra al reconstruirse
+  y lo único que mide después un repaso. Su `written_to`, el que pide `decidir.md` §4 a una
+  entrada de pasada: nunca `[]`.
 - **Si lo que falló era la regla**: `decidir.md` §5. Si esa decisión cambia lo que afirma una
   evidencia, no toques su código: retírale la prueba.
 - Tres intentos contra el mismo fallo, como en `/build-unit` —un verde que no prueba lo que
@@ -253,13 +258,14 @@ nueva.
 
 ## 10. Cerrar
 
-- **`evidence/AUDIT-<fecha>/`**: las salidas, las capturas y los registros de cada recorrido, y
-  las consultas con sus valores, abiertos y comprobados contra lo que afirman
-  (`prueba-en-vivo.md` §8). Su `result.txt` lleva una línea `alcance:` con los ID que se
-  pidieron mirar —no las vecinas: por ahí saben `/status` y `estado.md` §5 qué unidades pasaron
-  ya por una pasada de conjunto—, lo comparado, lo arreglado, lo retirado, y lo parado esperando a
-  una persona, con su razón: una promesa declarada que no hay con qué provocar también va ahí.
-- **Un commit**, `AUDIT-<fecha> — <qué>`, con lo tuyo, ruta a ruta.
+- **`evidence/AUDIT-<fecha>-<commit>/`**: las salidas, las capturas y los registros de cada
+  recorrido, y las consultas con sus valores, abiertos y comprobados contra lo que afirman
+  (`prueba-en-vivo.md` §8). Su `result.txt`, debajo de la línea `alcance:` —por ella saben
+  `/status` y `estado.md` §5 qué unidades pasaron ya por una pasada de conjunto—, lleva lo
+  comparado, lo arreglado, lo retirado, y lo parado esperando a una persona, con su razón: una
+  promesa declarada que no hay con qué provocar también va ahí.
+- **Un commit**, `AUDIT-<fecha>-<commit> — <qué>` —el nombre de su carpeta—, con lo tuyo, ruta
+  a ruta.
 - **Si tocó `blueprint/` o retiró alguna prueba, invoca `anystack:reslice`** con la
   herramienta `Skill`: obedece el `reopens:` y apaga la señal.
 - **Cuéntaselo a la persona**: los dos flujos y su diferencia, lo que cuadra, lo arreglado, lo

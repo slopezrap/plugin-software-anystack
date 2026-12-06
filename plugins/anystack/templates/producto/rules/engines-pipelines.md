@@ -23,9 +23,11 @@ paths:
   declaradas —un total igual a la suma de su detalle, el redondeo en la única etapa declarada,
   el mismo resultado al recalcular—.
 - **`engine_assertions` lo escribe la corrida de verificación** —la que pasa la tabla por el
-  motor y lee el almacén real; el test puro no ve `stored_value`—, con su orden en
-  `produced_by`, nunca literales copiados a mano. Escribe en `evidence/<ID>/` solo cuando una
-  variable le dice dónde: si no, cada suite reescribiría la evidencia de unidades ya firmadas.
+  motor y, si la unidad guarda su salida, lee el almacén real; el test puro no ve
+  `stored_value`—, con su orden en `produced_by`, nunca literales copiados a mano: una entrada
+  por motor, y cada corrida escribe la suya sin pisar las demás. Escribe en `evidence/<ID>/`
+  solo cuando una variable le dice dónde: si no, cada suite reescribiría la evidencia de
+  unidades ya firmadas.
 
 **Motor con modelo**: por el arnés (`AGT-*`). Las guardas deterministas —`esquema_de_salida`,
 `verificador`, la `alternativa` forzada bajando los `limites`, el perímetro de `herramientas`—

@@ -85,9 +85,9 @@ coherente y equivocado—. Así, toda derivación queda a un paso de una frase h
 
 Una regla que escribió una decisión no se distingue a la vista, ni aunque su fichero lo
 redactara una persona: antes de citarla, busca su ID y el de su fichero en los `written_to` de
-`DECISIONS.md`, y si una entrada de la obra los nombra, mira en su cuerpo si lo que vas a citar
-lo escribió ella. Solo lo hace citable que una persona lo apruebe después: `PRODUCT.md`, hasta
-su `approved_through`.
+`DECISIONS.md`, y si una entrada de la obra los nombra, mira en su fila y en su cuerpo si lo que
+vas a citar lo escribió ella. Solo lo hace citable que una persona lo apruebe después:
+`PRODUCT.md`, hasta su `approved_through`.
 
 ### Con qué criterio
 
@@ -159,6 +159,21 @@ dónde cae el qué.
 - De cómo: como dice el punto 3. Si es una orden o una elección de stack, también a «Stack» u
   «Órdenes canónicas» de `stack.md`.
 
+La entrada de `DECISIONS.md` lleva su YAML entero, cada campo en una línea. Debajo, si es
+corriente, solo «Por qué», en una línea: por qué ésta y no su `rejected_alternative` —y, si es
+un cómo, lo que cuesta (§3)—, que es lo que sin la entrada se pierde: el qué ya está en su fila
+y en los ficheros de su `written_to`. Si su `written_to` nombra `PRODUCT.md` o un `BR-*`, esa
+línea dice además qué frase cambió: por ella sabe quien revisa una `derivada` si la línea de
+`PRODUCT.md` que cita la cambió una decisión posterior a su `approved_through` (§1). Llevan
+además «Decisión», «Qué sustituye» y «Consecuencia», como en su molde, las que otras skills
+leen por su cuerpo: las de `irreversible: true`, las `derivada:`, las que decidió una persona
+—sus palabras van ahí—, las de `reopens:` no vacío y las que corrigen un hecho (§5). Las que
+registran una pasada y no deciden —`trigger: /reslice`, `/audit-product AUDIT-…`,
+`/design-ref cierre …`— conservan también su cuerpo, y llevan en `written_to` los ID de las
+reglas que nombra su cuerpo, o las unidades de su `reopens:` o de su `lote:`; nunca `[]`. Un
+`BR-*` o `PRODUCT.md` va ahí solo si la pasada cambió su frase; nombrado sin cambiarlo se queda
+en el cuerpo: en `written_to` se lee como una línea cambiada después de aprobarse (§6).
+
 Si lo que reescribes lo citan otras unidades —busca el ID de la regla en `blueprint/unidades/`—,
 retírales la prueba según `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/retirar-prueba.md` §A quién
 se le retira, nómbralas en el `reopens:` de la entrada y dilo en el resumen: nunca en silencio.
@@ -216,8 +231,8 @@ comprobación previa de choque con una decisión general—, `/audit-blueprint`,
 pasa:
 
 - Un cuerpo sin fila: escríbele la fila ahí mismo. Es un hecho y cuesta una línea.
-- Una fila que trae el porqué y el relato: déjala en su qué. El cuerpo ya lo guarda, y un
-  índice de filas largas deja de caber.
+- Una fila que trae el porqué y el relato: déjala en su qué. El porqué ya lo guarda el cuerpo
+  —en una entrada corriente, su línea «Por qué»—, y un índice de filas largas deja de caber.
 
 Una decisión general cuyo qué no está en su sitio —sin `written_to`, o con un sitio que no lo
 dice— no la alcanza la búsqueda de una unidad: la barre `/audit-product`, que recorre el fichero

@@ -120,9 +120,9 @@ sitio: `trampas.md` de `/build-unit`).
   matar la app, cortar la red.
 - **CLI / escritorio:** `<COMMAND_OTHER_RUN>` la lanza, y se conduce como lo haría su usuario.
 - **Backend y dato:** los tests, y los servicios, los trabajos, el almacén y los registros reales.
-- **Integraciones:** contra el proveedor real o su entorno de pruebas; un registro local, un
-  fichero o un modo simulado no cuentan. Un criterio que depende de una integración no está
-  probado sin ella: la unidad se bloquea diciendo qué falta.
+- **Integraciones:** contra el proveedor real o su entorno de pruebas, el que nombre su
+  `INT-*`; un registro local, un fichero o un modo simulado no cuentan. Un criterio que depende
+  de una integración no está probado sin ella: la unidad se bloquea diciendo qué falta.
 - **El objetivo es el de «URLs locales» y el id que fijan las órdenes de arranque**, nunca «el
   primero de la lista». Con dos conectados a la vez —un emulador y un dispositivo, dos
   entornos—, coger el primero prueba el equivocado y lo dice en verde.

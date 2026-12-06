@@ -49,8 +49,9 @@ blueprint/
 - **Lo que es de una sola unidad vive en su fichero**, en una sección `## Lo propio: <qué>`
   —una entidad, una integración, un motor, un flujo—, con la misma forma y los mismos nombres
   de campo que su molde de `compartido/`, y se cita sin prefijo de fichero: `INV-1`, `F-2`,
-  `R-1`. Sube a `compartido/` tal cual cuando lo necesita una segunda: es una mudanza, no un
-  cambio de contrato, y no retira ninguna prueba.
+  `R-1`. Sube a `compartido/` tal cual cuando lo necesita una segunda, o cuando lo nombra en su
+  `uses` otro fichero de `compartido/`: es una mudanza, no un cambio de contrato, y no retira
+  ninguna prueba.
 - **Un fichero de `compartido/` puede usar otro** —un flujo usa una entidad—, con su propio `uses`.
 - **Prosa, y un bloque YAML solo para lo que se prueba tal cual**: el contrato de un dato, una
   política de reintentos, un umbral.

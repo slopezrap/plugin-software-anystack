@@ -53,14 +53,16 @@ fecha: el mismo día cabe una firma antes y otra después—:
 ```
 
 - Sin `evidence/<ID>/`, no hay nada que retirar.
+- La segunda no devuelve ninguno, o `git ls-files evidence/<ID>/` no devuelve nada —la carpeta
+  está toda sin commitear, y lo que devolvió la segunda es el commit que le retiró la
+  anterior—: es una unidad a medias que aún no commiteó nada. No corras la tercera con un lado
+  vacío ni leas su error como «obedece»: no muevas nada y dilo —si la nombra `AHORA.md`, la
+  fila «en curso» del paso 4—.
 - Su último commit —casi siempre el de su firma— va detrás de la decisión, o es el mismo: esa
   evidencia ya se hizo contra ella. Orden cumplida: se deja. Mirar la firma no basta: una
   reconstrucción que se bloqueó, o la que sigue a medias tras la retirada, no tiene firma nueva,
   y se le quitaría otra vez.
 - Va antes: se obedece.
-- La segunda no devuelve ninguno: es una unidad a medias que aún no commiteó nada. No corras
-  la tercera con un lado vacío ni leas su error como «obedece»: no muevas nada y dilo —si
-  la nombra `AHORA.md`, la fila «en curso» del paso 4—.
 - Si la primera no encuentra la decisión, está sin commitear: commitéala antes, salvo que te
   invocara otra skill o la entrada lleve `trigger: /new-unit`: entonces sáltala y dilo, porque
   es de alguien que aún está escribiendo.
@@ -94,11 +96,14 @@ ningún hecho observable, no.
 
 **Reglas de `compartido/` que cambiaron.** Por el ID de la regla —`DOM-pedido/INV-2`,
 `INT-pasarela/F-1`—, no por el fichero: `Grep` de ese ID en `blueprint/unidades/`. Quien usa el
-fichero y cita otra regla no cae. Una regla que solo se amplió no cambió: una fila más en una
-tabla, una entrada nueva en la navegación, un campo que nadie usaba. Cambia el contrato de quien
-la cita si lo que ya decía dice ahora otra cosa; se compara como los criterios, frase a frase.
-Una regla que solo se mudó —de una unidad a `compartido/`, con el mismo contenido— no cambia
-ningún contrato.
+fichero y cita otra regla no cae. Lo que cambia sin ID propio —el `umbral` o los `limites` de
+un `ENG-*`, el `tiempo_de_espera_ms` o los `reintentos` de un `INT-*`— cambia para toda unidad
+que cita ese fichero. Una regla que solo se amplió no cambió: una fila más en una tabla —salvo
+en una con precedencia, las reglas de un motor o las guardas del arnés, donde una fila nueva
+cambia lo que deciden las demás—, una entrada nueva en la navegación, un campo que nadie usaba.
+Cambia el contrato de quien la cita si lo que ya decía dice ahora otra cosa; se compara como
+los criterios, frase a frase. Una regla que solo se mudó —de una unidad a `compartido/`, con el
+mismo contenido— no cambia ningún contrato.
 
 **Reglas de `comun/` que cambiaron.** Las que tienen ID y alguien cita —`PERM-2`, `ARM-3`,
 `CORE-1`—, igual: por el ID. Lo que no cita nadie porque vale para todas —la forma común de un
@@ -113,8 +118,10 @@ la evidencia de una unidad va detrás del commit que cambió su regla —`git re
 
 **Lo que retires sin que una decisión lo ordenara deja su rastro**: una entrada en
 `DECISIONS.md` por pasada, con `trigger: /reslice`, las unidades en su `reopens:` y, por cada
-una, qué regla cambió y en qué commit. Es lo que cita la línea `reconstrucción:` de cada una al
-rehacerse.
+una, qué regla o qué criterio suyo cambió —por su ID o su número— y en qué commit; su cuerpo y
+su `written_to`, como dice `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §4. Es lo que cita la línea
+`reconstrucción:` de cada una al rehacerse, y lo que la deja rehacerse acotada
+(`retirar-prueba.md` §Rehacer): sin eso, se rehace entera.
 
 ## 4. Retirar
 

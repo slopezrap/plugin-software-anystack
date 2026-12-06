@@ -23,7 +23,11 @@ Te dan el ID. De disco:
   que dice cerrarlo, o `discutido:` con lo que lo desmiente. Un cierre anterior deja su
   veredicto al final de la línea: juzgas las que ninguno dio por `cerrado` ni por `cerrado
   (desmentido)`. Y las líneas `decisión:` escritas después de las `bloqueo:`: son las decisiones
-  tomadas al arreglar;
+  tomadas al arreglar. Si su primera línea es `reconstrucción:`, su alcance y el de las
+  `reconstrucción:` que la siguen —`entera`, o `acotada` con sus reglas— es con el que juzgas,
+  igual que `review-unit`: en una acotada se prueban en vivo solo los criterios de sus líneas
+  `en vivo:`, más una captura de cada estado, y los demás los cubre la suite nueva. Un bloqueo
+  discutido por el alcance se juzga con eso;
 - `evidence/<ID>/revisiones/`, por si una línea se queda corta: lo que devolvió cada revisor,
   tal cual. **Menos los `cierre-*.md`**: juzgas con tus ojos, no con los del cierre anterior;
 - el código y los tests como están ahora, y la evidencia de esta vuelta: la salida de su suite,

@@ -15,6 +15,9 @@ abriera otra revisión entera, la unidad no terminaría nunca.
 - Apunta las rutas de la unidad (`SKILL.md` §Las rutas de la unidad): se las pasas a los dos
   revisores de código.
 - El runtime del paso 5 sigue vivo: `/fit-unit` anda su tramo sobre esa misma instancia.
+- Si `git branch -r --list origin/main` la devuelve y `git rev-parse --verify -q origin/HEAD` no
+  devuelve nada, `git remote set-head origin main`: `git push origin main` no crea
+  `origin/HEAD`, y sin él `/security-review` no carga.
 
 ### Qué se lanza, en un solo mensaje
 
@@ -33,18 +36,26 @@ código como código, sin leer el blueprint, y corre aparte: a ti solo te llega 
                                la regla de no debilitar el test que cazó el fallo
 ```
 
+Sin rutas —una reconstrucción acotada que no cambió código—, no se lanza: dilo en el triaje con
+una línea `hallazgo:`.
+
 3. `/security-review`, en un subagente, si la unidad toca una frontera: un endpoint, un
-formulario, una subida de ficheros, una integración, permisos o sesión, secretos, datos de otro
-usuario, o una decisión irreversible de seguridad, dinero o datos personales. No la invoques en
-tu contexto: su texto acaba con «tu respuesta final es el informe», y te cortaría el turno.
-Lanza un agente `general-purpose` con este encargo y nada más:
+formulario, una subida de ficheros, una integración, una llamada a un modelo o las herramientas
+ligadas a un agente, permisos o sesión, secretos, datos de otro usuario, o una decisión
+irreversible de seguridad, dinero o datos personales. No la invoques en tu contexto: su texto
+acaba con «tu respuesta final es el informe», y te cortaría el turno. Lanza un agente
+`general-purpose` con este encargo y nada más:
 
 > Invoca `/security-review` con la herramienta `Skill` y síguela entera, para revisar **solo
 > estos ficheros**, que están sin commitear —algunos son nuevos y no salen en ningún diff, así
 > que léelos enteros con `Read`—: `<rutas>`. Contexto: `<en una frase, dónde se monta cada
-> uno: qué ruta sirve, quién lo llama>`. Las sub-tareas que pida, en primer plano. No edites
-> nada. Tu respuesta final es el informe tal cual, y **debajo, lo que viste y descartaste por
-> no llegar a su umbral, con su puntuación**.
+> uno: qué ruta sirve, quién lo llama>`. Las sub-tareas que pida, en primer plano. Si la skill
+> no carga porque `origin/HEAD` no existe —antes de la primera subida, el remoto aún no ha
+> recibido nada—, aplica tú su método a esos ficheros: busca en ellos las clases de fallo de
+> una revisión de seguridad, puntúa de 1 a 10 la certeza de que cada hallazgo es explotable e
+> informa los de 8 o más; y dilo en la primera línea del informe. No edites nada. Tu respuesta
+> final es el informe tal cual, y **debajo, lo que viste y descartaste por no llegar a su
+> umbral, con su puntuación**.
 
 Pide el contexto y lo descartado porque esa revisión solo informa de lo que puntúa alto: sin
 saber dónde se monta un fichero, descarta fallos reales.
@@ -56,6 +67,11 @@ Si la unidad no toca ninguna frontera, no la lances, y dilo en el triaje con una
 pantalla con el de las firmadas que sacan el mismo valor, anda su tramo del recorrido entrando
 por el control, y mira si lo compartido se usó entero. Corre en tu contexto: síguela tú
 mientras los otros leen. Aquí no arregla nada: lo que encuentre es un hallazgo más del triaje.
+
+En una reconstrucción acotada (`retirar-prueba.md` §Rehacer), `/fit-unit` no se lanza: no tocó
+código compartido —un fichero de producto de sus rutas, no un test, que también tocó otra unidad
+o que usa el código de otra—, y si lo hubiera tocado sería entera. Dilo en el triaje con una
+línea `hallazgo:`. Y `/security-review`, solo si lo que cambió toca una frontera.
 
 ### Mientras leen
 
@@ -112,7 +128,8 @@ la redacción, lo que es de gusto.
   que descartó por puntuación: si es de una clase grave —inyección, autenticación o permisos,
   secretos, datos de otro usuario—, es un bloqueo igual, y si el contexto que tú tienes lo
   desmiente —el fichero no se monta, la entrada no llega de fuera—, lo discutes (abajo); lo
-  demás, nota.
+  demás, nota. Si su informe dice que corrió sin la skill, sus hallazgos van igual, y además
+  una línea `pendiente:` que lo diga, y al resumen.
 - `/code-review` no trae etiqueta. Pónsela tú con la lista, y solo con ella: un fallo de
   corrección en una ruta de la unidad, con un caso concreto que lo dispara, casi siempre cae en
   «un criterio sin cumplir», «el dato que no cuadra» o «un fallo que el código se traga»; una
@@ -167,7 +184,9 @@ Y en la misma vuelta, antes de pedir el cierre:
 2. la prueba en vivo de lo que cambió en lo que se ve o se guarda: los criterios, los estados y
    lo provocado que ese cambio alcanza, con `anystack:validate-runtime` sobre el runtime recargado con
    el código nuevo. Si solo cambiaron tests, nombres o comentarios, no hace falta;
-3. la costura, si se tocó algo compartido: la comparación de `/fit-unit` para ese dato.
+3. la costura, si se tocó algo compartido: la comparación de `/fit-unit` para ese dato. En una
+   reconstrucción acotada, mira antes el código compartido: si lo toca, pasa a entera
+   (`retirar-prueba.md` §Rehacer).
 
 Sustituye la evidencia que este arreglo deja vieja por la nueva, y di en `result.txt` cuál. La
 vuelta acaba en verde, o la unidad se bloquea: no pidas el cierre con la suite en rojo.

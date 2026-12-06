@@ -37,16 +37,19 @@ Antes de nada:
   del producto>` y alguno lleva `redactado_por: /blueprint`, o `ORIGINAL.md` tiene sin commitear
   su línea «Añadido por /blueprint», es un `/blueprint` que se cortó: para, y que se relance. Si no, son de quien lo escribió a mano: commitéalos tal cual,
   solo esas rutas, `blueprint: encontrado sin commitear al arrancar`.
-- Si ningún `evidence/BLUEPRINT-*/result.txt` tiene su veredicto `en verde`, o hay commits en
-  `blueprint/` posteriores al último que sí, dilo —lo que encuentre `/audit-blueprint` es más
-  barato antes de arrancar que aquí— y sigue.
+- Si ningún `evidence/BLUEPRINT-*/result.txt` tiene una línea que empiece por `en verde`, o
+  hay commits en `blueprint/` posteriores al último que tocó la carpeta de uno que sí —`git log
+  -1 --format=%h -- <esas carpetas>`; no el `<commit>` de su nombre, que es de antes de sus
+  arreglos—, dilo —lo que encuentre `/audit-blueprint` es más barato antes de arrancar que
+  aquí— y sigue.
 
 **Se lee completo:** `PRODUCT.md`; `comun/`, los cuatro; `ORIGINAL.md` y el documento que
 nombre. De ahí sale la diferencia entre `derivada` y `juicio`: un hueco que aquí sale `juicio:`
 es casi siempre uno que no se leyó bien, y antes de llamarlo así se vuelve a buscar en el
 original. Lo técnico del original lo baja el paso 4, línea a línea: lo marcado «para
-/init-build» en la tabla del 1a de la última pasada entera de `/audit-blueprint` o, sin ella,
-lo que encuentres tú en el original.
+/init-build» en la tabla del 1a de la última pasada entera de `/audit-blueprint` —de las
+`evidence/BLUEPRINT-*` cuyo `result.txt` empieza por `alcance: entera`, la del último commit que
+tocó una— o, sin ella, lo que encuentres tú en el original.
 
 **Se indexa:** la cabecera de cada unidad —`Grep` de `^(id|kind|order|after|uses|design_ref):`
 en `blueprint/unidades/`— y los ID de cada fichero de `compartido/`. El cuerpo de las unidades

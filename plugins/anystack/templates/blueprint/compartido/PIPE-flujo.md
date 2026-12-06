@@ -20,7 +20,7 @@ redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 disparo:
   clase: "<horario | evento | acción de usuario | API | manual | reproceso>"
   cuando: "<la expresión del horario, el evento o tema, o quién lo lanza>"
-  lanzar_una_corrida: "<la orden real que lanza una ahora, para probarlo>"
+  lanzar_una_corrida: "<la orden real que lanza una ahora, para probarlo; con clase: horario, además cómo se hace que su programador dispare una ahora>"
 origen: ["<la tabla, el flujo de eventos, el endpoint o el INT-* del que lee>"]
 transformacion: ["<normalizar>", "<agregar>", "<aplicar ENG-<motor>>"]
 destino: { almacen: "<clase de almacén>", recurso: "<tabla, colección o proyección>" }

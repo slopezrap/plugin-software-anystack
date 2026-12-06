@@ -19,7 +19,8 @@ Te dan solo el ID; lo demás lo lees tú de disco, en una tanda. Lo que te conta
 construyó sería su versión.
 
 - su fichero, `blueprint/unidades/<ID>-*.md`, entero;
-- cada fichero de su `uses`, en `blueprint/compartido/`, y `blueprint/comun/` entero;
+- cada fichero de su `uses`, en `blueprint/compartido/`, y los que ésos nombren en el suyo; y
+  `blueprint/comun/` entero;
 - lo que apunta su `design_ref`: una maqueta de `design/`, una imagen o una sección del
   blueprint;
 - los recorridos que la nombran: `Grep` de su ID en el `pantallas:` de `compartido/JOUR-*.md`;
@@ -134,12 +135,16 @@ Las cuatro primeras son hechos. La última es un juicio: dila como nota.
 corto, una captura en blanco o de otro estado, un `result.txt` sin los valores comparados, una
 salida de tests que no es de esta unidad. En una fundación, la salida corrida y no descrita,
 con sus números: otras unidades se apoyarán en ella sin volver a probarla. Y según lo que
-traiga:
+traiga, en la unidad que lo construye —su fundación, o la que lo lleva en «Lo propio»—, no en
+la que solo lo cita —salvo `stored_value` y `same_value`, que los debe la que guarda la salida
+de un motor de fundación—:
 
 ```
    motor determinista    evidence/<ID>/result.json: que produced_by nombre la corrida, que
                          stored_value sea lo que hay en el almacén, y recalcula tú una
-                         igualdad desde input_value y las reglas
+                         igualdad desde input_value y las reglas. En un motor de fundación
+                         sin quien guarde aún su salida, input_value y engine_value;
+                         stored_value y same_value, en la unidad que lo guarda
    motor con modelo      que passed/total llegue al umbral, que el punto de control se leyó
                          del almacén, que la alternativa se disparó, y que lo ligado —leído
                          del agente en ejecución— no lleva nada sin declarar
@@ -150,7 +155,8 @@ traiga:
    flujo con reintentos  el registro que aterrizó en la cola muerta, buscado en el almacén
 ```
 
-Un motor sin su `result.json` no está probado.
+En la unidad que lo construye, un motor sin su entrada en `result.json` —`engine_assertions`
+trae una por motor— no está probado.
 
 **¿Sigue estando la puerta?** Con los recorridos que la nombran: que el control que lleva al
 paso siguiente existe y va donde dice, y que lo que la pantalla anterior deja sigue llegando.
@@ -173,22 +179,39 @@ escrito como corregido y dejado en pie es lo que más se caza.
 ## Si es una reconstrucción
 
 Ya estuvo firmada, perdió la prueba y vuelve. Su línea, `reconstrucción: firma <commit> — <qué
-la reabrió>`, trae el commit de aquella firma. No relees la unidad entera: quien mira de cero
-siempre encuentra algo, y una unidad que se reabre varias veces no terminaría nunca. Miras, con
-la vara de «Qué buscas»:
+la reabrió> — <alcance>`, trae el commit de aquella firma y cuánto se rehízo: `entera: <por
+qué>`, o `acotada: <las reglas o los criterios que cambiaron>`. Sin alcance, es entera. Otras
+líneas `reconstrucción:` más abajo dicen qué se probó en vivo —`en vivo: <cada criterio, con
+su regla o lo cambiado que lo alcanza>`— o que pasó a entera —`entera: <por qué>`—.
+
+No relees toda la unidad: quien mira de cero siempre encuentra algo, y una unidad que se
+reabre varias veces no terminaría nunca. Miras, con la vara de «Qué buscas»:
 
 - **lo que la reabrió, punto por punto**: cerrado en el código y no solo dicho, y cada regla que
   cambió es la que el código cumple ahora;
 - **lo que cambió desde aquella firma**: sus rutas son los ficheros de código que tocó aquel
-  commit —`git show --stat --format= <commit>`— más lo que haya sin commitear; sobre ellas,
+  commit —`git show --name-only --format= <commit>`— más lo que haya sin commitear; sobre ellas,
   `git diff <commit>`. Y lo que ese cambio alcanza aunque no salga en el diff: quién llama a lo
   que cambió, qué otra parte pinta el dato que ahora sale distinto;
-- **la evidencia, entera**: es toda nueva, y cada criterio y cada estado vuelve a necesitar su
-  prueba;
+- **la evidencia**: es toda nueva. En una entera, cada criterio y cada estado vuelve a necesitar
+  su prueba. En una acotada: cada criterio, su test en la salida nueva de la suite; la prueba en
+  vivo, con sus valores y su batería, de los criterios de sus líneas `en vivo:`; cada estado de
+  `ui_states`, su captura nueva; el `result.json` de un motor determinista, siempre; y lo de un
+  motor con modelo o un flujo, si cambió una regla suya o su código. Los demás criterios los
+  cubren esa suite y esas capturas, no la evidencia de aquella firma: no pidas su prueba en
+  vivo. Si el alcance escrito no cuadra con lo que ves —una regla que cita y cambió después de
+  aquella firma sin estar en ninguna de sus líneas `reconstrucción:`, un criterio que la cita o
+  que lo cambiado alcanza fuera de la lista, código compartido sin pasar a entera—, es «la
+  evidencia citada… que no prueba lo que se afirma de ella». Código compartido es un fichero de
+  producto de lo sin commitear, no un test, que también tocó otra unidad o que usa el código de
+  otra: `git log --format=%s -- <ruta>` enseña un `<otro ID>: …`, o un `Grep` de lo que exporta
+  —su ruta de importación o sus nombres— da un fichero de producto que no es suyo. Suyo es lo
+  que tocaron sus firmas, `git log --name-only --format= --grep='^<ID>: firmada'`, y lo sin
+  commitear;
 - las decisiones de esta vuelta.
 
 Lo que aquella firma vio y nadie tocó no se vuelve a juzgar; si de paso ves ahí algo que
-bloquea, dilo. Si la línea no trae el commit, mira la unidad entera y dilo.
+bloquea, dilo. Si la línea no trae el commit, mira toda la unidad y dilo.
 
 ## Qué devuelves
 

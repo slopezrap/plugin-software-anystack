@@ -104,8 +104,9 @@ el molde, y desde ahí la juzga `/audit-blueprint`.
 **Cada apartado del documento va al fichero que dice el «Va a» de su pregunta** en
 `preguntas.md`, el mismo con que lo comprueba `/audit-blueprint`. Lo que manda a `compartido/`
 —salvo un recorrido, que siempre va allí— va a su unidad, en su sección «Lo propio»
-(`blueprint/README.md`), si solo lo usa ella; salvo lo que se gana una fundación propia
-(`cortar.md`), que va a `compartido/` aunque hoy tenga un solo consumidor.
+(`blueprint/README.md`), si solo lo usa ella; salvo lo que se gana una fundación propia o lo
+que nombra en su `uses` otro fichero de `compartido/` (`cortar.md`), que va a `compartido/`
+aunque hoy tenga un solo consumidor.
 
 En este orden:
 
@@ -155,7 +156,7 @@ Lo mínimo para no entregar lo roto; el repaso entero es `/audit-blueprint`:
 - cada `BR-*` tiene una unidad que lo cita, con sus dos casos en su «Hace cierta»; y cada
   número de calidad y cada métrica, una unidad que lo «Mide» o una decisión que diga por qué no;
 - cada fichero de `compartido/` lo usan dos unidades o más —o es un recorrido, o se gana una
-  fundación propia—;
+  fundación propia, o lo nombra en su `uses` otro fichero de `compartido/`—;
 - ningún `<…>` de un molde se ha quedado, salvo los nombres de orden `<COMMAND_*>` y los huecos
   marcados «la fija …»; bajo la marca del contrato, nada del molde;
 - `PRODUCT.md` y cada fichero de `comun/`, `compartido/` y `unidades/` lleva su `redactado_por`.

@@ -91,6 +91,10 @@ el mismo aviso dos veces.
   —de dónde sale, desde qué instante se cuenta— y con su `trip_wire`, antes de dar nada por
   medido; si no hay con qué, «sin medir» es una respuesta honesta y un número inventado no.
 
+**Una vista (`DATA-*`): sus «Filtros, orden y paginación» y su «Volumen esperado».** Cada
+filtro, con un registro que debe quedar fuera; el orden, con dos registros que otro orden
+pondría al revés; la segunda página, con una semilla que la llene; y ese volumen, sembrado.
+
 **Un motor (`ENG-*`)**: precedencia y conflictos, el resultado por defecto, sus casos de borde,
 sus invariantes, y qué hace al fallar. Si promete determinismo, la misma entrada dos veces da lo
 mismo; si promete explicar su decisión, la traza nombra la regla que ganó. Si declara un
@@ -151,10 +155,21 @@ los tres intentos de quien la corre.
    /build-unit, al probar   lo que esta unidad cita en su cuerpo: sus ERR-n, las TP-n
                             y los PERM-n que nombra, los F-n de su integración; lo
                             del arnés sobre el motor con modelo que cita; el flujo
-                            entero, en la unidad que lo trae; y el bucle de
-                            evaluación en la unidad que lo cierra, por los motores
-                            construidos antes que ella —cada motor posterior, en la
-                            suya—. Es el momento más barato: aún no está firmada
+                            entero, en la unidad que lo trae —la que lo construye:
+                            su fundación, o la que lo lleva en «Lo propio»; no la
+                            que solo lo cita—; y el bucle de evaluación en la unidad
+                            que lo cierra, por los motores construidos antes que
+                            ella —cada motor posterior, en la suya—. Es el momento
+                            más barato: aún no está firmada
+
+   /build-unit, en una      lo que declaran las reglas de sus líneas `reconstrucción:
+   reconstrucción acotada   en vivo:` y lo provocado que alcanza lo cambiado en el
+                            código (skills/build-unit/retirar-prueba.md §Rehacer). Lo
+                            de un motor con modelo —su conjunto de referencia, el
+                            arnés, el bucle de evaluación— y el flujo entero, solo si
+                            una de esas reglas es suya —una guarda del arnés por el
+                            que corre el motor cuenta como suya— o lo cambiado es su
+                            código
 
    /fit-unit                los de la costura: qué pasa al andar el tramo cuando la
                             pantalla anterior deja el dato vacío, a medias o

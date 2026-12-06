@@ -39,7 +39,9 @@ es_fuente_de_la_verdad_de: "<nada | qué dato>"
 - **Secreto:** el nombre de la variable, `<NOMBRE>` —nunca su valor—, y cómo se autentica:
   `<CLAVE · OAUTH · FIRMA…>`.
 - **Entorno de pruebas del proveedor:** `<su sandbox o modo de prueba, y cómo se obtiene una
-  credencial de él>`. Contra qué se comprueba lo dice `obra/stack.md`, «Integraciones».
+  credencial de él>`.
+- **Contra qué se comprueba:** `<el proveedor real o su entorno de pruebas — cuál>`. Lo que no
+  vale lo dice `obra/stack.md`, «Integraciones».
 
 ## Si es un webhook
 
@@ -49,12 +51,12 @@ es_fuente_de_la_verdad_de: "<nada | qué dato>"
 
 ## Cuando falla
 
-| ID | Fallo | Qué hace el producto | Error que se ve | Reintenta | Qué queda guardado |
-|---|---|---|---|:-:|---|
-| F-1 | no responde o tiempo agotado | `<…, y su alternativa o modo degradado si lo tiene>` | `<ERR-integracion — el tipo>` | sí/no | `<…>` |
-| F-2 | rechazo del proveedor | `<…>` | `<…>` | sí/no | `<…>` |
-| F-3 | límite alcanzado | `<…>` | `<…>` | sí/no | `<…>` |
-| F-4 | respuesta que no cumple el contrato, o a medias | `<…>` | `<…>` | sí/no | `<…>` |
+| ID | Fallo | Qué hace el producto | Error que se ve | Reintenta | Qué queda guardado | Cómo se provoca en una prueba |
+|---|---|---|---|:-:|---|---|
+| F-1 | no responde o tiempo agotado | `<…, y su alternativa o modo degradado si lo tiene>` | `<ERR-integracion — el tipo>` | sí/no | `<…>` | `<apuntar el destino a algo inalcanzable, cortar el trabajo a medias, una bandera solo de pruebas. Nunca una dependencia real>` |
+| F-2 | rechazo del proveedor | `<…>` | `<…>` | sí/no | `<…>` | `<…>` |
+| F-3 | límite alcanzado | `<…>` | `<…>` | sí/no | `<…>` | `<…>` |
+| F-4 | respuesta que no cumple el contrato, o a medias | `<…>` | `<…>` | sí/no | `<…>` | `<…>` |
 
 El error es un tipo de `comun/errores.md`; el mensaje lo pone la unidad en su `ERR-n`, citando
 este `F-n`.

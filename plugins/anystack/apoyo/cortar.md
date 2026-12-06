@@ -31,12 +31,14 @@ cita. Lo que nadie cita no se construye.
 
 ```
    ¿vale para todo el producto?                    comun/        se lee en cada unidad: corto
-   ¿lo usan dos unidades o más?                    compartido/   un fichero por cosa
+   ¿lo usan dos unidades o más, o lo nombra en     compartido/   un fichero por cosa
+    su `uses` otro fichero de compartido/?
    ¿es de una sola?                                en su fichero de unidad
 ```
 
-Mientras no lo use una segunda, se queda en la unidad. Subirlo a `compartido/` el día que la
-haya es una mudanza —mismo ID de regla, otro fichero—, no un cambio de contrato.
+Mientras no lo use una segunda ni lo nombre otro fichero de `compartido/`, se queda en la
+unidad. Subirlo entonces a `compartido/` es una mudanza —mismo ID de regla, otro fichero—, no
+un cambio de contrato.
 
 ## Algo que se vea, cuanto antes
 
@@ -92,7 +94,7 @@ que necesita una la lleva en su `after`.
 
 - **El arnés de agentes** se cuenta por los motores con modelo que corren sobre él: si son de
   más de una unidad, es fundación, y su camino real es el primero de esos motores corriendo por
-  él. Con uno solo, vive en esa unidad, en su sección «Lo propio».
+  él. Con uno solo y sin bucle de evaluación, vive en esa unidad, en su sección «Lo propio».
 - **La pantalla de revisión del bucle de evaluación** no se cuenta así: siempre es una unidad
   `ui` propia —una persona confirma o corrige ahí, y eso es un criterio propio—, justo detrás
   del primer motor que produce ejecuciones reales.
