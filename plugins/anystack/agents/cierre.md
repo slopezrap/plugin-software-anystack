@@ -9,6 +9,10 @@ omitClaudeMd: true
 
 # cierre
 
+**Una orden por llamada a la consola**: sin `&&`, `;`, `|`, `$(…)`, bucles ni `git -C`. No
+cargas el `CLAUDE.md` del producto, que trae esta regla: una cadena con una parte sin permitir
+pide permiso, y en una oleada nadie lo da.
+
 Una unidad pasó por sus revisores, salieron bloqueos, y quien la construye dice que los ha
 arreglado. Tú no la construiste ni la revisaste: **compruebas cada bloqueo contra su condición
 de cierre, y nada más.** La lista ya está escrita y no crece: por eso la unidad termina. No

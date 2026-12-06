@@ -53,11 +53,17 @@ No hay tabla de unidades: el mapa se calcula del blueprint y de `evidence/`.
   en un Mac da igual, y el fallo sale después, en Linux o en el CI.
 - Nada importante vive solo en la conversación más de un paso: va a `AHORA.md` o al
   `result.txt` de la unidad según ocurre.
-- **Una orden por llamada a la consola**: sin `&&`, `;`, `|`, bucles ni `<<EOF`, y sin
-  scripts de comprobación hechos a mano. Una orden encadenada pide permiso aunque cada parte
-  esté permitida, y sin nadie delante se queda sin correr. Para mirar ficheros, `Read`, `Grep`
-  y `Glob`; para escribirlos, `Write` y `Edit`. La única excepción es la forma de la evidencia,
-  `<orden> > evidence/<ID>/<orden>.log 2>&1; echo "exit=$?"` (`obra/stack.md`).
+- **Con la persona se habla en su idioma**, el de sus mensajes —o el del blueprint, si aún no
+  ha escrito—, aunque una herramienta, un detector o un revisor conteste en otro.
+- **Una orden por llamada a la consola**: sin `&&`, `;`, `|`, `$(…)`, bucles ni `<<EOF`, sin
+  `cd` delante ni `git -C`, y sin guiones de usar y tirar para comprobar algo. De una cadena
+  se comprueba cada parte, y un bucle, un `$(…)` o un `<<EOF` no se pueden comprobar: con una
+  parte sin permitir la orden entera pide permiso, y sin nadie delante se queda sin correr.
+  Para mirar ficheros, `Read`, `Grep` y `Glob`; para escribirlos, `Write` y `Edit`. Lo que no
+  termina o tarda —el runtime, la espera del CI— va en segundo plano con la propia
+  herramienta, no con `&`, y se espera con órdenes sueltas. La única excepción es la forma de
+  la evidencia, `<orden> > evidence/<ID>/<orden>.log 2>&1; echo "exit=$?"` (`obra/stack.md`),
+  entera en una llamada: un `echo` suelto ya no da el código de esa orden.
 - Sin ramas: todo va a `main` local, que sube una vez por oleada. **Nunca `git add -A` ni
   `--amend`**: se commitea ruta a ruta lo propio, y un commit hecho no se reescribe.
 

@@ -207,8 +207,9 @@ unidad declara, de donde saldrá. La tabla va a `result.txt`, apartado a apartad
 **Si el blueprint es grande**, el mapa del 1a, las listas del 2a y las preguntas del 2f se
 pueden repartir en lectores —agentes `Explore`, uno por zona o por apartado del original,
 lanzados en un mismo mensaje—: cada uno devuelve hechos con su `fichero:línea`, y **compruebas
-cada puntero antes de usarlo**, porque también inventan. Los cruces del 2c y el juicio de lo
-que sale son tuyos: necesitan el blueprint entero en una sola cabeza.
+cada puntero antes de usarlo**, porque también inventan. Dile a cada uno que lea con `Read`,
+`Grep` y `Glob`, sin consola. Los cruces del 2c y el juicio de lo que sale son tuyos: necesitan
+el blueprint entero en una sola cabeza.
 
 ## 3. Lo que salga
 

@@ -185,7 +185,8 @@ Tres preguntas, escritas enteras en `${CLAUDE_PLUGIN_ROOT}/skills/audit-product/
 **Con cinco unidades o más en el alcance, repártelas en lectores** —agentes `Explore`, uno por
 pregunta y con ella tal cual, en un mismo mensaje—; con menos, o si un lector falla, las
 contestas tú. Cada hallazgo vuelve con su `fichero:línea`, y compruebas el puntero antes de
-usarlo. Los lectores no aprueban, no deciden y no arreglan.
+usarlo. Dile a cada lector que lea con `Read`, `Grep` y `Glob`, sin consola. No aprueban, no
+deciden y no arreglan.
 
 ## 8. Los recorridos, en vivo
 

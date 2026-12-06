@@ -68,7 +68,8 @@ commitear en `evidence/`—, una por llamada y sin encadenar: `Grep` para las do
 ## 4. Lo que se paga en cada turno
 
 Las líneas de abajo las corre Claude Code antes de que leas esta skill: lo que ves son los
-números de ahora. No las repitas; si en vez de números ves un aviso, entonces sí, córrelas tú.
+números de ahora. No las repitas; si en vez de números ves un aviso, cuenta tú lo mismo con
+`Read` y `Grep`.
 
 ```!
 wc -l "${CLAUDE_PROJECT_DIR}"/CLAUDE.md "${CLAUDE_PROJECT_DIR}"/obra/stack.md 2>/dev/null || true

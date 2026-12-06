@@ -49,7 +49,7 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
   otra vía: di cuáles faltan y que se relance en una sesión interactiva; como no pisa lo que ya
   existe, copiará solo ésos.
 - **`.claude/settings.json`**, si ya existe, no se sustituye: se le añaden las claves del molde
-  que le falten, sin tocar las suyas.
+  que le falten —y, en `permissions.allow`, las reglas que le falten—, sin tocar las suyas.
 - **La regla de lectura.** Las skills leen sus ficheros de apoyo y sus moldes de la carpeta del
   plugin, que queda fuera del repo; sin permiso, esa lectura se deniega en cuanto la sesión se
   reanuda. El molde trae `Read(~/.claude/plugins/**)`, que cubre un plugin instalado. **Si
@@ -70,7 +70,9 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
   producto. El molde apaga los conectores de claude.ai, los plugins que traen MCP y no se usan,
   y los servidores de esta máquina que ningún producto necesita. **Si el producto no tiene web,
   añade `chrome-devtools` a su `deniedMcpServers`**, y también cualquier otro servidor MCP de tu
-  listado de herramientas que no esté en la tabla. Si ya existe, se le añaden las entradas que
+  listado de herramientas que no esté en la tabla —salvo, con pantallas, el de artefactos, que se
+  quita de la lista si una corrida anterior lo puso: es el lienzo de Claude Design que usa
+  `/design-ref`—. Si ya existe, se le añaden las entradas que
   falten. Es de esta máquina: no se commitea.
 - **`.gitignore`**, si ya existe: se le añaden las líneas del molde que no tenga.
 

@@ -237,8 +237,8 @@ construía una unidad quedaría escondido detrás del commit de esa unidad. Solo
 ```
 
 Estas órdenes y las de §5, de una en una y con el commit que dio la anterior escrito tal cual:
-una orden con una variable de shell (`$(…)`, `$?`) no se puede comprobar antes de correr, y se
-deniega.
+una orden con otra anidada o con una variable de bucle (`$(…)`, `$f`) no se puede comprobar
+antes de correr, y se deniega.
 
 ---
 

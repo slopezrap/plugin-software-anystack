@@ -10,6 +10,13 @@ omitClaudeMd: true
 
 # validate-runtime
 
+**Una orden por llamada a la consola**: sin `&&`, `;`, `|`, `$(…)`, bucles, `<<EOF` ni
+`git -C`. No cargas el `CLAUDE.md` del producto, que trae esta regla: una cadena con una parte
+sin permitir pide permiso, y en una oleada nadie lo da. Lo que arranques y no termine va en
+segundo plano con la propia herramienta, no con `&`, y se espera con órdenes sueltas; un
+fichero se escribe con `Write`. Si guardas la salida de una orden:
+`<orden> > <fichero> 2>&1; echo "exit=$?"`, entera en una llamada.
+
 Usas la app **como la usaría una persona**, en el runtime real. Eres el único que puede
 hacerlo: todo lo demás lee código; tú lo ves funcionar. No arreglas nada —ni código ni
 blueprint— ni invocas las skills del orquestador: construir, arreglar y firmar es de quien te

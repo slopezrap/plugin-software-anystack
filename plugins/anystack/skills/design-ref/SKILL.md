@@ -14,8 +14,7 @@ allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *)
 qué se juzga una pantalla: `/build-unit` lo abre al escribirla y `review-unit` compara las
 capturas con él. Cambiarlo a mano deja evidencia que probaba otro diseño, y nadie se entera.
 
-Vale igual al empezar el producto —no habrá nada que retirar— que con todo construido. El paso
-0 es el corto, para que una pantalla nueva de `/new-unit` encaje en el diseño que ya hay.
+Vale igual al empezar el producto —no habrá nada que retirar— que con todo construido.
 
 ```
     0 /new-unit     el camino corto
@@ -39,7 +38,8 @@ firmado, el candado y el rediseño abierto—, y en el paso 9, con su `cierre.md
 antes de aprobar: antes de proponer, un lector `Explore` por pantalla y otro que barra
 `DECISIONS.md` y `comun/armazon.md` buscando lo que un rediseño desharía; y en la relectura «por
 pantalla» del paso 6. Cada hallazgo vuelve con su `fichero:línea`, que compruebas antes de
-usarlo; los lectores no aprueban, no deciden ni escriben. Con menos de cinco, léelas tú.
+usarlo; los lectores, sin consola, no aprueban, no deciden ni escriben. Con menos de cinco,
+léelas tú.
 
 ---
 
@@ -60,11 +60,11 @@ hay, no que invente su versión de la cabecera, de la tarjeta y del estado vací
    paso 3     sin precios: nada pierde su prueba, salvo lo que /new-unit ya reabrió. Si la
               entrada es un control en una pantalla ya hecha y su maqueta tiene que
               enseñarlo, esa pantalla entra con su precio: dilo, y decide la persona
-   4 · 5 · 6  como siempre, con las maquetas de las hermanas y del armazón delante
+   4 · 5 · 6  como siempre, con las maquetas de las hermanas y del armazón delante: mandan ellas
    paso 7     el design_ref va a la cabecera de la unidad nueva. Una entrada en DECISIONS.md
               con lo aprobado y `trigger: /new-unit <ID>`; su `reopens:`, solo las pantallas
               ya hechas cuya maqueta cambió y /new-unit no reabrió. Sin `lote:` ni cierre,
-              y ni commit ni /reslice: los hace /new-unit, en un solo commit con su blueprint
+              y ni commit —tampoco el del paso 6— ni /reslice: los hace /new-unit, en uno solo
 ```
 
 Si la persona no aprueba ninguna propuesta, el `design_ref` se queda vacío **y se escribe**, en
@@ -167,9 +167,11 @@ aquí: ¿hay algún paso de un recorrido que ninguna unidad cubre? No lo arregle
 ## 4. Pedir el diseño
 
 **Una sola vez, con todo el lote.** Quién diseña lo elige la persona entre lo que tenga esta
-sesión: la skill `/design` de Claude Code, un lienzo de diseño con la herramienta de artefactos,
-`impeccable`, o maquetas HTML que escribes tú y ella abre. Pregúntalo una vez, con lo que da
-cada uno y tu recomendación; si solo hay uno, dilo y sigue con él. Dale, por pantalla:
+sesión —míralo en tus skills y herramientas, no lo supongas—: Claude Design —la skill
+`design` con sus herramientas de artefactos—, `impeccable`, o maquetas HTML que escribes tú y
+ella abre. **Con Claude Design e `impeccable`, recomienda los dos juntos**: `impeccable` fija
+la dirección y el estilo, y Claude Design los baja a cada pantalla. Pregúntalo una vez, con lo
+que da cada uno y tu recomendación; si solo hay uno, dilo y sigue con él. Dale, por pantalla:
 
 - su `design_ref` actual, **sus `ui_states` declarados** y sus controles obligatorios: sin eso
   propondrá algo bonito que se come un estado;
@@ -179,11 +181,11 @@ cada uno y tu recomendación; si solo hay uno, dilo y sigue con él. Dale, por p
 - lo que el detector marcó como fallo, y la referencia que la persona eligió, con lo que se
   toma de ella: es la vara de oficio, no un molde.
 
-**Si diseña `impeccable`**, antes escribe con la persona, en palabras que se puedan citar, el
-mundo —qué se toma de la referencia— y la primera pantalla —qué ve y qué hace quien entra—, y
-que ella lo confirme: con un hueco en cualquiera de las dos, `impeccable` elige la dirección al
-azar. El hueco que ella deje abierto se cierra con lo que hace la referencia elegida —su fondo,
-su acento, su letra—, dicho así, y ella lo confirma.
+**Si diseña `impeccable`**, solo o con Claude Design, antes escribe con la persona, en palabras
+que se puedan citar, el mundo —qué se toma de la referencia— y la primera pantalla —qué ve y
+qué hace quien entra—, y que ella lo confirme: con un hueco en cualquiera de los dos,
+`impeccable` elige la dirección al azar. El hueco que ella deje abierto se cierra con lo que
+hace la referencia elegida —su fondo, su acento, su letra—, dicho así, y ella lo confirma.
 
 **Lo abre la persona**: elige, ajusta y dice cuál vale para cada pantalla.
 
@@ -255,7 +257,9 @@ encuentran lo mismo tres veces—:
 ```
 
 Y se cierra ahí, sin repetirlas hasta que salgan limpias: lo que quede lo cazan los tests y la
-prueba en vivo de cada unidad.
+prueba en vivo de cada unidad. Dos ficheros del blueprint que se contradicen son producto: van
+a la persona antes del commit, con tu propuesta; lo que decida, a su fichero y a
+`DECISIONS.md`, en un commit `blueprint:` previo.
 
 ## 7. Anotar y retirar la prueba
 
