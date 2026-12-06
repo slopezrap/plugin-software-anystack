@@ -1,9 +1,9 @@
 # /build-unit — retirar la prueba de una unidad, y rehacerla
 
 Dos cosas que van juntas: quitarle a una unidad una prueba que ya no vale, y volver a
-construirla después. Lo abren `/build-unit` —su paso 1 al rehacer, y `evaluar.md` al
-arreglar—, `/reslice`, `/design-ref`, `/audit-product` y cualquier skill que reescriba una regla
-que otras unidades citan (`decidir.md` §4).
+construirla después. Lo abren `/build-unit` —su paso 1 al rehacer; su paso 10 y `evaluar.md` al
+retirársela a otra—, `/reslice`, `/design-ref`, `/audit-product` y cualquier skill que reescriba
+una regla que otras unidades citan (`decidir.md` §4).
 
 ---
 
@@ -18,12 +18,18 @@ irreversible—:
             fuera de esa unidad —una trampa con la orden que la cierra— no puede irse
             dentro de la carpeta que archivas. Va donde muerde (trampas.md). Lo demás lo
             leerá quien la reconstruya
-   mueve    git mv evidence/<ID>  history/<ID>/<AAAA-MM-DD>
-            siempre bajo su fecha: una unidad puede perder la prueba dos veces, y
-            result.txt es un nombre fijo. Si ya hay una de hoy, con sufijo: -b
-   apunta   por qué, en la entrada de DECISIONS.md que la reabre —en su `reopens:`, con
-            ese nombre exacto—, o en el result.txt de la unidad que lo descubrió
-   commitea ese movimiento con lo que lo causó, nunca solo, y dilo en el resumen
+   mueve    mkdir -p history/<ID>
+            git mv evidence/<ID> history/<ID>/<AAAA-MM-DD>
+            git mv no crea la carpeta de destino. Siempre bajo su fecha: una unidad puede
+            perder la prueba dos veces, y result.txt es un nombre fijo. Si ya hay una de
+            hoy, con sufijo: -b
+   apunta   por qué, en la entrada de DECISIONS.md que la reabre —con su ID en el
+            `reopens:`—; si la descubrió una unidad, escribe esa entrada: el result.txt
+            de quien lo descubrió no lo lee la reconstrucción
+   commitea ese movimiento con lo que lo causó, nunca solo: git add history/<ID>/<fecha>
+            —git mv deja sin añadir lo que no estaba commiteado—. La salida de
+            evidence/<ID>/ ya la preparó git mv: no la añadas, esa ruta ya no existe.
+            Y dilo en el resumen
 ```
 
 Sin `evidence/<ID>/`, el mapa ya la ve sin empezar. Su código no se toca: rehacerla es su
@@ -45,7 +51,7 @@ propio `/build-unit`.
   lo hace el paso 10 al rehacerla.
 
 Solo el paso 10 de `/build-unit` pone la firma; la retira cualquiera que tenga el hecho que la
-desmiente.
+desmiente, y lo dice.
 
 ---
 
@@ -54,8 +60,8 @@ desmiente.
 Mira primero en cuál de estos tres sitios está, porque no se hace lo mismo:
 
 ```
-   su última línea es `firmada:` y tiene       un fallo encontrado después. Retírasela tú,
-   su evidencia                                entera, como arriba: con la carpeta dentro,
+   su última terminal es `firmada:` y          un fallo encontrado después. Retírasela tú,
+   tiene su evidencia                          entera, como arriba: con la carpeta dentro,
                                                una captura vieja y bonita se cuela
 
    no tiene evidence/<ID>/ y lo que queda      ya se la retiraron: /reslice, /design-ref,
@@ -64,11 +70,12 @@ Mira primero en cuál de estos tres sitios está, porque no se hace lo mismo:
 
    tiene evidence/<ID>/ sin `firmada:`         es esta misma reconstrucción, a medias. No
                                                retires nada ni reescribas su línea
-                                               `reconstrucción:`: se retoma por el cursor
-                                               y su result.txt
+                                               `reconstrucción:`: se retoma como dice el
+                                               paso 1 de SKILL.md
 ```
 
-Su código existe: esto no es empezar de cero.
+Su código existe —salvo tras un «no» antes de subir (`/build-loop` §6), que lo revirtió—: esto
+no es empezar de cero.
 
 Anota de qué firma vienes, salvo en el tercer caso. La primera línea del `result.txt` nuevo:
 
@@ -83,7 +90,8 @@ que es lo seguro.
 
 Abre su expediente: `Read` de `history/<ID>/<la fecha más reciente>/result.txt`. Qué se llevó
 intentos y por qué, qué se decidió, qué quedó pendiente. Sin abrirlo reconstruyes sabiendo lo
-que se hizo y no lo que costó.
+que se hizo y no lo que costó, y vuelves a pagar el mismo tropiezo: en la misma pantalla, con la
+misma semilla y la misma ruta, no es ruido.
 
 En una reconstrucción se repite entero lo que corre —la suite, la prueba en vivo, `/fit-unit`—,
 y la evidencia es toda nueva.

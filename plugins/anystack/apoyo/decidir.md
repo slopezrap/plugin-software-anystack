@@ -1,12 +1,11 @@
 # Decidir lo que el blueprint no dice
 
-Es la escala que citan todas las skills que deciden algo: `/blueprint`, `/audit-blueprint`,
-`/init-build`, `/build-unit`, el contrato de `/build-loop`, `/new-unit`, `/fit-unit` y
-`/audit-product`. Ábrelo antes de la primera decisión.
+La escala con que se decide lo que nadie escribió, y dónde se escribe lo decidido. Lo abre toda
+skill que decide algo, antes de su primera decisión.
 
-Una pregunta de producto no para la obra. Lo que falta se decide, desde la finalidad declarada,
-eligiendo lo que más calidad le dé al producto. Lo único que no se inventa es el apoyo que se
-tuvo, y eso se dice tal cual.
+Una pregunta de producto no para la obra: una oleada corre sin nadie delante. Lo que falta se
+decide desde la finalidad declarada, eligiendo lo que más calidad le dé al producto. Lo único que no se inventa es el
+apoyo que se tuvo, y eso se dice tal cual.
 
 ---
 
@@ -14,22 +13,25 @@ tuvo, y eso se dice tal cual.
 
 ```
    DERIVADA    `derivada:`    citas una línea que escribió una persona, y esa línea
-                              prohíbe la alternativa. Cualquiera lo diría igual.
-                              La línea, con su fichero:línea, en `measured_by`
+                              prohíbe la alternativa. Cualquiera lo diría igual
 
    INCLINADA   `inclinada:`   citas la línea, pero solo inclina: no cierra la puerta
-                              a la otra opción. También en `measured_by`
+                              a la otra opción
 
    DE JUICIO   `juicio:`      no hay línea. Decides desde la finalidad: qué resultado
                               busca PRODUCT.md §2, qué quiere cada actor y qué lo
                               limita §3, qué queda fuera §5, qué prohíben los
-                              contraejemplos de los BR-*, qué piden los principios §7
-                              y las palabras §8
+                              contraejemplos de los BR-*, qué piden los principios §7,
+                              las palabras §8 y las restricciones §9
 ```
 
+La etiqueta va en `decided_by`; en las dos primeras, la línea citada, con su `fichero:línea`,
+va en `measured_by`, que es lo que abre quien revisa para comprobarla. Una `derivada:` con el
+`measured_by` vacío se trata como un juicio.
+
 Las tres deciden; ninguna bloquea. **Llamar `derivada` a un juicio es el único fallo grave**:
-quien mira decide cuánto mirar por esa palabra. Si no tienes línea, dilo; no busques una que
-casi valga. Una `derivada:` con el `measured_by` vacío se trata como un juicio.
+quien revisa decide cuánto mirar por esa palabra. Si no tienes línea, dilo; no busques una que
+casi valga.
 
 ### Una derivación son tres cosas a la vez
 
@@ -49,26 +51,41 @@ casi valga. Una `derivada:` con el `measured_by` vacío se trata como un juicio.
 ### Qué cuenta como escrito por una persona
 
 - `ORIGINAL.md` —o el documento que nombra, en el commit que nombra—, salvo lo que el propio
-  documento marque como propuesta, inferido, supuesto o pregunta abierta. Si su cabecera dice
-  que lo redactó otra herramienta sin que la persona lo aprobara, sus líneas inclinan, no
-  prohíben.
+  documento marque como propuesta, inferido, supuesto o pregunta abierta. Si lo que encabeza un
+  texto —su línea «Añadido por …», o la cabecera del documento— dice que lo escribió una
+  herramienta y la persona no lo revisó, sus líneas inclinan, no prohíben.
 - `PRODUCT.md`, si una persona lo aprobó —`status: approved` en su cabecera—: aprobarlo hace
   suyo lo que había al aprobar, también lo que redactó una herramienta o escribieron las
   decisiones hasta la de `approved_through`. Lo que le cambie una decisión posterior, no. Sin
   aprobar, sus líneas inclinan.
 - Un fichero de `comun/`, `compartido/` o `unidades/` cuyo `redactado_por` nombra a una
-  persona. Si nombra a `/blueprint` u otra herramienta, lo que dice no se cita: se cita la
-  línea de `ORIGINAL.md` de la que sale. Ese campo solo lo cambia una persona.
+  persona —salvo las reglas que escribió en él una decisión: abajo—. Si nombra a `/blueprint` u
+  otra herramienta, lo que dice no se cita: se cita la línea de `ORIGINAL.md` de la que sale.
+  Ese campo solo lo cambia una persona.
+- Una entrada de `DECISIONS.md` cuyo `decided_by` es una persona: lo que decidió ella, con sus
+  palabras en el cuerpo. Lo que la entrada no le atribuye, no.
 - Para el cómo valen además los hechos de este proyecto —`stack.md`, el código de una unidad
-  firmada, una restricción del almacén—: ahí lo que te desmiente no depende de la decisión.
+  firmada, una restricción del almacén—: ahí lo que te desmiente no depende de la decisión. Para
+  la intención, no.
 
 Si el original y un fichero se contradicen, gana el fichero si lo escribió o lo aprobó una
-persona; si lo redactó una herramienta y nadie lo aprobó, gana el original.
+persona: es lo que revisó, y el original lo que dijo antes de pensarlo. Si lo redactó una
+herramienta y nadie lo aprobó, gana el original.
 
 ### Ninguna decisión tuya es fuente de otra
 
-Ni la entrada —tampoco una `derivada`— ni las reglas de su `written_to` se citan para derivar:
-así toda derivación queda a un paso de una frase humana.
+Tuya es toda decisión de la obra —`derivada:`, `inclinada:` o `juicio:`—, la tomara la skill
+que la tomara. Ni la entrada ni las reglas que escribió en su `written_to` se citan para
+derivar. Tampoco las de una `derivada`, que por parecer la más sólida es por donde arranca la
+cadena: lo decidido el martes sería la regla vecina del jueves, y a los tres saltos una
+`derivada` descansaría sobre un juicio tuyo —treinta decisiones razonables, un producto
+coherente y equivocado—. Así, toda derivación queda a un paso de una frase humana.
+
+Una regla que escribió una decisión no se distingue a la vista, ni aunque su fichero lo
+redactara una persona: antes de citarla, busca su ID y el de su fichero en los `written_to` de
+`DECISIONS.md`, y si una entrada de la obra los nombra, mira en su cuerpo si lo que vas a citar
+lo escribió ella. Solo lo hace citable que una persona lo apruebe después: `PRODUCT.md`, hasta
+su `approved_through`.
 
 ### Con qué criterio
 
@@ -82,49 +99,56 @@ pregunta no es «¿qué me deja seguir?», sino «¿qué haría aquí quien escr
 ## 2. Lo irreversible
 
 Dinero, datos personales, borrado, seguridad, algo visible fuera del producto, y el framework,
-el almacén y la cadena de verificación que fija `/init-build`. No para la unidad: decides,
-construyes y sigues. Pero la entrada va a `DECISIONS.md` con `irreversible: true`, siempre, y es
-lo que una persona mira antes de que la oleada suba: `/build-loop` las enseña las primeras y
-espera su visto bueno. Qué pasa con un «no» lo dice `/build-loop` §6.
+el almacén y la cadena de verificación que fija `/init-build`: cambiarlos después cuesta lo
+construido encima. No para la unidad: decides, construyes y sigues. Pero la entrada va siempre
+a `DECISIONS.md` con `irreversible: true`, aunque no saliera de la unidad, y es lo que una
+persona mira antes de que la oleada suba: `/build-loop` las enseña las primeras y espera su
+visto bueno. Qué pasa con un «no» lo dice `/build-loop` §6.
 
 ## 3. El cómo, cuando escapa de la unidad
 
 El blueprint dice el qué y tiene prohibido hablar de tablas, endpoints o frameworks. El cómo lo
-decides tú, mirando este proyecto: qué hay construido, qué eligieron las unidades firmadas, a
-qué obliga el almacén.
+decides tú, y las opciones salen de mirar este proyecto: qué hay construido, qué eligieron las
+unidades firmadas, a qué obliga el almacén.
 
 ```
-   ¿la decisión escapa de la unidad?
+   ¿cambiarlo mañana obligaría a tocar otra unidad?
 
-   sí  →  a DECISIONS.md, con su alternativa y su trip_wire. Otras la heredan
+   sí  →  escapa: a DECISIONS.md, con la alternativa que descartas, lo que cuesta, y su
+          trip_wire. La primera unidad que lo resuelve lo decide para todas las de
+          detrás: va donde se ve y se puede revertir, no a un result.txt que se archiva
    no  →  una línea `decisión:` en su result.txt. Es reversible ahí dentro
 ```
 
 Escapan: la forma del contrato de algo compartido · dónde vive el estado · la forma del dato
 que otras van a extender · una dependencia nueva · un patrón que se va a repetir —cómo se
 manejan los errores, cómo se pagina, cómo se autoriza— · y en cliente, que se olvida: cómo se
-gestiona el estado, cómo se enruta, cómo se piden los datos. No escapan los nombres de fichero
-ni la estructura interna.
+gestiona el estado, cómo se enruta, qué es una página y qué un componente, cómo se piden los
+datos. Lo que no está en la lista y contesta «sí» a la pregunta, escapa igual. No escapan los
+nombres de fichero ni la estructura interna.
 
 ## 4. Dónde aterriza
 
-Escríbela dos veces, antes de seguir.
+Escríbela dos veces, antes de seguir: el qué en su fichero, el porqué donde toque. Lo decide
+dónde cae el qué.
 
 - De producto, y lo hereda otra unidad: el qué sustituye el hueco en su fichero —la unidad, el
   de `compartido/`, el de `comun/`, o `PRODUCT.md` si es de alcance o de un `BR-*`—, y el
   porqué va a `DECISIONS.md`, con su fila en el índice. Si el qué no aterriza en su fichero, la
   próxima unidad que lo cite lo encontrará hueco y lo decidirá otra vez, quizá distinto.
-- De producto, y no sale de esta unidad —un texto, un orden, un estado de esta pantalla— y no
-  es irreversible: el qué en su fichero de unidad, y una línea `decisión:` en su `result.txt`,
-  qué y por qué, sin etiqueta ni `trip_wire`. En el contrato de una oleada (`/build-loop` §2)
-  aún no hay unidad en curso: esa intención va solo a su fichero de unidad, sin línea
-  `decisión:` —crearía `evidence/<ID>/` y la unidad pasaría por «a medias»—.
+- De producto, no sale de esta unidad —un texto, un orden, un estado de esta pantalla— y no es
+  irreversible: el qué en su fichero de unidad, y una línea `decisión:` en su `result.txt`, qué
+  y por qué, sin etiqueta ni `trip_wire`: nadie lo hereda. Un texto de pantalla no sube a
+  `compartido/` ni a `comun/` salvo que una regla fije ese literal.
+- Si esa unidad no está en curso —el contrato de una oleada (`/build-loop` §2), `/init-build`,
+  `/new-unit`—, no le escribas línea `decisión:`: crearía su `evidence/<ID>/` y la unidad
+  pasaría por «a medias» (`estado.md` §2). Esa intención va solo a su fichero de unidad.
 - De cómo: como dice el punto 3. Si es una orden o una elección de stack, también a `stack.md`.
 
 Si lo que reescribes lo citan otras unidades —busca el ID de la regla en `blueprint/unidades/`—,
-retírales la prueba según `retirar-prueba.md` §A quién se le retira —en
-`skills/build-unit/`—, nómbralas en el `reopens:` de la entrada y dilo en el resumen. No las
-reconstruyes tú: vuelven por su `/build-unit`.
+retírales la prueba según `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/retirar-prueba.md` §A quién
+se le retira, nómbralas en el `reopens:` de la entrada y dilo en el resumen: nunca en silencio.
+No las reconstruyes tú: vuelven por su `/build-unit`.
 
 Si lo que reescribes es la forma de un dato compartido y no solo un comportamiento, dilo aparte
 aunque la búsqueda no encuentre más citas: puede alcanzar a quien lo consume sin citarlo.
@@ -134,13 +158,12 @@ Busca en el código quién lo lee.
 
 ## 5. Hecho o intención
 
-Cuando al construir resulta que la regla estaba mal, una pregunta lo decide:
+Cuando resulta que lo que estaba mal era la regla y no el código, una pregunta lo decide:
 
 ```
    ¿puedes señalar lo que lo hace cierto?
 
-   sí →  es un hecho: arréglalo ahora, en su fichero, y deja su rastro en DECISIONS.md.
-         Y si esa regla la citan otras unidades con evidencia, el punto 4: se les retira
+   sí →  es un hecho: arréglalo ahora, en su fichero, y sigue
          «la lista va ordenada y la tabla no tiene columna de orden»
          «cita DOM-factura, que no existe»  ·  «dice "el usuario" y hay dos roles»
 
@@ -149,19 +172,28 @@ Cuando al construir resulta que la regla estaba mal, una pregunta lo decide:
          «¿qué ve el usuario si el pago se queda colgado?»
 ```
 
-A esas alturas ya hay código funcionando: decide lo que habrías decidido antes de tener nada que
-defender, no hacia donde la unidad se cierra hoy.
+Un hecho deja su rastro en `DECISIONS.md`: qué frase cambió, por qué, en qué unidad se vio, y
+en `measured_by` lo que lo hace cierto. Si esa regla la citan otras unidades con evidencia, se
+les retira la prueba como dice el punto 4.
+
+Con código ya funcionando, la tentación es lo que cierra la unidad hoy: decide lo que habrías
+decidido antes de tener nada que defender.
 
 ## 6. Cómo se lee `DECISIONS.md`
 
-El índice entero, y el cuerpo solo de las que esa línea diga que te tocan. Un registro real son
-cientos de entradas; el índice es una fila por decisión y cabe. Además, busca los ID de tu
+El índice entero, y el cuerpo solo de las que esa línea diga que te tocan: un registro real son
+cientos de entradas, y el índice es una fila por decisión y cabe. Además, busca los ID de tu
 unidad en el fichero: lo que los cite lo encuentras aunque le falte la fila.
 
 - Un cuerpo sin fila: escríbele la fila ahí mismo. Es un hecho y cuesta una línea.
-- Una fila que trae el porqué y el relato: déjala en su qué. El cuerpo ya lo guarda.
+- Una fila que trae el porqué y el relato: déjala en su qué. El cuerpo ya lo guarda, y un
+  índice de filas largas deja de caber.
 - Una entrada con el `written_to` vacío no aterrizó en ningún fichero y su verdad solo existe
   ahí: ésa se lee siempre.
+
+Esto repara por donde pasas. Una decisión general —que no cita ningún ID— y sin fila no la
+alcanza ni el índice ni la búsqueda: la barre `/audit-product`, que recorre el fichero entero
+con estas mismas reglas.
 
 ## 7. Lo que sí para
 

@@ -1,5 +1,5 @@
 ---
-redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
+redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 ---
 
 # comun/acceso.md — quién puede qué
@@ -14,7 +14,8 @@ redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
 
 ## Matriz
 
-Leer y escribir se miran por separado.
+Leer y escribir se miran por separado. Una acción que no es ninguna de las cuatro —aprobar,
+enviar, exportar— lleva su propio `PERM-n`.
 
 | Rol | Recurso | Crear | Leer | Editar | Borrar | Condición |
 |---|---|:-:|:-:|:-:|:-:|---|
@@ -33,8 +34,9 @@ Sin sesión —una API sin usuarios, una herramienta sin entrada—: «no aplica
 ## Identidades de prueba
 
 La prueba en vivo entra con estos roles, y demostrar lo que un rol no puede ver pide una
-segunda identidad. Aquí va cómo se obtiene cada una, **nunca un secreto**: una orden de
-semilla, el nombre de una variable de entorno, un atajo solo de pruebas.
+segunda identidad. Aquí va cómo se obtiene cada una, **nunca un secreto**, que acabaría en el
+repo y en la evidencia: una orden de semilla, el nombre de una variable de entorno, un atajo
+solo de pruebas.
 
 | Rol | Cómo la obtiene quien verifica |
 |---|---|
@@ -66,4 +68,4 @@ registro, `<QUÉ_QUEDA>`
 - Cada permiso dice quién, sobre qué, qué acción y con qué condición.
 - Cada permiso tiene su caso de negación, y la negación dice qué se ve y qué responde la API.
 - La seguridad no se delega en la interfaz: quien llama directo al servicio recibe el mismo no.
-- Hay al menos dos identidades de prueba, y ningún secreto escrito.
+- Si hay usuarios, al menos dos identidades de prueba, y ningún secreto escrito.

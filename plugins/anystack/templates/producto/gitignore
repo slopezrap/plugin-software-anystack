@@ -16,5 +16,12 @@ AHORA.md
 # Copias sueltas de editor o de refactor
 *.bak
 
+# Carpetas de dependencias que nunca son código: que no entren en el commit «punto de partida»
+# de /arranque, antes de que /init-build sepa el stack
+node_modules/
+.venv/
+__pycache__/
+.dart_tool/
+
 # evidence/ e history/ son verdad de ejecución: van al repo, no se ignoran.
-# Las dependencias y la salida de build de este stack las añade /init-build debajo.
+# Las demás dependencias y la salida de build de este stack las añade /init-build debajo.

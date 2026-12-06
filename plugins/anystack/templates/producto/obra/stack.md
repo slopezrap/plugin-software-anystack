@@ -11,16 +11,17 @@ Aquí, solo lo que la obra ejecuta; lo demás, en `obra/stack-infra.md`.
 - Almacén canónico: `<EL QUE DECLARA EL BLUEPRINT — nunca una capa de cliente>`
 - ORM / migraciones: `<HERRAMIENTA O NINGUNA>`
 - Tests: `<EL RUNNER DE CADA CAPA>`
-- Soporte de navegadores: `<SOLO WEB — «Baseline Widely available», o navegadores con versión; «no aplica» sin web>`
-- Verificación de pantalla: `<LA CADENA REAL: solo los eslabones conectados en esta sesión, en
-  orden, aunque sea uno solo y sin alternativa. Para tenerla en toda sesión que abra el repo, se
-  declara en .mcp.json>`
+- Soporte de navegadores: `<SOLO WEB — «Baseline Widely available», o navegadores con versión;
+  «no aplica» sin web. De aquí toma modern-web-guidance qué alternativas escribe>`
+- Verificación de pantalla: `<LA CADENA REAL DE CADA PLATAFORMA: solo los eslabones conectados
+  en esta sesión, en orden, aunque sea uno solo y sin alternativa. Para tenerla en toda sesión
+  que abra el repo, se declara en .mcp.json>`
 - URLs locales: `<FRONTEND>`, `<BACKEND>`
 - Despliegue: `<CÓMO SALE>`
-- IA, si la hay: `<LA FRONTERA: pasarela o proveedor por la que se alcanzan los modelos; y el
-  proveedor del juez, si hay evaluación en vivo>`
+- IA, si la hay: `<LA FRONTERA: la pasarela o el proveedor por el que se alcanzan los modelos,
+  nunca un cliente directo repartido por el código; y el proveedor del juez, si hay evaluación
+  en vivo>`
 - Framework de agentes, si lo hay: `<NOMBRE Y VERSIÓN EXACTA — fijada>`
-- Git: sin ramas. Todo va a `main` local, y sube una vez por oleada, limpio.
 
 ## Órdenes canónicas
 
@@ -100,14 +101,14 @@ sitio: `trampas.md` de `/build-unit`).
 
 ## Con qué se verifica
 
-- **Web:** la cadena de arriba, en su orden. No son intercambiables: una herramienta que
-  conduce demuestra que la pantalla se comporta; unas DevTools llegan a la traza de
+- **Web:** la cadena de «Verificación de pantalla», en su orden. No son intercambiables: la
+  que conduce demuestra que la pantalla se comporta; unas DevTools llegan a la traza de
   rendimiento, la red en detalle y los estilos calculados.
-- **Móvil:** tres herramientas por turnos — la orden de arranque lanza, una herramienta se
-  engancha y conduce desde el árbol de la interfaz, y `adb`, `idb` o `xcrun simctl` cubren el
-  dispositivo: registros, rotación, matar la app, cortar la red.
+- **Móvil:** la orden de arranque lanza, una herramienta se engancha y conduce desde el árbol
+  de la interfaz, y `adb`, `idb` o `xcrun simctl` cubren el dispositivo: registros, rotación,
+  matar la app, cortar la red.
 - **CLI / escritorio:** `<COMMAND_OTHER_RUN>` la lanza, y se conduce como lo haría su usuario.
-- **Backend y dato:** los tests, los servicios reales, consultas reales al almacén y registros reales.
+- **Backend y dato:** los tests, y los servicios, los trabajos, el almacén y los registros reales.
 - **Integraciones:** contra el proveedor real o su entorno de pruebas; un registro local, un
   fichero o un modo simulado no cuentan. Un criterio que depende de una integración no está
   probado sin ella: la unidad se bloquea diciendo qué falta.
@@ -117,8 +118,8 @@ sitio: `trampas.md` de `/build-unit`).
 
 ## Política de evidencia
 
-- Se usan estas órdenes antes que alternativas inventadas. Una orden no se adivina: si falta,
-  se saca del proyecto —su fichero de paquetes, su `Makefile`— y se escribe aquí; si no se
+- Se usan estas órdenes, no alternativas inventadas, y una orden no se adivina: si falta, se
+  saca del proyecto —su fichero de paquetes, su `Makefile`— y se escribe aquí; si no se
   encuentra, la unidad se bloquea nombrándola.
 - **La salida de test, build y lint va a un fichero**, entera, en `evidence/<ID>/<orden>.log`,
   con `echo "exit=$?"` justo detrás. El fallo se lee de ahí: una orden que falla vuelve
@@ -133,11 +134,12 @@ sitio: `trampas.md` de `/build-unit`).
   simuladas: lo que se ve sale del almacén por el camino real.
 - `<COMMAND_RESET>` no es evidencia: es para una unidad que se bloquea. Una prueba que solo
   sale en verde tras vaciar el almacén no prueba lo que afirma.
-- **Se comprueba desde donde vive quien lo consume, no desde donde es cómodo.** Si desde ese
+- **Se comprueba desde donde vive quien lo consume, no desde donde es cómodo**: un puerto que
+  responde en la máquina de quien construye no prueba que el objetivo llegue a él. Si desde ese
   lado no se puede, la evidencia lo dice pendiente.
-- Lo que un despliegue o una reinstalación borra se restablece en cada corrida: permisos,
-  semillas, banderas, sesiones. Establecerlo una vez hace pasar la primera y fallar la segunda
-  sobre código idéntico.
+- Lo que un despliegue o una reinstalación borra —permisos, semillas, banderas, sesiones— se
+  restablece en cada corrida, también después del arranque, que suele ser lo que lo borra.
+  Establecerlo una vez hace pasar la primera y fallar la segunda sobre código idéntico.
 - **Ninguna comprobación informa éxito de lo que no ha verificado.** Lo que no se comprobó se
   dice pendiente.
 - Datos de prueba aislados y desechables. Ningún secreto en la evidencia: se tapa antes de guardar.

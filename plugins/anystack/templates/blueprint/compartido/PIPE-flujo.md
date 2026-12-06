@@ -1,29 +1,33 @@
 ---
 id: PIPE-<flujo>
-uses: [DOM-<entidad>]     # lo que escribe, y el ENG-* cuyas reglas aplica al transformar
-redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
+uses: [DOM-<entidad>]     # lo que escribe; también el ENG-* cuyas reglas aplica, el INT-* del que lee y el PIPE-* cuya etapa reutilice
+redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 ---
 
 # PIPE-<flujo> — `<NOMBRE>`
 
 > El camino real por el que un dato llega al almacén: qué lo dispara, de dónde sale, en qué se
-> transforma y dónde aterriza. Es dueño del **cómo y cuándo** se mueve el dato; no del esquema
-> de lo que escribe (`DOM-*`) ni de las reglas que aplica (`ENG-*`).
+> transforma y dónde aterriza. Es dueño del **cómo y cuándo** se mueve el dato. No es suyo el
+> esquema de lo que escribe (`DOM-*`), ni las reglas que aplica (`ENG-*`), ni quién puede leer
+> el resultado (`comun/acceso.md`), ni el contrato del sistema del que lee (`INT-*`).
 >
-> Todo lo que escribe sale por un camino real —uno de los de `como_se_genera` de su `DOM-*`—, y
-> un flujo que no puede demostrar que corrió no ha corrido.
+> Todo lo que escribe sale por un camino real —uno de los de `como_se_genera` de su `DOM-*`, que
+> lo nombra en su `camino_de_escritura`—, y un flujo que no puede demostrar que corrió no ha corrido.
 
 **Qué mueve y para qué:** `<…>` · **De dónde sale:** `<BR-n, o la línea de ORIGINAL.md>`
 
 ```yaml
-disparo: { clase: "<horario | evento | acción de usuario | API | manual | reproceso>", cuando: "<la expresión del horario, el evento o tema, o quién lo lanza>" }
+disparo:
+  clase: "<horario | evento | acción de usuario | API | manual | reproceso>"
+  cuando: "<la expresión del horario, el evento o tema, o quién lo lanza>"
+  lanzar_una_corrida: "<la orden real que lanza una ahora, para probarlo>"
 origen: ["<la tabla, el flujo de eventos, el endpoint o el INT-* del que lee>"]
 transformacion: ["<normalizar>", "<agregar>", "<aplicar ENG-<motor>>"]
 destino: { almacen: "<clase de almacén>", recurso: "<tabla, colección o proyección>" }
 garantias:
-  orden: "<ninguno | por clave | global>"
+  orden: "<ninguno | por clave | global — y qué se rompe sin él>"
   entrega: "<al menos una vez | exactamente una vez>"
-  clave_de_idempotencia: "<campo o clave compuesta>"    # una restricción ÚNICA real en su DOM-*
+  clave_de_idempotencia: "<campo o clave compuesta>"    # una restricción única real en su DOM-*
 relleno:
   soportado: true
   procedimiento: "<la orden o los pasos para reprocesar un rango: con el disparo en pausa mientras corre, un recuento contra el origen al acabar, y el disparo de vuelta dentro de la frescura — o por qué no se soporta>"
@@ -41,7 +45,8 @@ volumen:
   perfil: "<registros por corrida y cómo crece>"
   tamano_de_lote: 500
   concurrencia: 1
-  se_rompe_en: "<qué se rompe con diez veces más — con la ORDEN que lo midió, o el literal «sin medir»>"
+  se_rompe_en: "<qué se rompe con diez veces más — con la orden que lo midió, o el literal «sin medir»>"
+registro_de_corridas: "<dónde queda cada corrida, con registros que entran y salen, duración y retraso>"
 como_se_demuestra_que_corrio: "<el identificador de corrida o la consulta que enseña la última buena>"
 ```
 
@@ -73,16 +78,21 @@ como_se_demuestra_que_corrio: "<el identificador de corrida o la consulta que en
 |---|---|
 | `logs/pipeline-run.txt` | Que corrió de verdad: disparo, corrida, registros que entran y salen, duración, salida |
 | `logs/backfill.txt` | Que el relleno se ejecutó sobre un rango real y acabó limpio |
-| `db/pipeline-output-check.txt` | Que el almacén tiene lo producido, con recuentos y valores de muestra |
+| `db/pipeline-output-check.txt` | Que el almacén tiene lo producido, con recuentos y valores de muestra, y el retraso medido con `se_mide_con`, dentro de `frescura.maximo` |
 | `db/rebuild-check.txt` | Si escribe una proyección: que reconstruida de cero da los mismos valores que la corrida incremental |
 
 ## Antes de darlo por bueno
 
-- El disparo tiene su expresión, no solo su clase.
-- Origen, transformación y destino nombrados; el destino existe en un `DOM-*`.
-- Entrega, orden y clave de idempotencia cuadran con la política de reintentos.
-- Con reintentos, hay `como_provocar_un_fallo`; `maximo`, `frescura.maximo` y
-  `retraso_tolerado` son números.
+- El disparo tiene su expresión, no solo su clase, y la orden que lanza una corrida.
+- Origen, transformación y destino nombrados; el destino existe en un `DOM-*` que nombra este
+  flujo en su `camino_de_escritura`.
+- Entrega, orden y clave de idempotencia cuadran con la política de reintentos, y la clave es
+  una restricción única de ese `DOM-*`.
+- Con una política de reintentos que no es `ninguna`, hay `como_provocar_un_fallo` y `maximo`
+  es un número.
+- La frescura tiene `maximo` y `retraso_tolerado` con número, y dice con qué se mide.
 - `se_rompe_en` trae la orden que lo midió o dice «sin medir».
-- `como_se_demuestra_que_corrio` es una consulta o una orden de verdad.
-- El relleno y la tabla «Cuando falla» dicen qué se hace, no solo que se puede.
+- `como_se_demuestra_que_corrio` es una consulta o una orden de verdad, y cada corrida queda
+  registrada en algún sitio.
+- El relleno y la tabla «Cuando falla» dicen qué se hace, no solo que se puede; un relleno que
+  no se soporta dice por qué.

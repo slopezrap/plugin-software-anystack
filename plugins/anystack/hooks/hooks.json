@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"$CLAUDE_PROJECT_DIR\"/AHORA.md ]; then echo 'Conserva en el resumen la unidad activa, su fase y su paso tal como están en AHORA.md, y que lo primero al continuar es releer AHORA.md y volver a invocar la skill en curso.'; fi"
+            "command": "if [ -f \"$CLAUDE_PROJECT_DIR\"/AHORA.md ]; then echo 'Si esta sesión seguía /build-loop o /build-unit: conserva en el resumen lo que dice AHORA.md tal cual —las líneas de oleada y, si hay unidad activa, su fase y su paso—, y que lo primero al continuar es releer AHORA.md y volver a invocar esa skill. Si seguía otra cosa, el cursor es de otra sesión: conserva tu skill y su paso.'; fi"
           }
         ]
       }

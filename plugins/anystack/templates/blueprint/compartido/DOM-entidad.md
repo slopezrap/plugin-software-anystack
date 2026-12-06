@@ -1,7 +1,7 @@
 ---
 id: DOM-<entidad>
 uses: []                 # otros ficheros de compartido/ que éste necesita para entenderse
-redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
+redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 ---
 
 # DOM-<entidad> — `<NOMBRE_EN_EL_NEGOCIO>`
@@ -34,7 +34,9 @@ redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
 
 ## Ciclo de vida
 
-Sin estados, la sección se queda solo con: «No tiene: solo se crea y se lee».
+Sin estados, la sección dice «No tiene estados» y se queda solo con «A la vez y a destiempo»,
+que hace falta igual si la entidad se modifica o se borra. Si solo se crea y se lee: «No
+tiene: solo se crea y se lee».
 
 **Nace en:** `<el estado inicial>`.
 
@@ -67,7 +69,7 @@ almacen:
   recursos: ["<tabla_o_colección>"]
   propiedad: "<usuario | inquilino | global | sistema>"
   datos_personales: false        # si true: qué campos, quién los ve, si van cifrados, qué queda auditado y qué pasa al borrar y al exportar
-  conservacion: "<CUÁNTO_Y_QUÉ_PASA_DESPUÉS>"
+  conservacion: "<CUÁNTO SE GUARDA, Y QUÉ DESAPARECE Y QUÉ SE QUEDA CUANDO SE BORRA EL REGISTRO O LA CUENTA DE SU DUEÑO>"
 camino_de_escritura: ["<la acción o el PIPE-* que escribe>", "<recurso>"]
 como_se_genera: "<migración | semilla | relleno | trabajo | escritura por la API | acción de usuario | reproducción de eventos>"
 ```
@@ -113,7 +115,9 @@ escenarios:
 - Cada invariante tiene su contraejemplo.
 - Cada estado tiene un significado único, y solo existen las transiciones escritas.
 - Cada transición prohibida tiene su error, y ese error existe.
-- Lo que se conserva y lo que se borra está dicho, con número.
+- Si la entidad cambia después de nacer, «A la vez y a destiempo» tiene sus dos reglas.
+- Lo que se conserva y lo que se borra está dicho, con número, también al borrar el registro o
+  la cuenta de su dueño.
 - Cada dato visible tiene su fila de valor único.
 - Lo que se guarda y lo que se ve de cada estado no se contradicen.
 - La semilla crea cada escenario que una unidad tiene que provocar: vacío, lleno, de otro, y el

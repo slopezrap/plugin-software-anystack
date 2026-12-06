@@ -8,7 +8,7 @@ after: [SCR-000]          # en una sola línea: de ella sale el mapa. Las unidad
 uses: [DOM-<entidad>]     # los ficheros de compartido/ que hay que leer para construirla
 ui_states: [cargando, vacio, error, lleno]    # y obsoleto si el dato puede llegar tarde; [] si no tiene pantalla
 design_ref:               # lo escribe /design-ref. Vacío en kind: ui = todavía sin contrato visual
-redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
+redactado_por: "<PERSONA | /blueprint, /new-unit, /build-unit o /audit-product AAAA-MM-DD>"
 ---
 
 # SCR-000 — `<NOMBRE_QUE_VE_EL_USUARIO>`
@@ -46,7 +46,7 @@ se reconoce por `<LA_CLAVE, o el CORE-n que la fija>`.
 Cada línea, un puntero con las reglas concretas que le aplican —a `compartido/`, o a «Lo
 propio» de abajo, sin prefijo—, o «no aplica porque…».
 
-- **Dato:** `<DOM-x/VU-1, DOM-x/VU-2 — o VU-1 de «Lo propio»>`
+- **Dato:** `<DOM-x/VU-1, DATA-y/VU-2 — o VU-1 de «Lo propio»>`
 - **Reglas de la entidad:** `<DOM-x/INV-1, la transición que ejecuta DOM-x/TR-1, las prohibidas DOM-x/TP-2>`
 - **Reglas de todo el sistema:** `<CORE-n>`
 - **Integración:** `<INT-y/F-1 — o no aplica porque…>`
@@ -69,17 +69,19 @@ de prueba: `<QUÉ>`.
 | error | `<mensaje>` | `<reintentar…>` |
 | lleno | `<contenido>` | `<acciones>` |
 
-Se abre en `<ESTADO>`. Si el dato puede llegar tarde, también `obsoleto`. Y cada acción que se
-deshabilita, con cuándo. Lo que ve quien no tiene permiso no es un estado: lo dice el «Al
-denegar» de su `PERM-*`.
+Se abre en `<ESTADO>`. Si el dato puede llegar tarde, también `obsoleto`; el que no tenga de
+los cuatro, fuera, con su porqué aquí. Y cada acción que se deshabilita, con cuándo. Lo que ve
+quien no tiene permiso no es un estado: lo dice el «Al denegar» de su `PERM-*`.
 
 ## Qué puede fallar
 
-Los errores propios de esta unidad, cada uno con su tipo de `comun/errores.md`.
+Los errores propios de esta unidad, cada uno con su tipo de `comun/errores.md`. Cada transición
+prohibida y cada fallo de integración que la unidad cita tiene aquí el suyo: es donde lleva su
+mensaje.
 
 ### ERR-1 — `<NOMBRE>`  (tipo: `<ERR-conflicto>`)
 
-- **Cuándo ocurre:** `<la condición — que es también cómo se provoca>`
+- **Cuándo ocurre:** `<la condición —que es también cómo se provoca—, y la TP-n o el F-n de donde viene, si viene de uno>`
 - **Qué se ve:** `<el mensaje literal>`
 - **Qué puede hacer:** `<la salida>`
 - **Qué responde:** `<el código, y si persiste algo o no persiste nada>`
@@ -108,8 +110,8 @@ Los errores propios de esta unidad, cada uno con su tipo de `comun/errores.md`.
 
 ## Criterios
 
-Numerados, y cada uno con un hecho observable. Las formas: «Cuando…», «Si…», «Mientras
-`<estado>`…», «Donde `<contexto o rol>`…».
+Numerados —los tests los citan por su número: uno nuevo va al final—, y cada uno con un hecho
+observable. Las formas: «Cuando…», «Si…», «Mientras `<estado>`…», «Donde `<contexto o rol>`…».
 
 - **AC1:** Cuando `<…>`, el sistema `<…>`.
 - **AC2:** Si `<la condición de ERR-1>`, el sistema `<lo que ERR-1 promete>`.
@@ -121,26 +123,32 @@ Las órdenes llevan el nombre que les da `stack.md`; aquí no se inventa ninguna
 
 ```yaml
 tests: ["<COMMAND_TEST_UI>", "<COMMAND_TEST_API>"]
-semilla: "<el dato que tiene que existir antes de probarla, y cómo se crea cada vez igual: <COMMAND_SEED>, una escritura por la API…>"
+semilla: "<los escenarios de semilla que necesita —vacio, lleno, de_otro…, de su DOM-* o de «Lo propio»— y cómo se crean cada vez igual: <COMMAND_SEED>, una escritura por la API…>"
 ordenes_propias: []       # la que solo vale para esta unidad —la de su flujo, el registro de su servicio—; la añade /build-unit
 comprobacion_del_dato:
   consulta_al_almacen: "<la consulta real que enseña lo que se ve — la fija /build-unit>"
   sonda_de_la_api: "<el endpoint o servicio real — la fija /build-unit>"
-  donde_se_ve: "<el selector o componente — la fija /build-unit>"
+  donde_se_ve: "<el selector o componente — la fija /build-unit>"      # sin pantalla: «no aplica»
   se_espera: "Lo que se ve es lo que devuelve la API y lo que hay en el almacén, con los permisos de quien mira."
-evidencia:
+evidencia:                # quita lo que no tenga; sin pantalla, la evidencia es la respuesta del servicio, su registro y el almacén
   web: [captura, consola, red]
   vistas: [{ nombre: escritorio, ancho: 1440, alto: 900 }, { nombre: movil, ancho: 390, alto: 844 }]
-  movil: [captura, registro_del_dispositivo, grabacion_del_flujo]     # quita lo que no tenga
+  movil: [captura, registro_del_dispositivo, grabacion_del_flujo]
 limpio: "sin errores en la consola, sin 5xx ni excepciones sin controlar, sin restricciones violadas"
 ```
 
 ## Antes de darla por buena
 
-- `after` solo nombra unidades que existen, y `uses`, ficheros que existen.
+- `after` solo nombra unidades que existen —con el armazón, si es `ui` y lo hay—, y `uses`,
+  ficheros que existen.
 - Cada ID citado en el cuerpo existe en el fichero que se nombra.
-- Cada criterio nombra un hecho observable, y ninguno se esconde tras una palabra hueca.
-- Cada `ERR-n` tiene un criterio que lo provoca, cada permiso su caso de negación, y cada
-  variante de «Cómo ocurre», su criterio.
-- Cada dato que se ve tiene su origen en el almacén y en la API.
+- Cada criterio nombra un hecho observable, sin palabras-señal (`blueprint/README.md`).
+- Cada variante de «Cómo ocurre», cada `ERR-n`, cada transición prohibida y cada permiso que
+  cita tienen un criterio que los provoca; el permiso, con su caso de negación.
+- Cada transición prohibida y cada fallo de integración que cita tienen su `ERR-n`.
+- Con pantalla, cada estado de `ui_states` está descrito, y el que falta de los cuatro dice por
+  qué.
+- Cada dato que se ve tiene su fila de valor único, citada en «Lo que se ve», con su origen en
+  el almacén y en la API.
+- Lo que decide o calcula cita la regla de su motor, sin copiarla en «Cómo ocurre».
 - Nada depende de constantes del cliente, JSON local ni respuestas simuladas.

@@ -1,6 +1,6 @@
 ---
 name: blueprint
-description: Convierte la idea de un producto, en las palabras de quien lo quiere, en el blueprint —PRODUCT.md, DECISIONS.md y las zonas comun/, compartido/ y unidades/— desde los moldes. Se ejecuta después de /arranque y antes de /audit-blueprint.
+description: Convierte la idea de un producto, en las palabras de quien lo quiere, en el blueprint —PRODUCT.md, DECISIONS.md y las zonas comun/, compartido/ y unidades/— desde los moldes. Sirve para escribirlo desde cero, preguntando, o para bajar a él un documento que ya existe. Se ejecuta después de /arranque y antes de /audit-blueprint.
 disable-model-invocation: true
 argument-hint: "[ruta a la idea, a un brief, a las respuestas de las preguntas o a una carpeta de notas]"
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *)
@@ -9,57 +9,60 @@ allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *)
 # /blueprint
 
 De una idea a un plan que se puede construir y comprobar. `$ARGUMENTS` es dónde está la idea:
-un fichero, un PDF, una carpeta con notas, o nada —y entonces se pregunta—. El caso más común
-es «bajar» un documento que ya existe: aquí se reparte en las zonas sin perder nada, y que no se
-ha perdido nada lo comprueba después `/audit-blueprint`.
+un fichero, un PDF, una carpeta con notas, o nada —y entonces se pregunta—. Lo más común es
+bajar un documento que ya existe: aquí se reparte en las zonas sin perder nada, y que no se
+perdió nada lo comprueba después `/audit-blueprint`.
 
-Lo que sale son ficheros, y **ninguna regla que no se pueda observar ni cifra sin origen**
-(`blueprint/README.md`, «Qué hace buena una regla»).
+Lo que sale son ficheros sin ninguna regla que no se pueda observar ni cifra sin origen
+(`blueprint/README.md`, «Qué hace buena una regla»): un hueco se ve, y una palabra vaga pasa
+por decidida.
 
 Nada de lo que redactas cuenta como escrito por una persona (`decidir.md` §1): cada fichero que
-escribes lleva `redactado_por: /blueprint <AAAA-MM-DD>` en su cabecera, y ese campo no lo
-cambias nunca.
+escribes lleva `redactado_por: /blueprint <AAAA-MM-DD>` en su cabecera. Cambiarlo es la forma
+en que una persona hace suyo un fichero; tú no lo cambias nunca.
 
-Antes de escribir, abre con `Read`:
+Antes de escribir, abre con `Read` —y otra vez si el contexto se compacta a mitad—:
 
 - `blueprint/README.md` — qué va en cada zona;
 - `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md` — qué es una unidad, las fundaciones y lo que falta siempre;
 - `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` — con qué apoyo se decide lo que nadie dijo;
-- `${CLAUDE_PLUGIN_ROOT}/apoyo/preguntas.md` — las preguntas que contesta un blueprint completo,
-  y a qué fichero va cada apartado.
+- `${CLAUDE_PLUGIN_ROOT}/apoyo/preguntas.md` — las preguntas que contesta un blueprint completo
+  y, en el «Va a» de cada apartado, a qué fichero va su respuesta.
 
 ## 1. Antes de empezar
 
 - **¿Corrió `/arranque`?** Si no existe `blueprint/README.md`, para y mándalo primero.
-- **¿Es un `/blueprint` que se cortó?** Si hay cambios sin commitear en `blueprint/` y son de
-  esta skill —`ORIGINAL.md` lleva su línea «Añadido por /blueprint», o algún fichero su
-  `redactado_por: /blueprint`—, es una pasada que no llegó al final: se retoma. Mira qué ficheros
-  existen ya y qué apartados del documento faltan por bajar; no vuelvas a preguntar lo que ya
-  está en `ORIGINAL.md`.
+- **¿Se cortó un `/blueprint`?** Esta skill cierra con un commit: si aún no existe ese commit,
+  hay cambios sin commitear en `blueprint/` y son suyos —`ORIGINAL.md` lleva su línea «Añadido por /blueprint», o algún
+  fichero su `redactado_por: /blueprint`—, es una pasada que no llegó al final, y se retoma.
+  Mira qué ficheros existen ya y qué apartados del documento faltan por bajar; no vuelvas a
+  preguntar lo que ya está en `ORIGINAL.md`.
 - **¿Ya hay blueprint?** Si `PRODUCT.md` describe un producto —no son los `<…>` del molde— y no
-  es el caso anterior, esta skill no es la tuya: no se pisa lo escrito. Sin unidades
-  construidas, se edita a mano y se pasa por `/audit-blueprint`; con ellas, lo que falta es
-  `/new-unit`. Dilo y para.
+  es el caso anterior, esta skill no es la tuya: lo escrito no se pisa. Sin unidades
+  construidas, se edita a mano y se pasa por `/audit-blueprint`; con ellas, lo que el plan no
+  tiene es `/new-unit`, y un cambio de reglas se edita y se reconcilia con `/reslice`. Dilo y
+  para.
 - **¿Hay ya código del producto?** Dilo y pregunta antes de seguir: un blueprint escrito
-  leyendo el código describe lo que hay y no lo que se quería. Si la persona sigue, el código
-  es una fuente de hechos —se cita con su `fichero:línea`—, nunca de intención.
+  leyendo el código describe lo que hay y no lo que se quería, y hereda sus fallos como reglas.
+  Si la persona sigue, el código es una fuente de hechos —se cita con su `fichero:línea`—,
+  nunca de intención.
 - **¿Hubo un producto anterior** —otra versión, un prototipo, con su `DECISIONS.md` y sus
   `/retro`—? Lee qué costó allí: es lo primero que este blueprint tiene que prevenir. Sus
   reglas no se copian: se vuelven a decidir.
-- **Guarda las palabras de quien lo pide, tal cual**, en `blueprint/ORIGINAL.md`, bajo una
-  línea `> Añadido por /blueprint el <AAAA-MM-DD>, de <dónde viene>; escrito por <la persona |
-  una herramienta, revisado o no por ella>`. Si el documento ya vive en el repo, nómbralo —su
-  ruta y su commit; si no está commiteado, commitéalo antes, solo ese fichero— en vez de
-  copiarlo: dos copias se desvían. Si viene de fuera, cópialo entero. Si el documento no dice
-  quién lo escribió, **es la primera pregunta del paso 2**: de eso depende cuánto pesa cada
-  línea suya. Si `ORIGINAL.md` ya tiene algo, añade debajo.
+- **Guarda las palabras de quien lo pide, tal cual**, en `blueprint/ORIGINAL.md`, debajo de lo
+  que ya tenga y bajo una línea `> Añadido por /blueprint el <AAAA-MM-DD>, de <dónde viene>;
+  escrito por <la persona | una herramienta, revisado o no por ella>`. Un documento que ya
+  vive en el repo se nombra —su ruta y su commit; si no está commiteado, commitéalo antes, solo
+  ese fichero— en vez de copiarlo: dos copias se desvían, y lo que cuenta es lo que decía en
+  ese commit. Uno que viene de fuera se copia entero. Si el documento no dice quién lo
+  escribió, **es la primera pregunta del paso 2**: de eso depende cuánto pesa cada línea suya.
 
 ## 2. Preguntar lo que no se puede decidir
 
-Si no hay documento, lo primero es pedir que la persona describa el producto como quiera, sin
-orden. Después, las preguntas son las de `preguntas.md`, apartado a apartado: **lo que el
-documento ya contesta no se pregunta**, y tampoco lo que se puede decidir desde la finalidad. De
-lo que queda, primero lo que más cambia lo que se construye:
+Sin documento, lo primero es pedir a la persona que describa el producto como quiera, sin
+orden. Después, las preguntas de `preguntas.md`, apartado a apartado, salvo lo que el documento
+ya contesta y lo que se puede decidir desde la finalidad. De lo que queda, primero lo que más
+cambia lo que se construye:
 
 1. qué hace y para quién: cada actor, con su objetivo;
 2. qué entra en la primera versión y qué queda fuera, aunque parezca útil;
@@ -69,24 +72,21 @@ lo que queda, primero lo que más cambia lo que se construye:
 5. qué dato es privado o está regulado, y qué pasa cuando alguien borra lo suyo;
 6. cómo se sabrá que la primera versión funciona, con número donde lo haya.
 
-Lo técnico de `preguntas.md` —lo de §2 que su «Va a» manda a `/init-build`, y §19— no se
-pregunta aquí: si el documento lo trae, se queda en `ORIGINAL.md` para `/init-build`.
+Lo técnico —lo de §2 que su «Va a» manda a `/init-build`, y §19— no se pregunta aquí: si el
+documento lo trae, se queda en `ORIGINAL.md` para `/init-build`.
 
 **De una en una**: explica en el chat lo que hace falta para contestarla y qué cambia con cada
-respuesta, y después haz la pregunta sola, sin vistas previas. Lo que la persona contesta va a
-`ORIGINAL.md` con su fecha: si lo escribió, como lo dijo; si eligió una opción, la pregunta, las
+respuesta, y después haz la pregunta sola, sin vistas previas. La respuesta va a `ORIGINAL.md`
+con su fecha: si la persona la escribió, como la dijo; si eligió una opción, la pregunta, las
 opciones y cuál eligió —las opciones las redactaste tú, y pulsar una no es escribirla—. Lo
 demás lo decides con `decidir.md`, con su apoyo dicho.
 
 ## 3. Escribir, desde los moldes
 
-Abre cada molde de `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/` justo antes de escribir su
-fichero, no todos a la vez, y escribe fichero a fichero: lo escrito está en disco aunque el
-contexto se compacte. La lista «Antes de darlo por bueno» del final de cada molde no se copia
-al fichero: se queda en el molde, y desde ahí la juzga `/audit-blueprint`.
-
-Los moldes son éstos, y se abren con `Read` por su ruta —la carpeta del plugin no se puede
-listar con una orden de consola—:
+Abre cada molde justo antes de escribir su fichero, no todos a la vez, y escribe fichero a
+fichero: lo escrito queda en disco aunque el contexto se compacte. Se abren con `Read` por su
+ruta, bajo `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/` —la carpeta del plugin no se puede
+listar desde la consola—:
 
 ```
    PRODUCT.md   ORIGINAL.md   DECISIONS.md   README.md
@@ -97,50 +97,35 @@ listar con una orden de consola—:
    unidades/unidad.md
 ```
 
+La lista «Antes de darlo por bueno» del final de cada molde —en el de unidad, «Antes de darla
+por buena»— no se copia al fichero: se queda en
+el molde, y desde ahí la juzga `/audit-blueprint`.
+
+**Cada apartado del documento va al fichero que dice el «Va a» de su pregunta** en
+`preguntas.md`, el mismo con que lo comprueba `/audit-blueprint`. Lo que manda a `compartido/`
+—salvo un recorrido, que siempre va allí— va a su unidad, en su sección «Lo propio»
+(`blueprint/README.md`), si solo lo usa ella; salvo lo que se gana una fundación propia
+(`cortar.md`), que va a `compartido/` aunque hoy tenga un solo consumidor.
+
 En este orden:
 
 1. **`PRODUCT.md`**: la finalidad. Qué es y para quién, los actores, lo que queda fuera, las
    reglas `BR-*` —cada una observable y con su contraejemplo—, los principios, las palabras, lo
    legal y la calidad con número. Su `status` se queda en `draft` y los tres campos de
-   aprobación, vacíos.
+   aprobación, vacíos: los escribe `/init-build` con el sí de la persona.
 2. **`comun/`**, los cuatro: lo que vale para todo el producto. Cortos: se leen en cada unidad.
    Un área que no aplica se dice con su porqué.
 3. **`compartido/`**, un fichero por cosa que usen dos unidades o más: `DOM-<entidad>.md`,
    `DATA-<vista>.md`, `INT-<sistema>.md`, `ENG-<motor>.md`, `PIPE-<flujo>.md`, `AGT-<arnes>.md`
-   y `JOUR-<recorrido>.md`. El nombre del fichero es su ID, en minúsculas tras el prefijo. Lo
-   que es de una sola unidad no viene aquí: va en ella.
+   y `JOUR-<recorrido>.md`. El nombre del fichero es su ID, en minúsculas tras el prefijo.
 4. **`unidades/`**, un fichero por unidad, `SCR-<nnn>-<slug>.md`, cortadas como manda
    `cortar.md`. Cada una con su cabecera —`after` en una sola línea— y las secciones del molde.
    `uses` nombra los ficheros de `compartido/` que hay que leer; el cuerpo cita los ID
    concretos que le aplican. El `design_ref` se deja vacío: lo escribe `/design-ref`.
 5. **`DECISIONS.md`**: no cada frase, sino lo que de verdad decidiste tú —lo que tenía una
    alternativa real, lo irreversible, un actor o un `BR-*` que la persona no nombró, lo que
-   dejaste fuera sin que ella lo dijera, lo que llenó un hueco de «lo que falta siempre»—, con
+   dejaste fuera sin que ella lo dijera, lo que llenó un hueco de «Lo que falta siempre»—, con
    su apoyo, su alternativa, su `trip_wire`, su `written_to` y su fila en el índice.
-
-**Cada apartado del documento va a su sitio:**
-
-```
-   qué es, para quién, alcance, reglas de negocio, calidad      PRODUCT.md
-   identidad, inquilinos, tiempo, auditoría, idempotencia       comun/reglas.md
-   roles, permisos, sesión                                      comun/acceso.md
-   cómo falla y qué se ve                                       comun/errores.md, y cada ERR-n en su unidad
-   marco, navegación, componentes, rutas, API propia, tokens    comun/armazon.md
-   una entidad: vocabulario, invariantes, estados, su dato      compartido/DOM-*  (o su unidad)
-   un listado o un resumen que cruza entidades                  compartido/DATA-* (o su unidad)
-   un sistema de fuera                                          compartido/INT-*  (o su unidad)
-   una decisión o un cálculo                                    compartido/ENG-*  (o su unidad)
-   cómo llega un dato al almacén                                compartido/PIPE-* (o su unidad)
-   cómo se construye lo que llama a un modelo                   compartido/AGT-*  (o su unidad)
-   un recorrido de varias pantallas                             compartido/JOUR-*
-   una acción, un caso de uso, lo que se ve en una pantalla     su unidad
-   arquitectura, stack, entornos, despliegue, operación         no va al blueprint: se queda en el
-                                                                original y lo toma /init-build
-```
-
-«(o su unidad)»: en su fichero de unidad, en la sección «Lo propio» que describe
-`blueprint/README.md`; salvo lo que se gana una fundación propia (`cortar.md`), que va en
-`compartido/` aunque hoy tenga un solo consumidor.
 
 **Lo técnico no se inventa aquí**, salvo una restricción de verdad —una tecnología impuesta,
 una región, un presupuesto—, que es producto y va a `PRODUCT.md`. El blueprint dice el qué. La
@@ -163,12 +148,15 @@ Lo mínimo para no entregar lo roto; el repaso entero es `/audit-blueprint`:
   marcados «la fija …»;
 - `PRODUCT.md` y cada fichero de `comun/`, `compartido/` y `unidades/` lleva su `redactado_por`.
 
+Lo que falle, arréglalo y vuelve a comprobarlo antes de cerrar.
+
 ## 5. Cerrar
 
-Commit `blueprint: <nombre del producto>` con solo `blueprint/`, y para. Di, corto: cuántas
-unidades hay y cuáles se pueden construir primero; las decisiones irreversibles y las de
-`juicio`, con su `trip_wire`; y **qué tiene que leer la persona antes de seguir**: `PRODUCT.md`
-entero —cada `BR-*` con su contraejemplo, y los que decidiste tú, dichos— y la lista de unidades.
+Commit `blueprint: <nombre del producto>` con solo `blueprint/` —nunca `-A`—, y para. Di,
+corto: cuántas unidades hay y cuáles se pueden construir primero; las decisiones irreversibles
+y las de `juicio`, con su `trip_wire`; y **qué tiene que leer la persona antes de seguir**:
+`PRODUCT.md` entero —cada `BR-*` con su contraejemplo, y los que decidiste tú, dichos— y la
+lista de unidades.
 
 **Lo siguiente es `/anystack:audit-blueprint`, en una sesión nueva o tras `/clear`**: quien
 acaba de escribir el blueprint ya se ha convencido de él. Después, `/anystack:init-build`, que

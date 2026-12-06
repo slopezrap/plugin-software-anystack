@@ -1,10 +1,11 @@
 # Las preguntas que contesta un blueprint completo
 
-> El cuestionario con el que se escribía un blueprint en el orquestador de partida, con el sitio
-> de cada apartado en las tres zonas. Las usan `/blueprint`, para preguntar lo que el documento no
-> contesta, y `/audit-blueprint`, para comprobar que cada una tiene su respuesta. Se le pueden
-> dar también a otra herramienta para que redacte el documento de partida: lo que salga se baja
-> con `/blueprint <ruta>`.
+> Veinte apartados de preguntas; bajo cada título, en «Va a», el fichero y la sección donde
+> va su respuesta. Las usan `/blueprint`, para preguntar lo que el documento no contesta y
+> repartir lo que contesta, y `/audit-blueprint` (2f), para comprobar que cada una tiene su
+> respuesta. Lo que su «Va a» manda a `/init-build` es técnico y no va al blueprint. Se le
+> pueden dar también a otra herramienta para que redacte el documento de partida: lo que salga
+> se baja con `/blueprint <ruta>`.
 
 ## Para quien responda
 
@@ -37,7 +38,7 @@ Explica el producto como se lo explicarías a la persona que lo va a usar:
 
 ## 2. Arquitectura y decisiones transversales
 
-> Va a: lo de producto, a `PRODUCT.md`: los objetivos de calidad con su orden (§10), las restricciones (§9) y los riesgos de producto (§12). El aislamiento entre clientes, a `comun/reglas.md`. Lo difícil de revertir, a `DECISIONS.md`. Lo técnico —lo que queda dentro y fuera del sistema, estrategia, bloques, escenarios, entornos, operación y copias, registros, métricas, nivel de servicio, coste, riesgos técnicos— no va al blueprint: se queda en `ORIGINAL.md` y lo baja `/init-build` a `obra/stack-infra.md`.
+> Va a: lo de producto, a `PRODUCT.md`: los objetivos de calidad con su orden (§10), las restricciones (§9) y los riesgos de producto (§12). El aislamiento entre clientes, a `comun/reglas.md`, como un `CORE-n`. Lo difícil de revertir, a `DECISIONS.md`. Lo técnico no va al blueprint: se queda en `ORIGINAL.md` y lo baja `/init-build` a `obra/stack-infra.md` —lo que queda dentro y fuera del sistema, estrategia, bloques y escenarios, a «Arquitectura»; entornos, a «Despliegue y entornos»; operación, copias y riesgos técnicos, a «Operación»; registros, métricas, nivel de servicio y coste, a «Observabilidad, compromisos y presupuesto»—.
 
 Describe el diseño técnico en términos de responsabilidades y consecuencias, no como una lista de tecnologías. Esta parte cumple la función de `arc42`: una forma estructurada de explicar la arquitectura, sus límites, decisiones, riesgos y cómo opera el sistema.
 
@@ -69,7 +70,7 @@ La lógica de dominio define el vocabulario y las reglas del negocio. No depende
 
 ## 4. Lógica de aplicación
 
-> Va a: cada acción, a su unidad: «Cómo ocurre», «Lo que valida al entrar», «Qué puede fallar»; cada consulta, a la tabla «Consultas» de su `DOM-*` o a su `DATA-*`.
+> Va a: cada acción, a su unidad: «Cómo ocurre», con su tabla «Lo que valida al entrar», y «Qué puede fallar»; cada consulta, a la tabla «Consultas que se van a hacer» del «Dato» de su `DOM-*`, o a su `DATA-*`.
 
 La lógica de aplicación describe qué hace internamente el sistema para cumplir una acción o una operación. Separa los comandos que cambian algo de las consultas que solo leen información. No define el aspecto visual.
 
@@ -148,7 +149,7 @@ La lógica de estado describe los estados de entidades o procesos de la aplicaci
 
 ## 9. Errores, recuperación y comunicación
 
-> Va a: la forma común y los tipos, a `comun/errores.md`; cada error concreto, a su unidad como `ERR-n`.
+> Va a: la forma común y los tipos, a `comun/errores.md`; cada error concreto, a «Qué puede fallar» de su unidad, como `ERR-n`.
 
 La lógica de errores cubre fallos previsibles y su recuperación, tanto visibles como técnicos.
 
@@ -181,7 +182,7 @@ Describe cada sistema externo: APIs, webhooks, colas, correo, pagos, almacenamie
 
 ## 11. Datos, fuente de verdad y privacidad
 
-> Va a: la sección «Dato» del `DOM-*`; una vista que cruza entidades, a su `DATA-*`; el camino de cada valor hasta la pantalla, al `VU-n` del `DOM-*` y a «Lo que se ve» de la unidad que lo pinta.
+> Va a: la sección «Dato» del `DOM-*`; una vista que cruza entidades, a su `DATA-*`; el camino de cada valor hasta la pantalla, a su `VU-n` en el «Contrato de valor único» del `DOM-*` y a «Lo que se ve» de la unidad que lo pinta.
 
 Esta sección es esencial. Declara qué dato es canónico, cómo se genera y cómo llega a cada interfaz. La fuente de verdad nunca puede ser una constante local del cliente.
 
@@ -215,7 +216,7 @@ Para cada motor, responde:
 
 ## 13. Agentes: el arnés de todo lo que llama a un modelo
 
-> Va a: `compartido/AGT-<arnes>.md`; el framework de agentes y su versión, a `obra/stack.md`, que fija `/init-build`.
+> Va a: `compartido/AGT-<arnes>.md`; el framework de agentes y su versión, a «Stack» de `obra/stack.md`, que fija `/init-build`.
 
 Si algún motor usa IA, esta capa dice lo que comparten todos: cómo se construye, se equipa, se controla y se mide cualquier agente, para que el quinto se haga igual que el primero y no con su propio bucle, su propia forma de fallar y sus propios puntos ciegos. Lo que decide cada motor está en la sección anterior; aquí va lo común. El framework de agentes y su versión exacta no van al blueprint. Si ningún motor usa IA, dilo y explica por qué: la capa se declara como no aplicable.
 
@@ -322,7 +323,7 @@ Incluye como cimientos separados, cuando apliquen, el esquema inicial, autentica
 
 ## 19. Stack, comandos y operación local
 
-> No va al blueprint: se queda en `ORIGINAL.md` y lo baja `/init-build` a `obra/stack.md` —stack, direcciones, órdenes, registros— y a `obra/stack-infra.md` —las variables de configuración—.
+> Va a: no va al blueprint. Se queda en `ORIGINAL.md` y lo baja `/init-build` a `obra/stack.md` —stack y direcciones, a «Stack»; órdenes, a «Órdenes canónicas»; registros, a «Dónde leer los registros»— y a `obra/stack-infra.md` —las variables de configuración, a «Credenciales y secretos»—.
 
 Para poder construir y verificar sin adivinar, aporta:
 

@@ -10,7 +10,7 @@ paths:
 
 # Al escribir un motor (`ENG-*`), un ciclo de vida (`DOM-*`) o un flujo (`PIPE-*`)
 
-> Cómo se escribe. Cómo se prueba en vivo, en `/build-unit`; la forma de la evidencia, en su
+> Cómo se escribe. Cómo se prueba en vivo lo dice `/build-unit`; la forma de la evidencia, su
 > `ENG-*` del blueprint.
 
 **Motor determinista y ciclo de vida**
@@ -23,17 +23,18 @@ paths:
   declaradas —un total igual a la suma de su detalle, el redondeo en la única etapa declarada,
   el mismo resultado al recalcular—.
 - **`engine_assertions` lo escribe la corrida de verificación** —la que pasa la tabla por el
-  motor y lee el almacén real—, con su orden en `produced_by`, nunca literales copiados a mano.
-  Escribe en `evidence/<ID>/` solo cuando una variable le dice dónde: en cada suite reescribiría
-  la evidencia de una unidad ya firmada.
+  motor y lee el almacén real; el test puro no ve `stored_value`—, con su orden en
+  `produced_by`, nunca literales copiados a mano. Escribe en `evidence/<ID>/` solo cuando una
+  variable le dice dónde: si no, cada suite reescribiría la evidencia de unidades ya firmadas.
 
-**Motor con modelo**: por el arnés. Las guardas deterministas —el esquema de salida, el
-verificador, la alternativa al bajar los límites, el perímetro de herramientas— se prueban
-primero y en seco, en milisegundos; el conjunto de referencia, después.
+**Motor con modelo**: por el arnés (`AGT-*`). Las guardas deterministas —`esquema_de_salida`,
+`verificador`, la `alternativa` forzada bajando los `limites`, el perímetro de `herramientas`—
+se prueban primero y en seco, en milisegundos; el `conjunto_de_referencia`, después.
 
 **Flujo**
 
-- **La transformación, pura y separada** de quien habla con el almacén; el tamaño de lote y el
-  fallo provocado se pueden fijar desde el test.
-- **La clave de idempotencia es una restricción única real en el almacén**, no una
-  comprobación en memoria: si dos corridas pueden escribir lo mismo, es el esquema quien lo impide.
+- **La `transformacion`, pura y separada** de quien habla con el almacén; `tamano_de_lote` y
+  `como_provocar_un_fallo` se pueden fijar desde el test.
+- **La `clave_de_idempotencia` es una restricción única real en el almacén**, no una
+  comprobación en memoria: si dos corridas pueden escribir lo mismo, es el esquema quien lo
+  impide.

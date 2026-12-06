@@ -11,9 +11,9 @@ allowed-tools: Read, Grep, Glob, Bash(git *)
 `$ARGUMENTS` es lo que se quiere que el producto haga y hoy no hace, dicho como se diría. Si
 viene vacío, pídelo y espera.
 
-Aquí se decide, con el plan entero delante, antes de que `/build-unit` abra la unidad mirando
-solo lo suyo. **No construye nada**, y el aspecto no lo escribe: si se ve, lo aprueba una
-persona en `/design-ref`.
+Aquí se decide con el plan entero delante, antes de que `/build-unit` abra la unidad mirando solo
+lo suyo. **No construye nada**, y el aspecto no lo escribe: si se ve, lo aprueba una persona en
+`/design-ref`.
 
 Abre con `Read`: `blueprint/README.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md`,
 `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` y `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`.
@@ -22,27 +22,30 @@ Abre con `Read`: `blueprint/README.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md`,
 
 - **Sin obra empezada** (`estado.md` §2): lo que se quiera añadir se escribe en el blueprint y
   lo revisa `/init-build` con lo demás. Dilo y para.
-- **El candado.** Si `AHORA.md` nombra una unidad en curso, apúntala: si lo que decidas toca su
-  fichero o una regla que cita, **para antes de escribir** y espera a que cierre —terminaría
-  contra la regla que ya leyó y se firmaría después de tu cambio, en falso—. Si no la tocas, o
-  hay una oleada abierta, sigue; el paso 6 dice qué cambia.
+- **El candado.** Si `AHORA.md` nombra una unidad en curso y lo que decidas toca su fichero o una
+  regla que cita, **para antes de escribir** y espera a que cierre: terminaría contra la regla
+  que ya leyó y se firmaría después de tu cambio, en falso. Si no la tocas, o hay una oleada
+  abierta, sigue; el paso 6 dice qué cambia.
 
 ## 2. Leer
 
-- `blueprint/PRODUCT.md`, entero, y `blueprint/comun/`, entero;
+- `blueprint/PRODUCT.md` y `blueprint/comun/`, enteros;
 - la cabecera y el «Qué consigue el actor» de cada unidad: sin el plan delante no se puede
   decidir si esto ya existe, si es un trozo de otra o dónde va;
 - los nombres de `blueprint/compartido/`, y entero cada fichero que vayas a usar o a extender;
 - el índice de `blueprint/DECISIONS.md`, y los cuerpos que señale;
 - el estado de cada unidad que vayas a tocar;
 - `blueprint/ORIGINAL.md`, solo si la petición y lo anterior no contestan algo;
-- el molde, de `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/`: `unidades/unidad.md`, y el de
-  cada fichero de `compartido/` que vayas a crear.
+- los moldes que vayas a usar: `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/unidades/unidad.md`, y
+  para un fichero nuevo de `compartido/`, el suyo en
+  `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/compartido/`: `DOM-entidad.md`, `DATA-vista.md`,
+  `INT-sistema.md`, `ENG-motor.md`, `PIPE-flujo.md`, `AGT-arnes.md` o `JOUR-recorrido.md`.
 
 ## 3. Qué es esto — la decisión que más pesa
 
 Una unidad de más cuesta su vertical entera, su prueba en vivo y su firma; un criterio metido
-donde no toca deja una unidad que hace dos cosas y no se puede probar ninguna por separado.
+donde no toca deja una unidad que hace dos cosas y no se puede probar ninguna por separado. La
+vara es la de `cortar.md` §«Qué es una unidad».
 
 ```
    YA EXISTE       una unidad o una regla ya lo cubre. Di cuál y para. Si está firmada y no
@@ -65,7 +68,14 @@ donde no toca deja una unidad que hace dos cosas y no se puede probar ninguna po
 - **Si `PRODUCT.md` lo dejaba fuera de la v1**, quien lo pide ahora es quien lo escribió, y lo
   de ahora es más nuevo: sácalo de la lista, dilo en su decisión bajo «Qué sustituye», y ponlo
   lo primero del resumen. Busca los `measured_by` que citaban esa línea: cada decisión que se
-  apoyaba en ella se sustituye, y si su unidad tiene evidencia, va al `reopens:`.
+  apoyaba en ella se sustituye con una entrada nueva que la declare en `supersedes`, y si su
+  unidad tiene evidencia, va al `reopens:`.
+
+**Si es un trozo, una unidad o varias, escribe ya la entrada de la petición** (paso 6), con el
+ID que tendrá —el de cada unidad nueva, por la regla del paso 5, o el de la que recibe el
+trozo—. Hasta el commit es lo único escrito que dice que esto lo pidió una persona: una
+compactación se llevaría sus palabras, y por ella reconoce una oleada abierta en otra sesión
+que esto no es suyo.
 
 ## 4. Las reglas, antes que la unidad
 
@@ -80,8 +90,9 @@ que aplique, una de tres:
   regla y pregúntate si su evidencia sigue probando lo que afirma. Añadir lo que nadie más usa
   no invalida nada; cambiar lo que una regla ya significaba, sí. Si le cambia el significado a
   quien la cita, mejor una regla nueva.
-- **No existe** → regla nueva, con su ID: en el fichero de la unidad si es solo suya; en
-  `compartido/` si la usan dos; en `comun/` si vale para todo. Que pase el test de la frase.
+- **No existe** → regla nueva, con su ID, donde dice `cortar.md` §«Qué va en cada zona»: en el
+  fichero de la unidad si es solo suya, en `compartido/` si la usan dos, en `comun/` si vale para
+  todo; un `BR-*` nuevo, en `PRODUCT.md`. Que pase el test de la frase.
 
 Tres cosas que se cuelan siempre en una unidad añadida tarde:
 
@@ -92,13 +103,15 @@ Tres cosas que se cuelan siempre en una unidad añadida tarde:
   dice que se usa ese módulo. Es apartarse a propósito, con su decisión y su `trip_wire`.
 - **La entrada.** De dónde se llega es parte de la unidad: si es por la navegación, extiende
   `ARM-2` y cítalo; si es un control en otra pantalla, el criterio que lo nombra va en esta
-  unidad; y si entra en un recorrido, actualiza el `pantallas:` de ese `JOUR-*`.
+  unidad; y si entra en un recorrido, actualiza el `pantallas:` de ese `JOUR-*`: un recorrido que
+  no la nombra no la anda nadie.
 - **El aspecto.** El `design_ref` se deja vacío. Lo que sí se escribe son sus `ui_states` y sus
   controles obligatorios, que es lo que el diseño no puede perder.
 
 ## 5. El fichero de la unidad, y comprobarlo
 
-Desde el molde, `blueprint/unidades/<ID>-<slug>.md`, con `redactado_por: /new-unit <fecha>`.
+Desde el molde, `blueprint/unidades/<ID>-<slug>.md`. Cada fichero que crees, éste o uno de
+`compartido/`, con `redactado_por: /new-unit <AAAA-MM-DD>`.
 
 - **`id`**: el siguiente libre que no aparezca ni en `unidades/`, ni en `history/`, ni en
   `DECISIONS.md`. Un ID que ya fue de otra unidad hereda sus decisiones y su expediente.
@@ -113,42 +126,47 @@ Desde el molde, `blueprint/unidades/<ID>-<slug>.md`, con `redactado_por: /new-un
 **Si es un trozo**: añade el criterio al final de la lista de la unidad que lo contiene, para no
 renumerar los que ya tienen test, con sus estados y sus citas al día.
 
-**Y comprueba lo que tocaste**, con el alcance de lo escrito: cada puntero resuelve; cada ID
-que creaste lo cita alguien; un criterio que habla de reintentos, de permisos o de un estado
-cita su regla; la lista «Antes de darla por buena» del molde; y `after` sigue sin ciclos. Lo
-que salga se arregla aquí.
+**Y comprueba lo que tocaste**, con el alcance de lo escrito y con `Grep`, no de memoria: cada
+puntero resuelve; cada ID que creaste lo cita alguien; un criterio que habla de reintentos, de
+permisos o de un estado cita su regla; `after` sigue sin ciclos; y la lista «Antes de darla por
+buena» del molde, que se juzga desde allí y no se queda en el fichero. Lo que salga se arregla
+aquí.
 
 ## 6. Registrar, diseñar, commitear, reconciliar
 
 **`DECISIONS.md`**:
 
-- **Una entrada para la petición**, con `decided_by` a nombre de quien la hizo y sus palabras
+- **Una entrada para la petición** —si no la escribiste ya en el paso 3—, con `decided_by` a
+  nombre de quien la hizo y sus palabras
   literales en el cuerpo: es lo que convierte lo que dijo en una línea escrita por una persona.
   Su `written_to`, **solo** lo que pidió: el ID de la unidad, o el de la que recibe el trozo.
   Las reglas que escribiste tú van en el `written_to` de la entrada que las decidió: si no, un
   juicio tuyo llevaría el nombre de una persona.
 - **Una entrada por cada hueco que cerraste tú**, con su apoyo tal cual, su alternativa y su
-  `trip_wire`. La petición puede ser la línea de una `derivada` si de verdad prohíbe la
-  alternativa; lo que no dijo no se le atribuye.
+  `trip_wire`; las irreversibles, con `irreversible: true`. La petición puede ser la línea de
+  una `derivada` si de verdad prohíbe la alternativa; lo que no dijo no se le atribuye.
 - **`reopens:`** con las unidades cuya evidencia deja de probar lo que afirma.
 - En todas, `trigger: /new-unit <ID>` y `unidad: <ID>`: por ahí las encuentra `review-unit`.
-- El número de cada entrada, leído justo antes de escribirla.
+- El número de cada entrada, leído justo antes de escribirla: otra sesión puede haber escrito
+  uno entre medias.
 
-**Si algo de esto se ve, pasa por el diseño antes del commit**: abre con `Read`
+**Si algo de esto se ve** —una `kind: ui` nueva, o un trozo que cambia lo que se ve de una
+pantalla—, **pasa por el diseño antes del commit**: abre con `Read`
 `${CLAUDE_PLUGIN_ROOT}/skills/design-ref/SKILL.md` y síguela por su paso 0, con esos ID. Antes
 y no después: con el diseño en otro commit, una oleada podría construirla entre los dos sin
 maqueta. Mientras esperas la aprobación, avisa a la persona de que no lance `/build-loop` hasta
-que esto se commitee: al abrir se encontraría un blueprint a medio escribir.
+que esto se commitee.
 
 **El commit**: uno, con lo tuyo de `blueprint/` y lo que dejó el diseño en `design/` e
 `history/`, ruta a ruta, con un mensaje que empiece por **`new-unit:`** —nunca por el ID de la
 unidad: este commit tiene que encender la señal—. Si un fichero lleva cambios de otro, solo
 tus trozos: `${CLAUDE_PLUGIN_ROOT}/apoyo/commit-a-trozos.md`.
 
-**Y reconcilia**: invoca `/reslice` con la herramienta `Skill` y síguelo entero. **Con una
-unidad en curso o una oleada abierta, no corras `/reslice`**: para en el commit y deja la señal
-encendida; la oleada la reconcilia antes de su siguiente unidad, o antes de su resumen si ya no
-le queda ninguna.
+**Y reconcilia**: vuelve a mirar `AHORA.md` —una oleada pudo abrirse mientras escribías o
+esperabas la aprobación—. Sin unidad en curso ni oleada abierta, invoca `anystack:reslice` con
+la herramienta `Skill` y síguelo entero. Con una de las dos, no lo corras: para en el commit y deja
+la señal encendida; la oleada la reconcilia antes de su siguiente unidad, o antes de su resumen
+si ya no le queda ninguna.
 
 ## 7. Cerrar
 
@@ -161,6 +179,8 @@ Di, corto:
 - **qué unidades pierden su firma** y por qué. Nunca en silencio;
 - qué decidiste en nombre de la persona: las irreversibles, las de `juicio:`, y un recuento de
   las demás;
-- la siguiente orden: `/anystack:build-unit <ID>`, o `/anystack:build-loop`.
+- la siguiente orden: `/anystack:build-unit <ID>`, o `/anystack:build-loop`. Si quedó sin
+  reconciliar por una oleada abierta, dilo: ésa lo reconcilia, pero su frente ya está fijado, y
+  una unidad nueva espera a la siguiente.
 
 Para aquí.

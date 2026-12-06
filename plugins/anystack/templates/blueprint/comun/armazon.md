@@ -1,5 +1,5 @@
 ---
-redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
+redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 ---
 
 # comun/armazon.md — lo que comparten todas las pantallas

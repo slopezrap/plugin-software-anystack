@@ -1,7 +1,7 @@
 ---
 id: INT-<sistema>
 uses: []
-redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
+redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 ---
 
 # INT-<sistema> — `<NOMBRE_DEL_SISTEMA_DE_FUERA>`
@@ -10,7 +10,7 @@ redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
 > correo, almacenamiento, un proveedor de modelos. Lo que más importa es qué pasa cuando el
 > otro lado falla, tarda o responde raro.
 
-**Para qué se usa:** `<…>` · **De dónde sale:** `<BR-n, o la línea de ORIGINAL.md>`
+**Para qué se usa y qué la dispara:** `<…>` · **De dónde sale:** `<BR-n, o la línea de ORIGINAL.md>`
 
 ```yaml
 direccion: "<saliente | entrante | las dos>"
@@ -36,7 +36,7 @@ es_fuente_de_la_verdad_de: "<nada | qué dato>"
 
 ## Secretos y entornos
 
-- **Secreto:** el nombre de la variable, `<NOMBRE>` — nunca su valor —, y cómo se autentica:
+- **Secreto:** el nombre de la variable, `<NOMBRE>` —nunca su valor—, y cómo se autentica:
   `<CLAVE · OAUTH · FIRMA…>`.
 - **Entorno de pruebas del proveedor:** `<su sandbox o modo de prueba, y cómo se obtiene una
   credencial de él>`. Contra qué se comprueba lo dice `obra/stack.md`, «Integraciones».
@@ -51,15 +51,16 @@ es_fuente_de_la_verdad_de: "<nada | qué dato>"
 
 | ID | Fallo | Qué hace el producto | Error que se ve | Reintenta | Qué queda guardado |
 |---|---|---|---|:-:|---|
-| F-1 | tiempo agotado | `<…>` | `<ERR-integracion — el tipo>` | sí/no | `<…>` |
+| F-1 | no responde o tiempo agotado | `<…, y su alternativa o modo degradado si lo tiene>` | `<ERR-integracion — el tipo>` | sí/no | `<…>` |
 | F-2 | rechazo del proveedor | `<…>` | `<…>` | sí/no | `<…>` |
 | F-3 | límite alcanzado | `<…>` | `<…>` | sí/no | `<…>` |
+| F-4 | respuesta que no cumple el contrato, o a medias | `<…>` | `<…>` | sí/no | `<…>` |
 
 El error es un tipo de `comun/errores.md`; el mensaje lo pone la unidad en su `ERR-n`, citando
 este `F-n`.
 
-**Qué se registra:** `<QUÉ, y con qué identificador de correlación>` · **Qué se guarda y se
-audita cuando sale bien:** `<…>`
+**Qué se registra y qué se mide:** `<QUÉ, y con qué identificador de correlación>` · **Qué se
+guarda y se audita cuando sale bien:** `<…>`
 
 ## Antes de darlo por bueno
 
@@ -68,4 +69,4 @@ audita cuando sale bien:** `<…>`
 - Ningún secreto escrito.
 - Cada fallo lleva a un error con su salida.
 - Qué se registra lleva su identificador de correlación.
-- Está dicho contra qué se comprueba de verdad.
+- Está dicho el entorno de pruebas del proveedor y cómo se consigue su credencial.

@@ -1,8 +1,10 @@
 # /build-unit — escribir una trampa (paso 10)
 
-Lo abren el paso 10, `bloquear.md` y `retirar-prueba.md` cuando un fallo se llevó dos intentos o
-más y la causa no fue producto sino herramienta o entorno: un servidor rancio, dos suites que se
-pisan, una captura que sale tarde. La siguiente unidad va a caer en ella igual.
+Lo abren `SKILL.md` —antes del cuarto intento y en el paso 10—, `bloquear.md` y
+`retirar-prueba.md`, cuando un fallo se llevó dos intentos o más y la causa no fue producto sino
+herramienta o entorno: un servidor rancio, dos suites que se pisan, una captura que sale tarde.
+La siguiente unidad va a caer en ella igual. Un tropiezo de un intento no es una trampa: dos es
+el mínimo para que sea patrón y no ruido.
 
 Primero: ¿se cierra de clase? Si cambiar la orden o la configuración hace que no pueda volver a
 pasar, cámbiala y no escribas nada: está cerrada.
@@ -17,8 +19,8 @@ Si no, escríbela donde muerde, en tres líneas —síntoma → comprobación �
                                           obra/stack.md. No en .claude/rules/testing.md:
                                           escribir en .claude/ pide permiso a una persona
    muerde al conducir la app              la apunta validate-runtime, en su memoria. Si la
-                                          descubriste tú, pásasela a validate-runtime en su
-                                          siguiente encargo para que la apunte en su memoria
+                                          descubriste tú, pásasela en su siguiente encargo
+                                          para que la apunte
 ```
 
 Y el relato largo —qué pasó, qué parecía, qué la cerró— en `obra/stack-infra.md`, en «Trampas

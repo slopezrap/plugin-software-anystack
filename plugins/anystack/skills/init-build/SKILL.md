@@ -1,6 +1,6 @@
 ---
 name: init-build
-description: Deja el producto listo para construir — pide aprobar PRODUCT.md, comprueba los punteros del blueprint, resuelve de una vez lo que falte y fija las órdenes del proyecto en stack.md. Se ejecuta una vez, después de /audit-blueprint.
+description: Deja el producto listo para construir — pide aprobar PRODUCT.md, comprueba los punteros del blueprint, resuelve de una vez lo que falte y fija las órdenes del proyecto en stack.md. Se ejecuta una vez, después de /audit-blueprint y antes de la primera unidad.
 disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(ls *)
 ---
@@ -21,8 +21,8 @@ mapa se calcula de ellos (`${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md` §3).
                  las irreversibles primero—, y para. Aunque el contexto se haya compactado
 ```
 
-Abre con `Read` antes de empezar: `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` y
-`${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md`.
+Abre con `Read` antes de empezar: `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`,
+`${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md` y `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`.
 
 ---
 
@@ -30,24 +30,22 @@ Abre con `Read` antes de empezar: `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` y
 
 Antes de nada:
 
-- si alguna unidad tiene ya carpeta en `evidence/` o en `history/` —las de las pasadas, como
-  `BLUEPRINT-` o `history/design-`, no cuentan—, la obra ya empezó: para y manda a `/reslice`.
-  Esto es solo para empezar;
-- si `blueprint/unidades/` no tiene ninguna unidad, o `PRODUCT.md` sigue siendo el molde con sus
-  `<…>`, para y dilo: el blueprint se escribe con `/blueprint` o a mano;
-- si hay cambios sin commitear en `blueprint/`: si alguno lleva `redactado_por: /blueprint`, o
-  `ORIGINAL.md` tiene sin commitear su línea «Añadido por /blueprint», es un `/blueprint` que se
-  cortó: para, y que se relance. Si no, son de quien lo escribió a mano: commitéalos tal cual,
-  solo esas rutas, `blueprint: encontrado sin commitear al arrancar`;
-- si ningún `evidence/BLUEPRINT-*/result.txt` tiene su veredicto `en verde`, o hay commits en
+- Con la obra empezada (`estado.md` §2), para y manda a `/reslice`: esto es solo para empezar.
+- Si `blueprint/unidades/` no tiene ninguna unidad, o `PRODUCT.md` sigue siendo el molde con
+  sus `<…>`, para y dilo: el blueprint se escribe con `/blueprint` o a mano.
+- Si hay cambios sin commitear en `blueprint/`: si aún no existe el commit `blueprint: <nombre
+  del producto>` y alguno lleva `redactado_por: /blueprint`, o `ORIGINAL.md` tiene sin commitear
+  su línea «Añadido por /blueprint», es un `/blueprint` que se cortó: para, y que se relance. Si no, son de quien lo escribió a mano: commitéalos tal cual,
+  solo esas rutas, `blueprint: encontrado sin commitear al arrancar`.
+- Si ningún `evidence/BLUEPRINT-*/result.txt` tiene su veredicto `en verde`, o hay commits en
   `blueprint/` posteriores al último que sí, dilo —lo que encuentre `/audit-blueprint` es más
   barato antes de arrancar que aquí— y sigue.
 
 **Se lee completo:** `PRODUCT.md`; `comun/`, los cuatro; `ORIGINAL.md` y el documento que
-nombre —de ahí sale la diferencia entre `derivada` y `juicio`: un hueco que aquí sale `juicio:`
+nombre. De ahí sale la diferencia entre `derivada` y `juicio`: un hueco que aquí sale `juicio:`
 es casi siempre uno que no se leyó bien, y antes de llamarlo así se vuelve a buscar en el
-original—. Y lo técnico del original lo baja el paso 4, línea a línea: lo marcado «para
-/init-build» en la tabla del 1a de la última pasada entera de `/audit-blueprint`, o, sin ella,
+original. Lo técnico del original lo baja el paso 4, línea a línea: lo marcado «para
+/init-build» en la tabla del 1a de la última pasada entera de `/audit-blueprint` o, sin ella,
 lo que encuentres tú en el original.
 
 **Se indexa:** la cabecera de cada unidad —`Grep` de `^(id|kind|order|after|uses|design_ref):`
@@ -56,11 +54,12 @@ se lee en el paso 3, que sí lo necesita. `design/`: apunta qué hay, no lo leas
 
 **¿Lo ha aprobado una persona?** Mira `status` en la cabecera de `PRODUCT.md`. Si no dice
 `approved`, pregúntalo, enseñando los `BR-*` con su contraejemplo, lo que queda fuera de la v1
-y la lista de unidades: «¿has leído `PRODUCT.md` y lo apruebas como está?». Con un sí
-explícito, escribe `status: approved`, `last_reviewed: <hoy>`, `approved_by: <quien>` y
-`approved_through:` con la última entrada que tenga ahora `DECISIONS.md` —`—` si no tiene; las
-que escribas después en esta pasada no las ha visto—. **Sin él, para**: di qué falta por leer o
-por cambiar.
+y la lista de unidades: «¿has leído `PRODUCT.md` y lo apruebas como está?». Sin esa aprobación,
+todo lo que después se derive «de lo que escribió una persona» se apoyaría en frases que
+redactó una máquina y nadie miró. Con un sí explícito, escribe `status: approved`,
+`last_reviewed: <hoy>`, `approved_by: <quien>` y `approved_through:` con la última entrada que
+tenga ahora `DECISIONS.md` —`—` si no tiene; las que escribas después en esta pasada no las ha
+visto—. **Sin él, para**: di qué falta por leer o por cambiar.
 
 ## 2. Comprobar los punteros
 
@@ -70,23 +69,25 @@ por cambiar.
 - cada `id` de cabecera coincide con el nombre de su fichero, con sus mayúsculas, y es único;
 - si hay armazón, toda unidad `ui` lo tiene en su `after`.
 
+Una cita rota es un hecho: se arregla aquí.
+
 Y al revés: qué existe y no lo usa nadie. Un fichero de `compartido/` que ninguna unidad
 nombra, o una regla que ninguna cita: o sobra, o falta la unidad que la usa. Cada huérfano baja
-al paso 3 a decidirse, y su decisión se escribe, también el «no se construye». Un recorrido no
-es huérfano por no estar en un `uses`: declara él sus pantallas.
+al paso 3 a decidirse, y su decisión se escribe, también el «no se construye»: una regla dejada
+fuera a propósito y una olvidada solo se distinguen por esa entrada. Un recorrido no es
+huérfano por no estar en un `uses`: declara él sus pantallas.
 
 Y una tercera: un criterio que describe comportamiento sin citar la regla que lo gobierna. Si
 habla de reintentos, de permisos o de un estado, y la unidad no cita nada que lo defina, ese
 comportamiento no está escrito en ningún sitio y alguien acabará inventándolo. Baja al paso 3.
 
-Una cita rota es un hecho: se arregla aquí.
-
 ## 3. Resolver — una sola pasada
 
 Junta todo lo que falta y resuélvelo de una vez, empezando por lo que condiciona las primeras
-unidades. **Se decide, no se pregunta**, con la escala de `decidir.md` y diciendo el apoyo.
-Antes de escribir lo que decides, crúzalo: decisiones tomadas de una sentada se contradicen sin
-que se note, y aún no hay tests que lo desmientan.
+unidades: lo que decidas ahí lo hereda todo lo demás. **Se decide, no se pregunta**, con la
+escala de `decidir.md` y diciendo el apoyo. Antes de escribir lo que decides, crúzalo:
+decisiones tomadas de una sentada se contradicen sin que se note, y aún no hay tests que lo
+desmientan.
 
 Se decide cuando:
 
@@ -103,7 +104,9 @@ Se decide cuando:
   sin el arnés —en su `uses`, o en su misma unidad si es solo suyo—, sin `patron`, sin `limites`
   con números o sin `verificador`; una herramienta que no está en el catálogo; una integración
   metida en `herramientas`. Una herramienta del catálogo que no es `propia` y no trae `doc_ref`
-  se cierra leyendo la documentación oficial de la versión fijada;
+  se cierra en el paso 4, cuando el framework de agentes ya tiene versión: con su documentación
+  oficial, nunca de memoria, porque lo que un framework trae por defecto cambia de una versión a
+  otra;
 - un motor con modelo cuya salida es un juicio y nadie la mide con tráfico real: le toca su
   `en_vivo` con números y su pantalla de revisión como unidad, o un «no aplica» que diga cómo
   decide el acierto su verificador;
@@ -111,7 +114,8 @@ Se decide cuando:
   `cortar.md`—;
 - algo de `compartido/` que usa una sola unidad, o algo repetido en dos unidades que debería
   estar allí;
-- falta el almacén, el modelo de permisos o la plataforma de una unidad; dos ficheros se contradicen;
+- falta el almacén, el modelo de permisos o la plataforma de una unidad; dos ficheros se
+  contradicen;
 - un huérfano del paso 2;
 - una decisión de cómo que va a condicionar todo el producto: dónde vive el estado, cómo se
   manejan los errores, cómo se autoriza, qué forma tienen las respuestas de la API. El
@@ -131,10 +135,10 @@ Revisa los `order` con «Algo que se vea, cuanto antes» de `cortar.md`.
 Rellena `obra/stack.md` entero —todo lo que lleva un `<…>`— y lo que cuelga de él.
 
 Cuatro de estos ficheros piden permiso a la persona al escribirlos —las reglas de
-`.claude/rules/`, `.claude/settings.json`, `.claude/settings.local.json` y `.mcp.json`— y no se puede aprobar de antemano: se
-ajustan aquí, con la persona delante, y no durante una oleada. Si la sesión los deniega, **no se
-escriben por otra vía**: se dice cuáles quedaron, con el cambio exacto, para que lo aplique la
-persona.
+`.claude/rules/`, `.claude/settings.json`, `.claude/settings.local.json` y `.mcp.json`— y no se
+puede aprobar de antemano: se ajustan aquí, con la persona delante, y no durante una oleada. Si
+la sesión los deniega, no se escriben por otra vía: se dice cuáles quedaron, con el cambio
+exacto, para que lo aplique la persona.
 
 - **Stack**: runtime, frameworks, estado en cliente, enrutado, almacén, tests, URLs, despliegue,
   el framework de agentes con su versión exacta si algún motor llama a un modelo, y el soporte
@@ -145,16 +149,17 @@ persona.
   muerto de este lenguaje, las dos con salida a fichero y sin umbrales.
 - **Dónde leer los registros**, una línea por fuente.
 - **Los huecos marcados «la fija /init-build»**: el fichero de tokens y la convención de la API
-  en `comun/armazon.md`, dónde vivirá cada componente compartido, y cada número `sin fijar` de
-  la calidad de `PRODUCT.md`, con su entrada en `DECISIONS.md`. Los marcados «la fija
+  en `comun/armazon.md`, dónde vivirá cada componente compartido, cada número `sin fijar` de la
+  calidad de `PRODUCT.md` con su entrada en `DECISIONS.md`, y en el `AGT-*`,
+  `lo_que_trae_el_framework` y cada `doc_ref`, de la documentación de la versión fijada. Los marcados «la fija
   /build-unit» —la consulta, la sonda, el selector de cada unidad— los fija quien la construye.
 - **La cadena de verificación de cada plataforma que declare el producto.** No se decide: se
   comprueba. Escribe solo lo que tu listado de herramientas o `ToolSearch` confirme conectado
-  en esta sesión, o «sin verificación automática, revisión manual». Si la cadena depende de un
-  servidor MCP, va en `.mcp.json` —la tabla de `/arranque`: `browser-mcp` y `dart` siempre,
-  `chrome-devtools` con web—; y si está en el `deniedMcpServers` de
-  `.claude/settings.local.json`, se quita de ahí. Uno que el producto deja de necesitar, al
-  revés: fuera de `.mcp.json` y a esa lista.
+  en esta sesión, o «sin verificación automática, revisión manual»: un eslabón prometido y no
+  conectado es una verificación que no ocurre. Si la cadena depende de un servidor MCP, va en
+  `.mcp.json` —la tabla de `/arranque`: `browser-mcp` y `dart` siempre, `chrome-devtools` con
+  web—; y si está en el `deniedMcpServers` de `.claude/settings.local.json`, se quita de ahí.
+  Uno que el producto deja de necesitar, al revés: fuera de `.mcp.json` y a esa lista.
 - **Los `paths:` de `.claude/rules/testing.md` y `engines-pipelines.md`**: a las carpetas donde
   este stack va a tener sus tests, sus motores y sus flujos —y, en `engines-pipelines.md`, la
   carpeta del dominio, si tiene entidades con estados—; si el proyecto aún no existe, las que
@@ -162,10 +167,13 @@ persona.
   también guardan carpetas así. Con los globs de otro stack no cargan nunca.
 - **`.gitignore`**: las dependencias y la salida de build de este stack.
 - **Las skills de diseño que este stack no puede usar, apagadas**, en el `skillOverrides` de
-  `.claude/settings.json`, `"off"` para cada una, por esta tabla y nada más:
+  `.claude/settings.json`, `"off"` para cada una, por esta tabla y nada más —apagar una que
+  hacía falta no avisa; una encendida de más solo cuesta su línea—:
 
   ```
-     sin ninguna pantalla           impeccable y todas las de Emil Kowalski
+     sin ninguna pantalla           impeccable y todas las de Emil Kowalski —también break-ui,
+                                    animation-vocabulary, ask-emil y learn-taste—, salvo
+                                    write-swift, que va por su fila
      sin web                        las que escriben web: animate, animation-performance,
                                     choreograph, gestures, mobile-native, apple-design,
                                     prototype, find-animation-opportunities,
@@ -175,21 +183,24 @@ persona.
      sin Swift                      write-swift
   ```
 
-  En la duda, encendida. Sin web, el plugin `modern-web-guidance` se apaga con `false` en su
-  entrada de `enabledPlugins`. Si `.claude/skills/` no existe, no se instalaron: nada que apagar.
+  `skillOverrides` no alcanza a las skills de un plugin: sin web, el plugin
+  `modern-web-guidance` se apaga con `false` en su entrada de `enabledPlugins`. Si
+  `.claude/skills/` no existe, no se instalaron: nada que apagar.
 
 Las órdenes mecánicas —instalar, migrar, sembrar, lint, build, cada runner— son reversibles y
 se autoverifican: una mala falla visible en la primera unidad. Ésas decídelas y sigue.
 
 El framework, el almacén y la cadena de verificación pesan mucho más: los hereda el producto
-entero. Se deciden igual, pero **van a `DECISIONS.md` con `irreversible: true`**, su
-alternativa y su `trip_wire`. Decídelas mirando: qué hay ya en el repo, qué dice el original,
-qué exige el almacén que declara el blueprint. Y si una depende de algo que todavía no existe
-—una plantilla que crea otro equipo—, su `trip_wire` es ese hecho.
+entero, y cambiarlos después es reescribir lo construido. Se deciden igual, pero **van a
+`DECISIONS.md` con `irreversible: true`**, su alternativa y su `trip_wire`. Decídelas mirando:
+qué hay ya en el repo, qué dice el original, qué exige el almacén que declara el blueprint. Y si
+una depende de algo que todavía no existe —una plantilla que crea otro equipo—, su `trip_wire`
+es ese hecho.
 
-Una orden sale del proyecto, de lo que diga el original o de lo que el blueprint declare
-(`obra/stack.md`, «Política de evidencia»). Si el proyecto todavía no existe, dilo: la primera unidad creará el esqueleto, y
-las órdenes que dependan de él se fijan como decisión y se confirman allí.
+Una orden no se adivina (`obra/stack.md`, «Política de evidencia»): sale del proyecto, de lo
+que diga el original o de lo que declare el blueprint. Si el proyecto todavía no existe, dilo: la primera
+unidad creará el esqueleto, y las órdenes que dependan de él se fijan como decisión y se
+confirman allí.
 
 **`obra/stack-infra.md`, entero también**: cada `<…>` resuelto o «no aplica» con su porqué.
 Lo técnico del original va ahí —lo marcado «para /init-build», línea a línea: cada una aterriza
@@ -200,11 +211,13 @@ lo diga, se decide con su apoyo como lo demás.
 
 Comprueba que el mapa sale: con las búsquedas de `estado.md` §3, di cuántas unidades hay y
 cuál es el frente. Si no se puede calcular —un `after` partido en varias líneas, un ID que no
-casa con su fichero—, es un hecho: arréglalo.
+casa con su fichero—, es un hecho: arréglalo y vuelve a calcularlo.
 
 Commitea todo lo que escribiste, mirando `git status` y ruta a ruta: `blueprint/`, `obra/`,
 `.claude/rules/`, `.claude/settings.json`, `.mcp.json` y `.gitignore`. **Con un mensaje que
-empiece por `init-build:`**: ese prefijo es el que cuenta como blueprint reconciliado.
+empiece por `init-build:`**: ese prefijo es el que cuenta como blueprint reconciliado. Sin él,
+`/build-loop` y `/build-unit` no arrancan, y la señal de `estado.md` §4 diría desde el primer
+día que el blueprint cambió sin reconciliar.
 
 Di, corto:
 
@@ -219,10 +232,11 @@ Di, corto:
   que mira el paso 1 de `/build-unit` para no construir una unidad entera y descubrirlo al
   probarla;
 - si el proyecto hay que crearlo desde cero;
-- lo siguiente: `/anystack:design-ref` si hay pantallas sin contrato visual —antes
-  de construir no hay evidencia que retirar; hecho al final cuesta una reconstrucción por
-  pantalla—; si no, `/anystack:build-loop`.
+- lo siguiente: `/anystack:design-ref` si hay pantallas sin contrato visual —antes de construir
+  no hay evidencia que retirar; hecho al final cuesta una reconstrucción por pantalla—; si no,
+  `/anystack:build-loop`.
 
-Si algo de lo decidido no encaja, se cambia ahora, antes de construir.
+Si algo de lo decidido no encaja, se cambia ahora: hoy es editar una regla; con unidades
+firmadas encima, una reconstrucción por cada una.
 
 **Para aquí.** No construyas nada.

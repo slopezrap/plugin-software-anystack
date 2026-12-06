@@ -1,9 +1,9 @@
 ---
 product_name: "<NOMBRE>"
-status: draft            # draft · approved. Solo lo pasa a approved una persona que lo ha leído
-approved_by:             # estos tres los escribe la aprobación, nadie más
+status: draft            # draft · approved: solo con el sí explícito de una persona que lo ha leído
+approved_by:             # estos tres, vacíos hasta entonces: los escribe la aprobación, nadie más
 last_reviewed:
-approved_through:        # la última entrada de DECISIONS.md cuando se aprobó («—» si no había)
+approved_through:        # la última entrada de DECISIONS.md al aprobarlo («—» si no había)
 platforms: [<LAS_QUE_TENGA: web, android, ios, cli, desktop>]
 languages: [es]
 redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
@@ -41,13 +41,13 @@ Solo lo que tiene que existir en la primera versión aceptable.
 
 ## 5. Qué queda fuera de la v1
 
-Lista explícita.
+Lo que parece útil y no entra, cosa a cosa: es el freno que impide construir de más.
 
 - `<FUERA>`
 
 ## 6. Reglas de negocio que no se rompen
 
-Cada una con su ID estable. Las citan las unidades y los ficheros de `compartido/`.
+Cada una con su ID estable: la citan las unidades y los ficheros de `compartido/`.
 
 ### BR-1 — `<NOMBRE_DE_LA_REGLA>`
 
@@ -63,7 +63,7 @@ Cada una con su ID estable. Las citan las unidades y los ficheros de `compartido
 
 ## 7. Principios de experiencia
 
-- `<PRINCIPIO>`
+- `<PRINCIPIO, que se pueda comprobar: «quien lo usa sabe siempre qué ha pasado, qué puede hacer después y si lo suyo está guardado»>`
 
 ## 8. Tono y palabras
 
@@ -117,6 +117,7 @@ fuera de la v1.
 ## Antes de darlo por bueno
 
 - Se entiende sin leer código.
+- Cada actor dice qué quiere conseguir, qué resultado ve y qué lo limita.
 - La v1 se puede construir y comprobar, y la lista de fuera impide construir de más.
 - Cada `BR-*` nombra un hecho observable y trae su contraejemplo.
 - Ninguna decisión técnica va disfrazada de necesidad de producto.

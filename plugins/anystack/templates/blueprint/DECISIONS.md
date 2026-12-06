@@ -1,51 +1,51 @@
 # DECISIONS.md — lo que se decidió por el camino
 
-> Cada decisión —de producto, o de cómo que heredan otras unidades— tomada al escribir o al
-> construir el blueprint. La que no escapa de su unidad va a su `evidence/<ID>/result.txt`, en
-> una línea `decisión:`. Aquí se guarda el porqué; el qué vive en el fichero que nombra
-> `written_to`. Las entradas nuevas se añaden al final del fichero.
+> Las decisiones —de producto, o de cómo— que hereda otra unidad o que son irreversibles,
+> tomadas al escribir el blueprint o al construir. La que no sale de su unidad y no es
+> irreversible va a su `evidence/<ID>/result.txt`, en una línea `decisión:`, si la unidad está
+> en curso; si no, solo a su fichero (`decidir.md` §4). Aquí se guarda el
+> porqué, que en un chat se pierde al compactar; el qué vive en los ficheros de su `written_to`.
+> Cada entrada nueva va al final del fichero, con su fila en el índice.
 
 ## Reglas
 
-Las completas, en `apoyo/decidir.md` del plugin. Aquí, una línea por regla:
+Las completas, en `apoyo/decidir.md` del plugin. Toda entrada cumple éstas:
 
-- **Solo se añade.** Una decisión no se edita ni se borra: la revierte una nueva que la
-  sustituye (`supersedes`), y la vieja queda como historia.
-- `decided_by` es una persona solo si decidió ella; si no, el apoyo que hubo: `derivada:` —una
-  línea de una persona que prohíbe la alternativa—, `inclinada:` —una que solo inclina—, las
-  dos con su `fichero:línea` en `measured_by`, o `juicio:`. **Llamar `derivada` a un juicio es
-  el error grave.**
-- Ninguna decisión de la obra es fuente de otra: ni la entrada ni las reglas de su
-  `written_to` se citan para derivar.
-- Toda decisión debe la alternativa que descartó y un `trip_wire`.
-- Lo irreversible —la lista de `decidir.md` §2— lleva `irreversible: true`, y lo mira una
+- **Solo se añade.** Una decisión no se edita ni se borra: la revierte otra que la nombra en
+  `supersedes`, y la vieja queda como historia.
+- **Una decisión, una entrada**, con su sección `## DEC-nnn` y su fila en el índice.
+- **`decided_by` dice el apoyo que hubo, no uno mejor.** Una persona, solo si decidió ella; si
+  no, `derivada:` —una línea de una persona que prohíbe la alternativa—, `inclinada:` —una que
+  solo inclina—, las dos con su `fichero:línea` en `measured_by`, o `juicio:`. Llamar
+  `derivada` a un juicio es el error grave: por esa palabra decide quien lee cuánto mirar.
+- **Ninguna decisión de la obra es fuente de otra**: ni la entrada —tampoco una `derivada`— ni
+  las reglas de su `written_to` se citan para derivar. `PRODUCT.md` aprobado sí cuenta, hasta
+  su `approved_through`.
+- **Lleva la alternativa que descartó, su `trip_wire` y su porqué.** Sin ellos es una opinión.
+- **Lo irreversible** —la lista de `decidir.md` §2— lleva `irreversible: true`: lo mira una
   persona antes de que la oleada suba.
-- Una decisión, una entrada, con su sección y su fila en el índice.
+- **Su `written_to` no está vacío**: vacío, la decisión no se aplicó.
 
 ## Los campos
 
+Los que no se explican solos:
+
 | Campo | Qué dice |
 |---|---|
-| `trigger` | Qué forzó la decisión. `/design-ref` marca la de un rediseño con `trigger: /design-ref` y la de su cierre con `trigger: /design-ref cierre <DEC-ID>`: ese par distingue un rediseño abierto de uno cerrado. |
+| `trigger` | Qué la forzó: `/init-build` o `/build-unit <ID>` si fue un hueco que decidió la obra, `conversación`, `/blueprint`, `/audit-blueprint`, `contrato de oleada`, `/audit-product AUDIT-<fecha>`, `/reslice`, `/new-unit <ID>`, `/design-ref` o `/design-ref cierre <DEC-ID>`. `/design-ref` a secas marca la entrada de un rediseño, y la otra, su cierre: ese par distingue un rediseño abierto de uno cerrado. |
 | `unidad` | El ID de la unidad en la que se tomó. Por él encuentra `review-unit` las decisiones de la unidad que revisa. |
+| `measured_by` | En una `derivada` o una `inclinada`, el `fichero:línea` citado: sin él, se trata como un juicio. Si el porqué descansa en algo observado, la orden exacta y su salida, o la ruta que las guarda. En un juicio o una decisión de persona, no va. |
+| `trip_wire` | La condición observable que la invalidaría, y cuál de las comprobaciones que ya corren tropezaría con ella. |
 | `reopens` | Unidades con evidencia —firmada o no— cuya evidencia ya no prueba lo que dice. Casi siempre porque cambió su contrato; un rediseño las reabre con el contrato intacto, y van aquí igual. `/reslice` obedece esta lista sin volver a comparar. Un cambio en `comun/` la exige escrita: ahí no se deduce sola. |
-| `lote` | Todas las pantallas de un rediseño. Por él se mide si el rediseño sigue abierto: `reopens` no vale para eso, porque en el primer diseño ninguna tiene evidencia y sale vacío. |
-
-## Antes de dar una entrada por buena
-
-- `decided_by` nombra a una persona, o el apoyo que de verdad hubo, con su `fichero:línea` en
-  `measured_by` para `derivada` e `inclinada`.
-- Ninguna `derivada` cita como fuente otra decisión de la obra ni una regla de su `written_to`.
-- Lo irreversible lleva `irreversible: true`.
-- Tiene `rejected_alternative`, `trip_wire` y su **por qué**.
-- Su `written_to` no está vacío: vacío, la decisión no se aplicó, y no debe quedarse así.
-- Si contradice una anterior, la declara en `supersedes`; si invalida evidencia, en `reopens`.
+| `lote` | Solo en una entrada de `/design-ref`: todas las pantallas del rediseño, tengan o no evidencia. Por él se mide si sigue abierto, no por `reopens`, que en un primer diseño sale vacío: ninguna tiene evidencia. |
+| `sin_design_ref` | Pantallas `kind: ui` que se quedan sin diseño a propósito. Es lo único que deja entrar en una oleada a una con el `design_ref` vacío. Lo escribe `/design-ref`, o la decisión que pinta un esqueleto andante en una ruta de depuración. |
 
 ## Índice
 
 Una fila por decisión, en una línea que se sostenga sola: que conteste la pregunta que la
 motivó, no que la etiquete. «Borrado lógico en pedidos y facturas» sirve; «Se adopta borrado
-lógico» no dice para qué. Este índice se lee entero en cada unidad: con filas largas deja de caber.
+lógico» no dice para qué. El índice se lee entero en cada unidad: con filas largas deja de caber,
+y `/status` avisa de las que pasan de 200 caracteres.
 
 | ID | Fecha | Decisión | Sustituye | Escrita en |
 |---|---|---|---|---|
@@ -58,22 +58,22 @@ id: DEC-001
 date: AAAA-MM-DD
 decided_by: "<PERSONA | derivada: REGLA | inclinada: REGLA | juicio: RAZÓN>"
 irreversible: false
-trigger: "<un hueco que decidió la obra | conversación | /blueprint | /audit-blueprint | contrato de oleada | /audit-product AUDIT-<fecha> | /reslice | /new-unit <ID> | /design-ref | /design-ref cierre <DEC-ID>>"
-unidad:                         # la unidad en la que se tomó, si se tomó construyendo una
+trigger: "<uno de los de «Los campos»>"
+unidad:                         # si se tomó construyendo una
 rejected_alternative: "<lo que no se eligió>"
-trip_wire: "<la condición observable que la invalidaría, y qué comprobación de las que ya corren tropezaría con ella>"
-measured_by: "<derivada / inclinada: el fichero:línea citado, obligatorio. Si el porqué descansa en algo observado: la orden exacta y su salida, o la ruta que los guarda. En un juicio o una decisión de persona, se omite>"
+trip_wire: "<la condición observable, y la comprobación que tropezaría con ella>"
+measured_by: "<el fichero:línea citado, o la orden y su salida; ver «Los campos»>"
 supersedes: []                  # DEC-* anteriores que ésta revierte
-written_to: [<ID>, <ID>]        # los ID cuyos ficheros llevan ahora esta verdad. Vacío: no se aplicó
-reopens: []                     # unidades con evidencia que esta decisión invalida
-lote: []                        # solo en una entrada de /design-ref: todas las pantallas del rediseño, tengan o no evidencia
-sin_design_ref: []              # pantallas que se dejan sin diseño a propósito: las escribe /design-ref, o la decisión que corta un esqueleto andante en ruta de depuración
+written_to: [<ID>, <ID>]        # los ID cuyos ficheros llevan ahora esta verdad
+reopens: []
+lote: []                        # solo en una entrada de /design-ref
+sin_design_ref: []
 ```
 
-**Decisión:** `<QUÉ_SE_DECIDIÓ, en lenguaje de producto>`
+**Decisión:** `<QUÉ_SE_DECIDIÓ; si es de producto, en lenguaje de producto>`
 
-**Por qué:** `<EL_RAZONAMIENTO — es la parte que si no se pierde>`
+**Por qué:** `<EL_RAZONAMIENTO: la parte que, sin esta entrada, se pierde>`
 
-**Qué sustituye:** `<LO_QUE_ERA_CIERTO_ANTES, o «nada: terreno nuevo»>`
+**Qué sustituye:** `<LO_QUE_ERA_CIERTO_ANTES —una decisión, o lo que decía el original—, o «nada: terreno nuevo»>`
 
 **Consecuencia:** `<QUÉ_HUBO_QUE_CAMBIAR: ficheros editados, unidades que vuelven a probarse>`

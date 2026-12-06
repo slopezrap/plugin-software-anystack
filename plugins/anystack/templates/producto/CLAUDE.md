@@ -7,7 +7,7 @@ vivo. Lo construye el plugin **anystack**: sus skills se lanzan con `/anystack:<
 1. /blueprint <idea>     de tu idea al blueprint, desde los moldes — o rellena blueprint/ a mano
 2. /audit-blueprint      en sesión nueva: que esté bien relleno; se relanza hasta que sale en verde
 3. /init-build           una vez: te pide aprobar PRODUCT.md, resuelve lo que falte y fija stack.md
-4. /design-ref           si hay pantallas: el contrato visual, que apruebas tú
+4. /design-ref           si hay pantallas: el contrato visual, que apruebas tú; también rediseña
 5. /build-loop           una oleada: contrato, unidad a unidad, higiene del repo y subida a main
    /build-unit <ID>      o una sola unidad, a mano
 ```
@@ -22,11 +22,11 @@ prefijo es de las unidades, y escondería el cambio a `/reslice`.
 ## Dónde está cada cosa
 
 - `blueprint/` — la intención de producto. `README.md` dice qué va en cada zona.
-- `AHORA.md` — el cursor: qué se está haciendo ahora mismo. Fuera de git. Si existe, **manda**.
+- `AHORA.md` — el cursor: qué se está haciendo ahora mismo. Fuera de git. Si existe, manda.
 - `evidence/<ID>/` — la bitácora y la prueba de cada unidad. `result.txt` dice su estado.
 - `history/<ID>/` — la evidencia de una unidad a la que se le retiró la prueba.
 - `design/` — referencias visuales y tokens.
-- `obra/stack.md` — las órdenes reales del proyecto; se importa al final de este fichero.
+- `obra/stack.md` — las órdenes del proyecto; se importa al final de este fichero.
 - `obra/stack-infra.md` — lo frío: despliegue, credenciales, trampas. Se lee cuando hace falta.
 - `.claude/rules/testing.md` y `engines-pipelines.md` — cargan solas al tocar su código.
 - `.mcp.json` — los servidores con los que se verifica. `.claude/settings.local.json` apaga en
@@ -38,27 +38,32 @@ No hay tabla de unidades: el mapa se calcula del blueprint y de `evidence/`.
 
 - La intención de producto que falte la decides tú, desde la finalidad de `PRODUCT.md` y
   `ORIGINAL.md`, eligiendo lo que más calidad le dé al producto: ningún hueco para una unidad.
-  El apoyo que tuviste se dice tal cual.
-- Una unidad cada vez, vertical: dato → dominio → API → pantalla, si la tiene → tests.
-- El resultado de una unidad es código, tests y la prueba de que corrió de verdad.
-- Un hallazgo es una tarea, no un informe. Pequeño y claro, se arregla en el momento.
+  El apoyo que tuviste —`derivada`, `inclinada` o `juicio`— se dice tal cual.
+- Una unidad cada vez, vertical —dato → dominio → API → pantalla, si la tiene—, cada capa
+  cerrada con su test. Su resultado: código, tests y la prueba de que corrió de verdad.
+- Un hallazgo es una tarea, no un informe; dentro de una unidad, el triaje de `/build-unit`
+  dice cuál se arregla.
 - Un ayudante de cuatro líneas no es una unidad: va al sitio compartido que ya exista.
-- **La obra no escribe en `.claude/`**: escribir ahí pide permiso a una persona cada vez. Las
-  órdenes y las trampas que aprende van a `obra/`.
+- **La obra no escribe en `.claude/` ni en `.mcp.json`**: cada escritura pide permiso a una
+  persona y pararía la oleada. Las órdenes y las trampas que aprende van a `obra/`.
 - **Ante una duda sobre una herramienta, un framework o un proveedor, su documentación oficial
-  antes de actuar**, de la versión fijada, nunca de memoria. Adivinar una opción de
-  configuración no falla: se aplica mal y no lo dice.
-- Los nombres distinguen mayúsculas: ficheros, rutas, agentes y herramientas. En un Mac da
-  igual, y por eso es peligroso.
-- **Nada importante vive solo en la conversación más de un paso**: va a `AHORA.md` o al
+  de la versión fijada antes de actuar**, nunca la memoria; un esquema legible por máquina manda
+  sobre la prosa. Adivinar una opción de configuración no falla: se aplica mal y no lo dice.
+- Los nombres distinguen mayúsculas —ficheros, rutas, agentes, servidores MCP, herramientas—:
+  en un Mac da igual, y el fallo sale después, en Linux o en el CI.
+- Nada importante vive solo en la conversación más de un paso: va a `AHORA.md` o al
   `result.txt` de la unidad según ocurre.
-- **Nunca `git add -A` ni `--amend`**: se commitea lo de la unidad, ruta a ruta.
+- Sin ramas: todo va a `main` local, que sube una vez por oleada. **Nunca `git add -A` ni
+  `--amend`**: se commitea ruta a ruta lo propio, y un commit hecho no se reescribe.
 
 ## Compact instructions
 
-Conserva lo que aún no haya llegado a disco: lo que devolvió un revisor que ya volvió mientras
-otro sigue leyendo, y lo que quedó pendiente de verificar, dicho como pendiente. Al continuar,
-lo que dice el cursor: vuelve a invocar la skill en curso.
+Conserva lo que aún no esté en disco: qué skill seguías y en qué paso, lo que devolvió un
+revisor y no está en `revisiones/`, y lo pendiente de verificar, dicho como pendiente. Al
+continuar, si existe `AHORA.md` y esta sesión seguía `/build-loop` o `/build-unit`, vuelve a
+invocarla; si no —el cursor es de otra sesión, o no hay—, relee de la carpeta de tu skill el
+paso en que ibas y su fichero de apoyo: tras compactar, de cada skill solo vuelve
+el principio, y de un fichero leído, a veces solo su ruta.
 
 ## Las órdenes del proyecto
 

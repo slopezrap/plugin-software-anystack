@@ -15,10 +15,10 @@ blueprint/
   DECISIONS.md    lo que se decidió por el camino, con su porqué. Solo se añade
 
   comun/          lo que vale para TODO el producto. Se lee entero en cada unidad
-    reglas.md       identidad, tenant, tiempo, auditoría, idempotencia        CORE-n
+    reglas.md       identidad, aislamiento, tiempo, auditoría, idempotencia   CORE-n
     acceso.md       roles, matriz de permisos, sesión, identidades de prueba  PERM-n
     errores.md      la forma común de un error y sus tipos                    ERR-<tipo>
-    armazon.md      layout, navegación, componentes, rutas, API, tokens       ARM-n
+    armazon.md      marco, navegación, componentes, rutas, API, tokens       ARM-n
 
   compartido/     lo que usan dos o más unidades. Un fichero por cosa;
                   se lee solo si la unidad lo nombra en su `uses`
@@ -73,11 +73,13 @@ flujo no define el esquema de lo que escribe; un motor no orquesta la acción qu
 
 ## Quién escribió cada cosa
 
-Cada fichero dice en su cabecera `redactado_por`. Lo que redactó una herramienta —`/blueprint`—
-no cuenta como escrito por una persona hasta que una persona lo lee y cambia ese campo a su
-nombre. En `PRODUCT.md` cuenta solo `status: approved`, que escribe quien pregunta la
-aprobación —`/init-build`— con el sí de la persona. Las reglas completas de qué cuenta como
-escrito por una persona están en `apoyo/decidir.md` del plugin.
+`PRODUCT.md` y cada fichero de `comun/`, `compartido/` y `unidades/` dicen en su cabecera
+`redactado_por`. Lo que redactó una herramienta —`/blueprint`, `/new-unit`— no cuenta como
+escrito por una persona hasta que una persona lo lee y cambia ese campo a su nombre. En
+`PRODUCT.md` cuenta solo `status: approved`, que escribe quien pregunta la aprobación
+—`/init-build`— con el sí de la persona. Las reglas completas de qué cuenta como escrito por una
+persona, en `apoyo/decidir.md` del plugin.
 
-Lo que la persona no escriba lo decide quien construye, desde la finalidad de `PRODUCT.md`, con
-su apoyo —`derivada`, `inclinada` o `juicio`— dicho en `DECISIONS.md`.
+Lo que la persona no escriba lo decide quien construye, desde la finalidad de `PRODUCT.md`, sin
+parar a preguntar; lo que vayan a heredar otras unidades queda en `DECISIONS.md` con su apoyo:
+`derivada`, `inclinada` o `juicio`.

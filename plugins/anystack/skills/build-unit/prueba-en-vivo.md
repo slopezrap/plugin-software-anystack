@@ -1,10 +1,11 @@
 # /build-unit — probar en vivo (paso 5)
 
-Lo abre el paso 5 (cuándo, lo dice allí) y el paso 8, sobre lo que cambió un arreglo. Recórrelo
-entero.
+Lo abren el paso 5 —cuándo, lo dice allí— y el paso 8, sobre lo que cambió un arreglo:
+recórrelo entero. `/build-loop`, `/design-ref` y `/audit-product` abren solo la sección que
+citan por su número.
 
-Tres cosas no se negocian: **sin runtime vivo no hay prueba**; lo que se ve se compara contra
-valores que tú anotaste antes; y la evidencia la abres tú.
+Tres cosas no se negocian: **sin runtime vivo no hay prueba**, aunque los tests pasen; lo que se
+ve se compara contra valores que tú anotaste antes; y la evidencia la abres tú.
 
 ---
 
@@ -12,20 +13,23 @@ valores que tú anotaste antes; y la evidencia la abres tú.
 
 - Deja listo el objetivo con `<COMMAND_PREPARE_TARGET>`, y otra vez después de cada arranque
   que reinstale: su estado se degrada solo entre corridas, y lo que se cae —un permiso, una
-  sesión, una semilla— falla con un síntoma que no nombra su causa.
+  sesión, una semilla— falla con un síntoma que no nombra su causa y se lee como un defecto de
+  esta unidad. Si la orden informa algo pendiente, arréglalo antes de gastar una corrida.
 - Arranca tú, una vez por plataforma, en segundo plano, y espera a que responda. Tú y no el
   agente: lo que arranca un agente se para cuando él termina, y `/fit-unit` anda su tramo sobre
   esa misma instancia. Recorre los escenarios sobre ella: cada relanzamiento reconstruye la app
-  entera.
+  entera. En móvil, `<COMMAND_ANDROID_RUN>` o `<COMMAND_IOS_RUN>` la dejan enganchable.
 - Si ya hay un runtime vivo, solo vale si trae el código de esta unidad: en una oleada la app
-  lleva viva desde la primera unidad, y reutilizarla sin más da un verde falso sin avisar. Si
-  tocaste código que debería estar sirviendo, recárgalo o relánzalo antes de probar.
-- Si necesitas un registro o un dato de entorno, `Read` de `obra/stack-infra.md`. Si vas a
-  escribir o tocar un guion de preparación y captura, lee antes en ese fichero cómo se
-  escriben: fallan de formas que no se parecen a su causa.
+  lleva viva desde la primera unidad, y engancharse a un binario que no lleva lo que acabas de
+  escribir da un verde falso sin avisar. Si tocaste código que debería estar sirviendo,
+  recárgalo o relánzalo antes de probar.
+- Si necesitas un registro o un dato de entorno, `Read` de `obra/stack-infra.md`, que trae la
+  orden entera. Si vas a escribir o tocar un guion de preparación y captura, lee antes su «Cómo
+  se escriben los guiones de preparación y captura»: fallan de formas que no se parecen a su
+  causa.
 - El emulador, el almacén de pruebas y el perfil del navegador son estado compartido: antes de
-  instalar o sembrar, mira que no los esté usando otra sesión. Si la está usando, espera o usa
-  otro objetivo; no instales ni siembres encima.
+  instalar o sembrar, mira que no los esté usando otra sesión. Reinstalar por debajo le quita la
+  app a mitad de su prueba. Si está en uso, espera o usa otro objetivo.
 
 ## 2. Anota los valores, tú
 
@@ -41,28 +45,45 @@ verdad y deja los dos en `result.txt` con `valor:`.
 
 ## 3. Mírala tú antes de gastar un agente
 
-Si tiene pantalla: una captura por plataforma, abierta. Si algo está visiblemente mal —el texto
-dice otra cosa, falta un control, un elemento cruza por encima de otro—, arréglalo ahí.
+Si tiene pantalla, una captura por plataforma, abierta; si no —un servicio, un motor, un
+flujo—, su salida y su almacén. Si algo está visiblemente mal —el texto dice otra cosa, falta un
+control, un elemento cruza por encima de otro—, arréglalo ahí, antes de lanzar nada. No sustituye
+a `validate-runtime`: ve otra cosa. Un árbol de widgets prueba que el botón existe; solo un ojo
+ve que un anillo cruza su texto, y un defecto así pasa en verde los tests y los dos agentes.
 
-Y con el peor dato que le pueda llegar, no con la semilla bonita: el nombre largo con guion, el
-correo sin cortes, cero y miles, el texto sin espacios —el catálogo de la skill `break-ui`, si
-está instalada—, sembrado en el almacén, nunca con un interruptor en la interfaz.
+Y con el peor dato que le pueda llegar, no con la semilla bonita: para cada campo que pinta, los
+valores de `.claude/skills/break-ui/CATALOG.md` —el nombre largo con guion, el correo sin cortes,
+cero y miles, el texto sin espacios—, sembrados en el almacén. Solo el catálogo, no la skill: ella
+los pone tras un interruptor en la interfaz, y la pantalla tiene que recibirlos por su API real,
+como todo dato. Sin el catálogo instalado, al menos esos cuatro.
 
-Si es web y está `impeccable`, pásale su detector a esa página, una corrida por ancho, con la
-salida a `evidence/<ID>/`: mide lo que la captura no dice —un contraste que no llega, un texto
-que desborda—. Tras un inicio de sesión, engánchalo a un navegador que ya esté dentro, o
-escaneará en verde la pantalla de entrada; enganchado no cambia de página ni de ancho, así que
-lleva tú la página a esa pantalla y a ese tamaño antes de cada corrida. Si no pudo escanear, no
-es un verde. Lo de calidad que marque —un contraste, un desborde— se arregla aquí, como lo de
-la captura; lo que marque como gusto no se toca: lo decidió el diseño aprobado.
+Si es web y está `impeccable`, pásale su detector a esa página: mide lo que la captura no dice
+—un contraste que no llega, un texto bajo el mínimo, el nombre largo que desborda su caja—. Una
+corrida por ancho declarado, con su `--viewport`:
 
-## 4. `validate-runtime`, uno por plataforma
+```
+   orden    .claude/skills/impeccable/scripts/impeccable detect --json <url>
+   salida   evidence/<ID>/impeccable-detect-<ancho>x<alto>.log, con exit= detrás
+   exit=2   hallazgos
+   exit=1   no pudo escanear: no es un verde
+```
+
+Tras un inicio de sesión, el detector abre la URL en su propio navegador, sin tu sesión, y
+escanea en verde la pantalla de entrada. Ahí, engánchalo con `--cdp <puerto>` a un navegador ya
+dentro que exponga su puerto de DevTools, y elige la página con `--target <un trozo de su URL>`.
+Enganchado no toma URL ni cambia de ancho: lleva tú la página a esa pantalla y a ese tamaño antes
+de cada corrida. Sin un navegador así, no lo corras sobre esa URL y dilo.
+
+Lo que marque como `quality` se arregla aquí, como lo de la captura. Lo de `slop` es gusto y no
+se toca: lo decidió el diseño aprobado, y si está mal, es de `/design-ref`.
+
+## 4. `anystack:validate-runtime`, uno por plataforma
 
 Empieza sin contexto: lo que no le pases, no lo sabe. Dale:
 
 - el ID, la plataforma, la ruta de la unidad y las URLs locales;
-- el asidero del runtime que arrancaste —no la orden de arranque—, y que trae el código de
-  esta unidad;
+- el asidero del runtime que arrancaste —el puerto de depuración o el DTD, no la orden de
+  arranque—, y que trae el código de esta unidad;
 - los criterios numerados y los estados de `ui_states`, exactamente ésos;
 - los valores que anotaste, el recuento de filas y la fila que debe estar ausente;
 - el bloque «Cómo se comprueba» de la unidad, entero: la consulta, la sonda, dónde se ve, los
@@ -73,13 +94,16 @@ Empieza sin contexto: lo que no le pases, no lo sabe. Dale:
 - si trae un flujo con reintentos, su `como_provocar_un_fallo` y los números de frescura o
   volumen que se vayan a medir: `validate-runtime` lo busca por ese nombre y, sin él, para.
 
-Mientras conduce, no edites lo que ese runtime sirve. Lo que veas tú mientras tanto, apúntalo en
-`result.txt` y arréglalo cuando vuelva.
+Mientras conduce, no edites lo que ese runtime sirve: una recarga a mitad deja en la misma
+evidencia capturas de dos versiones, y un criterio que falla ya no se sabe contra cuál. Lo que
+veas tú mientras tanto, apúntalo en `result.txt` y arréglalo cuando vuelva.
 
 - Si actúan dos personas que se afectan —una envía y la otra recibe—, las dos a la vez, cada
   una en su sesión. Por turnos se prueban dos pantallas; lo que se rompe es lo que pasa entre
   ellas. Sin con qué abrir dos sesiones, ese criterio no está probado: dilo así.
 - Con más de una plataforma, compara lo que devolvió cada una entre sí, no solo contra la API.
+- Si hace falta una orden que «Cómo se comprueba» no trae —la consulta que de verdad comprueba
+  lo que se ve, la semilla de un estado—, apúntala en `result.txt`: el paso 10 la escribe allí.
 
 ## 5. Que la pantalla escriba
 
@@ -102,22 +126,27 @@ donde debía.
 
 Deriva la batería de `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md` con su alcance de `/build-unit`
 («Alcance según quién la corre») y pásasela a `validate-runtime` junto a los criterios, sobre el
-runtime que ya está vivo.
+runtime que ya está vivo: son unas acciones más, no otro arranque.
 
 ## 7. Si trae un motor o un flujo
 
 Su prueba no es que una llamada salga bien: es que su evidencia declarada quede en
 `evidence/<ID>/` con la salida real.
 
-- Recalcula a mano un ejemplo resuelto antes de lanzar nada. Si no da lo que el fichero dice,
-  la regla o el motor están mal: para aquí.
+- Si declara un `ejemplo_resuelto`, recalcúlalo a mano antes de lanzar nada. Si no da lo que el
+  fichero dice, la regla o el motor están mal: para aquí.
 - Motor determinista: `evidence/<ID>/result.json` con `engine_assertions` —los tres literales
   observados y `same_value`—, escrito por la corrida de verificación que pasa la tabla por el
-  motor y lee el almacén, con su orden en `produced_by`. Nunca a mano.
+  motor y lee el almacén, con su orden en `produced_by`. Nunca a mano: un literal copiado es
+  donde se cuela o se esconde un descuadre. Esa corrida escribe en `evidence/<ID>/` solo cuando
+  la lanzas aquí, no en cada suite: si no, la suite de otra unidad ensuciaría la evidencia de
+  ésta ya firmada y la haría pasar por «a medias».
 - Motor con modelo: su evaluación —conjunto, umbral, `passed/total`—, el punto de control leído
   del almacén, la alternativa disparada y el perímetro leído del agente en ejecución. Y si esta
   unidad cierra el bucle de evaluación, su `eval_loop`.
 - Flujo: su sección de `bateria.md`, entera, en la unidad que lo trae.
+
+`result.json` es lo que abre `review-unit`: sin él, no hay motor probado.
 
 ## 8. Abre la evidencia y compruébala contra lo que afirma
 
@@ -128,10 +157,11 @@ fotograma siguiente o enseñar otro estado con muy buen aspecto.
   estados distintos con la misma huella son la misma imagen: uno no se capturó, y es un intento
   gastado.
 - Después, abre cada artefacto que afirma algo —un estado, un valor, una lista vacía—. Si el
-  estado tiene una marca propia, búscala.
+  estado tiene una marca propia —un color, un texto, un control que solo él trae—, búscala.
 
-Ábrelos tú, no el agente que los capturó, y afirma sobre la imagen ya tomada: quien captura no
-es quien afirma.
+Ábrelos tú, no el agente que los capturó: quien captura no es quien afirma. Y afirma sobre la
+imagen ya tomada, no antes de capturar: entre la afirmación y el disparo caben un fotograma, una
+animación que termina, una recarga.
 
 ## 9. Lo que salga
 
@@ -139,9 +169,12 @@ es quien afirma.
   intentos de `SKILL.md`.
 - `validate-runtime` no puede correr —no arranca el emulador, no hay navegador, falta la
   orden—: bloquea la unidad. Un `BD == API` sin la pantalla no es una unidad terminada.
-- Una integración de mentira tampoco es runtime. Si un criterio depende de algo de fuera y la
-  prueba corre contra un modo local que lo imita, ese criterio no está probado: vale el entorno
-  de pruebas del propio proveedor. Sin él, bloquéala, diciendo qué falta y a quién se pide.
-- Un trabajo programado se prueba disparado por su programador, no llamando a su función.
+- Una integración de mentira tampoco es runtime. Si un criterio depende de algo de fuera —un
+  correo que sale, un pago— y la prueba corre contra un modo local que lo imita, ese criterio no
+  está probado: vale el entorno de pruebas del propio proveedor. Sin él, bloquéala, diciendo qué
+  falta y a quién se pide; si ya está en «Lo que hay que pedir fuera» de `obra/stack-infra.md`,
+  di desde cuándo se espera.
+- Un trabajo programado se prueba disparado por su programador, no llamando a su función: el
+  que nunca corre donde está desplegado pasa todos los tests.
 - Lo que no se pudo comprobar por algo que no es de esta unidad —una vecina del recorrido que
   aún no existe—: una línea `pendiente:`, y sigue.

@@ -2,7 +2,7 @@
 # PreToolUse(Bash) guardrail.
 # Denies destructive recursive-force removals (rm -rf / rm -fr / rm -r --force ...)
 # before the Bash tool runs. Hooks are session-wide, so this also guards every
-# subagent/lens Bash call.
+# subagent Bash call.
 #
 # Inspecciona solo los segmentos rm del comando y solo tokens de opcion reales
 # (los que empiezan por "-"), de modo que una ruta que simplemente contenga letras

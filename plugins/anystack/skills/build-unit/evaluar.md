@@ -1,8 +1,8 @@
-# /build-unit — evaluar, triaje y arreglar (pasos 6 a 9)
+# /build-unit — evaluar, triaje, arreglar y cierre (pasos 6 a 9)
 
-Lo abre el paso 6. La regla que lo ordena todo: se evalúa una vez, y después solo se cierra lo
-que salió. Un revisor que mira de cero siempre encuentra algo; si cada arreglo abriera otra
-revisión entera, la unidad no terminaría nunca.
+Lo abre el paso 6 y sirve hasta el 9. La regla que lo ordena todo: se evalúa una vez, y después
+solo se cierra lo que salió. Un revisor que mira de cero siempre encuentra algo; si cada arreglo
+abriera otra revisión entera, la unidad no terminaría nunca.
 
 ---
 
@@ -22,7 +22,7 @@ revisión entera, la unidad no terminaría nunca.
 lo lee él de disco, y así lo que juzga no es tu versión.
 
 2. `/code-review`, con la herramienta `Skill` y los argumentos `high <ruta> <ruta>…`. Mira el
-código como código, sin leer el blueprint. Corre aparte: a ti solo te llega su resultado.
+código como código, sin leer el blueprint, y corre aparte: a ti solo te llega su resultado.
 
 ```
    el nivel, siempre escrito   sin él reutiliza el último que tecleó una persona, aunque
@@ -52,7 +52,7 @@ saber dónde se monta un fichero, descarta fallos reales.
 Si la unidad no toca ninguna frontera, no la lances, y dilo en el triaje con una línea
 `hallazgo:`.
 
-4. `/fit-unit`, con la herramienta `Skill` y el ID, solo mirando: compara el dato de esta
+4. `anystack:fit-unit`, con la herramienta `Skill` y el ID, solo mirando: compara el dato de esta
 pantalla con el de las firmadas que sacan el mismo valor, anda su tramo del recorrido entrando
 por el control, y mira si lo compartido se usó entero. Corre en tu contexto: síguela tú
 mientras los otros leen. Aquí no arregla nada: lo que encuentre es un hallazgo más del triaje.
@@ -63,15 +63,15 @@ mientras los otros leen. Aquí no arregla nada: lo que encuentre es un hallazgo 
 `result.txt`—, ni su fichero de unidad ni las reglas que cita. Quien revisa un código que
 cambia mientras lo lee devuelve hallazgos sobre líneas que ya no existen.
 
-Lo único que escribes es `evidence/<ID>/revisiones/`: en cuanto vuelve cada uno, guarda su
-respuesta tal cual en un fichero —`review-unit.md`, `code-review.md`, `security-review.md`,
-`fit-unit.md`—. Los revisores no leen esa carpeta, así que guardar lo de uno no cambia lo que
-lee otro; y un contexto que se compacta a mitad no se lleva lo que ya volvió.
+Lo único que escribes es `evidence/<ID>/revisiones/`: en cuanto vuelve cada uno, su respuesta
+tal cual en `review-unit.md`, `code-review.md`, `security-review.md` o `fit-unit.md`. Los
+revisores no leen esa carpeta, así que guardar lo de uno no cambia lo que lee otro; y lo que ya
+volvió no se pierde si el contexto se compacta a mitad.
 
 Espera a todos. Si uno vuelve antes, no empieces a arreglar.
 
 Si la sesión se corta o se compacta aquí, al volver con `fase: evaluar`: el que tiene su
-fichero en `revisiones/` ya volvió; no lo relances. Lanza solo los que faltan, con el mismo
+fichero en `revisiones/` ya volvió, y no se relanza. Lanza solo los que faltan, con el mismo
 encargo: relanzarlos todos sería una segunda evaluación de cero.
 
 Si uno no se puede lanzar —esta versión no lo trae, el subagente vuelve sin informe—, es una
@@ -82,7 +82,7 @@ que diga cuál y por qué. `review-unit` no es opcional: sin él, la unidad se b
 
 ## Triaje (paso 7)
 
-Escribe cada hallazgo de los cuatro en `result.txt`, en una línea.
+Cada hallazgo de los cuatro, a `result.txt`, en una línea.
 
 ### La lista cerrada de lo que bloquea
 
@@ -104,26 +104,30 @@ la redacción, lo que es de gusto.
 
 ### Quién pone la etiqueta
 
-- `review-unit` trae la suya —`bloqueo`, con su condición de cierre, o `nota`—. Cópiala; no la
-  rebajes: solo cambia de dueño, abajo, un fallo que no escribió esta unidad. Sus líneas `pendiente — <qué> — <por qué>` van a `result.txt` con el prefijo
-  `pendiente:` y al resumen; no abren vuelta.
-- Lo que `/security-review` informa en lo que esta unidad escribió es siempre un bloqueo.
+- `review-unit` trae la suya —`bloqueo`, con su condición de cierre, o `nota`—. Cópiala sin
+  rebajarla: solo cambia de dueño, abajo, un fallo que no escribió esta unidad. Sus líneas
+  `pendiente — <qué> — <por qué>` van a `result.txt` con el prefijo `pendiente:` y al resumen;
+  no abren vuelta.
+- Lo que `/security-review` informa en lo que esta unidad escribió es siempre un bloqueo. Lo
+  que descartó por puntuación: si es de una clase grave —inyección, autenticación o permisos,
+  secretos, datos de otro usuario—, es un bloqueo igual, y si el contexto que tú tienes lo
+  desmiente —el fichero no se monta, la entrada no llega de fuera—, lo discutes (abajo); lo
+  demás, nota.
 - `/code-review` no trae etiqueta. Pónsela tú con la lista, y solo con ella: un fallo de
   corrección en una ruta de la unidad, con un caso concreto que lo dispara, casi siempre cae en
   «un criterio sin cumplir», «el dato que no cuadra» o «un fallo que el código se traga»; una
   vulnerabilidad en lo que esta unidad escribió es «la seguridad». Y escríbele su condición de
   cierre: el test que fallaría sin el arreglo.
-- Lo que `/security-review` descartó por puntuación: si es de una clase grave —inyección,
-  autenticación o permisos, secretos, datos de otro usuario—, es un bloqueo igual; si el
-  contexto que tú tienes lo desmiente —el fichero no se monta, la entrada no llega de fuera—,
-  discútelo. Lo demás, nota.
+- `/fit-unit`: cada `no encaja` trae su línea de la lista cerrada en «dónde cae»; cópiala
+  cotejándola con la lista, y lo compartido a medias es nota. Lo que no pudo comparar —una vecina sin construir, un valor sin firmada que lo saque— no es
+  «encaja»: `pendiente:`, y al resumen, como los de `review-unit`. Una pregunta que resultó ser
+  producto sin decidir se decide aquí, con `decidir.md`, y deja su línea `decisión:` detrás de
+  las `bloqueo:`, donde la mira `cierre`; si la respuesta cambia lo que la unidad tiene que
+  hacer, es «un criterio sin cumplir».
 - Un hallazgo en un fichero que esta unidad no tocó, o en líneas que ya estaban en uno que
   tocó —un fallo antiguo de un fichero compartido al que añadió una línea—, no se arregla aquí,
   lo traiga quien lo traiga: nota, con el ID de la unidad dueña si se sabe. Salvo que el cambio
   de esta unidad lo haga alcanzable: entonces es suyo.
-- `/fit-unit`: un dato que no coincide con el de una firmada es «el dato que no cuadra». Lo
-  que no pudo comparar —una vecina sin construir, un valor sin firmada que lo saque— no es
-  «encaja»: va a `result.txt` como `pendiente:` y al resumen, como los de `review-unit`.
 
 ### Cómo se escribe
 
@@ -141,11 +145,12 @@ una orden>`. Lo juzga `cierre`, que no lo construyó ni lo encontró.
 
 ## Arreglar (paso 8)
 
-Escribe en `AHORA.md` el `vuelta:` que empieza, antes de tocar nada.
+Antes de tocar nada, el cursor: `fase: arreglar` y la `vuelta:` que empieza, que desde ahí
+cuenta como gastada.
 
-Cada bloqueo abierto se cierra con un test: primero el test que lo reproduce y falla, después el
-arreglo que lo pone en verde. Si el bloqueo es de evidencia, se cierra produciendo la que
-faltaba. Cada uno, con los tres intentos de `SKILL.md`.
+Cada bloqueo abierto se cierra con un test: primero el que lo reproduce y falla, después el
+arreglo que lo pone en verde. Uno de evidencia se cierra produciendo la que faltaba. Cada uno,
+con los tres intentos de `SKILL.md`.
 
 ```
    ¿arreglarlo cambia lo que afirma la evidencia de otra unidad?
@@ -160,13 +165,12 @@ Y en la misma vuelta, antes de pedir el cierre:
 1. la suite entera, con la salida a `evidence/<ID>/suite-vuelta-<n>.log`, sin pisar la del
    paso 4;
 2. la prueba en vivo de lo que cambió en lo que se ve o se guarda: los criterios, los estados y
-   lo provocado que ese cambio alcanza, con `validate-runtime` sobre el runtime recargado con
+   lo provocado que ese cambio alcanza, con `anystack:validate-runtime` sobre el runtime recargado con
    el código nuevo. Si solo cambiaron tests, nombres o comentarios, no hace falta;
 3. la costura, si se tocó algo compartido: la comparación de `/fit-unit` para ese dato.
 
-Sustituye la evidencia que este arreglo deja vieja por la nueva, y di en `result.txt` cuál.
-
-La vuelta acaba en verde, o la unidad se bloquea: no pidas el cierre con la suite en rojo.
+Sustituye la evidencia que este arreglo deja vieja por la nueva, y di en `result.txt` cuál. La
+vuelta acaba en verde, o la unidad se bloquea: no pidas el cierre con la suite en rojo.
 
 - **El arreglo nunca debilita ni borra el test o la aserción que cazó el problema.** Si un
   revisor dijo que un test no comprueba nada, haz que compruebe.
@@ -175,8 +179,8 @@ La vuelta acaba en verde, o la unidad se bloquea: no pidas el cierre con la suit
 - Cada decisión de producto tomada al arreglar —una regla que resultó estar mal— deja su línea
   `decisión:` en `result.txt`, con su `DEC-nnn` si la hereda otra unidad: es lo único de la
   vuelta que nadie más ha mirado, y así queda a la vista de `cierre`.
-- Solo los bloqueos. No aproveches la vuelta para otras mejoras: lo que toques sin que un
-  bloqueo lo pida no lo ha mirado nadie y no lo va a mirar `cierre`.
+- Solo los bloqueos. Lo que toques sin que un bloqueo lo pida no lo ha mirado nadie ni lo va a
+  mirar `cierre`.
 
 ---
 
@@ -186,8 +190,18 @@ Escribe `fase: cierre` en el cursor y lanza `anystack:cierre` con el ID. Cuando 
 
 - Guarda su respuesta tal cual en `revisiones/cierre-<n>.md`, con `n` el siguiente al último
   que haya en `revisiones/`.
-- Pon su veredicto, tal como lo devuelve, al final de cada línea `bloqueo:`: `cerrado`,
-  `cerrado (desmentido)` —un bloqueo discutido que da por desmentido: cuenta como cerrado, y
-  `/retro` cuenta los desmentidos— o `abierto`, que entra en la siguiente vuelta como cualquier
-  otro.
-- Su veredicto no se recurre. Qué toca después lo dice la tabla del paso 9 de `SKILL.md`.
+- Pon su veredicto, tal como lo devuelve, al final de cada línea `bloqueo:`: `cerrado`;
+  `cerrado (desmentido)` —un discutido que da por desmentido: cuenta como cerrado, y `/retro`
+  cuenta los desmentidos—; o `abierto`, que entra en la siguiente vuelta como cualquier otro.
+
+Su veredicto no se recurre. Con él:
+
+```
+   todos cerrados, y la suite en verde     →  paso 10
+   todos cerrados, pero la suite no está   →  cuenta como un bloqueo abierto más, y sigue la
+   en verde o un test se debilitó              fila que toque de abajo
+   queda alguno abierto, y era la vuelta 1 →  vuelta 2: otra vez 8 y 9, solo con los abiertos,
+                                              y con otro `cierre`
+   queda alguno abierto tras la vuelta 2,  →  bloqueada, con ésos como razón
+   o tras la de una retomada
+```

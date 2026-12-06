@@ -15,7 +15,7 @@ reciente que empieza por `RETRO-`— o, si no hubo, desde el commit `init-build:
 que está mal entre unidades; esto busca por qué el orquestador lo dejó pasar o lo encareció. Y
 lo devuelve como propuestas de cambio, cada una con su evidencia, para que una persona elija.
 
-**No edita el orquestador, ni `CLAUDE.md`, ni el blueprint**: cada fallo dejaría una regla, y
+**No edita el orquestador, ni `CLAUDE.md`, ni el blueprint**: si cada fallo dejara una regla,
 las reglas acabarían contradiciéndose. Lo único que escribe es su evidencia.
 
 Con menos de tres unidades firmadas en el periodo, dilo y para: no hay con qué ver un patrón.
@@ -35,7 +35,8 @@ orquestador funcionó. Del periodo:
    re-firmas              las unidades con más de un commit de firma, y qué las reabrió:
                           su línea `reconstrucción:`
    pruebas retiradas      lo que entró en history/, y por qué: una regla reescrita, un
-                          rediseño, un «no» a una irreversible, una pasada de conjunto
+                          rediseño, un «no» a una irreversible, una pasada de conjunto; y
+                          si las mismas unidades caen en pasadas seguidas
    bloqueadas             git log --grep ': bloqueada —' y las líneas `bloqueada:` que dejó
                           una pasada de conjunto, con su razón, y cuántas se
                           retomaron: las líneas `retomada:`
@@ -43,8 +44,9 @@ orquestador funcionó. Del periodo:
                           revisor trajo cada bloqueo: las líneas `bloqueo:`
    bloqueos discutidos    cuántos, y cuántos dio `cierre` por desmentidos
    intentos               las líneas `intento:` por unidad, y cuántas llegaron a tres
-                          contra el mismo fallo
-   arreglos tras firmar   commits `<ID>: …` que no son firma ni bloqueo, y los de CI
+                          contra el mismo fallo. Cuáles fueron de herramienta o entorno,
+                          solo si lo dice su `causa:` o una trampa escrita; si no, «no medible»
+   arreglos tras firmar   commits `<ID>: …` que no son firma, bloqueo ni `abre`, y los de CI
    decisiones             en DECISIONS.md, por unidad y por apoyo —irreversibles,
                           juicio—; y las líneas `decisión:` de los result.txt
    contrato               qué corrigió cada commit `contrato:`, y cuántos de sus
@@ -71,19 +73,26 @@ Las fuentes, de más a menos fiable:
   pendiente, por qué se retiró una prueba;
 - **`evidence/AUDIT-*`, `evidence/HIGIENE-*`, `evidence/BLUEPRINT-*`**: lo que encontró cada pasada;
 - **la carpeta de este proyecto en Claude Code**, bajo `~/.claude/projects/` —su nombre es la
-  ruta del repo con cada carácter que no es letra ni número cambiado por `-`—:
+  ruta del repo con cada carácter que no es letra ni número cambiado por `-`; ese formato no
+  está documentado, y si no casa, es la que guarda la `memory/` de este proyecto—:
   - **`memory/`**, sobre todo las correcciones de la persona;
   - **las sesiones, los `.jsonl`**. Son grandes: **no los leas enteros**. Saca lo que escribió
-    la persona en el periodo —los mensajes de tipo usuario que no son resúmenes de
-    compactación, ni de un subagente, ni avisos del sistema—, y aparte sus respuestas a las
-    preguntas, que llegan como resultado de la herramienta de preguntar. Dentro: correcciones,
-    peticiones repetidas, interrupciones. Di qué fechas cubren: las sesiones viejas se borran
-    solas, y pueden faltar semanas del periodo;
-  - **cuántas veces se compactó cada sesión**, y si después se retomó bien: tras cada
+    la persona en el periodo: las líneas `"type":"user"` que no son resumen de compactación
+    (`isCompactSummary`), ni de un subagente (`isSidechain`), ni avisos (`isMeta`), descartando
+    lo que empieza por `<system-reminder>` o `<local-command`. Lo que trae `<command-args>` se
+    queda: lo que alguien pega detrás de una orden una y otra vez es una petición repetida. Y
+    aparte, sus respuestas a las preguntas, que llegan como resultado de la herramienta de
+    preguntar. Dentro: correcciones, peticiones repetidas, interrupciones (`[Request
+    interrupted`). Di qué fechas cubren: las sesiones viejas se borran solas
+    —`cleanupPeriodDays`, en los ajustes de usuario, lo alarga—, y pueden faltar semanas;
+  - **cuántas veces se compactó cada sesión** —`isCompactSummary`; el formato es interno, y si
+    sale cero en todas, míralo antes de creerlo—, y si después se retomó bien: tras cada
     compactación, ¿lo siguiente fue releer `AHORA.md` y volver a invocar la skill, o se siguió
     de memoria? Es la medida de si el cursor hace su trabajo;
-  - **qué se leyó en el paso de leer de cada unidad**: cuántos ficheros y de qué zona. Es la
-    medida de si las tres zonas ahorran lo que prometen.
+  - **qué se leyó en el paso de leer de cada unidad**: cuántos ficheros y de qué zona —es la
+    medida de si las tres zonas ahorran lo que prometen—; y qué ficheros de instrucciones se
+    cargaron: una regla de `.claude/rules/` que no aparece en ninguna sesión no la ha leído
+    nadie, por bien escrita que esté.
 
 Si lo de las sesiones no cabe en una lectura, es lo único que compensa repartir: un agente que
 las lea y devuelva citas cortas con su fecha. Lo demás son búsquedas, y las haces tú.
@@ -100,8 +109,11 @@ el sitio del método que lo dejó pasar o lo encareció. Por cada uno:
    qué pasó       una frase
    evidencia      commits, fichero:línea, citas con su fecha
    dónde          qué skill, qué paso, qué agente
-   ¿ya lo cubre?  búscalo en el plugin: ${CLAUDE_PLUGIN_ROOT}/skills, /agents y /apoyo. Si
-                  lo cubre y no se cumplió, la pregunta es por qué
+   ¿ya lo cubre?  búscalo en el plugin —${CLAUDE_PLUGIN_ROOT}/skills, /agents, /apoyo y
+                  /templates— y en lo que el molde dejó en este producto: CLAUDE.md y
+                  .claude/rules/. Si lo cubre y no se cumplió, la pregunta es por qué. Si
+                  vive solo en la copia de este producto, dilo: un cambio en el molde no
+                  llega a un producto ya arrancado
    coste          cuántas reaperturas, vueltas, intentos o mensajes de la persona
 ```
 
@@ -111,7 +123,8 @@ propuesta lo rompa.
 ## 3. Las propuestas
 
 Por cada patrón que lo merezca, **el cambio mínimo que lo habría evitado**, en un solo sitio y
-diciendo qué sustituye. Uno que costó poco puede quedarse sin propuesta. Cinco varas, en orden:
+diciendo qué sustituye. Uno que costó poco puede quedarse sin propuesta: dilo así. Cinco varas,
+en orden:
 
 - **El filtro**: ¿reduce fallos al crear el producto, u obliga a llevar contabilidad? Una
   propuesta que añade un registro, un contador o una puerta no pasa.
@@ -119,20 +132,24 @@ diciendo qué sustituye. Uno que costó poco puede quedarse sin propuesta. Cinco
   que nadie cumplió: quitar vale tanto como añadir. Cada pieza del orquestador supone algo que
   el modelo no hace solo; la que ya no hace falta, sobra.
 - **¿Se cierra con algo que corre?** Una orden de `obra/stack.md`, un campo que una búsqueda
-  encuentra: eso gana a una frase. Nunca un guion que bloquee.
-- **Si es prosa, donde la lee quien la necesita**: en el paso de la skill donde muerde, no en
-  un fichero que se lee «cuando hace falta».
+  encuentra: eso gana a una frase, que el modelo puede saltarse. Nunca un guion que bloquee.
+- **Si es prosa, donde la lee quien la necesita**: en el paso de la skill donde muerde —o, si
+  tiene que sobrevivir a una compactación, al principio del `SKILL.md`—, no en un fichero que se
+  lee «cuando hace falta».
 - **Si ya estaba escrito y no se cumplió**, la propuesta no es escribirlo otra vez: es la
-  razón —estaba lejos de donde muerde, chocaba con otra regla, no se cargaba— y lo que la quita.
+  razón —estaba lejos de donde muerde, chocaba con otra regla, no lo comprobaba nada, no se
+  cargaba— y lo que la quita.
 
 ## 4. Escribir y parar
 
-- **`evidence/RETRO-<AAAA-MM-DD>/result.txt`**: el periodo, los números con sus órdenes, los
-  patrones y las propuestas.
+- **`evidence/RETRO-<AAAA-MM-DD>/result.txt`**: el periodo —desde qué commit hasta cuál, y qué
+  fechas cubren las sesiones—, los números con sus órdenes, los patrones y las propuestas. Es lo
+  que leerá la siguiente `/retro`.
 - **Un commit**, solo con esa carpeta, con un mensaje que empiece por `RETRO-<AAAA-MM-DD>`.
 - **Enséñale a la persona los números** —al lado de los de la vez anterior— **y las
   propuestas, y para.** Elige ella.
 
 Aplicar una propuesta no es de esta skill: se hace en el repo del plugin, no en este producto,
 un cambio por commit, revisado por alguien que no lo escribió y recorrido sobre un producto de
-prueba antes de darlo por bueno.
+prueba antes de darlo por bueno. En un orquestador de prosa cada regla vive en varios sitios, y
+las costuras que deja un cambio no las ve quien lo escribe.

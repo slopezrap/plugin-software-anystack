@@ -1,9 +1,9 @@
-# /build-unit — bloquear una unidad, y retomarla
+# /build-unit — bloquear una unidad, abrir una fundación que falta, y retomar una bloqueada
 
-Lo abren `/build-unit` cuando una unidad no puede seguir o hay que soltar una abandonada,
-`/build-loop` cuando una se quedó a medias sin decirlo, y el paso 1 de `/build-unit` al
-retomar una bloqueada. Bloquear es un resultado correcto. Lo que cuida este fichero es que la
-siguiente unidad encuentre el árbol limpio: el código a medias de ésta no puede colarse en su
+Lo abren `/build-unit` —cuando una unidad no puede seguir o hay que soltar una abandonada, cuando
+falta una fundación, y en el paso 1 al retomar una bloqueada— y `/build-loop`, cuando una se
+quedó a medias sin decirlo. Bloquear es un resultado correcto. Lo que cuida este fichero es que
+la siguiente unidad encuentre el árbol limpio: el código a medias de ésta no puede colarse en su
 commit ni hacer pasar en tu máquina lo que fallará en cuanto falte.
 
 ---
@@ -38,21 +38,20 @@ línea lo dice.
    bloqueada: <AAAA-MM-DD> — <la razón, en una frase> — en: <fase>, vuelta <n> — stash: <commit del stash> — base: <commit>
 ```
 
-Sin código: `— stash: ninguno`. `en:` es la fase del cursor en que se paró, y `vuelta` las
+Sin código: `— stash: ninguno`. `en:` es la fase del cursor en que se paró, y `vuelta`, las
 vueltas de arreglos ya gastadas: al retomarla es lo único que dice por dónde seguir. Si era una
-vuelta de arreglos, nombra en la razón los bloqueos que siguieron abiertos.
+vuelta de arreglos, la razón nombra los bloqueos que siguieron abiertos.
 
-**4. Commitea todo lo suyo que no es código de producto.** Commitea, ruta a ruta, todo lo de
-esta unidad que quede en el árbol tras el stash —`evidence/<ID>/`, lo que cambió en
-`blueprint/`, lo que escribió en `obra/`, lo que movió a `history/` y la memoria de
-`validate-runtime`— y comprueba con `git status` que no queda nada suyo. De un fichero con
-cambios de otro, solo tus trozos: `apoyo/commit-a-trozos.md`. Lo de otra sesión sin commitear
-en `blueprint/` o `design/` no se toca. Mensaje: `<ID>: bloqueada — <razón corta>`. Lo decidido
-en esta unidad vale aunque ella no se haya cerrado, y la línea `bloqueada:` solo cuenta
-commiteada.
+**4. Commitea todo lo suyo que no es código de producto**, ruta a ruta: lo de esta unidad que
+quede en el árbol tras el stash —`evidence/<ID>/`, lo que cambió en `blueprint/`, lo que
+escribió en `obra/`, lo que movió a `history/` y la memoria de `validate-runtime`—, y comprueba
+con `git status` que no queda nada suyo. De un fichero con cambios de otro, solo tus trozos:
+`apoyo/commit-a-trozos.md`. Lo de otra sesión sin commitear en `blueprint/` o `design/` no se
+toca. Mensaje: `<ID>: bloqueada — <razón corta>`. Lo decidido en esta unidad vale aunque ella
+no se haya cerrado, y la línea `bloqueada:` solo cuenta commiteada.
 
 **5. Reinicia el almacén y el runtime locales**, con `<COMMAND_RESET>` de `obra/stack.md`, y
-para el servidor que arrancaste. Una migración o una semilla a medias de esta unidad no puede
+para el servidor que arrancaste: una migración o una semilla a medias de esta unidad no puede
 ser el punto de partida de la siguiente. Si esa orden es «no aplica», dilo en el resumen.
 
 **6. Comprueba y suelta el cursor.** Tras el reinicio, `git status --porcelain` sigue sin
@@ -61,9 +60,33 @@ enseñar nada de esta unidad. Suelta el cursor como dice `SKILL.md` §El cursor.
 **7. Di, corto**: qué se bloqueó, por qué, qué la desbloquea y quién. Y para. En una oleada,
 el control vuelve a `/build-loop`: una bloqueada no cancela la oleada ni se reintenta en ella.
 
-Lo que se firmó antes no se toca. Y si esta unidad había reescrito una regla que otra firmada
-cita, esa otra ya perdió su prueba cuando se reescribió —`decidir.md` §4—: no se deshace por
-bloquear ésta.
+Lo firmado antes no se toca. Y si esta unidad reescribió una regla que otra firmada cita, esa
+otra perdió su prueba cuando se reescribió —`decidir.md` §4—, y no la recupera porque ésta se
+bloquee.
+
+---
+
+## Una fundación que falta
+
+Lo compartido que hace falta, que nadie ha construido y que se gana una unidad propia según
+`apoyo/cortar.md`. Se ve en el paso 1, o más tarde, al leer o al construir, que es cuando
+aparece el valor que la hace fundación. Sin su fichero, el día que le toque no tendrá nada que
+leer; sin los `after`, la hermana que también la necesita arrancaría igual y construiría lo
+mismo otra vez.
+
+1. Comprueba que no depende —directa o indirectamente— de ésta ni de ninguna que dependa de
+   ella: sería un ciclo. Si lo es, no la escribas: bloquea ésta (arriba) y dilo, para que lo
+   rediseñe una persona.
+2. Escribe su fichero de unidad desde
+   `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/unidades/unidad.md`, con `kind: foundation`,
+   `redactado_por: /build-unit <AAAA-MM-DD>` y su `order` justo delante del de ésta.
+3. Mete su ID en el `after` de ésta y de toda unidad que la necesite: un `Grep` en
+   `blueprint/unidades/` de lo compartido que va a construir.
+4. Commitea solo eso, `<ID>: abre <ID de la fundación>`; de un fichero con cambios de otro, solo
+   tus trozos. Ese mensaje es como `/build-loop` reconoce una fundación nacida en su oleada.
+5. Si esta unidad aún no ha dejado nada —ni `evidence/<ID>/` ni código—, suelta el cursor si
+   ya lo escribiste (`SKILL.md` §El cursor), di qué se abrió y para: no tiene ningún defecto. Si
+   ya dejó cosas, bloquéala (arriba) con la razón «espera a <ID de la fundación>».
 
 ---
 
@@ -77,21 +100,26 @@ Su última línea terminal es `bloqueada:`. ¿Está resuelto lo que la bloqueaba
    esperaba una decisión, o un     hay una entrada en DECISIONS.md que lo decide, o la regla
    arreglo pedía rediseñar         está reescrita. Si no la hay, es de una persona: no la
                                    decidas tú aquí para poder seguir
-   un bloqueo siguió abierto       una persona ha dicho qué se hace con él: cómo se arregla,
-   tras la segunda vuelta          que no era un bloqueo, o que la regla cambia. Sin eso, no
-                                   está resuelta: volver a intentarlo sin nada nuevo es una
-                                   tercera vuelta con otro nombre
+   un bloqueo siguió abierto       una persona ha dicho qué se hace con él —cómo se arregla,
+   tras la segunda vuelta, o la    que no era un bloqueo, o que la regla cambia— en una
+   bloqueó una pasada de           entrada de DECISIONS.md a su nombre con `unidad: <ID>`.
+   conjunto                        Sin ella no está resuelta: volver a intentarlo sin nada
+                                   nuevo es una tercera vuelta con otro nombre
+   esperaba que se rehiciera otra  esa otra está firmada otra vez
    un fallo de herramienta o de    lo que lo causaba ya no está, comprobado: el commit que
    entorno agotó los intentos      cambió la orden o la configuración, o el servicio que
                                    vuelve a responder
-   la abandonó una persona         ella dice que se retoma
+   la abandonó una persona         ella lo dice, en una entrada de DECISIONS.md con
+                                   `unidad: <ID>`
 ```
 
 Si no lo está, para con la misma razón. Si tiene más de una línea `bloqueada:`, dilo antes de
 seguir: puede ser la misma pregunta con otra cara.
 
 **1.** Escribe una línea nueva en `result.txt`: `retomada: <AAAA-MM-DD> — <qué cambió>`. Y
-reescribe el cursor con la fase de `en:` (`estado.md` §1).
+reescribe el cursor con la fase de `en:` —o `leer`, si no la trae; si `en:` es `arreglar` o
+`cierre`, `fase: arreglar` con la `vuelta:` siguiente, para que una compactación no relance
+`cierre` sin haber arreglado nada— (`estado.md` §1).
 
 **2. Recupera el código**, si la línea nombra un stash. Por su commit, que es lo único que no
 depende de cuántos stashes haya encima:
@@ -120,7 +148,7 @@ posición.
 
 **5. Sigue por la fase que dice `en:`**, con los intentos a cero para lo que cambió y los
 gastados contra un fallo que sigue igual, contando. Si la línea no trae `en:` —la bloqueó una
-pasada de conjunto, no su obra—, por el paso 1.
+pasada de conjunto, no su obra—, por el paso 2.
 
 - Si se bloqueó en una vuelta de arreglos, las líneas `bloqueo:` abiertas siguen siendo la
   lista: arréglalas y pasa por `cierre`, con una sola vuelta por retomada —en el cursor, la
@@ -129,7 +157,8 @@ pasada de conjunto, no su obra—, por el paso 1.
   que haya en `revisiones/`.
 - La evaluación del paso 6 no se repite si ya ocurrió —sus hallazgos están en
   `revisiones/`—, salvo en tres casos, y entonces sí, entera y una vez:
-  - cambió una regla que la unidad cita;
+  - cambió una regla que la unidad cita, o un criterio de su fichero —el contrato de la oleada
+    puede tocarlo—;
   - cambió su `design_ref`;
   - al retomarla se reescribió más de lo que los bloqueos pedían: un rediseño, o no había
     stash y se construyó de nuevo. Ese código no lo ha mirado nadie.
