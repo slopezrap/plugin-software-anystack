@@ -63,7 +63,8 @@ Por cada propuesta, comprueba su puntero antes de usarla —el agente también s
    ¿cambia lo que afirma la evidencia de una unidad firmada?   no se toca aquí. Al resumen,
    —un valor que se ve, una respuesta, un texto, un estado—    con la unidad dueña
    ¿lo «muerto» lo va a usar una unidad sin construir?         no está muerto: se deja
-   —mira los `uses` y los criterios de las que faltan—
+   —mira lo que declaran las que faltan: sus `uses`, «Qué
+   usa y por qué», «Cómo ocurre»; criterios aún no tienen—
    ¿pide decidir algo de producto?                             no es higiene: al resumen
    lo demás: conserva el comportamiento                        se aplica
 ```

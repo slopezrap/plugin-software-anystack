@@ -41,7 +41,8 @@ propio `/build-unit`.
   Quien usa el mismo fichero pero cita otra regla no cae: quien cita `DOM-pedido/INV-2` no cae
   porque cambie `DOM-pedido/INV-1`.
 - Firmada o con evidencia sin firmar, da igual: esa evidencia probaba la regla vieja lo mismo.
-  Sin empezar o bloqueada: no se toca; leerá la regla ya corregida.
+  Sin empezar o bloqueada: no se le retira nada; leerá la regla ya corregida, y su contrato
+  re-deriva los criterios que la citan (`apoyo/criterios.md` §3).
 - Un cambio en `comun/` lo lee toda unidad, y no se deduce a quién alcanza: su decisión lleva
   escrito el `reopens:`. Sin él, no retires nada a ciegas: escríbelo primero.
 - Una mudanza no retira nada: una regla que sube de una unidad a `compartido/` con el mismo

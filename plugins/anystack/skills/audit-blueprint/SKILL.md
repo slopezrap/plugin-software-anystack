@@ -14,9 +14,10 @@ después:
 
 ```
    VERTICAL     ¿llega todo de punta a punta?    lo que dijo la persona → PRODUCT.md → la
-                                                 regla → la unidad que la hace cierta → el
-                                                 criterio que la prueba. Lo que se cae por
-                                                 el camino no lo echa de menos nadie
+                                                 regla → la unidad que la hace cierta → lo
+                                                 que declara que la hace observable. Lo que
+                                                 se cae por el camino no lo echa de menos
+                                                 nadie
 
    HORIZONTAL   ¿está bien cada fichero, y       cada uno contra su molde, y los que hablan
                 cuadran entre sí?                de lo mismo, diciendo lo mismo
@@ -81,26 +82,30 @@ qué apoyo: se registra su decisión, y la persona la verá al aprobar.
 
 Sin original —un blueprint escrito a mano desde cero—, este punto empieza en el b.
 
-**b. De `PRODUCT.md` a las unidades.**
+**b. De `PRODUCT.md` a las unidades.** Los criterios se escriben en el contrato de cada oleada
+(`${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md`): lo que aquí se comprueba es que cada cosa queda
+asignada en lo que declara una unidad concreta, de donde saldrán.
 
 - cada actor, con al menos una unidad o un recorrido que sea suyo;
-- cada `BR-*`, con una unidad que lo cite, un criterio de esa unidad que haga visible que se
-  cumple, y **su contraejemplo** con un criterio que lo rechace;
+- cada `BR-*`, con una unidad que lo cite y que diga en su «Hace cierta» dónde ocurre el caso
+  que vale —un paso o una variante— y qué rechaza **su contraejemplo** —una variante o un
+  `ERR-n`—;
 - cada cosa del fuera de alcance, sin ninguna unidad que la construya;
-- cada número de calidad y cada métrica, con algo que de verdad lo mida o una decisión que diga
-  por qué no.
+- cada número de calidad y cada métrica, en el «Mide» de una unidad concreta, o con una
+  decisión que diga por qué no.
 
 **c. De la unidad a su prueba.** Por cada unidad:
 
 - «Qué usa y por qué», contestado línea a línea. La que debería aplicar y dice «no aplica»
   sin poder —guarda datos y no nombra su dato, está tras una sesión y no cita un `PERM-*`,
   puede fallar y no tiene ningún `ERR-n`— es el hueco peligroso;
-- cada criterio pasa el test de la frase (`blueprint/README.md`);
-- cada variante de «Cómo ocurre», con su criterio: una variante sin criterio no tiene test
-  ni prueba en vivo, y se firma sin existir;
-- **cada `ERR-n`, cada transición prohibida y cada permiso que cita, con un criterio que lo
-  provoque**: lo citado y nunca provocado sale en verde;
-- sus `ui_states`, cada uno descrito, y en su «Cómo se comprueba», lo que se espera;
+- cada paso de «Cómo ocurre» y cada variante pasan el test de la frase (`blueprint/README.md`),
+  y también los criterios que ya tenga: los que trajo el original, o todos si ya pasó por su
+  contrato;
+- **cada `ERR-n`, cada transición prohibida y cada permiso que cita, con la condición que lo
+  provoca y lo que pasa entonces**, escritos: de ahí sale su criterio, y lo citado sin eso sale
+  en verde. Si ya tiene criterios, cada uno con el suyo;
+- sus `ui_states`, cada uno descrito en «Estados de pantalla»;
 - algo que se vea, pronto, como manda `cortar.md`.
 
 ## 2. Horizontal: cada fichero, y los ficheros entre sí
@@ -111,7 +116,12 @@ con la misma ruta que el fichero; en `compartido/` lleva el nombre de su patrón
 y el de toda unidad es `unidades/unidad.md`.
 
 - ningún `<…>` sin rellenar, salvo los nombres de orden `<COMMAND_*>`, los parámetros de una
-  ruta y los huecos marcados «la fija /init-build» o «la fija /build-unit»;
+  ruta y los huecos marcados «la fija /init-build» o «la fija /build-unit». «Criterios» y «Cómo
+  se comprueba» con la marca «lo rellena el contrato de su oleada» no son un hueco: llevan la
+  marca y debajo solo lo que trae el original, con su línea;
+- cada fichero de `comun/` que se ha hecho largo: se lee entero en cada unidad, así que
+  pregunta qué de él no vale para todas las unidades, y eso baja a su `compartido/` o a la
+  unidad —una mudanza: mismo ID, otro fichero—;
 - los campos de aprobación de `PRODUCT.md`, vacíos hasta que una persona lo aprueba: vacíos no
   son un hallazgo, y rellenarlos no es tuyo;
 - ninguna pregunta abierta de `PRODUCT.md` pendiente: cada `Q-n` está contestada, decidida con
@@ -130,10 +140,10 @@ aplica, o hallazgo.
 vez; cada unidad de un `after` o de un `pantallas:` existe, y `after` no tiene ciclos. Y al
 revés: un fichero de `compartido/` que nadie usa, o una regla que nadie cita —¿falta la unidad
 que la usa, o sobra?—; y uno que usa una sola unidad, que debería vivir en ella, en su sección
-«Lo propio» —salvo que se gane una fundación propia, o sea un recorrido—. Y el criterio que
-habla de reintentos, de permisos o de un estado sin citar la regla que lo gobierna. Y las
-fundaciones de `cortar.md`: si hay armazón, toda unidad `ui` lo tiene en su `after`; si hay
-pantallas de sesión, ninguna otra unidad dibuja su propio inicio de sesión.
+«Lo propio» —salvo que se gane una fundación propia, o sea un recorrido—. Y el paso, la
+variante o el criterio que habla de reintentos, de permisos o de un estado sin citar la regla
+que lo gobierna. Y las fundaciones de `cortar.md`: si hay armazón, toda unidad `ui` lo tiene en
+su `after`; si hay pantallas de sesión, ninguna otra unidad dibuja su propio inicio de sesión.
 
 **c. Los que hablan de lo mismo.** Una pregunta por pareja, la que más rompe:
 
@@ -143,7 +153,7 @@ pantallas de sesión, ninguna otra unidad dibuja su propio inicio de sesión.
                                  citada en «Lo que se ve» de quien lo pinta
    el dato       ↔ la acción     lo que una acción deja o una transición produce, el almacén
                                  lo puede guardar; y lo que se conserva y se borra, lo mismo
-                                 en la entidad, en la unidad y en sus criterios
+                                 en la entidad y en la unidad
    acceso        ↔ recorridos    ningún paso que un permiso haga imposible; cada permiso con
                                  su caso de negación
    ciclo de vida ↔ errores       cada transición prohibida con su error, y ese error existe
@@ -157,12 +167,15 @@ pantallas de sesión, ninguna otra unidad dibuja su propio inicio de sesión.
    arnés         ↔ motores       si un motor llama a un modelo, va por el arnés
    armazón       ↔ pantallas     el inventario compartido es el que usan las pantallas
    PRODUCT       ↔ pantallas     las palabras obligatorias y las prohibidas, respetadas
-   DECISIONS     ↔ todo          cada trip_wire nombra una comprobación que existe
+   DECISIONS     ↔ todo          cada trip_wire nombra una comprobación que existe; y cada
+                                 cómo que escapa, si los hay, con su línea en «Patrones» de
+                                 obra/stack.md o en su ARM-n, y ese sitio en su written_to
+                                 (decidir.md §3): si no, la unidad siguiente no lo lee
 ```
 
 **d. Palabras-señal y cifras sin origen.** Con `Grep`, una a una, las palabras-señal de
-`blueprint/README.md` dentro de una regla o un criterio. Y cada límite, volumen o plazo, con su
-origen: una línea de la persona o una decisión.
+`blueprint/README.md` dentro de una regla, un paso o un criterio. Y cada límite, volumen o
+plazo, con su origen: una línea de la persona o una decisión.
 
 **e. Lo que falta siempre**: los puntos de producto de la lista de `cortar.md`.
 
@@ -180,7 +193,9 @@ que dice su «Va a»:
 Contestada quiere decir con el detalle que piden sus instrucciones: un ejemplo concreto, con
 valores realistas, y en las reglas un caso que vale y uno que se rechaza. Una respuesta que
 existe pero se queda en la generalidad —«se validan los datos», «se informa al usuario»— es un
-hueco con forma de respuesta. La tabla va a `result.txt`, apartado a apartado.
+hueco con forma de respuesta. Lo que su «Va a» manda bajo la marca del contrato —criterios,
+cómo se comprueba— solo se mira si el original lo trae; si no, la respuesta está en lo que la
+unidad declara, de donde saldrá. La tabla va a `result.txt`, apartado a apartado.
 
 **Si el blueprint es grande**, el mapa del 1a, las listas del 2a y las preguntas del 2f se
 pueden repartir en lectores —agentes `Explore`, uno por zona o por apartado del original,

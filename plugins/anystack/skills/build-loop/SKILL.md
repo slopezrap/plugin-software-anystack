@@ -12,8 +12,8 @@ delante entre una y otra. `$ARGUMENTS` es el tope de unidades; sin él, el frent
 
 ```
    1 abrir       el cursor; el mapa y el frente; el blueprint, reconciliado
-   2 contrato    un agente lee las unidades del frente contra el producto entero, y tú
-                 corriges lo que encuentre, antes de construir nada
+   2 contrato    escribes los criterios del frente, un agente lo lee contra el producto
+                 entero, y corriges lo que encuentre, antes de construir nada
    3 construir   cada unidad con /build-unit, en serie
    4 higiene     todo el repo: duplicación y código muerto                    /higiene
    5 resumen     lo firmado, lo bloqueado, lo decidido
@@ -97,51 +97,18 @@ si ya es `higiene` o `subir`.
 
 ## 2. El contrato de la oleada
 
-Lanza `anystack:contrato` con los ID del frente. Devuelve hallazgos y no escribe nada. En
-cuanto vuelva, guarda su respuesta tal cual en `evidence/OLEADA-<fecha>-<desde>/contrato.md`,
-antes de tocar nada. Al retomar con `fase: contrato`:
+Los criterios de una unidad se escriben aquí, justo antes de construirla, con el diseño y el
+frente entero delante. Tres pasos: escribes los de cada unidad del frente que lleva la marca «lo
+rellena el contrato de su oleada» o pide re-derivarlos, de una en una, con su commit `contrato:
+criterios <ID>`; `anystack:contrato` lee el frente contra el producto entero; y corriges lo que
+encuentre, con `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`, y commit `contrato: oleada <fecha>`
+—de un fichero ajeno, solo tus trozos: `${CLAUDE_PLUGIN_ROOT}/apoyo/commit-a-trozos.md`—. Cómo,
+y cómo se retoma con `fase: contrato`, en `${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §4: ábrelo
+con `Read` y síguelo entero.
 
-```
-   su commit `contrato:` está en      el contrato está hecho: al paso 3
-   `desde`..HEAD
-   contrato.md existe                 el agente ya volvió: no lo lances otra vez. Lo que
-                                      haya sin commitear en blueprint/ son tus correcciones
-                                      a medias: sigue la lista desde donde ibas
-   no existe                          nunca volvió: lánzalo
-```
-
-Con su lista, decides tú y corriges los ficheros, con `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`.
-Comprueba cada puntero antes de usarlo: el agente también se equivoca.
-
-```
-   un hecho —un puntero roto, un ID que falta,    se arregla en su fichero, ahora, y deja su
-   dos nombres para lo mismo—                     rastro en DECISIONS.md: decidir.md §5
-
-   una intención —un criterio que no nombra       se decide con la escala de decidir.md y se
-   ningún hecho, un error declarado que nadie     escribe en su fichero; si la hereda otra
-   provoca, un caso que falta—                    unidad o es irreversible, también en
-                                                  DECISIONS.md (decidir.md §4)
-
-   algo que no se sostiene al comprobarlo         se descarta
-```
-
-Lo que escribas en `DECISIONS.md` lleva `trigger: contrato de oleada`.
-
-- Lo que una persona escribió o aprobó no se reescribe para que encaje: se rellena lo que falta
-  y se arregla lo roto. Si dos cosas suyas chocan, decide diciéndolo —`juicio:`, con su
-  `trip_wire`— y llévalo al resumen.
-- La batería no crece aquí: el contrato escribe reglas en su fichero, y la batería las provoca
-  porque ya están declaradas.
-- El contrato rellena y arregla las unidades del frente, que no tienen evidencia. Si cerrar un
-  hallazgo pide cambiar una regla que ya cita una unidad firmada, decídelo igual, con su
-  `reopens:`, y saca del frente las unidades que tienen a esa firmada en su `after`: se
-  quedarían sin base cuando se le retire la prueba. Dilo en el resumen.
-
-Commit `contrato: oleada <fecha>` con lo tocado en `blueprint/` y la carpeta de la oleada, ruta
-a ruta; de un fichero que lleve cambios de otro, solo tus trozos
-(`${CLAUDE_PLUGIN_ROOT}/apoyo/commit-a-trozos.md`). Si tocó `blueprint/`, enciende la señal a
-propósito: la apaga el `/reslice` de antes de la primera unidad (3a), que además obedece los
-`reopens:`. El contrato va una vez por oleada: no se repite al retomarla ni entre unidades.
+Esos commits tocan `blueprint/` y encienden la señal a propósito: la apaga el `/reslice` de
+antes de la primera unidad (3a), que además obedece los `reopens:`. El contrato va una vez por
+oleada: no se repite al retomarla ni entre unidades.
 
 ## 3. Construir, en serie
 
@@ -183,11 +150,12 @@ herramienta `Skill`, con su ID, y síguelo de principio a fin.
                                              se reintenta ni se rodea
    abrió una fundación y paró —su commit     no tiene ningún defecto: le falta algo que ahora
    `<ID>: abre <otra>` está en el log—       está en el plan. Al resumen
-   paró sin dejar nada, con el árbol         si fue una dependencia sin firmar, no tiene
-   limpio                                    ningún defecto: al resumen, con lo que dijo. Si
-                                             está mal cortada —nada usable de punta a punta—,
-                                             bloquéala con bloquear.md y esa razón: si no,
-                                             vuelve a cada oleada sin que la mire nadie
+   paró sin dejar nada, con el árbol         si fue una dependencia sin firmar, o aún llevaba
+   limpio                                    la marca, no tiene ningún defecto: al resumen, con
+                                             lo que dijo. Si está mal cortada —nada usable de
+                                             punta a punta—, bloquéala con bloquear.md y esa
+                                             razón: si no, vuelve a cada oleada sin que la
+                                             mire nadie
    dijo que lo sin commitear no es suyo      no la bloquees ni apartes nada: lo que hay es de
    —estaba sin empezar—                      una persona. Para la oleada y di qué rutas son
    nada de eso, y hay cosas suyas en el      se quedó a medias sin decirlo: bloquéala tú, con
@@ -208,8 +176,8 @@ Lo que para la oleada entera es lo que van a compartir todas:
          relanzar se retoma, o con `cerrar` se cierra con lo firmado
 ```
 
-Y para que esto termine: si dos unidades seguidas vuelven con cosas suyas en el árbol sin
-firmarse ni bloquearse —la última fila de la tabla—, deja de construir: dilo, y al paso 4 con lo
+Y para que esto termine: si dos unidades seguidas caen en la última fila de la tabla —cosas
+suyas en el árbol, sin firma ni bloqueo—, deja de construir: dilo, y al paso 4 con lo
 firmado. Las que faltan quedan para otra oleada.
 
 ## 4. Higiene
@@ -229,9 +197,12 @@ Di, corto, de todo lo que va a subir —lo que va por delante del remoto, sea de
 una que se quedó sin subir—:
 
 - qué se firmó, qué se bloqueó y por qué, y qué quedó fuera —«`/design-ref` primero», una
-  dependencia que perdió su prueba, lo que paró sin defecto—;
+  dependencia que perdió su prueba, lo que paró sin defecto, la que el contrato sacó del frente
+  porque tenía dos objetivos: partirla es de la persona, a mano y con `/reslice`—;
 - las decisiones irreversibles, primero y aparte, cada una con qué se decidió, con qué apoyo y
-  su `trip_wire`; después las de `juicio:`; de las demás, un recuento. Salen de lo que cambió en
+  su `trip_wire`; después, aparte, los `juicio:` del contrato —`trigger: contrato de oleada`—:
+  intención que nadie escribió y que ya está construida, para que la vea una persona antes de
+  subir; después los demás `juicio:`; de las demás, un recuento. Salen de lo que cambió en
   `blueprint/DECISIONS.md` desde lo último que subió: `git diff origin/main..HEAD --
   blueprint/DECISIONS.md`, o desde `desde` si no hay remoto;
 - lo que cambió el contrato, lo que retiró cada `/reslice` y por qué, y lo que tocó la higiene;
@@ -239,8 +210,8 @@ una que se quedó sin subir—:
 - lo pendiente: lo que no se pudo comprobar, dicho como pendiente;
 - si alguna unidad trajo un framework o una plataforma que cambia la tabla de skills de diseño
   del paso 4 de `/init-build`: el cambio exacto en el `skillOverrides` de
-  `.claude/settings.json`, para que lo aplique la persona —la obra no escribe ahí, y
-  `/init-build` ya no corre con la obra empezada—;
+  `.claude/settings.json`, para que lo aplique la persona —la obra no escribe ahí, e
+  `/init-build` ya no vuelve a correr—;
 - si algún fichero pasa de lo que mide `/status`.
 
 ## 6. Subir
@@ -262,9 +233,10 @@ contesta, el cursor sigue en `fase: subir`: si la sesión se cierra, al relanzar
      misma respuesta.
   2. Una entrada nueva en `DECISIONS.md`, a su nombre, que sustituye a la rechazada
      —`supersedes`—, con el qué reescrito en su fichero —su `written_to`— y en su `reopens:` la
-     unidad que la tomó, o, si no la tomó una unidad firmada —una de `/init-build`, del contrato,
-     de `/new-unit` o de una bloqueada—, las firmadas que cumplen esa regla. Commit `blueprint:
-     <DEC nueva> sustituye a <DEC rechazada>`.
+     unidad que la tomó. Una del contrato que implementa una firmada en esta oleada cuenta como
+     tomada por ella: si no, su código subiría. Si no la tomó ninguna firmada —una de
+     `/init-build`, de `/new-unit`, de una bloqueada, o del contrato sin eso—, las firmadas que
+     cumplen esa regla. Commit `blueprint: <DEC nueva> sustituye a <DEC rechazada>`.
   3. Si la tomó una unidad firmada, se deshace su código, no su registro: `git revert
      --no-commit` de su commit de firma, y lo
      que ese commit tocó en `blueprint/`, `evidence/`, `history/` y `obra/`, de vuelta a como

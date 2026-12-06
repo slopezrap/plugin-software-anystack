@@ -26,7 +26,7 @@ revisores de las unidades firmadas desde la última higiene, y desde qué commit
   candidato, enteros. No el repo de punta a punta: lo señalado, lo cambiado, y quién lo llama;
 - `Grep` de `^(id|uses):` en `blueprint/unidades/`, y qué unidades están firmadas —la última
   línea terminal commiteada de su `evidence/<ID>/result.txt` es `firmada:`—: lo necesitas para
-  las dos preguntas de abajo;
+  las dos preguntas de abajo. De una sin firmar a la que un candidato podría servir, su fichero;
 - `obra/stack.md`, para saber dónde vive el código y qué es compartido.
 
 ## La vara
@@ -57,7 +57,9 @@ dejan. Si el instrumento los señaló mucho, dilo en una línea, y no los propon
   compuesto en tiempo de ejecución, un punto de entrada, un test, un guion de preparación y
   captura;
 - **crúzalo con las unidades sin firmar**: si una del plan usa el fichero de `compartido/` al
-  que ese código sirve, o sus criterios lo van a necesitar, no está muerto: está esperando.
+  que ese código sirve, o lo que declara —«Qué usa y por qué», «Cómo ocurre», «Lo que se ve»—
+  lo va a necesitar, no está muerto: está esperando. Míralo en lo que declara, no en sus
+  criterios: una unidad sin construir aún no los tiene.
 
 **¿Cambiaría lo que afirma la evidencia de una unidad firmada?** Unificar dos formateadores
 que dan resultados distintos cambia lo que se ve en una de las dos pantallas. Si el cambio

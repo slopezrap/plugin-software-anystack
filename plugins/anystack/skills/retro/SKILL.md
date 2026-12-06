@@ -46,11 +46,13 @@ orquestador funcionó. Del periodo:
    intentos               las líneas `intento:` por unidad, y cuántas llegaron a tres
                           contra el mismo fallo. Cuáles fueron de herramienta o entorno,
                           solo si lo dice su `causa:` o una trampa escrita; si no, «no medible»
-   arreglos tras firmar   commits `<ID>: …` que no son firma, bloqueo ni `abre`, y los de CI
+   arreglos tras firmar   commits `<ID>: …` que no son firma, bloqueo, `abre` ni `contrato`,
+                          y los de CI
    decisiones             en DECISIONS.md, por unidad y por apoyo —irreversibles,
                           juicio—; y las líneas `decisión:` de los result.txt
-   contrato               qué corrigió cada commit `contrato:`, y cuántos de sus
-                          hallazgos volvieron a salir como bloqueo en esa oleada
+   contrato               qué corrigió cada `contrato: oleada` —o `<ID>: contrato` y
+                          `contrato: <ID>`, a mano—, y cuántos de sus hallazgos volvieron a
+                          salir como bloqueo en esa oleada
    higiene                qué aplicó y qué revirtió cada commit `higiene:`
    oleadas                cuántas, de cuántas unidades, y cuántas murieron sin cerrarse
    lo que pesa            líneas de CLAUDE.md y de obra/stack.md, al principio y al final

@@ -62,9 +62,11 @@ Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`,
 ```
    1. las unidades     su cabecera —id · kind · platforms · route · order · after · uses ·
                        ui_states · design_ref— → el grafo y el mapa de rutas
-   2. los punteros     lo citado que no existe · lo que existe y no cita nadie. Y el índice
-                       de DECISIONS.md, al día como dice decidir.md §6: solo esta pasada lo
-                       recorre entero
+   2. los punteros     lo citado que no existe · lo que existe y no cita nadie. Y
+                       DECISIONS.md, al día como dice decidir.md §6 —solo esta pasada lo
+                       recorre entero—, con cada cómo que escapa escrito en «Patrones» de
+                       obra/stack.md o en su ARM-n, y ese sitio en su written_to
+                       (decidir.md §3): una unidad solo lee del registro lo que la nombra
    3. el valor único   cada VU y qué unidades lo pintan en «Lo que se ve» → el mismo
                        origen pintado por dos unidades es donde se compara
    4. motores y flujos cada ENG-* y PIPE-*, quién los usa y si eso está construido; y qué
@@ -175,28 +177,12 @@ Apartarse a propósito y escribirlo es una decisión; si está en `DECISIONS.md`
 
 ## 7. Lo que pide juicio sobre mucho código
 
-Tres preguntas. **Con cinco unidades o más en el alcance, repártelas en lectores** —agentes
-`Explore`, uno por pregunta, en un mismo mensaje—; con menos, o si un lector falla, las lees tú.
-Cada hallazgo vuelve con su `fichero:línea`, y compruebas el puntero antes de usarlo. Los
-lectores no aprueban, no deciden y no arreglan.
-
-- **¿Cuadra con el blueprint?** Por cada `BR-*` y cada regla que alguien cita: dónde es cierta
-  en lo construido, y qué la prueba. Una regla que ninguna unidad hace verdadera es alcance
-  declarado y no construido. Y al revés: comportamiento que ninguna regla pide.
-- **¿Cuadra el flujo?** Cada recorrido, seguido en el código: cada paso, cada rama con su
-  salida, cada error que cita, y lo que se conserva si se deja a medias.
-- **¿Están terminados los motores y los flujos?** No si el módulo existe: si cada propiedad que
-  declara está implementada o solo escrita. De un motor: precedencia, resultado por defecto,
-  determinismo, versión, explicación, qué hace al fallar; y si llama a un modelo, que toda
-  llamada pase por el arnés, que lo ligado sea lo declarado y que el bucle de evaluación gire
-  entero —cada alias reapuntado desde la firma sigue en otro fabricante que el juez, el conjunto
-  de referencia solo perdió casos por su retirada o por la regla de conservación del dato, cada
-  sitio de su `donde` corre de verdad la compuerta, y la cola de revisión no lleva parada más de
-  su `caduca_a`—. De un flujo: idempotencia, orden, reproceso y relleno, lotes, frescura,
-  volumen, reintentos y cola muerta. Y si el producto llama a un modelo, **las listas y
-  expresiones hechas a mano que deciden sobre lenguaje libre** y han ido creciendo fallo a
-  fallo: salen como candidatas a un motor, con el caso que lo enseñó. Aquí no se cambian: es un
-  motor nuevo y entra por `/new-unit`.
+Tres preguntas, escritas enteras en `${CLAUDE_PLUGIN_ROOT}/skills/audit-product/juicio.md`:
+¿cuadra con el blueprint?, ¿cuadra el flujo?, ¿están terminados los motores y los flujos?
+**Con cinco unidades o más en el alcance, repártelas en lectores** —agentes `Explore`, uno por
+pregunta y con ella tal cual, en un mismo mensaje—; con menos, o si un lector falla, las
+contestas tú. Cada hallazgo vuelve con su `fichero:línea`, y compruebas el puntero antes de
+usarlo. Los lectores no aprueban, no deciden y no arreglan.
 
 ## 8. Los recorridos, en vivo
 
@@ -251,10 +237,10 @@ nueva.
 
 - **Una unidad nueva** se escribe con los pasos 4 y 5 de `/new-unit`
   (`${CLAUDE_PLUGIN_ROOT}/skills/new-unit/SKILL.md`, abierta con `Read`), pero con
-  `redactado_por: /audit-product <AAAA-MM-DD>`: con la marca de `/new-unit`, `/build-loop` la
-  tomaría por un `/new-unit` a medias. Del paso 6, solo las entradas de `DECISIONS.md`, con
-  `unidad:` y `trigger: /audit-product AUDIT-<fecha>`. El commit
-  y el `/reslice` son los del paso 10 de esta pasada. Si se ve, dilo en el resumen: pasa por
+  `redactado_por: /audit-product <AAAA-MM-DD>`: con el `redactado_por` de `/new-unit`,
+  `/build-loop` la tomaría por un `/new-unit` a medias. Del paso 6, solo las entradas de
+  `DECISIONS.md`, con `unidad:` y `trigger: /audit-product AUDIT-<fecha>`. El commit y el
+  `/reslice` son los del paso 10 de esta pasada. Si se ve, dilo en el resumen: pasa por
   `/design-ref` antes de construirse.
 - **Toda prueba retirada deja su entrada en `DECISIONS.md`**, una por pasada: `trigger:
   /audit-product AUDIT-<fecha>`, su `reopens:` con los ID, y en el cuerpo, por cada unidad,

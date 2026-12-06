@@ -24,17 +24,21 @@ construyó sería su versión.
   blueprint;
 - los recorridos que la nombran: `Grep` de su ID en el `pantallas:` de `compartido/JOUR-*.md`;
 - de `blueprint/PRODUCT.md`, el actor que la usa y las palabras obligatorias y prohibidas;
-- de `blueprint/DECISIONS.md`, las entradas con `unidad: <ID>`, las que nombran sus reglas, y
-  las de una unidad cuya última línea terminal es `bloqueada:` que reescribieron una regla que
-  ésta cita: entraron sin que nadie las mirara;
+- de `blueprint/DECISIONS.md`, las entradas con `unidad: <ID>`, las que nombran sus reglas, las
+  de `written_to: []` —su verdad solo existe ahí—, las de una unidad cuya última línea terminal
+  es `bloqueada:` que reescribieron una regla que ésta cita —entraron sin que nadie las
+  mirara—, y las posteriores a la `approved_through` de `PRODUCT.md` cuyo `written_to` nombra
+  `PRODUCT.md` o un `BR-*`: esas líneas ya no las aprobó nadie;
 - `evidence/<ID>/result.txt` y lo que hay en `evidence/<ID>/`, **menos `revisiones/`**: ahí se
   guardan los otros revisores según vuelven, y leerlos te haría juzgar con su vara;
 - el cambio de código: lo que está sin commitear (`git status --porcelain`, `git diff`, y los
   ficheros nuevos, enteros). La unidad se construye en serie y se firma en un solo commit, así
   que lo sin commitear fuera de `evidence/`, `history/`, `blueprint/`, `design/`, `obra/` y
   `.claude/` es su código y sus tests;
-- `obra/stack.md`, si necesitas una orden. La fuente de tokens es la que nombra `ARM-6` en
-  `comun/armazon.md`.
+- de `obra/stack.md`, la sección «Patrones», entera —el cómo ya decidido para todas las
+  unidades—, y lo demás si necesitas una orden. Sin esa sección —un producto anterior a ella—,
+  las filas del índice de `DECISIONS.md` que deciden un cómo, con su cuerpo. La fuente de tokens
+  es la que nombra `ARM-6` en `comun/armazon.md`.
 
 Si la primera línea de `result.txt` es `reconstrucción:`, tu alcance es el de «Si es una
 reconstrucción», abajo.
@@ -49,7 +53,8 @@ borrado en cascada—, que lo imponga el esquema, no solo el camino feliz del c�
 que siempre lo son: la clave de idempotencia de un flujo —una restricción única real— y la
 exactitud de un motor —el tipo con que se guarda es el declarado—.
 
-**¿Está cubierto cada criterio?** Cada `AC` con un test que lo cite. Abre la aserción: si ese
+**¿Está cubierto cada criterio?** Cada `AC` con un test que lo cite —salvo uno «anulado», que
+ya no lleva—. Abre la aserción: si ese
 test seguiría en verde con el comportamiento roto, cuenta como no cubierto; un test bien
 nombrado que no afirma nada parece cobertura. Busca su línea en la salida guardada de la suite:
 un test saltado no es un pase.
@@ -63,8 +68,9 @@ tomado: las de `DECISIONS.md` que leíste y las líneas `decisión:` de su `resu
   herramienta sin que la persona lo revisara; de `PRODUCT.md`, solo si su `status` es
   `approved` y ninguna decisión posterior a su `approved_through` cambió esa línea; de un
   fichero de `comun/`, `compartido/` o `unidades/`, solo si su `redactado_por` nombra a una
-  persona. Para el cómo vale además un hecho del proyecto: `obra/stack.md`, el código de una
-  unidad firmada, una restricción del almacén. Una entrada de `DECISIONS.md` cuyo `decided_by`
+  persona, y de sus criterios, solo el que cita su línea de `ORIGINAL.md` o una entrada de una
+  persona: los demás los escribió un contrato. Para el cómo vale además un hecho del proyecto:
+  `obra/stack.md`, el código de una unidad firmada, una restricción del almacén. Una entrada de `DECISIONS.md` cuyo `decided_by`
   es una persona vale en lo que la entrada le atribuye; cualquier otra decisión, o una regla que
   escribió una decisión, no es fuente. Si no se sostiene, es una `inclinada` o un `juicio`
   disfrazado, y importa: por esa palabra decide quien lee después cuánto mirar.
@@ -93,6 +99,11 @@ componente para eso, o el compartido usado solo para un estado; un valor recalcu
 sitio ya calcula; una llamada a un modelo fuera del arnés, o una herramienta escrita a mano que
 el arnés ya da. Apartarse a propósito se dice en el fichero de la unidad, con su porqué:
 apartarse sin decirlo es el hallazgo.
+
+**¿Sigue los «Patrones»?** Cada patrón que le aplica —cómo se manejan los errores, cómo se
+pagina, cómo se autoriza, cómo se piden los datos—, contra su código. Ahí no basta con decirlo
+en su fichero: apartarse de un patrón pide una entrada nueva en `DECISIONS.md` que sustituya a
+la suya (`supersedes`); sin ella, es el hallazgo.
 
 **¿La pantalla es la que el diseño contrata?** Si tiene `design_ref`, pon las capturas de
 `evidence/<ID>/` al lado de lo que apunta —`Read` abre imágenes—: estructura, cada estado de

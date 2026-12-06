@@ -14,7 +14,7 @@ pide rehacer una firmada; sin ID, la primera del frente (`apoyo/estado.md` §3).
 
 ```
     1 mirar       ¿se puede empezar?, ¿en qué estado está?, ¿qué existe ya?
-    2 leer        una tanda: su fichero, sus `uses`, comun/, PRODUCT.md, el índice de decisiones
+    2 leer        una tanda: su fichero, sus `uses`, comun/, PRODUCT.md, sus decisiones
     3 construir   capa a capa, cada una con su test
     4 correr      suite, build, lint y smoke, con la salida a fichero
     5 probar      en vivo: BD == API == pantalla, la escritura   prueba-en-vivo.md
@@ -38,17 +38,18 @@ Los ficheros de apoyo están en `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/` y en
 
 **Desde el paso 2, antes de empezar cada paso reescribe las líneas de unidad de `AHORA.md`**
 (`apoyo/estado.md` §1). Lo que ocurra va a `evidence/<ID>/result.txt` según ocurre, con su
-prefijo (`estado.md` §2). El paso 1 no escribe el cursor: mira antes, y así no pisa el de otra unidad.
+prefijo (`estado.md` §2). El paso 1 no escribe el cursor —salvo para su contrato, cuando ya
+sabe que sigue—: mira antes, y así no pisa el de otra unidad.
 
 Al salir por cualquier camino —firmar, bloquear, abrir una fundación, parar—: en oleada,
-`unidad: —` y `fase: construir`; sin oleada, borra `AHORA.md`. Salvo si paras en el paso 1: ese
-cursor aún no es tuyo, y no lo tocas.
+`unidad: —` y `fase: construir`; sin oleada, borra `AHORA.md`. Salvo si paras en el paso 1 sin
+haberlo escrito: ese cursor aún no es tuyo, y no lo tocas.
 
 Si llegas tras compactar o reanudar y `AHORA.md` ya nombra esta unidad: lee el cursor y su
 `result.txt`, mira `git status`, **vuelve a hacer la tanda de lecturas del paso 2** —sin ella
-construyes sin los criterios delante— y entra por la fase del cursor, no por el paso 1. Relee,
-no redecidas: lo decidido ya está escrito. Lo cerrado —cada `capa:`— no se repite, y los
-intentos gastados cuentan.
+construyes sin los criterios delante— y entra por la fase del cursor, no por el paso 1
+—`paso: contrato` es el de `criterios.md` §5—. Relee, no redecidas: lo decidido ya está
+escrito. Lo cerrado —cada `capa:`— no se repite, y los intentos gastados cuentan.
 
 ## Las rutas de la unidad
 
@@ -86,7 +87,7 @@ commiteada, el código a medias apartado y el árbol limpio para la siguiente un
 
 ## 1. Mirar
 
-Comprobaciones baratas, antes de leer nada y de reescribir ninguna regla:
+Comprobaciones baratas, en este orden, antes de la tanda del paso 2:
 
 - ¿Existe `blueprint/unidades/<ID>-*.md`, y corrió `/init-build` —`git log -1
   --grep='^init-build:'` devuelve un commit—? Si no, para: falta `/init-build`, o `/new-unit`.
@@ -113,16 +114,18 @@ Comprobaciones baratas, antes de leer nada y de reescribir ninguna regla:
 - ¿Es una pantalla sin contrato visual? `kind: ui`, el `design_ref` vacío y ninguna decisión
   que la nombre en `sin_design_ref:`. Dilo —sin contrato, se reconstruye entera cuando llegue el
   diseño— y, si te lanzaron a mano, sigue contra `comun/armazon.md`.
-- ¿Espera algo de fuera? Si `obra/stack-infra.md` dice que esta unidad espera algo no
-  concedido y un criterio depende de ello, bloquéala ahora, antes de escribir nada.
 - ¿Cambió el blueprint sin reconciliar? La señal de `estado.md` §4. Lanzada a mano: dilo y
   para, que la persona lance `/reslice`. En una oleada ya lo miró `/build-loop`.
+- ¿Sin criterios —la marca «lo rellena el contrato de su oleada», o una unidad que pide
+  re-derivarlos (`criterios.md` §3)—? A mano, su contrato va ahora, antes de lo que sigue:
+  `${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §5. En una oleada, si aún lleva la marca, no la
+  construyas: el contrato de la oleada no la escribió, y no se repite por ella. Para sin
+  bloquearla y dilo.
+- ¿Espera algo de fuera? Si `obra/stack-infra.md` dice que esta unidad espera algo no
+  concedido y un criterio depende de ello, bloquéala ahora, antes de escribir nada.
 - ¿Qué existe ya que sirva? Busca en el código commiteado —la única verdad de lo construido— y,
-  en `blueprint/unidades/`, quién más usa lo que esta unidad usa: te dice qué unidad firmada ir
-  a mirar, y cómo resolvió un formulario, un estado de carga o una carpeta. Si te separas de lo
-  establecido, a propósito y anotado. Lo compartido que reutilices no lo vuelves a probar ni lo
-  sustituyes por una simulación: lo tuyo es la costura —lees el campo que declara como salida,
-  su modo de fallo aparece entre tus estados, y el `BD == API == pantalla` de ese campo—.
+  en `blueprint/unidades/`, quién más usa lo que esta unidad usa: te dice qué unidad firmada
+  mirar y cómo resolvió lo mismo. Si te separas de lo establecido, a propósito y anotado.
 - ¿Falta algo compartido que nadie ha construido, y se gana la fundación —la regla de
   `apoyo/cortar.md`—? Ábrela como dice `bloquear.md` §Una fundación que falta, y para; también
   si lo descubres al leer o al construir. No la construyas de paso ni la sustituyas por una
@@ -135,36 +138,41 @@ En un solo mensaje, todas las lecturas a la vez:
 
 - su fichero de unidad, entero;
 - cada fichero de su `uses`, y los que ésos nombren en el suyo;
-- `blueprint/comun/`, los cuatro, sea la unidad del tipo que sea: `armazon.md` trae también
-  la convención de la API propia (`ARM-5`);
+- `blueprint/comun/`, los cuatro, sea la unidad del tipo que sea —`armazon.md` trae la
+  convención de la API, `ARM-5`—;
 - `blueprint/PRODUCT.md`, entero: es lo único que dice para qué se construye lo demás;
-- el índice de `blueprint/DECISIONS.md`, y un `Grep` de su ID y de los de sus reglas en él;
+- `obra/stack.md`, con `Read` aunque ya esté cargado: la copia del arranque no trae lo que otra
+  unidad de esta oleada escribió en «Patrones», el cómo ya decidido. Sin esa sección —un
+  producto anterior a ella—, las filas del índice de `DECISIONS.md` que deciden un cómo;
+- de `blueprint/DECISIONS.md`, el cuerpo entero de cada entrada que salga de (`decidir.md` §6):
+  - `Grep -E '\b(<su ID>|<cada ID de regla que cita>)\b'`, con el límite de palabra;
+  - las de `written_to: []`, que solo existen ahí;
+  - las posteriores a la `approved_through` de `PRODUCT.md` que nombran `PRODUCT.md` o un
+    `BR-*` en su `written_to`;
 - los recorridos que la nombran: `Grep` de su ID en `pantallas:` de `compartido/JOUR-*.md`;
 - lo que apunte su `design_ref`, y lo que eso enlace.
 
-`obra/stack.md` suele estar ya cargado —lo importa `CLAUDE.md`—; si no ves sus órdenes, entra
-en la tanda. `obra/stack-infra.md` no se carga solo. `ORIGINAL.md`, solo si vas a decidir algo
-de producto: da la línea que separa una `derivada` de un `juicio`. De `DECISIONS.md`, solo los
-cuerpos que el índice o el `Grep` señalen (`decidir.md` §6).
+`obra/stack-infra.md` no se carga solo. `ORIGINAL.md`, solo si vas a decidir algo de producto:
+da la línea que separa una `derivada` de un `juicio`.
 
 Con todo delante, tres cosas antes de escribir una línea:
 
-- «Qué usa y por qué», línea a línea. El hueco peligroso no es la regla mal escrita: es la que
-  debería aplicar y nadie cita. Guarda datos y no nombra su dato; está tras una sesión y no
-  cita un `PERM-*`; puede fallar y no tiene `ERR-n`. Un «no aplica» cuesta una cláusula con su
-  porqué. Si la regla existe y basta pero la unidad no la cita, añade la cita y sigue.
-- Cada criterio pasa el test de la frase: se puede escribir el hecho que lo haría verdadero o
-  falso. Lo que no, decídelo ahora con `decidir.md`, no al nombrar el test: un test sin ese
-  hecho pasa siempre.
+- «Qué usa y por qué», línea a línea: el hueco peligroso es la regla que debería aplicar y
+  nadie cita —guarda datos y no nombra su dato, está tras una sesión sin `PERM-*`, puede fallar
+  sin `ERR-n`—. Un «no aplica» lleva su porqué. Si la regla existe y basta, añade la cita y
+  sigue.
+- Cada criterio pasa el test de la frase. Lo que no, decídelo ahora con `decidir.md`, no al
+  nombrar el test: un test sin ese hecho pasa siempre.
 - El tamaño: si describe menos de una acción completa de un actor, dilo y para.
 
-Lo que falte, con `decidir.md`: un hecho —una cita rota, un campo que falta— se arregla y deja
-rastro (`decidir.md` §5); una intención se decide y aterriza donde dice `decidir.md` §4. Los huecos marcados «la fija
-/build-unit» —la consulta, la sonda, el selector, el campo de la API de un dato— no son un fallo
-del blueprint: los fijas al construir y los escribes en su fichero al firmar.
+Lo que falte: un hecho —una cita rota, un campo que falta— se arregla y deja rastro
+(`decidir.md` §5); una intención se decide y aterriza donde dice su §4. Los huecos marcados «la
+fija /build-unit» —la consulta, la sonda, el selector, el campo de la API de un dato— no son un
+fallo del blueprint: los fijas al construir y los escribes en su fichero al firmar.
 
 Si falta una orden en `stack.md`, haz lo que dice su «Política de evidencia». Si el proyecto
-contradice `stack.md`, el proyecto es el hecho: corrige `stack.md` y su decisión.
+contradice `stack.md`, el proyecto es el hecho: corrige `stack.md` y su decisión. «Patrones» no
+se corrige así: apartarse de un patrón es una entrada nueva con `supersedes` (`decidir.md` §3).
 
 ## 3. Construir
 
@@ -172,6 +180,8 @@ Al final de este paso alguien tiene que poder usar la capacidad de principio a f
 `foundation`, las unidades que la llevan en su `after`—; si no hay nada que nadie pueda usar,
 estaba mal cortada: bloquéala con esa razón.
 
+Abre `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/construir.md`: lo que cada capa tiene que llevar
+—su módulo, el dato y sus restricciones, los estados, los tokens, lo que se corre dos veces—.
 Escribe cada capa y pasa su test antes de abrir la siguiente, contra lo real que acabas de
 escribir, nunca contra una simulación de lo que vendrá:
 
@@ -183,37 +193,9 @@ escribir, nunca contra una simulación de lo que vendrá:
 ```
 
 Corre el test de la capa que cierras, no la suite entera, y deja una línea `capa:` con la orden
-con que pasó. Cada capa, en su propio módulo: el dominio, separado de los adaptadores y nunca
-dentro del manejador de la API ni del componente. Antes de abrir cada capa, vuelve a buscar qué
-existe ya, ahora por lo que hace y no por el nombre que le darías tú.
-
-Las restricciones y los índices que la regla del dato exige, no solo la columna; la entrada
-validada en cada frontera; ni un secreto en el código; registros que ayuden a verificar, nunca
-con un dato privado. Y piensa en donde va a vivir: el permiso, la variable o el rol que allí
-existen o faltan.
-
-- Cada criterio acaba con un test que lo cita por su número —`"SCR-012 AC2: el estado vacío
-  enseña la acción principal"`—, escrito en la capa donde el criterio se vuelve cierto.
-- Cada estado de `ui_states` existe en el código y tiene su test, que lo nombra si ningún
-  criterio lo cubre. Si hay un componente compartido para esos estados, úsalo para todos, no
-  para alguno; si te apartas, dilo en el fichero de la unidad, con su porqué.
-- Nada de datos falsos, respuestas de demostración ni rutas que solo funcionan con
-  simulaciones: el dato sale del almacén por su API real.
-- Colores, tipografía y espaciado, de la fuente de tokens que nombra `ARM-6`. Lo que el diseño
-  no contrata —cómo se mueve y cómo responde— lo rellenan las skills de diseño que el stack deja
-  encendidas; estructura, estados y controles siguen saliendo del `design_ref`.
-- Lo que genere dato —migración, semilla, relleno— se puede correr dos veces sin duplicar: si
-  la sesión muere a mitad, la siguiente lo vuelve a correr. Una migración que cambia una tabla
-  con datos trae su vuelta atrás, o una decisión que diga por qué no.
-- Una lista o expresión a mano que decide sobre lenguaje libre, con arnés de agentes en el
-  producto, es candidata a motor: escríbela como pide su fichero, y anótala en `DECISIONS.md`
-  con el `trip_wire` «la lista vuelve a crecer».
-- Si el proyecto no existe, esta unidad crea el esqueleto, solo lo que ella necesita, en las
-  carpetas que fijó `/init-build`.
-- Si al escribir tests, un motor o un flujo sus reglas —`.claude/rules/testing.md`,
-  `engines-pipelines.md`— no se cargaron solas, ábrelas con `Read` y deja `pendiente:` con el
-  glob que no casa. **Esta skill no escribe en `.claude/`**: pide permiso a una persona y
-  pararía la oleada.
+con que pasó. Cada criterio acaba con un test que lo cita por su número —`"SCR-012 AC2: el
+estado vacío enseña la acción principal"`—, escrito en la capa donde el criterio se vuelve
+cierto; uno «anulado» no lleva test, y el que tenía se quita.
 
 ## 4. Correr
 
@@ -225,7 +207,7 @@ integración: arréglalo donde esté, con los tres intentos.
 ## 5. Probar en vivo
 
 Si la unidad tiene algo que arrancar —una pantalla, o un servicio con endpoints aunque no tenga
-vista, que se arranca y se llama de verdad— o trae un motor o un flujo, abre
+vista— o trae un motor o un flujo, abre
 `prueba-en-vivo.md` y `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`, y recorre el primero entero: su
 §6 dice qué sacar del segundo. Solo se salta este paso una unidad sin nada de eso: un esquema,
 un módulo interno.
@@ -236,10 +218,9 @@ nuevo: lo que se revisa y se firma es código con su última suite en verde.
 ## 6. Evaluar — una vez, todos a la vez, unidad congelada
 
 Abre `evaluar.md` y síguelo de aquí al paso 9: dice cómo se lanzan, en un solo mensaje,
-`anystack:review-unit` —solo con el ID—, `/code-review` sobre las rutas de la unidad,
-`/security-review` en un subagente si toca una frontera, y `/fit-unit`, que aquí solo mira; y
-qué se hace con lo que vuelve. **Mientras leen, no toques la unidad**, y espera a todos antes
-del triaje (`evaluar.md` §Mientras leen).
+`anystack:review-unit`, `/code-review`, `/security-review` si toca una frontera y `/fit-unit`,
+que aquí solo mira; y qué se hace con lo que vuelve. **Mientras leen, no toques la unidad**, y
+espera a todos antes del triaje (`evaluar.md` §Mientras leen).
 
 ## 7. Triaje
 
@@ -253,9 +234,9 @@ escritas, y las de código las recoge `/higiene` al cerrar la oleada.
 ## 8. Arreglar
 
 Una vuelta, como dice `evaluar.md` §Arreglar: cada bloqueo abierto se cierra con un test que
-fallaría sin el arreglo, lo tocado se vuelve a probar en vivo con `prueba-en-vivo.md`, y la
-vuelta acaba en verde o la unidad se bloquea. Si lo que falló era la regla y no el código:
-`decidir.md` §5.
+fallaría sin el arreglo —su código, como manda `construir.md`—, lo tocado se vuelve a probar en
+vivo con `prueba-en-vivo.md`, y la vuelta acaba en verde o la unidad se bloquea. Si lo que
+falló era la regla y no el código: `decidir.md` §5.
 
 ## 9. Cierre
 
@@ -271,7 +252,7 @@ retomada, bloqueada. Lo que se firma es lo que `cierre` miró.
   —la consulta que de verdad comprueba lo que se ve, la semilla de un estado—: a «Cómo se
   comprueba» de su fichero, que sobrevive a una retirada de prueba y `result.txt` no. Si
   tocaste `CLAUDE.md` o `stack.md` y pasa de ~200 líneas —se cargan en cada sesión—, mueve a
-  `stack-infra.md` lo que la obra no ejecuta.
+  `stack-infra.md` lo que la obra no ejecuta; «Patrones» nunca: lo lee cada unidad.
 - La evidencia, en `evidence/<ID>/`: ficheros de verdad —capturas, consola, red, registros,
   salidas de test, la consulta al almacén, `result.json` si es un motor— y el `result.txt` con
   los valores comparados y el porqué de lo decidido.

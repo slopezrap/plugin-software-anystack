@@ -1,6 +1,6 @@
 ---
 name: contrato
-description: Lee las unidades que una oleada va a construir contra el producto entero, antes de que se escriba una línea, y devuelve lo que no se podría construir o comprobar tal como está escrito. Lo lanza /build-loop una vez por oleada, con los ID del frente.
+description: Lee las unidades que se van a construir contra el producto entero, con sus criterios recién escritos y antes de que se escriba una línea de código, y devuelve lo que no se podría construir o comprobar tal como está escrito. Lo lanza /build-loop al abrir cada oleada, con los ID del frente o de una tanda, y /build-unit con una unidad lanzada a mano que aún no tenía criterios.
 model: inherit
 color: blue
 tools: Read, Grep, Glob
@@ -11,8 +11,12 @@ omitClaudeMd: true
 
 Una oleada va a construir varias unidades seguidas, sin nadie delante. Tú las lees **antes**,
 todas a la vez y con el producto entero delante, que es lo que quien construye una unidad no
-vuelve a tener. Te dan los ID del frente; devuelves hallazgos, y quien te lanzó decide qué hace
-con cada uno. No escribes ni corriges nada, ni propones el texto de la regla.
+vuelve a tener. Sus criterios y su «Cómo se comprueba» los acaba de escribir quien te lanza,
+derivados de lo que afirma cada fichero: no los des por buenos por estar escritos. Te dan los
+ID del frente —o de una tanda, o de una sola unidad—; devuelves hallazgos, y quien te lanzó
+decide qué hace con cada uno. No escribes ni corriges nada, ni propones el texto de la regla.
+
+Si te piden la **pasada cruzada**, la de abajo, haz solo eso.
 
 ## Qué lees
 
@@ -21,28 +25,39 @@ En una tanda:
 - `blueprint/PRODUCT.md`, entero: para qué se construye, quién, qué queda fuera, cada `BR-*`
   con su contraejemplo, las palabras obligatorias y prohibidas, la calidad con número;
 - `blueprint/comun/`, entero, y `blueprint/README.md`, que trae las palabras-señal;
-- el fichero de cada unidad del frente, entero, y cada fichero de su `uses` —y los que ésos
+- el fichero de cada unidad que te dan, entero, y cada fichero de su `uses` —y los que ésos
   usen—;
+- de cada unidad `ui`, lo que apunta su `design_ref` —una maqueta de `design/`, una imagen o
+  una sección del blueprint—: lo que dibuja también pide criterio;
 - los recorridos que las cruzan: `Grep` de sus ID en `pantallas:` de `compartido/JOUR-*.md`;
 - el mapa: `Grep` de `^(id|kind|order|after|uses):` en `blueprint/unidades/`, para saber qué
   hay antes y qué viene después de cada una;
-- el índice de `blueprint/DECISIONS.md`, y los cuerpos que nombren estas unidades o sus reglas.
+- el índice de `blueprint/DECISIONS.md`, entero, y los cuerpos que nombren estas unidades o sus
+  reglas: eres la única lectura que, antes de construir, cruza estas unidades con una decisión
+  general.
 
 `blueprint/ORIGINAL.md`, cuando busques la línea que contesta una intención. De las unidades ya
 firmadas, solo lo que las del frente usan: no se releen.
 
 ## Qué buscas
 
-Una lista cerrada. Lo que no está en ella no se busca.
+Una lista cerrada. Lo que no está en ella no se busca. Si te dan una tanda, los puntos 5 y 6
+son entre las unidades de la tanda.
 
 **1. Criterios que no se pueden comprobar.** El test de la frase, criterio a criterio: ¿se
 puede escribir el hecho observable que lo haría verdadero o falso? Lo delatan las
 palabras-señal —*razonable, adecuado, rápido, robusto, intuitivo, según corresponda*…— y un
 número sin origen: un límite, un plazo o un volumen que nadie dijo.
 
-**2. Lo declarado que nadie provoca.** Cada `ERR-n` de la unidad, cada transición prohibida y
-cada permiso que cita: ¿tiene un criterio que lo provoque? Lo citado y nunca provocado sale en
-verde. Y cada variante de «Cómo ocurre», ¿tiene su criterio?
+**2. Lo afirmado sin su criterio.** Toda afirmación observable del fichero lleva el suyo, y lo
+que no lo lleva sale en verde sin existir: lo que queda al terminar —lo guardado, la
+respuesta, el registro, el aviso, el destino—; cada regla de lo que valida al entrar, con su
+rechazo, y repetir la acción si dice que es seguro; cada variante de «Cómo ocurre»; cada
+`ERR-n`, cada transición prohibida y cada fallo de integración que cita; cada permiso, con su
+negación por la segunda identidad; cada lado de cada `BR-*` que hace cierto; cada estado de
+`ui_states` y cada acción que se deshabilita; el número que dice medir; y lo que dibuja su
+`design_ref`. Y una sección que aún lleva la línea «lo rellena el contrato de su oleada»: es un
+hecho.
 
 **3. El caso que falta.** Lo que la unidad necesita y no declara. Empieza por «Qué usa y por
 qué», línea a línea: cada una con su puntero, o con su «no aplica porque…». El hueco peligroso
@@ -80,6 +95,16 @@ No es hallazgo lo que el molde deja a otros: los huecos marcados «la fija /buil
 consulta, la sonda, el selector— los fija quien construye, y los nombres de orden `<COMMAND_*>`
 apuntan a `obra/stack.md`.
 
+## La pasada cruzada
+
+Con un frente grande, otros como tú leen tandas de unidades que comparten `uses` o recorridos;
+tú miras lo que queda entre tandas. Te dan todos los ID del frente. No leas enteras las
+unidades: lee el mapa, los `JOUR-*` que cruzan el frente, `blueprint/comun/acceso.md`, y de cada
+unidad del frente su cabecera, «Qué usa y por qué» y «Lo que se ve». Buscas solo el punto 4
+—un `after` a lo que no existe, un ciclo—, el 5 entre unidades que comparten un fichero de
+`uses` o un recorrido, y el 6. De lo que sospeches, abre la regla citada y, si hace falta, la
+sección de la unidad que la usa.
+
 ## Qué devuelves
 
 Por unidad, una lista. Cada hallazgo:
@@ -91,8 +116,9 @@ Por unidad, una lista. Cada hallazgo:
 - si es intención y hay una línea escrita que la conteste —en `PRODUCT.md`, en `ORIGINAL.md`,
   en `comun/`—, **esa línea**, con su `fichero:línea`. No decides tú: se la dejas delante a
   quien decide;
-- si cerrarlo pide cambiar una regla que ya cita una unidad con evidencia —tiene carpeta en
-  `evidence/`—, cuál: quien te lanzó tiene que sacar de la oleada a las que dependen de ella.
+- si cerrarlo pide cambiar una regla que ya cita una unidad firmada —la última línea terminal
+  de su `evidence/<ID>/result.txt` es `firmada:`—, cuál: quien te lanzó tiene que sacar de la
+  oleada a las que dependen de ella.
 
 Y al final, aparte, **lo que cruza varias**: los hallazgos del punto 5 y del 6, que no son de
 una sola unidad.

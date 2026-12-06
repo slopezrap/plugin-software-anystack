@@ -61,7 +61,9 @@ casi valga.
 - Un fichero de `comun/`, `compartido/` o `unidades/` cuyo `redactado_por` nombra a una
   persona —salvo las reglas que escribió en él una decisión: abajo—. Si nombra a `/blueprint` u
   otra herramienta, lo que dice no se cita: se cita la línea de `ORIGINAL.md` de la que sale.
-  Ese campo solo lo cambia una persona.
+  Ese campo solo lo cambia una persona. Y los criterios de una unidad, aunque ese campo nombre a
+  una persona, solo cuentan si citan su línea de `ORIGINAL.md` o una entrada de una persona:
+  los demás los escribió un contrato (`criterios.md`).
 - Una entrada de `DECISIONS.md` cuyo `decided_by` es una persona: lo que decidió ella, con sus
   palabras en el cuerpo. Lo que la entrada no le atribuye, no.
 - Para el cómo valen además los hechos de este proyecto —`stack.md`, el código de una unidad
@@ -120,6 +122,14 @@ unidades firmadas, a qué obliga el almacén.
    no  →  una línea `decisión:` en su result.txt. Es reversible ahí dentro
 ```
 
+**El qué de lo que escapa va donde lo lee toda unidad**: una línea en «Patrones» de
+`obra/stack.md`, con el ID de su decisión —ese fichero se carga en cada sesión—, o, si es la
+forma de algo del armazón, en el `ARM-n` de `comun/armazon.md` que toque. Ese sitio
+va en su `written_to` —`stack.md/Patrones`, o el `ARM-n`—. Así, lo ya decidido está escrito en
+un fichero que la siguiente unidad lee, y no depende de que encuentre la entrada en el registro.
+Lo que está en «Patrones» se sigue; apartarse es otra decisión, que sustituye a la de la línea
+(`supersedes`) y reescribe la línea.
+
 Escapan: la forma del contrato de algo compartido · dónde vive el estado · la forma del dato
 que otras van a extender · una dependencia nueva · un patrón que se va a repetir —cómo se
 manejan los errores, cómo se pagina, cómo se autoriza— · y en cliente, que se olvida: cómo se
@@ -135,15 +145,19 @@ dónde cae el qué.
 - De producto, y lo hereda otra unidad: el qué sustituye el hueco en su fichero —la unidad, el
   de `compartido/`, el de `comun/`, o `PRODUCT.md` si es de alcance o de un `BR-*`—, y el
   porqué va a `DECISIONS.md`, con su fila en el índice. Si el qué no aterriza en su fichero, la
-  próxima unidad que lo cite lo encontrará hueco y lo decidirá otra vez, quizá distinto.
+  próxima unidad que lo cite lo encontrará hueco y lo decidirá otra vez, quizá distinto. En su
+  `written_to`, los ID de lo que reescribió; `PRODUCT.md`, por su `BR-n` o como `PRODUCT.md §<n>`:
+  por ahí sabe quien lee qué líneas suyas cambiaron después de aprobarse (§6).
 - De producto, no sale de esta unidad —un texto, un orden, un estado de esta pantalla— y no es
   irreversible: el qué en su fichero de unidad, y una línea `decisión:` en su `result.txt`, qué
   y por qué, sin etiqueta ni `trip_wire`: nadie lo hereda. Un texto de pantalla no sube a
   `compartido/` ni a `comun/` salvo que una regla fije ese literal.
 - Si esa unidad no está en curso —el contrato de una oleada (`/build-loop` §2), `/init-build`,
   `/new-unit`—, no le escribas línea `decisión:`: crearía su `evidence/<ID>/` y la unidad
-  pasaría por «a medias» (`estado.md` §2). Esa intención va solo a su fichero de unidad.
-- De cómo: como dice el punto 3. Si es una orden o una elección de stack, también a `stack.md`.
+  pasaría por «a medias» (`estado.md` §2). Esa intención va solo a su fichero de unidad; si es
+  un `juicio:` del contrato, también a `DECISIONS.md` (`criterios.md` §2).
+- De cómo: como dice el punto 3. Si es una orden o una elección de stack, también a «Stack» u
+  «Órdenes canónicas» de `stack.md`.
 
 Si lo que reescribes lo citan otras unidades —busca el ID de la regla en `blueprint/unidades/`—,
 retírales la prueba según `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/retirar-prueba.md` §A quién
@@ -181,19 +195,33 @@ decidido antes de tener nada que defender.
 
 ## 6. Cómo se lee `DECISIONS.md`
 
-El índice entero, y el cuerpo solo de las que esa línea diga que te tocan: un registro real son
-cientos de entradas, y el índice es una fila por decisión y cabe. Además, busca los ID de tu
-unidad en el fichero: lo que los cite lo encuentras aunque le falte la fila.
+Lo que una decisión deja como verdad ya está escrito en los ficheros de su `written_to`, que se
+leen: lo de producto en `PRODUCT.md`, `comun/` o el fichero que lo cita, y lo de cómo en
+«Patrones» o su `ARM-n` (§3). Del registro, una unidad solo necesita el porqué de lo que la toca,
+y leerlo entero haría que cada unidad costara más cuanto más grande es el producto. Quien
+construye, escribe o revisa una unidad lee, con el cuerpo entero de cada entrada que salga:
+
+```
+   lo que la nombra       Grep -E '\b(<su ID>|<cada ID de regla que cita>)\b' en el fichero.
+                          Con el límite de palabra: SCR-01 no es SCR-012, ni INV-1 es INV-10
+   lo que no aterrizó     las entradas con `written_to: []`: su verdad solo existe ahí
+   lo que ya no es de     las posteriores a la `approved_through` de PRODUCT.md cuyo
+   la persona             `written_to` nombra PRODUCT.md o un BR-*: esas líneas no las aprobó
+                          nadie, y no se citan para derivar (§1)
+```
+
+El índice entero lo leen quienes miran el conjunto: el contrato de cada oleada —la única
+comprobación previa de choque con una decisión general—, `/audit-blueprint`, `/audit-product`,
+`/design-ref`, `/status` y el resumen de `/build-loop`. Quien lo lee y escribe repara por donde
+pasa:
 
 - Un cuerpo sin fila: escríbele la fila ahí mismo. Es un hecho y cuesta una línea.
 - Una fila que trae el porqué y el relato: déjala en su qué. El cuerpo ya lo guarda, y un
   índice de filas largas deja de caber.
-- Una entrada con el `written_to` vacío no aterrizó en ningún fichero y su verdad solo existe
-  ahí: ésa se lee siempre.
 
-Esto repara por donde pasas. Una decisión general —que no cita ningún ID— y sin fila no la
-alcanza ni el índice ni la búsqueda: la barre `/audit-product`, que recorre el fichero entero
-con estas mismas reglas.
+Una decisión general cuyo qué no está en su sitio —sin `written_to`, o con un sitio que no lo
+dice— no la alcanza la búsqueda de una unidad: la barre `/audit-product`, que recorre el fichero
+entero con estas mismas reglas.
 
 ## 7. Lo que sí para
 

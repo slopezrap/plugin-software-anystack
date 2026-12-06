@@ -36,6 +36,7 @@ Los que no se explican solos:
 | `unidad` | El ID de la unidad en la que se tomó. Por él encuentra `review-unit` las decisiones de la unidad que revisa. |
 | `measured_by` | En una `derivada` o una `inclinada`, el `fichero:línea` citado: sin él, se trata como un juicio. Si el porqué descansa en algo observado, la orden exacta y su salida, o la ruta que las guarda. En un juicio o una decisión de persona, no va. |
 | `trip_wire` | La condición observable que la invalidaría, y cuál de las comprobaciones que ya corren tropezaría con ella. |
+| `written_to` | Dónde quedó su qué, por ID: la regla o la unidad que reescribió; `PRODUCT.md`, por su `BR-n` o como `PRODUCT.md §<n>`; un cómo que escapa, `stack.md/Patrones` o su `ARM-n`. Una unidad no lee el registro entero: por esos ID encuentra lo que la toca (`decidir.md` §6). |
 | `reopens` | Unidades con evidencia —firmada o no— cuya evidencia ya no prueba lo que dice. Casi siempre porque cambió su contrato; un rediseño las reabre con el contrato intacto, y van aquí igual. `/reslice` obedece esta lista sin volver a comparar. Un cambio en `comun/` la exige escrita: ahí no se deduce sola. |
 | `lote` | Solo en una entrada de `/design-ref`: todas las pantallas del rediseño, tengan o no evidencia. Por él se mide si sigue abierto, no por `reopens`, que en un primer diseño sale vacío: ninguna tiene evidencia. |
 | `sin_design_ref` | Pantallas `kind: ui` que se quedan sin diseño a propósito. Es lo único que deja entrar en una oleada a una con el `design_ref` vacío. Lo escribe `/design-ref`, o la decisión que pinta un esqueleto andante en una ruta de depuración. |
@@ -44,8 +45,9 @@ Los que no se explican solos:
 
 Una fila por decisión, en una línea que se sostenga sola: que conteste la pregunta que la
 motivó, no que la etiquete. «Borrado lógico en pedidos y facturas» sirve; «Se adopta borrado
-lógico» no dice para qué. El índice se lee entero en cada unidad: con filas largas deja de caber,
-y `/status` avisa de las que pasan de 200 caracteres.
+lógico» no dice para qué. El índice lo leen entero el contrato de cada oleada y las pasadas de
+conjunto —una unidad busca solo lo que la nombra (`decidir.md` §6)—: con filas largas deja de
+caber, y `/status` avisa de las que pasan de 200 caracteres.
 
 | ID | Fecha | Decisión | Sustituye | Escrita en |
 |---|---|---|---|---|

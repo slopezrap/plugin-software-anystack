@@ -80,6 +80,8 @@ mismo otra vez.
 2. Escribe su fichero de unidad desde
    `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/unidades/unidad.md`, con `kind: foundation`,
    `redactado_por: /build-unit <AAAA-MM-DD>` y su `order` justo delante del de ésta.
+   «Criterios» y «Cómo se comprueba», con la marca del molde y nada debajo: los escribe el
+   contrato de su oleada (`apoyo/criterios.md` §1).
 3. Mete su ID en el `after` de ésta y de toda unidad que la necesite: un `Grep` en
    `blueprint/unidades/` de lo compartido que va a construir.
 4. Commitea solo eso, `<ID>: abre <ID de la fundación>`; de un fichero con cambios de otro, solo
@@ -155,10 +157,12 @@ pasada de conjunto, no su obra—, por el paso 2.
   `vuelta:` siguiente a la última gastada; si `cierre` deja alguno abierto, se bloquea otra
   vez—. El fichero de ese cierre es `revisiones/cierre-<n>.md`, con `n` el siguiente al último
   que haya en `revisiones/`.
-- La evaluación del paso 6 no se repite si ya ocurrió —sus hallazgos están en
-  `revisiones/`—, salvo en tres casos, y entonces sí, entera y una vez:
-  - cambió una regla que la unidad cita, o un criterio de su fichero —el contrato de la oleada
-    puede tocarlo—;
+- La evaluación del paso 6 no se repite si ya ocurrió —sus hallazgos están en `revisiones/`,
+  en `review-unit.md`, `code-review.md`, `security-review.md` o `fit-unit.md`;
+  `revisiones/contrato.md` no cuenta: es de su contrato—, salvo en tres casos, y entonces sí,
+  entera y una vez:
+  - cambió una regla que la unidad cita, o un criterio de su fichero —al volver, su contrato
+    re-deriva los que citan una regla cambiada (`apoyo/criterios.md` §3)—;
   - cambió su `design_ref`;
   - al retomarla se reescribió más de lo que los bloqueos pedían: un rediseño, o no había
     stash y se construyó de nuevo. Ese código no lo ha mirado nadie.

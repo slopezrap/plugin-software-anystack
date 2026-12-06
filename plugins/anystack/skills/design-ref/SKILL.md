@@ -1,4 +1,4 @@
-	---
+---
 name: design-ref
 description: Diseña o rediseña pantallas — propone el diseño, lo hace aprobar a una persona pantalla a pantalla, lo materializa en design/screens/, lo cablea como design_ref y retira la prueba de lo que cambió. Úsala antes de construir pantallas, cuando algo del producto hecho no gusta, y para la pasada de cierre de un rediseño.
 disable-model-invocation: true
@@ -14,9 +14,8 @@ allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *)
 qué se juzga una pantalla: `/build-unit` lo abre al escribirla y `review-unit` compara las
 capturas con él. Cambiarlo a mano deja evidencia que probaba otro diseño, y nadie se entera.
 
-El mismo camino vale al empezar el producto —no habrá nada que retirar— y con todo construido.
-El paso 0 es el corto, cuando `/new-unit` la sigue para que una pantalla nueva encaje en el
-diseño que ya hay.
+Vale igual al empezar el producto —no habrá nada que retirar— que con todo construido. El paso
+0 es el corto, para que una pantalla nueva de `/new-unit` encaje en el diseño que ya hay.
 
 ```
     0 /new-unit     el camino corto
@@ -32,15 +31,15 @@ diseño que ya hay.
 ```
 
 Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md` en el paso 1 —qué está
-firmado, el candado y el rediseño abierto—, y en el paso 9 `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`
-y `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/retirar-prueba.md`.
+firmado, el candado y el rediseño abierto—, y en el paso 9, con su `cierre.md`,
+`${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md` y
+`${CLAUDE_PLUGIN_ROOT}/skills/build-unit/retirar-prueba.md`.
 
-**Con cinco pantallas o más en el lote, reparte la lectura**: leídas enteras te ahogan el
-contexto justo antes de aprobar y materializar. En dos sitios y solo en ésos: antes de proponer
-—un lector `Explore` por pantalla, y otro que barra `DECISIONS.md` y `comun/armazon.md` buscando
-lo que un rediseño desharía sin enterarse— y en la relectura «por pantalla» del paso 6. Cada
-hallazgo vuelve con su `fichero:línea`, y compruebas el puntero antes de usarlo. Los lectores
-leen: no aprueban, no deciden, no escriben. Con menos de cinco, léelas tú.
+**Con cinco pantallas o más en el lote, reparte la lectura**, que entera te ahoga el contexto
+antes de aprobar: antes de proponer, un lector `Explore` por pantalla y otro que barra
+`DECISIONS.md` y `comun/armazon.md` buscando lo que un rediseño desharía; y en la relectura «por
+pantalla» del paso 6. Cada hallazgo vuelve con su `fichero:línea`, que compruebas antes de
+usarlo; los lectores no aprueban, no deciden ni escriben. Con menos de cinco, léelas tú.
 
 ---
 
@@ -118,8 +117,9 @@ diagnóstico, nunca como propuesta.
 
 Aquí sí se pregunta la intención: qué le disgusta a una persona de usar su producto no está
 escrito en ninguna parte, y adivinarlo son pantallas reconstruidas sin motivo. **De una en una,
-con su explicación en el chat antes, y nunca con una opción recomendada**: el diseño es
-intención, y recomendarla es inventarla.
+con su explicación en el chat antes, y lo que es intención, nunca con una opción
+recomendada**: recomendarla es inventarla. Elegir herramienta (paso 4) no es intención, y ahí sí
+va tu recomendación.
 
 - **¿Qué quieres arreglar?** No «hazlo bonito»: qué falla hoy —se pierde el usuario, no se ve
   la acción principal, hay tres formas de hacer lo mismo—.
@@ -128,17 +128,20 @@ intención, y recomendarla es inventarla.
   no ve la barra, ni en gris»—, y que los confirme. Lo que añada encima es lo que solo ella
   sabe: un control que parece decorativo y es un requisito legal, un orden ya aprendido.
 - **¿Hay una identidad que respetar, y contra qué nivel se mide?** La referencia de oficio ni
-  se pregunta en abierto ni se sortea: búscala. Los productos reales mejor diseñados para el
-  mismo tipo de usuario y de tarea, abiertos antes de proponerlos, cada uno con su enlace y una
-  línea de qué se tomaría de él. La persona elige una, varias o ninguna, o escribe su marca. Lo
+  se pregunta en abierto ni se sortea: búscala. Productos reales para el mismo tipo de usuario
+  y de tarea que tengan un reconocimiento que se pueda citar —un premio de diseño (Apple Design
+  Awards, Red Dot, iF, Webby, Awwwards) o una selección editorial de una tienda—, y no los que
+  a ti te parezcan mejores: el premio es lo que hace la vara comprobable. Cada uno, abierto
+  antes de proponerlo, con su enlace, su reconocimiento y el año, y una línea de qué se tomaría
+  de él. Si para esta tarea no encuentras ninguno premiado ni seleccionado, dilo, y propón los
+  de puntuación pública más alta. La persona elige una, varias o ninguna, o escribe su marca. Lo
   elegido es la vara: su nivel, no su marca.
 - **¿Qué pantallas?** El paso 3 calcula la lista; la persona la corrige.
 
 Escribe lo contestado ya en `DECISIONS.md`, a su nombre, con `trigger: conversación
 (/design-ref, antes de diseñar)` —no `/design-ref` a secas: ése marca la entrada del paso 7, y
 se leería como un rediseño abierto—. Antes de seguir, comprueba que las respuestas no se
-contradicen: contrato, alcance y estados se pueden contestar de forma incompatible sin que se
-note.
+contradicen: contrato, alcance y estados pueden chocar sin que se note.
 
 ## 3. El alcance se calcula, y lo confirma la persona
 
@@ -163,9 +166,10 @@ aquí: ¿hay algún paso de un recorrido que ninguna unidad cubre? No lo arregle
 
 ## 4. Pedir el diseño
 
-**Una sola vez, con todo el lote**, con lo primero que tenga esta sesión: la skill `/design` de
-Claude Code; un lienzo de diseño con la herramienta de artefactos; `impeccable`; y si no hay
-nada de eso, maquetas HTML que escribes tú y la persona abre. Dale, por pantalla:
+**Una sola vez, con todo el lote.** Quién diseña lo elige la persona entre lo que tenga esta
+sesión: la skill `/design` de Claude Code, un lienzo de diseño con la herramienta de artefactos,
+`impeccable`, o maquetas HTML que escribes tú y ella abre. Pregúntalo una vez, con lo que da
+cada uno y tu recomendación; si solo hay uno, dilo y sigue con él. Dale, por pantalla:
 
 - su `design_ref` actual, **sus `ui_states` declarados** y sus controles obligatorios: sin eso
   propondrá algo bonito que se come un estado;
@@ -178,34 +182,36 @@ nada de eso, maquetas HTML que escribes tú y la persona abre. Dale, por pantall
 **Si diseña `impeccable`**, antes escribe con la persona, en palabras que se puedan citar, el
 mundo —qué se toma de la referencia— y la primera pantalla —qué ve y qué hace quien entra—, y
 que ella lo confirme: con un hueco en cualquiera de las dos, `impeccable` elige la dirección al
-azar.
+azar. El hueco que ella deje abierto se cierra con lo que hace la referencia elegida —su fondo,
+su acento, su letra—, dicho así, y ella lo confirma.
 
 **Lo abre la persona**: elige, ajusta y dice cuál vale para cada pantalla.
 
 ## 5. Aprobar, pantalla a pantalla
 
 **«Me gusta en general» no es una aprobación.** Por cada pantalla, la misma vara que usará
-`review-unit`:
+`review-unit`, sobre lo que la unidad declara y sus criterios —la que aún lleva la marca no
+tiene: los escribe su contrato—:
 
 ```
    cambia color, tipografía, espaciado, posición, un texto
-   que ningún criterio cita                                  →  es DISEÑO. Adelante
+   que la unidad no fija en «Textos»                         →  es DISEÑO. Adelante
 
-   se pierde o se funde un estado declarado, desaparece un
-   control obligatorio, un criterio deja de cumplirse        →  es PRODUCTO. Fuera del lote
+   se pierde o se funde un estado, falta un control o un
+   texto fijado, deja de cumplirse algo que declara o un
+   criterio que ya tenga                                     →  es PRODUCTO. Fuera del lote
 
    desaparece la puerta por la que un recorrido entra o sale →  es PRODUCTO. Fuera del lote
 ```
 
-Lo que es producto no se cuela como rediseño: se decide en el fichero de la unidad, con su
-criterio.
+Lo que es producto no se cuela como rediseño: se decide en el fichero de la unidad, y si ya
+tiene criterios, con uno nuevo al final.
 
 ## 6. Materializar, y releer
 
-**Cada pantalla del lote acaba como un HTML en `design/screens/`**, autónomo: que se abra solo
-en un navegador. Una maqueta que no se abre sola no sirve de contrato.
-Mira primero qué te han dado y en qué formato; si no es autónomo, llévalo a HTML plano tú. Los
-tokens y las hojas compartidas se materializan una vez, no por pantalla.
+**Cada pantalla del lote acaba como un HTML en `design/screens/`**, autónomo: una maqueta que no
+se abre sola en un navegador no sirve de contrato. Si lo que te dieron no lo es, llévalo tú a
+HTML plano. Los tokens y las hojas compartidas se materializan una vez, no por pantalla.
 
 **Nada de lo que había se pierde: antes de escribir encima, archívalo.**
 
@@ -225,7 +231,9 @@ y va en la entrada del paso 7.
 Antes de dar una pantalla por materializada, **sus `ui_states` siguen ahí, uno a uno.** Si
 falta uno, para: no se retira la prueba de nadie sobre una promesa sin comprobar. Y si hay
 detector, pásaselo a cada maqueta con la orden de `prueba-en-vivo.md` §3, nombradas una a una
-—sobre una carpeta sale vacío y en silencio—, con la salida a fichero; si no pudo escanear, no es limpio:
+—sobre una carpeta sale vacío y en silencio—, una corrida por cada ancho de la «Adaptación» de
+`ARM-7` —los `vistas` de la unidad pueden estar aún bajo la marca—, con la salida a fichero; si
+no pudo escanear, no es limpio:
 
 ```
    fallo   un contraste que no llega, un texto bajo el mínimo,   se arregla en la maqueta,
@@ -239,7 +247,8 @@ encuentran lo mismo tres veces—:
 
 ```
    por pantalla   ¿lo suyo se sostiene solo? Su design_ref donde debe, sus estados
-                  dibujados, sus controles, y el contrato coincide con sus criterios
+                  dibujados, sus controles y sus textos, y el contrato coincide con lo que
+                  declara
    cruzada        ¿resuelven las referencias? Cada fichero de design/ lo cita alguien, los
                   recorridos siguen cruzando lo que decían
    de conjunto    ¿lo que acabo de escribir contradice algo escrito antes?
@@ -256,7 +265,7 @@ prueba en vivo de cada unidad.
   `reopens:`**, como en la tabla del paso 3: es el único campo que lee `/reslice`. Las que la persona dejó sin contrato a propósito, en
   `sin_design_ref:`.
 - **El campo `design_ref` de cada unidad del lote**, y nada más de su fichero: si hubo que
-  tocarle un criterio o un estado, algo del lote era producto y no debía estar aquí.
+  tocarle algo de lo que declara, algo del lote era producto y no debía estar aquí.
 - **Commit** `design-ref: <qué>` con `design/`, `history/design-<fecha>/`, `DECISIONS.md` y
   esas cabeceras, ruta a ruta. Este commit enciende la señal de blueprint sin reconciliar, a
   propósito: si la sesión muere aquí, esa señal es lo que hace que alguien lo reconcilie.
@@ -277,31 +286,9 @@ dato, dominio y API sin tocar, y la capa de pantalla contra el `design_ref` nuev
 ## 9. La pasada de cierre, cuando estén todas
 
 Otra llamada, cuando **la última unidad del `lote:` esté firmada otra vez**. Si no, di cuáles
-faltan y nada más. Quedan cosas que una revisión por unidad no puede ver:
-
-- **Lo que se quedó huérfano.** Componentes, estilos, iconos y utilidades del diseño viejo.
-  Por cada cosa que el diseño anterior usaba, ¿la sigue citando alguien? Lo que no, se borra,
-  no se rodea.
-- **Lo que divergió entre ellas.** Compáralas entre sí, no contra la maqueta: el mismo estado
-  pintado de dos formas, el mismo dato con dos formatos, dos versiones del mismo control.
-- **Una vuelta como una persona**, con `anystack:validate-runtime`, por un camino que cruce
-  varias de las rediseñadas —entrar, hacer algo que escriba, salir—, con el objetivo listo
-  antes. Es lo que solo se ve enlazando.
-- **La batería declarada, con su alcance de `/design-ref`**: los errores visibles —su mensaje,
-  su salida y sobre todo lo que no puede pasar— y los estados declarados de cada pantalla
-  tocada. Provocados, no mirados en la maqueta. **Mientras quede uno, no se escribe la entrada
-  de cierre**: un estado que se pierde es producto.
-
-Lo que salga es una tarea: pequeño y claro, se arregla ahora, con su test y la suite; si cambia
-lo que afirma la evidencia de una unidad, se le retira la prueba y vuelve por su `/build-unit`;
-si pide criterios propios, es `/new-unit`. Toda la evidencia de la pasada, también la de
-`validate-runtime`, va a `evidence/DESIGN-<DEC-ID>/`, no a la carpeta de ninguna unidad.
-
-**Al terminar, su entrada de cierre** en `DECISIONS.md`, con `trigger: /design-ref cierre
-<DEC-ID>`: qué se miró, qué salió, y que el rediseño queda cerrado. Es la única señal de que el
-lote terminó; si la pasada retiró alguna prueba, la lleva en su `reopens:`. Commit `design-ref:
-cierre <DEC-ID>`, ruta a ruta, con lo arreglado, `evidence/DESIGN-<DEC-ID>/`, lo movido a
-`history/` y la entrada; y después `anystack:reslice` con la herramienta `Skill`: ese commit enciende la
-señal, y es quien la apaga.
+faltan y nada más. Si lo están, abre `${CLAUDE_PLUGIN_ROOT}/skills/design-ref/cierre.md` y
+síguelo entero: lo que una revisión por unidad no puede ver, provocado en vivo, y al final su
+entrada de cierre (`trigger: /design-ref cierre <DEC-ID>`), su commit `design-ref: cierre
+<DEC-ID>` y `anystack:reslice`.
 
 **Corre una vez.** Una pasada de cierre que se relanza a sí misma no termina nunca.

@@ -7,12 +7,17 @@ construye y lo que falta siempre. Lo abren las skills que escriben o revisan el 
 
 Una capacidad que un actor completa de principio a fin, con criterios propios que alguien puede
 comprobar por separado. No un control, ni un campo, ni un paso de un flujo más largo, ni tres
-capacidades juntas para ahorrar un fichero.
+capacidades juntas para ahorrar un fichero. Al cortar, sus criterios aún no están escritos —los
+escribe el contrato de su oleada (`criterios.md`)—: se mide en lo que declara.
 
 ```
-   no se pueden escribir sus criterios sin contar lo que hace otra pantalla   es un trozo: se junta
-   sus criterios cuentan más de un objetivo de un actor                       son dos: se parte
+   no se puede escribir su «Al terminar» sin contar lo que hace otra pantalla   es un trozo: se junta
+   su «Qué consigue el actor» cuenta más de un objetivo de un actor            son dos: se parte
 ```
+
+Si es al escribir sus criterios cuando se ven dos objetivos, la unidad sale del frente de su
+oleada sin criterios, y partirla es de la persona: edita el blueprint a mano y `/reslice`
+(`criterios.md` §2).
 
 Una unidad cuesta su vertical entera, su prueba en vivo y su firma, así que no nace de papeleo:
 un defecto se arregla en la unidad que lo tiene, y lo que le falta a una evidencia se cierra

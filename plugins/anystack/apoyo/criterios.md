@@ -1,0 +1,212 @@
+# Los criterios de una unidad
+
+> Cuándo y cómo se escriben «Criterios» y «Cómo se comprueba» de una unidad: la marca que los
+> deja para su oleada, de qué se derivan, cómo se numeran, el contrato que los escribe —el de
+> una oleada (`/build-loop` §2) o el de una unidad lanzada a mano (`/build-unit` paso 1)— y
+> cómo se retoma. Es el único sitio donde se dice; los demás ficheros apuntan aquí.
+
+Un criterio es el detalle comprobable de lo que la unidad ya declara. Escrito al cortar el
+plan, llega antes de saber lo bastante —sin diseño, sin las vecinas que se construyen a la
+vez— y se construye contra un texto que nadie volvió a mirar. Por eso `/blueprint` escribe toda
+la información de producto de cada unidad, y sus criterios los deriva de ella el contrato de la
+oleada que la va a construir, con el frente entero y el diseño delante.
+
+---
+
+## 1. La marca
+
+La línea `«lo rellena el contrato de su oleada»`, sola, justo debajo de los títulos «Criterios»
+y «Cómo se comprueba». La trae el molde, y se queda en toda unidad que escriben `/blueprint`,
+`/new-unit` o `/audit-product`, y en la fundación que abre `/build-unit` desde el molde
+(`bloquear.md`), donde va sola: nadie le dictó criterios. Qué unidades faltan es una búsqueda:
+`Grep -l` de esa línea en `blueprint/unidades/`.
+
+Debajo de la marca va solo lo que dijo una persona, porque es intención suya y no se deja para
+después: los criterios que trae el original —o la petición de `/new-unit`—, ya numerados y cada
+uno con su línea (`ORIGINAL.md:<n>`, o el `DEC-nnn` de la petición); y en «Cómo se comprueba»,
+lo que ella pide comprobar, con su línea. Ningún ejemplo del molde.
+
+Mientras está la marca, `/audit-blueprint`, `/init-build` y `/design-ref` no echan de menos lo
+que falta debajo: juzgan lo declarado, y los criterios que ya haya, como cualquier criterio.
+
+## 2. De qué se derivan
+
+De toda afirmación observable del fichero de la unidad, cada una con un criterio al menos: lo
+afirmado sin criterio no tiene test ni prueba en vivo, y se firma sin existir.
+
+- «Al terminar»: lo que queda guardado, lo que responde, lo que deja en el registro, el aviso y
+  el destino;
+- «Lo que valida al entrar»: cada regla, también su rechazo; y repetir la acción, si dice que
+  es seguro;
+- cada variante de «Cómo ocurre»;
+- cada `ERR-n`, provocado por su condición; cada transición prohibida y cada fallo de
+  integración que cita;
+- cada permiso que cita, y su negación con la segunda identidad;
+- cada lado de cada `BR-*` que hace cierto: el caso que vale, y el que no se permite, rechazado;
+- cada estado de `ui_states`, y cada acción que se deshabilita;
+- cada número que se le asignó en «Mide»;
+- en una `ui`, lo que dibuja su `design_ref`: sus estados, sus controles obligatorios y sus
+  textos.
+
+Cada uno con las formas del molde —«Cuando…», «Si…», «Mientras…», «Donde…»—, que pase el test
+de la frase (`blueprint/README.md`), sin palabras-señal ni cifras sin origen, y acabado en su
+origen entre paréntesis: el ID de la regla de la que sale —`(ERR-2)`, `(DOM-pedido/TP-1)`,
+`(PERM-3)`, `(BR-4)`—, o, lo que no tiene ID, una de estas formas fijas: `(Al terminar)`, `(Lo
+que valida)`, `(Cómo ocurre)` para una variante, `(ui_states)`, `(Mide)`, `(design_ref)`. Por esa cita se sabe qué criterios toca
+un cambio de regla o de diseño (§3), y quien revisa ve de dónde viene cada uno.
+
+Lo que no se puede escribir como hecho es intención: se decide con `decidir.md` y se escribe en
+el fichero. Si la decides con `juicio:`, va además a `DECISIONS.md` con `unidad: <ID>`, aunque
+no la herede nadie: es intención que nadie escribió y que se va a construir, y esa entrada es lo
+que el resumen enseña aparte y lo que `review-unit` comprueba.
+
+Si al escribirlos la unidad resulta tener dos objetivos de un actor (`cortar.md`), no los
+escribas: sale del frente y del `frente` del cursor —con las que la llevan en su `after`— y el
+resumen la nombra. Partirla es de la persona: edita el blueprint a mano y `/reslice`.
+`/new-unit` no parte una unidad que ya existe.
+
+«Cómo se comprueba», desde el molde: en `tests`, los nombres de orden de `obra/stack.md` de las
+capas que tiene; en `semilla`, los escenarios que piden sus criterios, de su `DOM-*` o de «Lo
+propio»; los campos «la fija /build-unit», en hueco; la `evidencia` de sus plataformas. Ninguna
+orden inventada.
+
+## 3. Los números no se reutilizan
+
+Los tests y la evidencia citan cada criterio por su número: un número reutilizado haría que un
+test en verde probara otra cosa.
+
+- Uno nuevo va al final, aunque toque a uno del medio.
+- Uno que cambia conserva su número.
+- Uno que se quita se queda como `- **AC4:** anulado — <por qué, o el DEC-nnn>`. Su test se va
+  con él cuando la unidad se reconstruye.
+- Lo que `/build-unit` dejó en «Cómo se comprueba» —los huecos que fijó, sus `ordenes_propias`—
+  no se toca: es lo que se aprendió construyéndola.
+
+**Cuándo se re-derivan.** Una unidad del frente sin la marca —reabierta (tiene `history/<ID>/`),
+bloqueada que vuelve, o sin empezar que ya pasó por un contrato— conserva sus criterios, salvo
+los que cita una regla que cambió después de su último contrato:
+
+```
+   su último contrato   git log -1 --format=%h -E
+                          --grep='^(contrato: (criterios )?<ID>|<ID>: contrato)$'
+                        Sin ninguno —sus criterios los trajo una persona—, desde el principio
+   las entradas         las que salen de «lo que la nombra» (decidir.md §6): su ID en un
+                        `reopens:`, o una regla que cita
+   posteriores          git log --format=%h -S 'id: <DEC-ID>' <su último contrato>..HEAD
+                          -- blueprint/DECISIONS.md   devuelve un commit
+   que cambiaron una    la entrada nombra una regla que la unidad cita, en su `written_to` o
+   regla suya           en su cuerpo: las de /reslice y /audit-product la llevan en el cuerpo
+```
+
+Con una entrada así, se re-derivan los criterios que llevan esa regla entre paréntesis, con este
+mismo apartado, y lo que la regla nueva pida va al final. Una entrada de `/design-ref`
+posterior que la nombra en su `lote:` o en su `reopens:` re-deriva igual los que citan
+`(design_ref)`. Un fallo encontrado después no cambia ninguna regla: no re-deriva nada. Y el
+commit de contrato que la re-deriva deja esas entradas detrás: si ya hay uno posterior a la
+entrada, no se re-deriva otra vez.
+
+---
+
+## 4. El contrato de una oleada
+
+Lo corre `/build-loop` en su paso 2, con `fase: contrato` en el cursor. Tres pasos, y sus
+commits dicen dónde se cortó.
+
+**1. Los criterios, una unidad cada vez.** Las del frente que llevan la marca y las que piden
+re-derivar (§3), en su `order`. Lee una vez, enteros, `PRODUCT.md`, `comun/`,
+`blueprint/README.md` —el test de la frase— y el molde
+`${CLAUDE_PLUGIN_ROOT}/templates/blueprint/unidades/unidad.md`; y por cada unidad, su fichero,
+sus `uses`, lo que apunte su `design_ref`, los `JOUR-*` que la nombran en `pantallas:` y lo que
+la toca de `DECISIONS.md`, con las búsquedas de `decidir.md` §6. Escribe sus criterios y su
+«Cómo se comprueba» y repásalos contra la lista del §2, línea a línea: lo que falte se escribe
+ahora. Solo entonces quita la marca de las dos secciones, y commit `contrato: criterios <ID>`
+con su fichero y las entradas de `DECISIONS.md` que escribiste para ella, ruta a ruta; de un
+fichero con cambios de otro, solo tus trozos (`commit-a-trozos.md`).
+
+**2. El agente lee el frente.** Lanza `anystack:contrato` con los ID del frente. Devuelve
+hallazgos y no escribe nada. En cuanto vuelva, su respuesta tal cual a
+`evidence/OLEADA-<fecha>-<desde>/contrato.md`, antes de tocar nada.
+
+Con más de cinco unidades en el frente, una sola lectura de todas no cabe en una cabeza: tandas
+de cinco como mucho, agrupadas por los `uses` y los `JOUR-*` que comparten —lo que dos unidades
+pueden decir distinto de lo mismo va en la misma tanda—, un `contrato` por tanda con sus ID, y
+otro con todos los ID y la orden «pasada cruzada», que mira entre tandas sobre el mapa. Todos en
+un mismo mensaje; cada respuesta, según vuelve, a `contrato.md`, bajo `## tanda <n>: <IDs>` o
+`## pasada cruzada`.
+
+**3. Las correcciones.** Con su lista, decides tú y corriges los ficheros, con `decidir.md`.
+Comprueba cada puntero antes de usarlo: el agente también se equivoca.
+
+```
+   un hecho —un puntero roto, un ID que falta,    se arregla en su fichero, ahora, y deja su
+   dos nombres para lo mismo—                     rastro en DECISIONS.md: decidir.md §5
+
+   una intención —un criterio que no nombra       se decide con la escala de decidir.md y se
+   ningún hecho, un error declarado que nadie     escribe en su fichero; si la hereda otra
+   provoca, un caso que falta—                    unidad, es irreversible o es un juicio,
+                                                  también en DECISIONS.md (decidir.md §4)
+
+   algo que no se sostiene al comprobarlo         se descarta
+```
+
+Lo que escribas en `DECISIONS.md` lleva `trigger: contrato de oleada`.
+
+- Lo que una persona escribió o aprobó no se reescribe para que encaje: se rellena lo que falta
+  y se arregla lo roto. Si dos cosas suyas chocan, decide diciéndolo —`juicio:`, con su
+  `trip_wire`— y llévalo al resumen.
+- La batería no crece aquí: el contrato escribe reglas en su fichero, y la batería las provoca
+  porque ya están declaradas.
+- El contrato rellena y arregla las unidades del frente. Si cerrar un hallazgo pide cambiar una
+  regla que ya cita una unidad firmada, decídelo igual, con su `reopens:`, y saca del frente
+  —y del `frente` del cursor— las que tienen a esa firmada en su `after`: se quedarían sin base
+  cuando se le retire la prueba. Dilo en el resumen.
+
+Commit `contrato: oleada <fecha>` con lo tocado en `blueprint/` y la carpeta de la oleada, ruta
+a ruta; de un fichero con cambios de otro, solo tus trozos.
+
+### Al retomar con `fase: contrato`
+
+De arriba abajo; vale la primera fila que case:
+
+```
+   `contrato: oleada` está en `desde`..HEAD     hecho: al paso 3 de /build-loop
+   contrato.md existe                           el agente ya volvió: no lo relances —con
+                                                tandas, solo las que no tienen su apartado—.
+                                                Lo sin commitear en blueprint/ son tus
+                                                correcciones a medias: sigue la lista
+   alguna del frente lleva la marca, pide       falta el paso 1: sigue por ella. Si su
+   re-derivar sin su `contrato: criterios       fichero tiene cambios sin commitear, son tus
+   <ID>` en `desde`..HEAD, o su fichero tiene   criterios a medias —quizá ya sin la marca—:
+   cambios sin commitear                        complétalos
+   ninguna                                      el agente nunca se lanzó: lánzalo
+```
+
+## 5. Una unidad lanzada a mano
+
+`/build-unit` sobre una unidad que lleva la marca, o que pide re-derivar (§3), no tiene sus
+criterios al día, y no la cubre el contrato de ninguna oleada. Lo hace ella, antes de lo que en
+su paso 1 mira criterios, con `fase: leer` y `paso: contrato` en el cursor. Antes de escribir
+nada más, una línea `contrato: <AAAA-MM-DD>` en `evidence/<ID>/result.txt` —detrás de su
+`reconstrucción:`, si la lleva—: con ella la unidad ya está a medias, y si la sesión se corta,
+`/build-loop` §1 la retoma en vez de commitear sus criterios como «encontrado sin commitear».
+
+1. Sus criterios, como en el §4.1, sin commit propio. Si resulta tener dos objetivos (§2), no
+   los escribas: quita la línea `contrato:` —o la carpeta, si la abriste para ella—, suelta el
+   cursor, para sin bloquearla y di que partirla es de la persona.
+2. `anystack:contrato` con su ID; su respuesta, tal cual, a `evidence/<ID>/revisiones/contrato.md`.
+3. Las correcciones, como en el §4.3, con `trigger: /build-unit <ID>`. Y un solo commit:
+
+```
+   solo tocó su fichero, y sus entradas     `<ID>: contrato`, con eso y evidence/<ID>/
+   de DECISIONS.md
+
+   tocó algo fuera de su fichero: una       `contrato: <ID>`, con eso mismo y las reglas
+   regla de compartido/, comun/,            tocadas; y `/reslice` ahora, con la herramienta
+   PRODUCT.md u otra unidad                 Skill: ese commit enciende la señal. Su evidencia
+                                            va en él, así que /reslice no se la retira; las
+                                            demás que citan la regla, sí
+```
+
+Al retomar con `paso: contrato`: si `revisiones/contrato.md` existe, sigue las correcciones; si
+no, el paso 1 —lo ya escrito se repasa contra el §2, no se reescribe— y el agente. Después, el
+paso 1 de `/build-unit`, donde lo dejaste.

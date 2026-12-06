@@ -33,7 +33,8 @@ Abre con `Read`: `blueprint/README.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md`,
 - la cabecera y el «Qué consigue el actor» de cada unidad: sin el plan delante no se puede
   decidir si esto ya existe, si es un trozo de otra o dónde va;
 - los nombres de `blueprint/compartido/`, y entero cada fichero que vayas a usar o a extender;
-- el índice de `blueprint/DECISIONS.md`, y los cuerpos que señale;
+- de `blueprint/DECISIONS.md`, lo que toca a las unidades y las reglas que vas a usar o a
+  extender, como dice `decidir.md` §6: lo general ya está en los ficheros que lees;
 - el estado de cada unidad que vayas a tocar;
 - `blueprint/ORIGINAL.md`, solo si la petición y lo anterior no contestan algo;
 - los moldes que vayas a usar: `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/unidades/unidad.md`, y
@@ -51,8 +52,8 @@ vara es la de `cortar.md` §«Qué es una unidad».
    YA EXISTE       una unidad o una regla ya lo cubre. Di cuál y para. Si está firmada y no
                    lo hace, es un defecto de esa unidad: `/build-unit <ID> rehacer`
 
-   ES UN TROZO     un control, un campo, un paso de algo que ya existe. No abre unidad: es
-                   un criterio nuevo en la que lo contiene
+   ES UN TROZO     un control, un campo, un paso de algo que ya existe. No abre unidad: se
+                   declara en la que lo contiene, con su criterio al final
 
    ES UNA UNIDAD   una capacidad que un actor completa de principio a fin, con criterios
                    propios que alguien puede comprobar por separado
@@ -99,12 +100,12 @@ Tres cosas que se cuelan siempre en una unidad añadida tarde:
 - **Lo que hoy vive dentro de otra unidad y ahora tiene dos consumidores.** Si esa unidad está
   sin construir: la regla sube a `compartido/` —una mudanza, mismo contenido—, y si se gana la
   fundación, con las dos detrás. Si ya está construida: no se abre una fundación para lo que ya
-  existe; la regla sube igual, la unidad que lo aloja va en el `after` de ésta, y un criterio
-  dice que se usa ese módulo. Es apartarse a propósito, con su decisión y su `trip_wire`.
+  existe; la regla sube igual, la unidad que lo aloja va en el `after` de ésta, y su «Qué usa y
+  por qué» dice que usa ese módulo. Es apartarse a propósito, con su decisión y su `trip_wire`.
 - **La entrada.** De dónde se llega es parte de la unidad: si es por la navegación, extiende
-  `ARM-2` y cítalo; si es un control en otra pantalla, el criterio que lo nombra va en esta
-  unidad; y si entra en un recorrido, actualiza el `pantallas:` de ese `JOUR-*`: un recorrido que
-  no la nombra no la anda nadie.
+  `ARM-2` y cítalo; si es un control en otra pantalla, lo declara esta unidad, en «Llega desde»
+  y en sus controles obligatorios; y si entra en un recorrido, actualiza el `pantallas:` de ese
+  `JOUR-*`: un recorrido que no la nombra no la anda nadie.
 - **El aspecto.** El `design_ref` se deja vacío. Lo que sí se escribe son sus `ui_states` y sus
   controles obligatorios, que es lo que el diseño no puede perder.
 
@@ -118,19 +119,24 @@ Desde el molde, `blueprint/unidades/<ID>-<slug>.md`. Cada fichero que crees, és
 - **`after`**, en una línea: lo que tiene que estar firmado antes. Si tiene pantalla, el
   armazón va en su `after`. No puede cerrar un ciclo.
 - **`uses`**, y en el cuerpo los ID concretos; cada dato visible, con su fila de valor único.
-- **Los criterios, numerados**, cada uno un hecho que se observa, y no solo el camino feliz:
-  vacío, cargando, error y sin permiso, salvo que se diga por qué no.
-- **«Cómo se comprueba»**, con los nombres de orden de `obra/stack.md`. Lo que no salga de ahí
-  no se inventa.
+- **Lo que declara**, entero y no solo el camino feliz: sus variantes, sus errores y sus
+  estados —vacío, cargando, error y sin permiso, salvo que se diga por qué no—, y en «Hace
+  cierta», los dos casos de cada `BR-*`.
+- **«Criterios» y «Cómo se comprueba»**, con la marca del molde, «lo rellena el contrato de su
+  oleada»: los escribe el contrato de la oleada que la construya. Debajo, ya, lo observable de
+  la petición, numerado y con el `DEC-nnn` de su entrada: es lo que dijo la persona
+  (`${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §1).
 
-**Si es un trozo**: añade el criterio al final de la lista de la unidad que lo contiene, para no
-renumerar los que ya tienen test, con sus estados y sus citas al día.
+**Si es un trozo**: lo suyo se declara en la unidad que lo contiene, y lo observable de la
+petición va como criterio al final de su lista —lleve o no la marca—, para no renumerar los que
+ya tienen test. Si la unidad ya tiene criterios, cada afirmación que añadiste lleva el suyo,
+también al final (`criterios.md` §2–§3).
 
 **Y comprueba lo que tocaste**, con el alcance de lo escrito y con `Grep`, no de memoria: cada
-puntero resuelve; cada ID que creaste lo cita alguien; un criterio que habla de reintentos, de
-permisos o de un estado cita su regla; `after` sigue sin ciclos; y la lista «Antes de darla por
-buena» del molde, que se juzga desde allí y no se queda en el fichero. Lo que salga se arregla
-aquí.
+puntero resuelve; cada ID que creaste lo cita alguien; un paso, una variante o un criterio que
+habla de reintentos, de permisos o de un estado cita su regla; `after` sigue sin ciclos; y la
+lista «Antes de darla por buena» del molde, que se juzga desde allí y no se queda en el fichero.
+Lo que salga se arregla aquí.
 
 ## 6. Registrar, diseñar, commitear, reconciliar
 

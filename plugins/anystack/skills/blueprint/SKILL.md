@@ -119,9 +119,20 @@ En este orden:
    `DATA-<vista>.md`, `INT-<sistema>.md`, `ENG-<motor>.md`, `PIPE-<flujo>.md`, `AGT-<arnes>.md`
    y `JOUR-<recorrido>.md`. El nombre del fichero es su ID, en minúsculas tras el prefijo.
 4. **`unidades/`**, un fichero por unidad, `SCR-<nnn>-<slug>.md`, cortadas como manda
-   `cortar.md`. Cada una con su cabecera —`after` en una sola línea— y las secciones del molde.
-   `uses` nombra los ficheros de `compartido/` que hay que leer; el cuerpo cita los ID
-   concretos que le aplican. El `design_ref` se deja vacío: lo escribe `/design-ref`.
+   `cortar.md`. Cada una con su cabecera —`after` en una sola línea— y toda su información de
+   producto: qué consigue, cómo ocurre y sus variantes, lo que valida y si repetirla es seguro,
+   qué usa, quién puede, sus estados, qué puede fallar, lo propio, lo que se ve, sus textos y
+   sus controles obligatorios. `uses` nombra los ficheros de `compartido/` que hay que leer; el
+   cuerpo cita los ID concretos que le aplican. El `design_ref` se deja vacío: lo escribe
+   `/design-ref`. «Criterios» y «Cómo se comprueba» se quedan con la marca del molde, «lo
+   rellena el contrato de su oleada»: los escribe el contrato de la oleada que la construye,
+   cuando ya hay diseño. Debajo, solo los criterios que trae el original, con su línea
+   (`${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §1).
+
+   Para que nada de `PRODUCT.md` se quede sin quien lo pruebe, cada `BR-*` tiene su unidad, y
+   en su «Hace cierta» dónde ocurre el caso que vale y qué rechaza el que no se permite; y cada
+   número de calidad y cada métrica, una unidad concreta que lo «Mide», o una decisión que diga
+   por qué no.
 5. **`DECISIONS.md`**: no cada frase, sino lo que de verdad decidiste tú —lo que tenía una
    alternativa real, lo irreversible, un actor o un `BR-*` que la persona no nombró, lo que
    dejaste fuera sin que ella lo dijera, lo que llenó un hueco de «Lo que falta siempre»—, con
@@ -130,8 +141,8 @@ En este orden:
 **Lo técnico no se inventa aquí**, salvo una restricción de verdad —una tecnología impuesta,
 una región, un presupuesto—, que es producto y va a `PRODUCT.md`. El blueprint dice el qué. La
 sección «Dato» de una entidad declara qué clase de almacén es la fuente de la verdad, pero no el
-motor ni la versión. Las órdenes de «Cómo se comprueba» se dejan con el nombre que les da
-`stack.md` —`<COMMAND_TEST_UI>`—: una orden inventada aquí llega a `/init-build` como «lo que
+motor ni la versión. Si el original pide comprobar algo con una orden, va con el nombre que le
+da `stack.md` —`<COMMAND_TEST_UI>`—: una orden inventada aquí llega a `/init-build` como «lo que
 declara el blueprint». Y los huecos que el molde marca «la fija /init-build» o «la fija
 /build-unit» se dejan en hueco, con su `<…>`.
 
@@ -141,11 +152,12 @@ Lo mínimo para no entregar lo roto; el repaso entero es `/audit-blueprint`:
 
 - cada fichero de `uses` existe, y cada ID citado en un cuerpo existe en el fichero que nombra;
 - `after` solo nombra unidades que existen, y no tiene ciclos;
-- cada `BR-*` tiene una unidad que lo cita;
+- cada `BR-*` tiene una unidad que lo cita, con sus dos casos en su «Hace cierta»; y cada
+  número de calidad y cada métrica, una unidad que lo «Mide» o una decisión que diga por qué no;
 - cada fichero de `compartido/` lo usan dos unidades o más —o es un recorrido, o se gana una
   fundación propia—;
 - ningún `<…>` de un molde se ha quedado, salvo los nombres de orden `<COMMAND_*>` y los huecos
-  marcados «la fija …»;
+  marcados «la fija …»; bajo la marca del contrato, nada del molde;
 - `PRODUCT.md` y cada fichero de `comun/`, `compartido/` y `unidades/` lleva su `redactado_por`.
 
 Lo que falle, arréglalo y vuelve a comprobarlo antes de cerrar.

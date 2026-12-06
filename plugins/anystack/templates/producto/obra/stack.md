@@ -23,6 +23,17 @@ Aquí, solo lo que la obra ejecuta; lo demás, en `obra/stack-infra.md`.
   en vivo>`
 - Framework de agentes, si lo hay: `<NOMBRE Y VERSIÓN EXACTA — fijada>`
 
+## Patrones
+
+El qué de cada «cómo» que escapa de una unidad —cómo se manejan los errores, cómo se pagina,
+cómo se autoriza, cómo se piden los datos— (`decidir.md` §3 del plugin). Una línea por patrón,
+con el ID de su decisión; el porqué se queda en `DECISIONS.md`, que nombra este sitio en su
+`written_to`. Se carga en cada sesión: lo que está aquí ya está decidido, y una unidad lo sigue
+sin volver a decidirlo. Quien lo cambia escribe la decisión que sustituye a la de la línea, y
+reescribe la línea con su ID.
+
+- `<LO QUE SE HACE SIEMPRE ASÍ, EN UNA LÍNEA>` — `<DEC-nnn>`
+
 ## Órdenes canónicas
 
 Una trampa que muerde al correr una orden va en una línea de comentario junto a ella (forma y

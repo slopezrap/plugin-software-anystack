@@ -253,7 +253,7 @@ Para cada pipeline o proceso automático, indica:
 
 ## 15. Interfaz, experiencia y diseño visual
 
-> Va a: cada pantalla, a su unidad: «Estados de pantalla», «Lo que se ve», «Cómo se comprueba»; lo común —tokens, responsive, accesibilidad—, a `comun/armazon.md`; el diseño de referencia lo fija `/design-ref`.
+> Va a: cada pantalla, a su unidad: «Estados de pantalla» y «Lo que se ve»; cómo se comprobará, a «Cómo se comprueba», bajo la marca del contrato y con su línea, si el original lo dice —si no, lo escribe el contrato de su oleada (`apoyo/criterios.md`)—; lo común —tokens, responsive, accesibilidad—, a `comun/armazon.md`; el diseño de referencia lo fija `/design-ref`.
 
 La lógica de interfaz define el comportamiento visible. No debe esconder reglas de negocio, permisos ni cálculos: los muestra y consume sus resultados.
 
@@ -287,7 +287,7 @@ El shell es el contrato común para que todas las pantallas encajen entre sí. D
 
 ## 17. Casos de uso y criterios de aceptación
 
-> Va a: la unidad: «Qué consigue el actor», «Cómo ocurre», «Criterios».
+> Va a: la unidad: «Qué consigue el actor», «Cómo ocurre» con sus variantes, «Quién puede» y «Qué puede fallar»; los criterios de aceptación que trae el original, a «Criterios», bajo la marca del contrato y cada uno con su línea. Los demás los deriva de todo eso el contrato de su oleada (`apoyo/criterios.md`).
 
 Un caso de uso expresa un objetivo atómico de una persona o sistema. Puede abarcar una o varias pantallas, pero debe terminar en un resultado claro.
 
@@ -304,7 +304,7 @@ Para cada caso de uso, especifica:
 
 ## 18. Plan de construcción y evidencia
 
-> Va a: `unidades/`, un fichero por unidad cortada como manda `apoyo/cortar.md`: su cabecera (`after`, `uses`, `platforms`, `route`), «Criterios» y «Cómo se comprueba».
+> Va a: `unidades/`, un fichero por unidad cortada como manda `apoyo/cortar.md`: su cabecera (`after`, `uses`, `platforms`, `route`) y «Qué usa y por qué»; los criterios que trae el original y lo que pide comprobar, a «Criterios» y «Cómo se comprueba», bajo la marca del contrato y con su línea. El resto de esas dos secciones lo escribe el contrato de su oleada (`apoyo/criterios.md`).
 
 Define las unidades que se construirán y el orden en que deben estar disponibles. Una unidad puede ser una pantalla, un esquema de datos, autenticación, un shell, una integración, un motor o un pipeline común.
 
@@ -355,3 +355,7 @@ Para poder construir y verificar sin adivinar, aporta:
 > Aquí, ese último punto se lee así: lo que solo puede contestar la persona se le pregunta; lo
 > demás se decide con `apoyo/decidir.md`, con su apoyo dicho y su entrada en `DECISIONS.md`. Una
 > pregunta abierta no llega a una unidad, y una suposición callada tampoco.
+>
+> Y antes de construir, «criterios observables y una forma de verificarse» se lee en lo que
+> declara la unidad —«Cómo ocurre» y sus variantes, sus errores, sus estados, «Hace cierta» y
+> «Mide»—: sus criterios y «Cómo se comprueba» los escribe el contrato de su oleada.

@@ -15,11 +15,15 @@ redactado_por: "<PERSONA | /blueprint, /new-unit, /build-unit o /audit-product A
 
 ## Qué consigue el actor
 
-Como `<ACTOR>`, `<QUÉ_CONSIGUE>`, para `<BENEFICIO>`. Hace cierta: `<BR-n>`.
+Como `<ACTOR>`, `<QUÉ_CONSIGUE>`, para `<BENEFICIO>`.
 
 - **Llega desde:** `<pantalla, evento o enlace>`, con `<el dato que ya tiene que existir>`.
 - **Al terminar:** queda guardado `<QUÉ_CAMBIA>`, responde `<QUÉ>`, deja en el registro `<QUÉ,
   o «nada»>`, se ve `<QUÉ_AVISO>` y se va a `<DESTINO>`.
+- **Hace cierta:** `<BR-n>`: el caso que vale ocurre en `<el paso o la variante>`; el que no se
+  permite lo rechaza `<la variante o el ERR-n>`. O «ninguna».
+- **Mide:** `<el número de PRODUCT.md §10 o la métrica de §11 que se comprueba aquí, con su
+  valor — o «nada»>`
 
 ## Cómo ocurre
 
@@ -110,16 +114,27 @@ mensaje.
 
 ## Criterios
 
-Numerados —los tests los citan por su número: uno nuevo va al final—, y cada uno con un hecho
-observable. Las formas: «Cuando…», «Si…», «Mientras `<estado>`…», «Donde `<contexto o rol>`…».
+«lo rellena el contrato de su oleada»
 
-- **AC1:** Cuando `<…>`, el sistema `<…>`.
-- **AC2:** Si `<la condición de ERR-1>`, el sistema `<lo que ERR-1 promete>`.
-- **AC3:** Cuando `<la segunda identidad pide por su id lo que no es suyo>`, el sistema `<lo deniega con …>`.
+Los deriva de lo que afirma este fichero el contrato de la oleada que la construye, y quita la
+línea de arriba; hasta entonces, debajo solo van los que trae una persona, cada uno con su línea
+(`apoyo/criterios.md` del plugin). Numerados —los tests los citan: uno nuevo va al final, uno
+que se quita se queda «anulado» y ningún número se reutiliza—, cada uno con un hecho observable
+y, entre paréntesis, su origen: el ID de la regla de la que sale, o, si no tiene, `(Al
+terminar)`, `(Lo que valida)`, `(Cómo ocurre)`, `(ui_states)`, `(Mide)` o `(design_ref)`. Las formas: «Cuando…»,
+«Si…», «Mientras `<estado>`…», «Donde `<contexto o rol>`…».
+
+- **AC1:** Cuando `<…>`, el sistema `<…>`. (`<BR-n>`)
+- **AC2:** Si `<la condición de ERR-1>`, el sistema `<lo que ERR-1 promete>`. (ERR-1)
+- **AC3:** Cuando `<la segunda identidad pide por su id lo que no es suyo>`, el sistema `<lo deniega con …>`. (`<PERM-n>`)
 
 ## Cómo se comprueba
 
-Las órdenes llevan el nombre que les da `stack.md`; aquí no se inventa ninguna.
+«lo rellena el contrato de su oleada»
+
+Lo escribe el contrato con los criterios; hasta entonces, debajo solo va lo que una persona
+pidió comprobar, con su línea. Las órdenes llevan el nombre que les da `stack.md`; aquí no se
+inventa ninguna.
 
 ```yaml
 tests: ["<COMMAND_TEST_UI>", "<COMMAND_TEST_API>"]
@@ -142,9 +157,15 @@ limpio: "sin errores en la consola, sin 5xx ni excepciones sin controlar, sin re
 - `after` solo nombra unidades que existen —con el armazón, si es `ui` y lo hay—, y `uses`,
   ficheros que existen.
 - Cada ID citado en el cuerpo existe en el fichero que se nombra.
-- Cada criterio nombra un hecho observable, sin palabras-señal (`blueprint/README.md`).
-- Cada variante de «Cómo ocurre», cada `ERR-n`, cada transición prohibida y cada permiso que
-  cita tienen un criterio que los provoca; el permiso, con su caso de negación.
+- Cada paso de «Cómo ocurre» y cada variante nombran un hecho observable, sin palabras-señal
+  (`blueprint/README.md`), y lo que hacen —reintentar, autorizar, cambiar de estado— cita la
+  regla que lo gobierna. Igual cada criterio que ya tenga.
+- Cada `BR-*` de «Hace cierta» tiene aquí su caso que vale y el que no se permite, y lo que
+  «Mide», su número.
+- Hasta su contrato, «Criterios» y «Cómo se comprueba» llevan su marca, y debajo solo lo que
+  trae una persona, con su línea. Después, cada afirmación observable tiene su criterio
+  (`apoyo/criterios.md` §2): cada variante, cada `ERR-n`, cada transición prohibida, cada
+  permiso con su caso de negación, cada lado de cada `BR-*`, cada estado.
 - Cada transición prohibida y cada fallo de integración que cita tienen su `ERR-n`.
 - Con pantalla, cada estado de `ui_states` está descrito, y el que falta de los cuatro dice por
   qué.

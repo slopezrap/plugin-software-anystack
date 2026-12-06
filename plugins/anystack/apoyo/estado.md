@@ -41,14 +41,16 @@ Detalle: evidence/SCR-013/result.txt
 - **Cuándo**: antes de empezar cada paso, no al terminarlo. Si la sesión muere a mitad, el
   cursor dice lo que se estaba haciendo, no lo último que salió bien. El primer paso de una
   unidad, que es mirar, no lo escribe: el cursor de una unidad se escribe cuando ya se sabe que
-  sigue.
+  sigue. La excepción es el contrato de una unidad lanzada a mano, que va dentro de ese primer
+  paso y lo escribe al empezar (`criterios.md` §5).
 - **De quién es cada línea**: las de oleada —`oleada` (la fecha en que se abrió), `desde` (el
   commit, con `git rev-parse --short HEAD`), `tope`, `frente` y `hechas`— son de `/build-loop`;
   una unidad lanzada a mano no las lleva. Las de unidad —`unidad`, `fase`, `paso`, `vuelta` y
   las cuatro de prosa— son de `/build-unit`. Entre dos unidades de una oleada, `unidad: —`.
 - **`fase`**, con una unidad nombrada, es su paso de `/build-unit`, del 2 al 10: `leer ·
-  construir · correr · probar · evaluar · triaje · arreglar · cierre · firmar`. Con `unidad: —`,
-  es la de la oleada: `abrir · contrato · construir · higiene · subir`.
+  construir · correr · probar · evaluar · triaje · arreglar · cierre · firmar`; `leer` con
+  `paso: contrato` es el contrato de una unidad lanzada a mano sin criterios (`criterios.md` §5).
+  Con `unidad: —`, es la de la oleada: `abrir · contrato · construir · higiene · subir`.
 - **`vuelta`** es la vuelta de arreglos empezada: 0 antes de la primera, y se escribe al
   empezarla. 1 o 2 en una obra seguida; cada retomada de una unidad bloqueada en una vuelta de
   arreglos empieza la siguiente.
@@ -79,6 +81,7 @@ libre, pero cada línea que importa empieza por un prefijo fijo, para que una b�
 encuentre. Se escribe según ocurre, no al final.
 
 ```
+   contrato:        empezó el contrato de una unidad lanzada a mano (criterios.md §5)
    capa:            una capa cerrada, y con qué orden pasó
    intento:         un intento gastado contra un fallo
    causa:           lo que crees que falla y qué lo sostiene; obligatoria antes del segundo intento
@@ -154,9 +157,13 @@ en todos.
    <ID>: bloqueada — <razón>      todo lo suyo menos el código de producto a medias
    <ID>: <otra cosa>              un arreglo posterior de esa unidad
    <ID>: abre <otro ID>           la unidad descubrió una fundación que faltaba, y paró
+   <ID>: contrato                 sus criterios, escritos a mano sin tocar reglas de otros
    reslice:                       el blueprint quedó reconciliado
    init-build:                    el plan inicial
-   contrato:                      lo que corrigió el contrato al abrir una oleada
+   contrato:                      el contrato: `contrato: criterios <ID>`, los criterios de una
+                                  unidad; `contrato: oleada <fecha>`, lo que corrigió al abrir
+                                  una oleada; `contrato: <ID>`, el de una unidad a mano que
+                                  tocó reglas compartidas (apoyo/criterios.md)
    higiene:                       la pasada de todo el repo al cerrar una oleada
    punto de partida               lo que había en la carpeta antes del molde
    arranque:                      el molde

@@ -77,9 +77,11 @@ al paso 3 a decidirse, y su decisión se escribe, también el «no se construye�
 fuera a propósito y una olvidada solo se distinguen por esa entrada. Un recorrido no es
 huérfano por no estar en un `uses`: declara él sus pantallas.
 
-Y una tercera: un criterio que describe comportamiento sin citar la regla que lo gobierna. Si
-habla de reintentos, de permisos o de un estado, y la unidad no cita nada que lo defina, ese
-comportamiento no está escrito en ningún sitio y alguien acabará inventándolo. Baja al paso 3.
+Y una tercera: un paso de «Cómo ocurre», una variante o un criterio que describe
+comportamiento sin citar la regla que lo gobierna. Si habla de reintentos, de permisos o de un
+estado, y la unidad no cita nada que lo defina, ese comportamiento no está escrito en ningún
+sitio y alguien acabará inventándolo —también el contrato, al derivar de ahí sus criterios—.
+Baja al paso 3.
 
 ## 3. Resolver — una sola pasada
 
@@ -94,7 +96,9 @@ Se decide cuando:
 - una regla citada no es usable: no pasa el test de la frase (`blueprint/README.md`). El hueco
   literal es el caso fácil; éste es el difícil, porque una regla escrita con ayuda de una
   máquina suena completa. Las palabras-señal de `blueprint/README.md` lo delatan;
-- un criterio no es observable;
+- un paso de «Cómo ocurre», una variante o un criterio que ya tenga no es observable. Lo que
+  falta bajo la marca «lo rellena el contrato de su oleada» no es un hueco: lo escribe el
+  contrato de su oleada (`${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md`);
 - una unidad necesita algo que no cita: guarda datos y no nombra su dato, está tras una
   sesión y no cita un `PERM-*`, puede fallar y no tiene `ERR-n`, su entidad tiene estados y no
   cita ninguna transición;
@@ -120,7 +124,8 @@ Se decide cuando:
 - una decisión de cómo que va a condicionar todo el producto: dónde vive el estado, cómo se
   manejan los errores, cómo se autoriza, qué forma tienen las respuestas de la API. El
   blueprint no habla de técnica, así que no está escrito, y la primera unidad que lo resuelva
-  lo estaría decidiendo para todas.
+  lo estaría decidiendo para todas. Su qué va a «Patrones» de `obra/stack.md` o a su `ARM-n`,
+  como dice `decidir.md` §3.
 
 Lo que falta siempre: la lista de `cortar.md`, contra el blueprint entero; lo técnico, a
 `obra/stack-infra.md` y al resumen.
@@ -147,6 +152,8 @@ exacto, para que lo aplique la persona.
   capa: `/build-unit` cierra cada capa probándola. Las de higiene: `<COMMAND_DUPLICATION>`
   —`jscpd` vale para casi cualquier lenguaje— y `<COMMAND_DEAD_CODE>`, la herramienta de código
   muerto de este lenguaje, las dos con salida a fichero y sin umbrales.
+- **Patrones**: los del paso 3, una línea cada uno con su `DEC-nnn`; sin ninguno, «ninguno
+  todavía».
 - **Dónde leer los registros**, una línea por fuente.
 - **Los huecos marcados «la fija /init-build»**: el fichero de tokens y la convención de la API
   en `comun/armazon.md`, dónde vivirá cada componente compartido, cada número `sin fijar` de la
