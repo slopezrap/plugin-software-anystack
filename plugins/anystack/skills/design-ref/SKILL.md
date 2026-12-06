@@ -167,11 +167,11 @@ aquí: ¿hay algún paso de un recorrido que ninguna unidad cubre? No lo arregle
 ## 4. Pedir el diseño
 
 **Una sola vez, con todo el lote.** Quién diseña lo elige la persona entre lo que tenga esta
-sesión —míralo en tus skills y herramientas, no lo supongas—: Claude Design —la skill
-`design` con sus herramientas de artefactos—, `impeccable`, o maquetas HTML que escribes tú y
-ella abre. **Con Claude Design e `impeccable`, recomienda los dos juntos**: `impeccable` fija
-la dirección y el estilo, y Claude Design los baja a cada pantalla. Pregúntalo una vez, con lo
-que da cada uno y tu recomendación; si solo hay uno, dilo y sigue con él. Dale, por pantalla:
+sesión —mira tus skills y herramientas—: Claude Design —la skill `design` con sus herramientas
+de artefactos—, `impeccable`, o maquetas HTML que escribes tú y ella abre. **Con Claude Design
+e `impeccable`, recomienda los dos juntos**: `impeccable` fija la dirección y el estilo, y
+Claude Design los baja a cada pantalla. Pregúntalo una vez, con lo que da cada uno y tu
+recomendación; si solo hay uno, dilo y sigue con él. Dale —a cada uno, si son dos—, por pantalla:
 
 - su `design_ref` actual, **sus `ui_states` declarados** y sus controles obligatorios: sin eso
   propondrá algo bonito que se come un estado;
