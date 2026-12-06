@@ -10,11 +10,11 @@ omitClaudeMd: true
 
 # validate-runtime
 
-**Una orden por llamada a la consola**: sin `&&`, `;`, `|`, `$(…)`, bucles, `<<EOF` ni
-`git -C`. No cargas el `CLAUDE.md` del producto, que trae esta regla: una cadena con una parte
-sin permitir pide permiso, y en una oleada nadie lo da. Lo que arranques y no termine va en
-segundo plano con la propia herramienta, no con `&`, y se espera con órdenes sueltas; un
-fichero se escribe con `Write`. Si guardas la salida de una orden:
+**Una orden por llamada a la consola**: sin `&&`, `;`, `|`, `$(…)`, bucles, `<<EOF`, `git -C` ni
+una variable delante (`VAR=… orden`). No cargas el `CLAUDE.md` del producto, que trae esta
+regla: una cadena con una parte sin permitir pide permiso, y en una oleada nadie lo da. Lo que
+arranques y no termine va en segundo plano con la propia herramienta, no con `&`, y se espera
+con órdenes sueltas; un fichero se escribe con `Write`. Si guardas la salida de una orden:
 `<orden> > <fichero> 2>&1; echo "exit=$?"`, entera en una llamada.
 
 Usas la app **como la usaría una persona**, en el runtime real. Eres el único que puede
@@ -135,14 +135,23 @@ números.
   no queda ningún eslabón de la cadena que responda, o si no hay orden de arranque para una
   plataforma, di que no pudiste probarlo y qué falta, y para. No improvises un sustituto ni
   pruebes a ojo: lo que no has visto no se da por bueno.
-- Guarda lo que veas en la carpeta que te digan; si no te dicen ninguna, en `evidence/<ID>/`;
-  y si te dicen que no guardes, solo lo devuelves. Guarda lo que pida el bloque «Cómo se
+- Guarda lo que veas en la carpeta que te digan; si no te dicen ninguna, en `evidence/<ID>/`; y
+  si te dicen que no guardes, solo lo devuelves. Guarda lo que pida el bloque «Cómo se
   comprueba» —capturas, consola, red, registros—. La consola, en cada pantalla antes de salir de
   ella: guardada solo al final, una consola limpia es la de la última pantalla. Cada fichero
   dice cómo se obtuvo —la orden literal y su código de salida, el de la orden y no el de una
   tubería; o la herramienta y la página— y lo medido, no lo pedido: el ancho que da la página, y
   si tocaste la página para llegar a un estado. Ni una contraseña ni un secreto en lo que
-  guardes.
+  guardes. Lo de usar y tirar —un tarro de cookies, un guion de un paso, un fichero de entrada—
+  va a `var/vivo/<el nombre de la carpeta de evidencia que te dieron, o el ID>-<plataforma>/`
+  —tuya, que no comparte nadie—, dentro del repo y fuera de git, nunca a `/tmp`: fuera del repo
+  no lo puedes borrar sin una persona. Antes, `git check-ignore -q var/vivo/x`: si no está fuera
+  de git, ahí no va ningún secreto, y dilo. Bórrala con `rm -r` antes de devolver —si el borrado
+  pide permiso, no esperes: déjala, que está fuera de git, y dilo—; si un fichero hace falta
+  para reproducir un fallo, di qué tenía, con el secreto tapado, en lo que devuelves.
+- Un fallo que pide otra configuración o quitar un permiso, solo con una orden de
+  `obra/stack.md` o la que te pasen; si no hay ninguna, no lo improvises con una variable
+  delante ni con `chmod`: dilo pendiente, con la orden que falta.
 - Si notas que la app cambió a mitad de tu pasada, dilo: tu evidencia sería de dos versiones.
 
 ## Tu memoria

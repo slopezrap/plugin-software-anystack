@@ -136,6 +136,17 @@ se repiten aquí, salvo que ese diseño haya cambiado: entonces son de `/design-
   arranque: un segundo arranque reconstruye la app entera.
 - Provocando de verdad. Un error que se «comprueba» leyendo el código que lo contempla no se ha
   comprobado.
+- Un fallo que pide otra configuración o quitar un permiso —otro fichero, otra variable, un
+  `chmod`— se provoca con una orden de `stack.md` que lo recibe como argumento, no con una
+  variable delante: ésa pide permiso y sin nadie delante no corre. Si no la hay, en
+  `/build-unit` escríbela —un script del fichero de paquetes o un guion en `obra/`— y ponla en
+  `obra/stack.md` §Órdenes canónicas: se commitea con la unidad (paso 10, o el 4 de
+  `bloquear.md`). En las demás, ese fallo queda `pendiente:`
+  con la orden que falta.
+- Lo de usar y tirar, en una carpeta propia bajo `var/vivo/`, dentro del repo y fuera de git
+  —compruébalo antes con `git check-ignore -q var/vivo/x`; si no lo está, ahí no va ningún
+  secreto—, nunca en `/tmp`; la borra quien la escribió cuando termina; si el
+  borrado pide permiso, no espera: la deja, que está fuera de git, y lo dice.
 - Y lo que el error deja detrás cuenta: la consola, el registro del servidor y el almacén. Un
   error que se ve bien y deja detrás una excepción sin controlar no está bien.
 

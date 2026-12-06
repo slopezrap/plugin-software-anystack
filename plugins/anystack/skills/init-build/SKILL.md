@@ -181,7 +181,8 @@ exacto, para que lo aplique la persona.
   carpeta del dominio, si tiene entidades con estados—; si el proyecto aún no existe, las que
   crea su esqueleto, que se deciden aquí. No `**/tests/**` sin más: `evidence/` e `history/`
   también guardan carpetas así. Con los globs de otro stack no cargan nunca.
-- **`.gitignore`**: las dependencias y la salida de build de este stack.
+- **`.gitignore`**: las dependencias y la salida de build de este stack, y `var/vivo/` si falta,
+  comprobado con `git check-ignore -q var/vivo/x`.
 - **Las skills de diseño que este stack no puede usar, apagadas**, en el `skillOverrides` de
   `.claude/settings.json`, `"off"` para cada una, por esta tabla y nada más —apagar una que
   hacía falta no avisa; una encendida de más solo cuesta su línea—:

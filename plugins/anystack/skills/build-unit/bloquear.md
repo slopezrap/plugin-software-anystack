@@ -57,8 +57,14 @@ ser el punto de partida de la siguiente. Si esa orden es «no aplica», dilo en 
 **6. Comprueba y suelta el cursor.** Tras el reinicio, `git status --porcelain` sigue sin
 enseñar nada de esta unidad. Suelta el cursor como dice `SKILL.md` §El cursor.
 
-**7. Di, corto**: qué se bloqueó, por qué, qué la desbloquea y quién. Y para. En una oleada,
-el control vuelve a `/build-loop`: una bloqueada no cancela la oleada ni se reintenta en ella.
+**7. Di, corto**: qué se bloqueó, por qué, qué la desbloquea y quién. Si la desbloquea una
+decisión de una persona, el camino entero: su entrada en `DECISIONS.md`, a su nombre y con
+`unidad: <ID>`, commiteada como `blueprint: decisión para <ID>`; y después
+`/anystack:build-loop`, que reconcilia solo, o, a mano, `/anystack:reslice` —ese commit al
+blueprint no es de una unidad, y `/build-unit` no retoma hasta que se reconcilie— y
+`/anystack:build-unit <ID>`. En los demás casos, cuando esté: `/anystack:build-loop` o
+`/anystack:build-unit <ID>`. Y para. En una oleada, el control vuelve a `/build-loop`: una
+bloqueada no cancela la oleada ni se reintenta en ella.
 
 Lo firmado antes no se toca. Y si esta unidad reescribió una regla que otra firmada cita, esa
 otra perdió su prueba cuando se reescribió —`decidir.md` §4—, y no la recupera porque ésta se

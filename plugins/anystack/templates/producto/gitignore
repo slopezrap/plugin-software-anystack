@@ -13,6 +13,9 @@ AHORA.md
 # El árbol duplicado que dejan los instaladores de skills de terceros; Claude Code no lo lee
 .agents/
 
+# Lo de usar y tirar de la prueba en vivo: tarros de cookies, guiones de un paso
+var/vivo/
+
 # Copias sueltas de editor o de refactor
 *.bak
 

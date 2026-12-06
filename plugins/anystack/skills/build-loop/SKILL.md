@@ -205,10 +205,11 @@ reabra entra en este resumen.
 Escríbelo en `resumen.md` y dilo, corto, de todo lo que va a subir —lo que va por delante del
 remoto, sea de esta oleada o de una que se quedó sin subir—:
 
-- qué se firmó, qué se bloqueó y por qué, y qué quedó fuera —«`/design-ref` primero», lo que
-  esperó a una de su `after` que no firmó o perdió la prueba, y lo que guarda el `fuera:` del
-  cursor: lo que sacó el contrato y lo que paró sin defecto. Partir la que tenía dos objetivos
-  es de la persona, a mano y con `/reslice`—;
+- qué se firmó, qué se bloqueó, por qué y qué la desbloquea (`build-unit/bloquear.md`, paso 7),
+  y qué quedó fuera —«`/design-ref` primero», lo que esperó a una de su `after` que no firmó o
+  perdió la prueba, y lo que guarda el `fuera:` del cursor: lo que sacó el contrato y lo que
+  paró sin defecto. Partir la que tenía dos objetivos es de la persona, a mano y con
+  `/reslice`—;
 - las decisiones irreversibles, primero y aparte, cada una con qué se decidió, con qué apoyo y
   su `trip_wire`; después, aparte, los `juicio:` del contrato —`trigger: contrato de oleada`—:
   intención que nadie escribió y que ya está construida, para que la vea una persona antes de

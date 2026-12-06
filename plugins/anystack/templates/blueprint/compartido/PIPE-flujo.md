@@ -36,7 +36,7 @@ reintentos:
   politica: "<ninguna | lineal | exponencial>"
   maximo: 3
   cola_muerta: "<dónde aterriza lo que agota los intentos>"
-  como_provocar_un_fallo: "<cómo se fuerza en una prueba un fallo que se recupera y otro que agota los intentos: apuntar el destino a algo inalcanzable, cortar el trabajo a medias, una bandera solo de pruebas. Nunca una dependencia real>"
+  como_provocar_un_fallo: "<cómo se fuerza en una prueba un fallo que se recupera y otro que agota los intentos: apuntar el destino a algo inalcanzable, cortar el trabajo a medias, una bandera solo de pruebas, pasada como argumento a una orden de `obra/stack.md`, nunca como variable delante. Nunca una dependencia real>"
 frescura:
   maximo: "<la edad máxima del valor que una pantalla puede enseñar — un número>"
   retraso_tolerado: "<antes de avisar — un número>"
