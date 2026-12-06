@@ -15,7 +15,9 @@ Lo rechazado no sube, ni su código:
    unidad que la tomó. Una del contrato que implementa una firmada de lo que sube cuenta como
    tomada por ella: si no, su código subiría. Si no la tomó ninguna firmada —una de
    `/init-build`, del diseño, de `/new-unit`, de una bloqueada, o de un contrato sin eso—, las
-   firmadas que cumplen esa regla. Commit `blueprint: <DEC nueva> sustituye a <DEC rechazada>`.
+   firmadas que cumplen esa regla: su código no se revierte, se rehace, y hasta entonces no
+   sube nada (punto 5). Commit `blueprint: <DEC nueva> sustituye a <DEC rechazada>`; en ese
+   caso, acabado en ` — sin revertir`.
 3. Si la tomó una unidad firmada, se deshace su código, no su registro: `git revert
    --no-commit` de su commit de firma, y lo que ese commit tocó en `blueprint/`, `evidence/`,
    `history/` y `obra/`, de vuelta a como está —`git checkout HEAD -- <esas rutas>`, que
@@ -28,10 +30,13 @@ Lo rechazado no sube, ni su código:
    —`higiene: <fecha> — revierte <qué>`, `<ID>: revierte <qué>`—. Commit `<ID>: revertida —
    <DEC rechazada>`: un commit nuevo, sin reescribir la historia. Después, la suite entera. Si
    queda en rojo porque otra unidad firmada después se apoyaba en ese código, revierte ésa
-   igual, hasta verde. Cada revertida que no estaba en el `reopens:` lleva otra entrada que la
+   igual, hasta verde —que admite el rojo esperado de `build-unit/retirar-prueba.md`—. Cada revertida que no estaba en el `reopens:` lleva otra entrada que la
    nombre en el suyo —una entrada commiteada no se edita—, commiteada antes del punto 4,
    `blueprint: <DEC> reabre <ID>`: `/reslice` se salta una entrada sin commitear. Si no la tomó
    ninguna unidad firmada, no hay código que revertir: directo al 4.
 4. `/reslice`, que retira la prueba de las del `reopens:`. Vuelven en la siguiente oleada, y
    leerán la regla ya corregida.
-5. Lo demás sube.
+5. Lo demás sube. Salvo con un ` — sin revertir`: el código de lo rechazado sigue en las
+   unidades que lo cumplían, y `main` no sube hasta que todas las de ese `reopens:` se firmen
+   otra vez. La oleada se cierra en local, con su resumen; las siguientes las rehacen, y la
+   lectura «retenido» del paso 6 lo comprueba antes de cada subida.

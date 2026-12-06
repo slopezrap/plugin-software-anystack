@@ -1,6 +1,6 @@
 ---
 name: init-build
-description: Deja el producto listo para construir — pide aprobar PRODUCT.md, comprueba los punteros del blueprint, resuelve de una vez lo que falte y fija las órdenes del proyecto en stack.md. Se ejecuta una vez, después de /audit-blueprint y antes de la primera unidad.
+description: Deja el producto listo para construir — pide aprobar PRODUCT.md, comprueba los punteros del blueprint, resuelve de una vez lo que falte, fija las órdenes del proyecto en stack.md y pide el visto bueno de lo irreversible antes de construir nada. Se ejecuta una vez, después de /audit-blueprint y antes de la primera unidad.
 disable-model-invocation: true
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(ls *)
 ---
@@ -17,8 +17,9 @@ mapa se calcula de ellos (`${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md` §3).
    2 Comprobar   que no hay punteros rotos, ni ciclos, ni nada que nadie use
    3 Resolver    todo lo que falta, en una sola pasada
    4 Órdenes     stack.md entero, .mcp.json, lo frío a stack-infra.md
-   5 Cerrar      commit init-build:, el resumen —lo decidido en nombre de la persona,
-                 las irreversibles primero—, y para. Aunque el contexto se haya compactado
+   5 Cerrar      commit init-build:, el resumen —el producto, lo que hay y lo decidido
+                 en nombre de la persona, las irreversibles primero—, su visto bueno, y
+                 para. Aunque el contexto se haya compactado
 ```
 
 Abre con `Read` antes de empezar: `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`,
@@ -31,6 +32,10 @@ Abre con `Read` antes de empezar: `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`,
 Antes de nada:
 
 - Con la obra empezada (`estado.md` §2), para y manda a `/reslice`: esto es solo para empezar.
+- Si ya hay un commit `init-build:`, después del último nada tocó `blueprint/` —`git log <ese
+  commit>..HEAD --format=%s -- blueprint/` no enseña nada— y la `approved_through` de
+  `PRODUCT.md` no es la última entrada de `DECISIONS.md`, solo falta el visto bueno: al paso
+  5, a «El visto bueno».
 - Si `blueprint/unidades/` no tiene ninguna unidad, o `PRODUCT.md` sigue siendo el molde con
   sus `<…>`, para y dilo: el blueprint se escribe con `/blueprint` o a mano.
 - Si hay cambios sin commitear en `blueprint/`: si aún no existe el commit `blueprint: <nombre
@@ -156,7 +161,8 @@ exacto, para que lo aplique la persona.
   —`jscpd` vale para casi cualquier lenguaje— y `<COMMAND_DEAD_CODE>`, la herramienta de código
   muerto de este lenguaje, las dos con salida a fichero y sin umbrales.
 - **Patrones**: los del paso 3, una línea cada uno con su `DEC-nnn`; sin ninguno, «ninguno
-  todavía».
+  todavía». Y debajo, los «Ficheros de registro» que ya existan o que este stack va a tener,
+  con la prueba que pide el molde: una línea nueva no cambia lo que hacen las demás.
 - **Dónde leer los registros**, una línea por fuente.
 - **Los huecos marcados «la fija /init-build»**: el fichero de tokens y la convención de la API
   en `comun/armazon.md`, dónde vivirá cada componente compartido, cada número `sin fijar` de la
@@ -229,24 +235,14 @@ empiece por `init-build:`**: ese prefijo es el que cuenta como blueprint reconci
 `/build-loop` y `/build-unit` no arrancan, y la señal de `estado.md` §4 diría desde el primer
 día que el blueprint cambió sin reconciliar.
 
-Di, corto:
+**El visto bueno, antes de construir nada.** Hoy un «no» es editar una regla; con unidades
+firmadas encima, una reconstrucción por cada una. Abre con `Read`
+`${CLAUDE_PLUGIN_ROOT}/skills/init-build/visto-bueno.md` y síguelo entero: le enseñas a la
+persona el producto, lo que hay y lo decidido en su nombre —las irreversibles primero—, y
+preguntas una vez si se construye así.
 
-- cuántas unidades hay y cuáles se pueden construir primero;
-- qué decidiste en nombre de la persona: primero las irreversibles —framework, almacén,
-  cadena de verificación—, después las de `juicio:`, y solo un recuento de las demás. Es la
-  lista más importante del arranque: fija lo que heredan todas las unidades, y aquí ningún test
-  puede desmentirla;
-- qué no se pudo resolver y lo que hay que pedir fuera —una plataforma sin con qué
-  verificarse, una orden que no se pudo averiguar, una cuenta—, con quién lo da y qué unidades
-  lo esperan. Escrito también en «Lo que hay que pedir fuera» de `obra/stack-infra.md`: es lo
-  que mira el paso 1 de `/build-unit` para no construir una unidad entera y descubrirlo al
-  probarla;
-- si el proyecto hay que crearlo desde cero;
-- lo siguiente: `/anystack:design-ref` si hay pantallas sin contrato visual —antes de construir
-  no hay evidencia que retirar; hecho al final cuesta una reconstrucción por pantalla—; si no,
-  `/anystack:build-loop`.
-
-Si algo de lo decidido no encaja, se cambia ahora: hoy es editar una regla; con unidades
-firmadas encima, una reconstrucción por cada una.
+Lo siguiente: `/anystack:design-ref` si hay pantallas sin contrato visual —antes de construir
+no hay evidencia que retirar; hecho al final cuesta una reconstrucción por pantalla—; si no,
+`/anystack:build-loop`.
 
 **Para aquí.** No construyas nada.

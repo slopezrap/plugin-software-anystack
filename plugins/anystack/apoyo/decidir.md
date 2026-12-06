@@ -105,7 +105,8 @@ el almacén y la cadena de verificación que fija `/init-build`: cambiarlos desp
 construido encima. No para la unidad: decides, construyes y sigues. Pero la entrada va siempre
 a `DECISIONS.md` con `irreversible: true`, aunque no saliera de la unidad, y es lo que una
 persona mira antes de que la oleada suba: `/build-loop` las enseña las primeras y espera su
-visto bueno. Qué pasa con un «no» lo dice `/build-loop` §6.
+visto bueno. Qué pasa con un «no» lo dice `/build-loop` §6. Las de `/init-build` las enseña él
+al cerrar, antes de que exista una unidad: ahí un «no» no cuesta código.
 
 ## 3. El cómo, cuando escapa de la unidad
 
@@ -134,8 +135,9 @@ Escapan: la forma del contrato de algo compartido · dónde vive el estado · la
 que otras van a extender · una dependencia nueva · un patrón que se va a repetir —cómo se
 manejan los errores, cómo se pagina, cómo se autoriza— · y en cliente, que se olvida: cómo se
 gestiona el estado, cómo se enruta, qué es una página y qué un componente, cómo se piden los
-datos. Lo que no está en la lista y contesta «sí» a la pregunta, escapa igual. No escapan los
-nombres de fichero ni la estructura interna.
+datos · un fichero de registro nuevo, al que otras van a añadir sus líneas: su línea va bajo
+«Ficheros de registro». Lo que no está en la lista y contesta «sí» a la pregunta, escapa igual.
+No escapan los nombres de fichero ni la estructura interna.
 
 ## 4. Dónde aterriza
 

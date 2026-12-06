@@ -31,7 +31,11 @@ paths:
 
 **Motor con modelo**: por el arnés (`AGT-*`). Las guardas deterministas —`esquema_de_salida`,
 `verificador`, la `alternativa` forzada bajando los `limites`, el perímetro de `herramientas`—
-se prueban primero y en seco, en milisegundos; el `conjunto_de_referencia`, después.
+se prueban primero y en seco, en milisegundos; el `conjunto_de_referencia`, después. Sus casos
+no los escribe ni los cambia quien construye el motor. **La suite no llama al modelo**: prueba
+en seco lo que decide el código. Lo que solo el modelo hace cierto lo prueba la evaluación
+—`eval_result` en su umbral, y la compuerta cuando cambia algo de lo suyo—: el criterio que
+depende de ello cita esa evaluación, y su test afirma lo que decide el código.
 
 **Flujo**
 

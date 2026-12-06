@@ -271,6 +271,10 @@ lo que no ha visto aún una persona.
 ```
    git branch -r --list origin/main    ¿hay origin/main? La devuelve, o no devuelve nada
    la devuelve                         git diff origin/main..HEAD -- blueprint/DECISIONS.md
+                                       Si por delante de origin/main hay una oleada cerrada
+                                       en local —git log origin/main..HEAD --format=%h --
+                                       'evidence/OLEADA-*/resumen.md' devuelve alguno—, desde
+                                       el más reciente, como la fila de abajo
    nada —no hay remoto, o nunca        git diff <su commit>..HEAD -- blueprint/DECISIONS.md
    recibió nada— y hay una oleada
    cerrada
@@ -280,6 +284,9 @@ lo que no ha visto aún una persona.
                                        entero, con sus líneas:
                                        Grep -n -E '^(## DEC-|irreversible: true|decided_by: "?juicio)'
 ```
+
+De lo que salga, las entradas hasta la de `approved_through` ya las vio una persona —las de
+`/init-build`, al darle su visto bueno al cerrarlo—: no se enseñan otra vez.
 
 **La última oleada cerrada** es la del último commit que tocó un `resumen.md` de oleada:
 `git log -1 --format=%h -- 'evidence/OLEADA-*/resumen.md'`. `/build-loop` §6 lo commitea con lo

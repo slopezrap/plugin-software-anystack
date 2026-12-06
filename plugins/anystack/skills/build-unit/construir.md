@@ -28,6 +28,34 @@ en ella.
 - Una lista o expresión a mano que decide sobre lenguaje libre, con arnés de agentes en el
   producto, es candidata a motor: escríbela como pide su fichero, y anótala en `DECISIONS.md`
   con el `trip_wire` «la lista vuelve a crecer».
+- **La suite no llama a un modelo**: los tests prueban en seco lo que decide el código, y lo
+  que solo el modelo hace cierto lo prueba la evaluación de su motor
+  (`.claude/rules/engines-pipelines.md`).
+- **El conjunto de referencia de un motor con modelo no lo escribes tú**: te examinarías a ti
+  mismo. Si su `de_partida` dice `persona`, son los casos que trae; si no los trae, o dice
+  `agente`, antes de escribir el motor lanza un agente `general-purpose` con este encargo y
+  nada más:
+
+  > Lee entero `blueprint/compartido/<ENG-…>.md` —o la sección «Lo propio» de
+  > `blueprint/unidades/<ID>-….md`—, lo que nombre su `uses`, `blueprint/PRODUCT.md` y
+  > `blueprint/ORIGINAL.md`. No abras código, ni instrucciones de ningún agente, ni
+  > `evidence/`. Escribe el conjunto de partida de ese motor: por cada regla, cada criterio de
+  > su rúbrica, su resultado por defecto y cada borde que declara, al menos un caso —la
+  > entrada, la salida de referencia con la forma de su `esquema_de_salida`, y la línea escrita
+  > de la que sale esa referencia, con su `fichero:línea`—. Si la respuesta correcta de un
+  > caso no se sigue de una línea escrita, no lo escribas: ponlo al final, bajo «sin
+  > referencia», con lo que habría que preguntarle a una persona. Tu respuesta final es el
+  > conjunto, y nada más.
+
+  Guarda su respuesta tal cual en `evidence/<ID>/conjunto-de-partida.md` y pásala al
+  `conjunto_de_referencia` sin cambiar una entrada ni una referencia, cada caso marcado
+  `provisional`. Ni entonces ni al arreglar tocas un caso: si crees que uno está mal, es un
+  hecho o una intención, y va por `decidir.md` §5, a la vista. Lo «sin referencia», a
+  `pendiente:`. Una persona los confirma o corrige en la pantalla de revisión, cuando exista.
+  Si `evidence/<ID>/conjunto-de-partida.md` ya existe, no lo relances. En una reconstrucción el
+  conjunto no se rehace: copia ese fichero de `history/<ID>/<la fecha más reciente>/` a la
+  carpeta nueva; si cambió una regla del motor, el mismo encargo solo para ella, y su respuesta
+  se añade debajo y al conjunto, provisional.
 - Si el proyecto no existe, esta unidad crea el esqueleto, solo lo que ella necesita, en las
   carpetas que fijó `/init-build`.
 - Si al escribir tests, un motor o un flujo sus reglas —`.claude/rules/testing.md`,

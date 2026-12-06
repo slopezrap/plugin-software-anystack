@@ -55,10 +55,11 @@ que siempre lo son: la clave de idempotencia de un flujo —una restricción ún
 exactitud de un motor —el tipo con que se guarda es el declarado—.
 
 **¿Está cubierto cada criterio?** Cada `AC` con un test que lo cite —salvo uno «anulado», que
-ya no lleva—. Abre la aserción: si ese
-test seguiría en verde con el comportamiento roto, cuenta como no cubierto; un test bien
-nombrado que no afirma nada parece cobertura. Busca su línea en la salida guardada de la suite:
-un test saltado no es un pase.
+ya no lleva—. Abre la aserción: si ese test seguiría en verde con el comportamiento roto,
+cuenta como no cubierto; un test bien nombrado que no afirma nada parece cobertura. Busca su
+línea en la salida guardada de la suite: un test saltado no es un pase. Lo que solo un modelo
+hace cierto no se prueba llamándolo en la suite: lo cubre la evaluación del motor —su
+`eval_result` en el umbral—, y el test de ese criterio afirma lo que decide el código.
 
 **¿Se sostienen las decisiones de quien construyó?** Eres el único que las mira sin haberlas
 tomado: las de `DECISIONS.md` que leíste y las líneas `decisión:` de su `result.txt`.
@@ -147,7 +148,13 @@ de un motor de fundación—:
                          stored_value y same_value, en la unidad que lo guarda
    motor con modelo      que passed/total llegue al umbral, que el punto de control se leyó
                          del almacén, que la alternativa se disparó, y que lo ligado —leído
-                         del agente en ejecución— no lleva nada sin declarar
+                         del agente en ejecución— no lleva nada sin declarar. Los casos
+                         provisionales del conjunto son, sin un cambio, los de
+                         evidence/<ID>/conjunto-de-partida.md —los escribió un agente que no
+                         construyó el motor—, y cada uno cita la línea de la que sale: abre
+                         dos y comprueba que la línea dice eso. Y ninguno más: un caso no
+                         provisional sale de la línea de ORIGINAL.md de su de_partida, o lo
+                         confirmó una persona en la pantalla de revisión
    eval_loop             si la unidad cierra el bucle de evaluación: el proveedor del juez no
                          está entre los del agente y los dos salen de las trazas; la etiqueta
                          promovida difiere del veredicto del juez; los casos que tumbaron la
@@ -165,7 +172,13 @@ Una pantalla puede cumplir sus criterios y ser un callejón sin salida.
 **¿Y lo que dejó de funcionar?** Qué funcionaba y ahora no, qué se quedó a medias, qué quedó
 muerto. Qué caso límite se rompe —vacío, cero, negativo, muy largo, dos a la vez—: uno que
 rompe un criterio es «un criterio sin cumplir»; si no rompe ninguno, nota. Si toca datos de
-varios usuarios: ¿podría uno ver lo de otro cambiando un id en la petición?
+varios usuarios: ¿podría uno ver lo de otro cambiando un id en la petición? Un test en rojo en
+la salida de la suite solo vale como `pendiente: rojo esperado` si cita un criterio de otra
+unidad que sigue en `blueprint/unidades/`, tiene `history/<otro ID>/` y no se ha vuelto a
+firmar —sin `evidence/<otro ID>/`, o con una cuya última línea terminal no es `firmada:`—: le
+retiraron la prueba y se rehace aparte. Ábrelo y mira que falla por lo que esa unidad tiene que
+rehacer, no por lo que cambió ésta. Un rojo de esta unidad, o de una firmada, es «un criterio
+sin cumplir».
 
 **¿Sirven los registros?** Una operación importante deja rastro de que empezó y acabó. Y ni un
 dato privado ni un secreto, en el código o en la evidencia.
@@ -207,7 +220,9 @@ reabre varias veces no terminaría nunca. Miras, con la vara de «Qué buscas»:
   otra: `git log --format=%s -- <ruta>` enseña un `<otro ID>: …`, o un `Grep` de lo que exporta
   —su ruta de importación o sus nombres— da un fichero de producto que no es suyo. Suyo es lo
   que tocaron sus firmas, `git log --name-only --format= --grep='^<ID>: firmada'`, y lo sin
-  commitear;
+  commitear. No cuenta un «fichero de registro» de «Patrones» al que solo añade líneas —`git
+  diff HEAD --numstat -- <ruta>`, 0 borradas—; si esa línea nueva cambia lo que hacen las de otra
+  unidad, el fichero no era de registro: dilo;
 - las decisiones de esta vuelta.
 
 Lo que aquella firma vio y nadie tocó no se vuelve a juzgar; si de paso ves ahí algo que

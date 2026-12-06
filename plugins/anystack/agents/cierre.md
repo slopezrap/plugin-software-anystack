@@ -58,7 +58,11 @@ cierra nada.
 Y tres cosas de conjunto, que también contestas con hechos:
 
 - **la suite entera de esta vuelta está en verde**, leída de su salida guardada, sin tests de
-  la unidad saltados;
+  la unidad saltados. Un rojo no cuenta solo si su `result.txt` lo apunta como `pendiente: rojo
+  esperado`, ya salía en rojo en la suite del paso 4, y el test cita un criterio de otra unidad
+  que sigue en `blueprint/unidades/`, tiene `history/<otro ID>/` y no se ha vuelto a firmar
+  —sin `evidence/<otro ID>/`, o con una cuya última línea terminal no es `firmada:`—: a ésa le
+  retiraron la prueba y se rehace aparte;
 - **ningún arreglo debilitó ni borró el test o la aserción que cazó el fallo**: sigue ahí y
   afirma lo mismo o más;
 - **las decisiones tomadas al arreglar dicen la verdad**. Una `derivada:` se sostiene si la

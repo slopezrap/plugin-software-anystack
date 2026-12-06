@@ -160,9 +160,9 @@ en_vivo:
   el_dato_sale_hacia: "<el proveedor del juez — por la guarda de clase de dato, con su INT-*>"   # un encargado nuevo: su decisión, irreversible: true
 revision_humana:
   quien: "<PERM-n — el rol que puede ver entradas y salidas reales>"
-  cola: "todo lo que el juez suspende, más la parte de lo que aprueba que fija cada motor"   # lo aprobado también, para medir al juez
+  cola: "los casos de partida aún provisionales de cada motor, los primeros; todo lo que el juez suspende, más la parte de lo que aprueba que fija cada motor"   # lo aprobado también, para medir al juez
   veredicto: "<confirmar | corregir>"   # los dos dejan la referencia con la que compara la compuerta
-  estados: "<el DOM-*: juzgado → cerrado | pendiente de revisión → confirmado o corregido → promovido → retirado; un promovido vuelve a pendiente de revisión si cambia la rúbrica que lo etiquetó>"
+  estados: "<el DOM-*: provisional → confirmado o corregido; juzgado → cerrado | pendiente de revisión → confirmado o corregido → promovido → retirado; un promovido vuelve a pendiente de revisión si cambia la rúbrica que lo etiquetó>"
   caduca_a: "<DURACIÓN → qué error o aviso>"     # una cola que nadie trabaja para el círculo sin ruido
   auditada_por: "<CORE-n>"          # quien revisa ve entradas reales: cada veredicto deja rastro
 promocion:
@@ -177,7 +177,7 @@ compuerta:
   orden: stack.md                   # <COMMAND_EVAL_GATE> vive allí, una vez
   compara_con: "<codigo | juez_con_referencia>"     # código siempre que la salida se pueda comparar por código
   corridas_de_confirmacion: <N>     # un caso que falla se repite antes de contar
-  falla_cuando: "no se llega al umbral; o un caso promovido que hoy pasa falla con la candidata en todas sus corridas de confirmación, dentro del umbral o no; o el proveedor del juez coincide con uno que juzga"
+  falla_cuando: "no se llega al umbral; o un caso promovido falla con la candidata en todas sus corridas de confirmación, pasara antes o no y dentro del umbral o no; o el proveedor del juez coincide con uno que juzga"   # lo que confirmó o corrigió una persona tiene que pasar; el que el motor no puede pasar sale por `retirar`, con su motivo
 salud_del_juez:
   se_reabre_en: "<tasa de correcciones humanas por versión de rúbrica — un número>"
   efecto: "por encima, todo lo juzgado va a una persona hasta que la tasa baje"
@@ -233,8 +233,10 @@ juez— lo deriva de este fichero la batería del plugin (`apoyo/bateria.md`).
 - `espera_humana` declarada, con sus estados.
 - El juez resuelve a otro proveedor que todo lo que juzga, tiene sus límites y su
   `si_no_puede_juzgar`; `caduca_a` y `salud_del_juez` dicen qué pasa.
-- Al conjunto solo entran casos confirmados o corregidos por una persona, con su referencia; un
-  caso sale solo por `retirar` o por la regla de conservación.
+- Al conjunto solo entran casos confirmados o corregidos por una persona, con su referencia, y
+  los de partida de cada motor (`ENG-*`, `evaluacion.de_partida`), provisionales y los primeros
+  de la cola de revisión; nunca los del juez. Un caso sale solo por `retirar` o por la regla de
+  conservación.
 - El tráfico hacia el juez tiene su `INT-*` y su decisión `irreversible: true`; quien revisa
   tiene su `PERM-*` y sus veredictos quedan auditados.
 - La compuerta nombra su `compara_con`, sus corridas de confirmación y **dónde** corre.

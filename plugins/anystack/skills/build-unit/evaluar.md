@@ -11,7 +11,8 @@ abriera otra revisión entera, la unidad no terminaría nunca.
 ### Antes de lanzar
 
 - La última suite, posterior al último cambio de código, está en verde, y la prueba en vivo del
-  paso 5, hecha: no se manda a revisar lo que ya se sabe roto.
+  paso 5, hecha: no se manda a revisar lo que ya se sabe roto. «En verde», aquí y hasta el paso
+  10, admite el rojo esperado de `retirar-prueba.md`, apuntado test a test.
 - Apunta las rutas de la unidad (`SKILL.md` §Las rutas de la unidad): se las pasas a los dos
   revisores de código.
 - El runtime del paso 5 sigue vivo: `/fit-unit` anda su tramo sobre esa misma instancia.
@@ -69,8 +70,9 @@ por el control, y mira si lo compartido se usó entero. Corre en tu contexto: s�
 mientras los otros leen. Aquí no arregla nada: lo que encuentre es un hallazgo más del triaje.
 
 En una reconstrucción acotada (`retirar-prueba.md` §Rehacer), `/fit-unit` no se lanza: no tocó
-código compartido —un fichero de producto de sus rutas, no un test, que también tocó otra unidad
-o que usa el código de otra—, y si lo hubiera tocado sería entera. Dilo en el triaje con una
+código compartido —un fichero de producto de sus rutas, no un test ni un fichero de registro al
+que solo añade líneas, que también tocó otra unidad o que usa el código de otra—, y si lo
+hubiera tocado sería entera. Dilo en el triaje con una
 línea `hallazgo:`. Y `/security-review`, solo si lo que cambió toca una frontera.
 
 ### Mientras leen

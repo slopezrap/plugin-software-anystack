@@ -155,7 +155,9 @@ Su prueba no es que una llamada salga bien: es que su evidencia declarada quede 
   esa deuda, su entrada con `stored_value` y `same_value`, por la misma corrida.
 - Motor con modelo: su evaluación —conjunto, umbral, `passed/total`—, el punto de control leído
   del almacén, la alternativa disparada y el perímetro leído del agente en ejecución. Y si esta
-  unidad cierra el bucle de evaluación, su `eval_loop`. Las ejecuciones que cuentan en
+  unidad cierra el bucle de evaluación, su `eval_loop`. Cuántos casos del conjunto siguen
+  provisionales (`construir.md`), en `eval_result` y en una línea `pendiente:`: hasta que una
+  persona los confirme, ese número lo ve quien lee el resumen. Las ejecuciones que cuentan en
   `passed/total`, y las de un valor comparado, acabaron en `hecha`, leído del almacén; una que
   acabó en `alternativa` solo cuenta para probar la alternativa.
 - Flujo: su sección de `bateria.md`, entera, en la unidad que lo trae.

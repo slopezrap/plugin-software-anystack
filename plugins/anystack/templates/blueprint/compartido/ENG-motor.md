@@ -111,6 +111,7 @@ limites: { max_pasos: <N>, max_llamadas_al_modelo: <N>, presupuesto: "<CANTIDAD_
 criterio_de_parada: "<qué cuenta como terminado — los topes duros son los límites>"
 evaluacion:
   conjunto_de_referencia: "<ruta, o el DOM-* que lo guarda cuando hay evaluación en vivo>"
+  de_partida: "<persona: la línea de ORIGINAL.md que trae los casos | agente: los escribe uno que no construye el motor, provisionales hasta que una persona los confirme | lista: los términos, excepciones y tests de la lista a mano que sustituye>"
   criterios: ["<CRITERIO>", "<CRITERIO>"]     # la rúbrica, con su versión
   umbral: 0.9
   en_vivo:                              # AGT/EVAL: tráfico real, juez de otro fabricante, una persona confirma
@@ -163,7 +164,7 @@ es una lista con una entrada por motor que prueba la unidad, cada una con la for
 ```json
 { "engine_assertions": [
   { "engine": "ENG-<motor>", "kind": "agent_graph",
-    "eval_result": { "golden_set": "<ruta>", "passed": 18, "total": 20, "threshold": 0.9 },
+    "eval_result": { "golden_set": "<ruta>", "passed": 18, "total": 20, "threshold": 0.9, "provisional": 0 },
     "checkpoint_value": "<leído del almacén>", "checkpoint_evidence": "<ruta>",
     "fallback_tested": true, "fallback_evidence": "<ruta>",
     "tool_perimeter": { "declared": { "<motor>": ["<herramienta>"], "<subagente>": ["<herramienta>"] },
@@ -178,6 +179,9 @@ es una lista con una entrada por motor que prueba la unidad, cada una con la for
 ] }
 ```
 
+- `provisional` cuenta los casos del conjunto que aún no ha confirmado una persona: los de
+  partida, que escribió un agente que no construyó el motor. Quien lo construye no escribe ni
+  cambia un caso: se examinaría a sí mismo.
 - `bound` se lee **del agente en ejecución**, no del código, y no contiene nada fuera de
   `declared`. Cada subagente, con su lista, no la del padre.
 - `eval_loop` lo debe **la unidad que cierra el bucle** (`AGT-<arnes>`, sección EVAL). Un motor

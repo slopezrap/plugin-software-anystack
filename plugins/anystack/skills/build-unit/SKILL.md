@@ -205,7 +205,8 @@ cierto; uno «anulado» no lleva test, y el que tenía se quita.
 La comprobación de conjunto: `<COMMAND_TEST>`, `<COMMAND_BUILD>`, `<COMMAND_LINT>` y
 `<COMMAND_SMOKE>`, cada una con su salida como manda la «Política de evidencia» de `stack.md`.
 El código de salida es el hecho. Lo que falle aquí sin haber fallado capa a capa es de
-integración: arréglalo donde esté, con los tres intentos. En una reconstrucción acotada, al
+integración: arréglalo donde esté, con los tres intentos —salvo un rojo esperado:
+`retirar-prueba.md`—. En una reconstrucción acotada, al
 acabar, el código compartido y qué se prueba en vivo: `retirar-prueba.md` §Rehacer.
 
 ## 5. Probar en vivo
@@ -262,9 +263,8 @@ retomada, bloqueada. Lo que se firma es lo que `cierre` miró.
 - La evidencia, en `evidence/<ID>/`: ficheros de verdad —capturas, consola, red, registros,
   salidas de test, la consulta al almacén, `result.json` si es un motor— y el `result.txt` con
   los valores comparados y el porqué de lo decidido.
-- Si es una reconstrucción —su `result.txt` empieza por `reconstrucción:`—, antes de firmar
-  corre los tests de las unidades que la tienen en su `after`: se firmaron contra la versión
-  vieja. Si alguna falla, retírale la prueba (`retirar-prueba.md`) y dilo; no la arregles aquí.
+- Si es una reconstrucción, los tests de las que la tienen en su `after` ya corrieron con la
+  suite: el que afirma la regla vieja es rojo esperado (`retirar-prueba.md` §Rehacer). Dilo.
 - La línea: `firmada: <AAAA-MM-DD> — <qué se construyó>`, la última de `result.txt`.
 - Un solo commit, `<ID>: firmada — <qué>`, con lo que es de la unidad, ruta a ruta: su código y
   sus tests, `evidence/<ID>/`, lo que tocó de `blueprint/` y de `obra/`, lo que movió a

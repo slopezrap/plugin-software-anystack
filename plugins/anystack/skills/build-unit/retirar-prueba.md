@@ -1,8 +1,8 @@
 # /build-unit — retirar la prueba de una unidad, y rehacerla
 
 Dos cosas que van juntas: quitarle a una unidad una prueba que ya no vale, y volver a
-construirla después. Lo abren `/build-unit` —su paso 1 al rehacer, y el 4 si es acotada; su paso
-10 y `evaluar.md` al retirársela a otra—, `/reslice`, `/design-ref`, `/audit-product` y
+construirla después. Lo abren `/build-unit` —su paso 1 al rehacer; el 4, con un rojo esperado
+o si es acotada; y `evaluar.md` al retirársela a otra—, `/reslice`, `/design-ref`, `/audit-product` y
 cualquier skill que reescriba una regla que otras unidades citan (`decidir.md` §4).
 
 ---
@@ -35,6 +35,17 @@ irreversible—:
 Sin `evidence/<ID>/`, el mapa ya la ve sin empezar. Su código no se toca: rehacerla es su
 propio `/build-unit`.
 
+Sus tests tampoco se tocan, y siguen en la suite. Los que fallen hasta que se rehaga son
+**rojo esperado**: un test en rojo que cita un criterio de una unidad con `history/<ID>/` que
+no se ha vuelto a firmar —sin `evidence/<ID>/`, o con una cuya última línea terminal no es
+`firmada:`— y cuyo fichero sigue en `blueprint/unidades/`, y que ya fallaba antes de tu cambio
+o falla por lo que cambió la entrada que la reabrió. Uno suyo que pasaba en tu corrida anterior
+y cae con tu cambio lo rompiste tú, y se arregla en lo tuyo. La suite de cualquier otra unidad
+cuenta como verde si todos sus rojos son esperados —leídos de su salida, test a test: el
+código de salida ya no basta—, cada uno en una línea `pendiente: rojo esperado — <el test> —
+<ID>` de su `result.txt`. Nadie los arregla, los salta ni los borra fuera del `/build-unit` de
+esa unidad, y `main` no sube con ninguno (`/build-loop` §6).
+
 ### A quién se le retira
 
 - Por el ID de la regla que cambió, no por el fichero: busca ese ID en `blueprint/unidades/`.
@@ -49,7 +60,7 @@ propio `/build-unit`.
   contenido solo cambia de sitio.
 - Y las que se apoyan en ella: si lo que cambió es lo que una unidad afirma —su dato, su
   contrato—, las que la tienen en su `after` se miran con sus tests, no se retiran por defecto:
-  lo hace el paso 10 al rehacerla.
+  lo hace §Rehacer, con la suite del paso 4.
 
 Solo el paso 10 de `/build-unit` pone la firma; la retira cualquiera que tenga el hecho que la
 desmiente, y lo dice.
@@ -109,6 +120,9 @@ primera línea y va en ella, porque tras compactar solo queda `result.txt`:
                          · la reabrió un fallo sin regla concreta: /build-unit <ID>
                            rehacer, o una entrada que, en lo que dice de ella, trae algún
                            hallazgo o cambio sin una regla que cita ni un criterio suyo
+                         · le añadieron un trozo: una entrada de /new-unit la nombra en su
+                           `written_to` —recibe el trozo— y en su `reopens:`. Es superficie
+                           nueva, no una corrección
                          · se revirtió su código: hay un `<ID>: revertida` posterior a la
                            firma (/build-loop §6)
                          · al rehacerla toca código compartido: se ve desde el paso 4
@@ -143,6 +157,12 @@ cambio toca:
                           frontera (evaluar.md)
 ```
 
+Si al rehacerla un test de otra unidad sale en rojo, mira qué afirma. Si afirma la regla vieja
+—o lo que esta unidad deja ahora distinto a propósito—, no lo arregles ni toques esa unidad:
+si aún tiene su evidencia, retírasela como arriba, con su entrada, y su test pasa a rojo
+esperado; la rehace su `/build-unit`. Si falla por otra cosa, lo rompiste tú: arréglalo en lo
+tuyo.
+
 Lo que sale de una orden sin conducir la app se repite siempre: la suite y el `result.json` de
 un motor determinista (`prueba-en-vivo.md` §7), que `review-unit` abre en la carpeta nueva. Los
 criterios que no se prueban en vivo los cubren la suite nueva y esas capturas: la evidencia de
@@ -159,6 +179,10 @@ El código compartido es un fichero de código de producto de las rutas de la un
                          en el código de producto que no es suyo da algún fichero:
                          quién importa lo que tocó, como en /fit-unit §4
 ```
+
+Un fichero de registro —los que lista «Patrones» de `obra/stack.md`— no cuenta si esta
+reconstrucción solo le añade líneas: `git diff HEAD --numstat -- <ruta>` da 0 en su segunda
+columna, las borradas. Si cambia o borra una que ya estaba, cuenta.
 
 Suyo es lo que tocaron sus firmas, `git log --name-only --format= --grep='^<ID>: firmada'`, y
 lo que tiene sin commitear. En una acotada, míralo al acabar el paso 4. Si toca alguno, pasa a

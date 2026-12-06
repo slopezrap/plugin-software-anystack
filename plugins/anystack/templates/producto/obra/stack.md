@@ -34,6 +34,18 @@ reescribe la línea con su ID.
 
 - `<LO QUE SE HACE SIEMPRE ASÍ, EN UNA LÍNEA>` — `<DEC-nnn>`
 
+### Ficheros de registro
+
+Los ficheros a los que cada unidad añade sus propias líneas sin cambiar lo que hacen las de las
+demás: el catálogo de textos, el registro de módulos, una tabla de rutas donde el orden no
+decide. Nunca el esquema ni la forma de un dato que otras leen, ni una tabla con precedencia.
+Una línea por fichero, con el ID de su decisión; la escribe `/init-build`, o la unidad que crea
+uno. Al rehacer una unidad, añadirles líneas no cuenta como tocar código compartido
+(`retirar-prueba.md` §Rehacer, de `/build-unit`); cambiar o borrar una que ya estaba, sí. Si
+el formato separa las líneas —la coma de un JSON—, la nueva va antes de la última.
+
+- `<RUTA>` — `<QUÉ REGISTRA>` — `<DEC-nnn>`
+
 ## Órdenes canónicas
 
 Una trampa que muerde al correr una orden va en una línea de comentario junto a ella (forma y
@@ -142,7 +154,9 @@ sitio: `trampas.md` de `/build-unit`).
   navegador que hacía falta. Se lee en el recuento de saltados: una suite que sale 0 con esos
   tests saltados no prueba nada.
 - Ninguna prueba se cierra con constantes locales, JSON de demostración ni respuestas
-  simuladas: lo que se ve sale del almacén por el camino real.
+  simuladas: lo que se ve sale del almacén por el camino real. La suite no llama a un modelo:
+  las guardas de un motor con modelo se prueban en seco, y lo que hace el modelo lo prueba su
+  evaluación (`.claude/rules/engines-pipelines.md`).
 - `<COMMAND_RESET>` no es evidencia: es para una unidad que se bloquea. Una prueba que solo
   sale en verde tras vaciar el almacén no prueba lo que afirma.
 - **Se comprueba desde donde vive quien lo consume, no desde donde es cómodo**: un puerto que

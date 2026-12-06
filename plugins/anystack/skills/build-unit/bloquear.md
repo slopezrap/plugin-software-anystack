@@ -140,8 +140,8 @@ depende de cuántos stashes haya encima:
 cualquier capa que se dio por cerrada puede no estarlo: las líneas `capa:` anteriores a la
 `bloqueada:` valen como historia, no como estado. Vuelve a cerrar cada capa con su orden.
 
-**4. Cuando la suite pase, suelta el stash.** `drop` no acepta un commit: hay que darle su
-posición.
+**4. Cuando la suite pase —verde admite el rojo esperado de `retirar-prueba.md`—, suelta el
+stash.** `drop` no acepta un commit: hay que darle su posición.
 
 ```
    git stash list --format='%gd %h'        busca la línea de ese commit: te da su stash@{n}

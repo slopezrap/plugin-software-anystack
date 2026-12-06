@@ -137,7 +137,8 @@ Con las órdenes de `obra/stack.md`, cada una con su salida a `evidence/AUDIT-<f
   aprobado, y su dueño es `/design-ref`.
 
 El código de salida es el hecho: un test en rojo es el producto roto, y entra directo al
-triaje. Una orden sin resolver en `stack.md` se saca del proyecto y se escribe allí; si no sale,
+triaje —salvo un rojo esperado (`retirar-prueba.md`): se nombra con su unidad y no se toca; la
+rehace su `/build-unit`—. Una orden sin resolver en `stack.md` se saca del proyecto y se escribe allí; si no sale,
 para y di cuál falta.
 
 ## 5. Lo que sobra entre el blueprint y el árbol

@@ -195,7 +195,7 @@ el paso 6 lo dice.
 ## 5. Resumen
 
 `fase: subir`. Si el `resumen.md` de esta oleada ya está commiteado, la persona ya contestó: a
-las tres lecturas del paso 6. Si en `desde`..HEAD hay un `blueprint: … sustituye a …` sin un
+las lecturas del paso 6. Si en `desde`..HEAD hay un `blueprint: … sustituye a …` sin un
 `reslice:` detrás, un «no» se cortó: sigue por el punto que le falte de
 `${CLAUDE_PLUGIN_ROOT}/skills/build-loop/rechazo.md` —el 3 si a esa entrada la tomó una unidad
 firmada y no hay `<ID>: revertida` detrás; si no, el 4—. Si no, la señal, una última vez: si
@@ -231,6 +231,8 @@ intentos al mismo fallo; si cambia lo que afirma su evidencia, se le retira la p
 **No se sube con la suite en rojo.** La última corrida entera —la de la higiene, si corrió—
 tiene que estar en verde. Si no, arréglalo —`<ID>: arreglo — <qué>`—; si no se consigue, la
 oleada se queda en `fase: subir`, dicho con la unidad y el fallo, para que lo mire una persona.
+Un rojo esperado (`build-unit/retirar-prueba.md`) no se arregla aquí ni para esta fase: sigue,
+con su pregunta y su resumen, y la lectura «suite» deja la oleada en local.
 
 Si lo que va a subir —lo que no ha visto una persona, `estado.md` §5— trae alguna decisión
 irreversible, **espera el visto bueno de la persona**: enséñaselas y pregunta, una sola vez, si
@@ -243,7 +245,8 @@ contestó.
   en `${CLAUDE_PLUGIN_ROOT}/skills/build-loop/rechazo.md`. Ábrelo con `Read` y síguelo entero.
 
 Después, lo que contestó al final de `resumen.md` —o nada, si no hubo pregunta—, y commit
-`oleada: <fecha> — resumen` con él (`estado.md` §5). Antes de `git push`, tres lecturas:
+`oleada: <fecha> — resumen` con la carpeta de la oleada (`estado.md` §5). Antes de `git push`,
+cinco lecturas:
 
 ```
    remoto   `git remote get-url origin` no está vacío. Sin remoto: dilo y cierra la oleada
@@ -252,6 +255,11 @@ Después, lo que contestó al final de `resumen.md` —o nada, si no hubo pregun
    árbol    `git status --porcelain` no enseña nada tuyo sin commitear. Lo que haya en
             blueprint/ o design/ de alguien que aún escribe no impide subir: el push lleva
             commits
+   suite    la última corrida entera no trae ningún rojo esperado. Si lo trae, no se sube:
+            dilo, con las unidades que faltan por rehacer, y cierra en local
+   retenido en lo que no ha subido, ningún `blueprint: … — sin revertir` (rechazo.md) tiene
+            en el `reopens:` de su entrada una unidad del blueprint sin firmar después de
+            ella (`estado.md` §5). Si la tiene, no se sube: dilo, con ellas, y cierra en local
 ```
 
 Y `git push origin main` —la primera vez, `main` no sigue a ninguna rama—, nunca `--force`. Si
