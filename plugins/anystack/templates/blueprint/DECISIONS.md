@@ -58,7 +58,7 @@ caber, y `/status` avisa de las que pasan de 200 caracteres.
 ```yaml
 id: DEC-001
 date: AAAA-MM-DD
-decided_by: "<PERSONA | derivada: REGLA | inclinada: REGLA | juicio: RAZÓN>"
+decided_by: "<PERSONA | derivada: LÍNEA DE UNA PERSONA | inclinada: LÍNEA | juicio: RAZÓN>"
 irreversible: false
 trigger: "<uno de los de «Los campos»>"
 unidad:                         # si se tomó construyendo una

@@ -10,6 +10,27 @@ abriera otra revisión entera, la unidad no terminaría nunca.
 
 ### Antes de lanzar
 
+- **Cada criterio, citado por algún test** —salvo uno «anulado»— con la cita del paso 3,
+  `<ID> AC<n>`. Corre la búsqueda de abajo, sin fichero de salida, y compárala con los criterios
+  de su fichero —sin salida, no sale ninguno—. Al que no salga, escríbele ahora su test, que lo
+  cite así, y míralo en rojo una vez (`.claude/rules/testing.md`); si su test ya existe sin el
+  ID, pónselo. La búsqueda solo dice que la cita existe: si el test afirma el criterio lo juzga
+  `review-unit`, que lo bloquea igual. En una reconstrucción entran también los que no se
+  rehacen: sus tests están commiteados, y la búsqueda los ve.
+
+```
+   git grep --untracked -h -o -w -E '<ID> AC[0-9]+' -- ':^blueprint' ':^evidence' ':^history'
+```
+
+- **Cada `derivada`, antes que el revisor**: la de cada línea `decisión:` de `result.txt` y la
+  de cada entrada de `DECISIONS.md` que leíste en el paso 2 —en una reconstrucción, solo las
+  posteriores a la firma de su línea `reconstrucción:`—. Abre la línea que cita —sin ninguna,
+  es `juicio:`— y la cabecera de su fichero, y contesta con `decidir.md` §1: ¿la escribió una
+  persona —o, en un cómo o en un hecho de su §5, es un hecho del proyecto—?, ¿prohíbe toda la
+  alternativa, no una parte? Si no, di lo que es —`inclinada:` con esa línea, o `juicio:`—;
+  cambia la etiqueta, no lo decidido. Sin commitear, ahí mismo; una commiteada no se edita: una
+  línea `decisión:` nueva que la corrige, o una entrada que la nombra en `supersedes`.
+  Corregirla aquí no gasta una vuelta: es lo que la ahorra.
 - La última suite, posterior al último cambio de código, está en verde, y la prueba en vivo del
   paso 5, hecha: no se manda a revisar lo que ya se sabe roto. «En verde», aquí y hasta el paso
   10, admite el rojo esperado de `retirar-prueba.md`, apuntado test a test.
@@ -199,7 +220,8 @@ vuelta acaba en verde, o la unidad se bloquea: no pidas el cierre con la suite e
   iteres: bloqueada, con ese punto.
 - Cada decisión de producto tomada al arreglar —una regla que resultó estar mal— deja su línea
   `decisión:` en `result.txt`, con su `DEC-nnn` si la hereda otra unidad: es lo único de la
-  vuelta que nadie más ha mirado, y así queda a la vista de `cierre`.
+  vuelta que nadie más ha mirado, y así queda a la vista de `cierre`. Si dice `derivada`, antes
+  de pedir el cierre pásale la prueba de §Antes de lanzar.
 - Solo los bloqueos. Lo que toques sin que un bloqueo lo pida no lo ha mirado nadie ni lo va a
   mirar `cierre`.
 

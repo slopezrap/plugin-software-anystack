@@ -268,7 +268,7 @@ nueva.
   comparado, lo arreglado, lo retirado, y lo parado esperando a una persona, con su razón: una
   promesa declarada que no hay con qué provocar también va ahí.
 - **Un commit**, `AUDIT-<fecha>-<commit> — <qué>` —el nombre de su carpeta—, con lo tuyo, ruta
-  a ruta.
+  a ruta, y la memoria de `validate-runtime` si la escribió.
 - **Si tocó `blueprint/` o retiró alguna prueba, invoca `anystack:reslice`** con la
   herramienta `Skill`: obedece el `reopens:` y apaga la señal.
 - **Cuéntaselo a la persona**: los dos flujos y su diferencia, lo que cuadra, lo arreglado, lo

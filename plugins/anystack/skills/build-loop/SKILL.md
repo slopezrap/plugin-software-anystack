@@ -9,7 +9,7 @@ allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *), Bash(grep *)
 
 Una **oleada** son las unidades que ya se pueden construir —y las que solo esperan a otra de
 ellas—, de principio a fin y sin nadie delante entre una y otra. `$ARGUMENTS` es el tope de
-unidades; sin él, el frente entero.
+unidades.
 
 ```
    1 abrir       el cursor; el mapa y el frente; el blueprint, reconciliado
@@ -40,8 +40,8 @@ de la oleada y no de una unidad va a su carpeta, `evidence/OLEADA-<fecha>-<desde
                              Con `frente: []`, `fuera: []` y una `fase` que no es `higiene`
                              ni `subir`, el paso 1 no terminó: vuelve a él. Si no, sigue por
                              su `fase` —`subir` entra por el paso 5—, con su `desde`, su
-                             `frente` y su `tope`; si nombra una unidad, retómala lo
-                             primero: /build-unit <ID>, y al volver, el paso 3d
+                             `frente` y su `tope` (`estado.md` §1); si nombra una unidad,
+                             retómala lo primero: /build-unit <ID>, y al volver, el paso 3d
    no lleva `oleada:`        es una unidad lanzada a mano que se quedó a medias: el paso 1
    y nombra una unidad       la retoma, ya dentro de la oleada
 ```
@@ -88,10 +88,10 @@ si ya es `higiene` o `subir`.
 - **¿Cambió el blueprint sin reconciliar?** La señal de `estado.md` §4. Si se enciende, invoca
   `anystack:reslice` con la herramienta `Skill` y síguelo entero antes de calcular el frente: un
   reslice lo cambia.
-- **El frente**: el que define `estado.md` §3, en su orden y hasta el tope. La fundación que
-  abrió la unidad retomada arriba —su `<ID>: abre <otra>` ya está en `desde`..HEAD— no entra:
-  entra en la siguiente. Las bloqueadas sin resolver no se reintentan solas. Di lo que queda
-  fuera y por qué.
+- **El frente**: el que define `estado.md` §3, en su orden y hasta el tope; sin él, pregunta
+  (`estado.md` §1). La fundación que abrió la unidad retomada arriba —su `<ID>: abre <otra>` ya
+  está en `desde`..HEAD— no entra: entra en la siguiente. Las bloqueadas sin resolver no se
+  reintentan solas. Di lo que queda fuera y por qué.
 - **Si el frente está vacío** y hay commits sin subir —`git log origin/main..HEAD`; con remoto
   y sin `origin/main`, todos; sin remoto, los de después de la última oleada cerrada, o todos
   si no hay ninguna (`estado.md` §5)—, la oleada no construye pero sigue: directa al paso 4. Si
