@@ -122,8 +122,8 @@ línea de arriba; hasta entonces, debajo solo van los que trae una persona, cada
 que se quita se queda «anulado» y ningún número se reutiliza—, cada uno con un hecho observable
 y, entre paréntesis, su origen: el ID de la regla de la que sale, o, si no tiene,
 `(Al terminar)`, `(Lo que valida)`, `(Cómo ocurre)`, `(ui_states)`, `(Mide)`, `(design_ref)` o,
-en un criterio de borde, `(borde: <clase>)`. Las formas: «Cuando…», «Si…», «Mientras
-`<estado>`…», «Donde `<contexto o rol>`…».
+en un criterio de borde, `(borde: <clase>)`, con el ID de su regla detrás si lo tiene. Las
+formas: «Cuando…», «Si…», «Mientras `<estado>`…», «Donde `<contexto o rol>`…».
 
 - **AC1:** Cuando `<…>`, el sistema `<…>`. (`<BR-n>`)
 - **AC2:** Si `<la condición de ERR-1>`, el sistema `<lo que ERR-1 promete>`. (ERR-1)

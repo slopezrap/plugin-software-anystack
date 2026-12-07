@@ -112,7 +112,8 @@ pantalla; una respuesta o un formato que un criterio promete distinto de una lí
 **8. El borde de una acción, sin criterio.** Por cada acción de la unidad —la de su actor, o la
 que lanza un horario o un evento— y cada dato que enseña o cuenta, cada clase de esta lista que
 le toca y que no cubre ningún criterio: ni uno suyo, ni uno que la cubra para todas, de la
-unidad que construye la pieza compartida que la resuelve o de una firmada antes. Lo que hace
+unidad que construye la pieza compartida que la resuelve, de una anterior de este mismo
+contrato o de una firmada antes. Lo que hace
 el servicio con dos a la vez ya es de su `DOM-*`; aquí, lo que hace la acción de la unidad. Una
 clase que no le toca no es hallazgo, ni pide una línea «no aplica». En una unidad con
 `history/<ID>/` —una reconstrucción—, solo las acciones de los criterios re-derivados o

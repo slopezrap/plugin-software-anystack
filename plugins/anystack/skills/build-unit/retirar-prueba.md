@@ -197,6 +197,9 @@ no se reescribe:
    reconstrucción: en vivo: <cada criterio, con la regla que cita o lo cambiado que lo alcanza>
 ```
 
+No lista los criterios de borde que su test ya provoca de punta a punta (`prueba-en-vivo.md`
+§4): ésos no van en vivo.
+
 Si después cambia lo que hay que probar —el paso 5 o un arreglo cambian código, o se retoma con
 otra regla cambiada—, mira otra vez el código compartido y añade otra línea `en vivo:` con lo
 nuevo: ninguna se reescribe, y cuentan todas. Sin ninguna al entrar al paso 5, escríbela antes.

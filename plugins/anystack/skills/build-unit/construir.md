@@ -62,7 +62,8 @@ en ella.
   de hora ni una línea de registro—: lo construyes ahora. Lo que decide con la hora la lee de él
   y espera con él —un núcleo puro la recibe por parámetro—; su orden corre aparte, como dice su
   comentario en `stack.md`; y un test con la configuración de producción prueba que allí no
-  arranca movido. En el paso 10, la orden va a «Órdenes canónicas».
+  arranca movido. La orden la pones ya en «Órdenes canónicas» —`validate-runtime` la lee de
+  ahí en el paso 5—, y se commitea con la unidad, en el paso 10.
 - Si el proyecto no existe, esta unidad crea el esqueleto, solo lo que ella necesita, en las
   carpetas que fijó `/init-build`.
 - Si al escribir tests, un motor o un flujo sus reglas —`.claude/rules/testing.md`,

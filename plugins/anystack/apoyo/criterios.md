@@ -85,23 +85,24 @@ que la construye o, si ya se firmó sin él, de la primera que lo necesita, una 
 firmada ya lo cubre para todas —con `(borde: …)` o, anterior a esta lista, con un criterio que
 lo dice para todas—, cuenta, y las demás no lo copian: escriben solo lo que añade su acción. En
 una reconstrucción —tiene `history/<ID>/`—, solo las acciones de los criterios que re-derivas o
-añades: lo demás ya se firmó así. Cada criterio de borde lleva `(borde: <clase>)` en su origen,
-y lo que se ve o se dice en él sale de las reglas que ya hay —sus `ERR-n`, los `ARM-n`, el
-catálogo de textos, «Patrones»—; si pide una elección de producto nueva —un texto o un
-comportamiento que ninguna regla dice—, es una decisión, como cualquier intención (abajo). Lo
-prueba su test; a la prueba en vivo va solo el que su test no provoca de punta a punta
-(`prueba-en-vivo.md` §4).
+añades: lo demás ya se firmó así. Cada criterio de borde lleva `(borde: <clase>)` en su origen
+y, si lo que se ve o se dice en él sale de una regla con ID —un `ERR-n`, un `ARM-n`—, también
+ese ID detrás, `(borde: dos veces, ERR-3)`, para que un cambio de esa regla lo alcance (§3). Lo
+demás sale del catálogo de textos, si lo hay, o de «Patrones»; si pide una elección de producto
+nueva —un texto o un comportamiento que ninguna regla dice—, es una decisión, como cualquier
+intención (abajo). Lo prueba su test; a la prueba en vivo va solo el que su test no provoca de
+punta a punta (`prueba-en-vivo.md` §4).
 
-Cada uno con las formas del molde —«Cuando…», «Si…», «Mientras…», «Donde…»—, que pase el test
-de la frase (`blueprint/README.md`), sin palabras-señal ni cifras sin origen, y acabado en su
+Cada uno con las formas del molde —«Cuando…», «Si…», «Mientras…», «Donde…»—, que pase el test de
+la frase (`blueprint/README.md`), sin palabras-señal ni cifras sin origen, y acabado en su
 origen entre paréntesis: el ID de la regla de la que sale —`(ERR-2)`, `(DOM-pedido/TP-1)`,
 `(PERM-3)`, `(BR-4)`—, o, lo que no tiene ID, una de estas formas fijas: `(Al terminar)`,
 `(Lo que valida)`, `(Cómo ocurre)` para una variante, `(ui_states)`, `(Mide)`, `(design_ref)`,
-`(borde: <clase>)` en un criterio de borde; y lo de `compartido/` sin ID propio, su fichero y su
-campo: `(ENG-<motor>/umbral)`, `(PIPE-<flujo>/reintentos)`. Por esa cita se sabe qué criterios
-toca un cambio de regla o de diseño (§3), y quien revisa ve de dónde viene cada uno. Lo que
-promete de una respuesta o de un formato es como lo fija «Patrones» de `obra/stack.md`, con lo
-que esa línea pide.
+`(borde: <clase>)` en un criterio de borde, con el ID de su regla detrás si lo tiene; y lo de
+`compartido/` sin ID propio, su fichero y su campo: `(ENG-<motor>/umbral)`,
+`(PIPE-<flujo>/reintentos)`. Por esa cita se sabe qué criterios toca un cambio de regla o de
+diseño (§3), y quien revisa ve de dónde viene cada uno. Lo que promete de una respuesta o de un
+formato es como lo fija «Patrones» de `obra/stack.md`, con lo que esa línea pide.
 
 Lo que no se puede escribir como hecho es intención: se decide con `decidir.md` y se escribe en
 el fichero. Si la decides con `juicio:`, va además a `DECISIONS.md` con `unidad: <ID>`, aunque
