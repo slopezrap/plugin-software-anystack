@@ -74,9 +74,11 @@ No hay tabla de unidades: el mapa se calcula del blueprint y de `evidence/`.
   mirar ficheros, `Read`; para buscar, `Grep` y `Glob` o, si la sesión no los trae,
   `grep -rnE` y `find`, sueltos; para escribir ficheros, `Write` y `Edit`. Lo que no termina o
   tarda —el runtime, la espera del CI— va en segundo plano con la propia herramienta, no con
-  `&`, y se espera con órdenes sueltas, o con `sleep` en primer plano, menos de diez minutos
-  cada vez. Un agente no termina su turno para esperar: al terminarlo ha terminado, y lo que
-  dejó en segundo plano ya no lo lee nadie. La única excepción es la forma de la evidencia,
+  `&`, y se espera con órdenes sueltas, o con `sleep` en primer plano y el `timeout` de la
+  llamada por encima del sleep, diez minutos como mucho cada vez. Un subagente no termina su
+  turno para esperar: al terminarlo ha terminado, y lo que dejó en segundo plano ya no lo lee
+  nadie. Por eso un subagente que vuelve ha terminado, diga lo que diga; si dice que espera,
+  continúalo con `SendMessage`. La única excepción es la forma de la evidencia,
   `<orden> > evidence/<ID>/<orden>.log 2>&1; echo "exit=$?"`
   (`obra/stack.md`), entera en una llamada: un `echo` suelto ya no da el código de esa orden.
 - Sin ramas: todo va a `main` local, que sube una vez por oleada. **Nunca `git add -A` ni

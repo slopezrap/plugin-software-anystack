@@ -20,9 +20,9 @@ ve se compara contra valores que tú anotaste antes; y la evidencia la abres tú
   sesión, una semilla— falla con un síntoma que no nombra su causa y se lee como un defecto de
   esta unidad. Si la orden informa algo pendiente, arréglalo antes de gastar una corrida.
 - Arranca tú, una vez por plataforma, en segundo plano, y espera a que responda. Tú y no el
-  agente: lo que arranca un agente se para cuando él termina, y `/fit-unit` anda su tramo sobre
-  esa misma instancia. Recorre los escenarios sobre ella: cada relanzamiento reconstruye la app
-  entera. En móvil, `<COMMAND_ANDROID_RUN>` o `<COMMAND_IOS_RUN>` la dejan enganchable.
+  agente: lo que arranca un agente no lo vigila nadie cuando él termina, y muere con la sesión;
+  y `/fit-unit` anda su tramo sobre esa misma instancia. Recorre los escenarios sobre ella:
+  cada relanzamiento reconstruye la app entera. En móvil, `<COMMAND_ANDROID_RUN>` o `<COMMAND_IOS_RUN>` la dejan enganchable.
 - Si ya hay un runtime vivo, solo vale si trae el código de esta unidad: en una oleada la app
   lleva viva desde la primera unidad, y engancharse a un binario que no lleva lo que acabas de
   escribir da un verde falso sin avisar. Si tocaste código que debería estar sirviendo,
@@ -105,18 +105,19 @@ Mientras conduce, no edites lo que ese runtime sirve: una recarga a mitad deja e
 evidencia capturas de dos versiones, y un criterio que falla ya no se sabe contra cuál. Lo que
 veas tú mientras tanto, apúntalo en `result.txt` y arréglalo cuando vuelva.
 
-**Cuando vuelve, ha terminado**, diga lo que diga su último mensaje. Si dice que espera —un
-ciclo, un temporizador—, no espera: lo que dejó en segundo plano ya no lo lee nadie, y tú no
-esperes su resultado. Relánzalo con lo que le faltó y con que espere con `sleep` en primer
-plano. En una oleada, terminar tu turno a esperar algo que ya no está en marcha la para: nadie
-te despierta.
-
 - Si actúan dos personas que se afectan —una envía y la otra recibe—, las dos a la vez, cada
   una en su sesión. Por turnos se prueban dos pantallas; lo que se rompe es lo que pasa entre
   ellas. Sin con qué abrir dos sesiones, ese criterio no está probado: dilo así.
 - Con más de una plataforma, compara lo que devolvió cada una entre sí, no solo contra la API.
 - Si hace falta una orden que «Cómo se comprueba» no trae —la consulta que de verdad comprueba
   lo que se ve, la semilla de un estado—, apúntala en `result.txt`: el paso 10 la escribe allí.
+
+**Cuando vuelve, ha terminado**, diga lo que diga su último mensaje. Si dice que espera —un
+ciclo, un temporizador—, no espera: lo que dejó en segundo plano ya no lo lee nadie, y no
+esperes otro resultado. Continúalo con `SendMessage`, que conserva lo que ya hizo, para que
+espere con `sleep` en primer plano y acabe; solo si no se puede, relánzalo con el encargo entero
+de arriba. En una oleada, terminar tu turno a esperar algo que ya no está en marcha la para:
+nadie te despierta.
 
 ## 5. Que la pantalla escriba
 
