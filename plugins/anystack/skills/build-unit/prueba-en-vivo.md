@@ -116,8 +116,8 @@ veas tú mientras tanto, apúntalo en `result.txt` y arréglalo cuando vuelva.
 ciclo, un temporizador—, no espera: lo que dejó en segundo plano ya no lo lee nadie, y no
 esperes otro resultado. Continúalo con `SendMessage`, que conserva lo que ya hizo, para que
 espere a la condición en primer plano y acabe; solo si no se puede, relánzalo con el encargo
-entero de arriba. En una oleada, terminar tu turno a esperar algo que ya no está en marcha la para:
-nadie te despierta.
+entero de arriba. En una oleada, terminar tu turno a esperar algo que ya no está en marcha la
+para: nadie te despierta.
 
 ## 5. Que la pantalla escriba
 
