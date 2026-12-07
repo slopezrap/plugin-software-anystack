@@ -109,7 +109,7 @@ el fichero. Si la decides con `juicio:`, va además a `DECISIONS.md` con `unidad
 no la herede nadie: es intención que nadie escribió y que se va a construir, y esa entrada es lo
 que el resumen enseña aparte y lo que `review-unit` comprueba. Una que escribas `derivada:`,
 antes de commitearla: ¿la línea que cita la escribió una persona —`decidir.md` §1— y prohíbe
-toda la alternativa? Si no, es `inclinada:` con una línea que §1 deje citar, o `juicio:`.
+toda la alternativa? Si no, es `inclinada:` con una línea que ese §1 deje citar, o `juicio:`.
 
 Si al escribirlos la unidad resulta tener dos objetivos de un actor (`cortar.md`), no los
 escribas: sale del frente y del `frente` del cursor —con las que dependen de ella dentro del

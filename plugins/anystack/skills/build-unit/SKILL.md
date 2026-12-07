@@ -199,7 +199,8 @@ vendrá:
 Corre el test de la capa que cierras, no la suite entera, y deja una línea `capa:` con la orden
 con que pasó. Cada criterio acaba con un test que lo cita por su número —`"SCR-012 AC2: el
 estado vacío enseña la acción principal"`—, escrito en la capa donde el criterio se vuelve
-cierto; uno «anulado» no lleva test, y el que tenía se quita.
+cierto —o, si solo una orden puede probarlo, en su línea `correr:` (`construir.md`)—; uno
+«anulado» no lleva test, y el que tenía se quita.
 
 ## 4. Correr
 

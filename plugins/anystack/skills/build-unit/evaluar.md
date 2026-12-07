@@ -149,7 +149,8 @@ la redacción, lo que es de gusto.
   cotejándola con la lista, y lo compartido a medias es nota. Lo que no pudo comparar —una vecina sin construir, un valor sin firmada que lo saque— no es
   «encaja»: `pendiente:`, y al resumen, como los de `review-unit`. Una pregunta que resultó ser
   producto sin decidir se decide aquí, con `decidir.md`, y deja su línea `decisión:` detrás de
-  las `bloqueo:`, donde la mira `cierre`; si la respuesta cambia lo que la unidad tiene que
+  las `bloqueo:`, donde la mira `cierre` —si dice `derivada`, antes la pregunta de «Cada
+  `derivada` tuya»—; si la respuesta cambia lo que la unidad tiene que
   hacer, es «un criterio sin cumplir».
 - Un hallazgo en un fichero que esta unidad no tocó, o en líneas que ya estaban en uno que
   tocó —un fallo antiguo de un fichero compartido al que añadió una línea—, no se arregla aquí,
