@@ -71,10 +71,10 @@ No hay tabla de unidades: el mapa se calcula del blueprint y de `evidence/`.
   legible y repetible tal cual en la evidencia, su código de salida es el suyo, y la que
   necesita otra configuración vive en `stack.md`, no en una línea suelta; fuera de una sesión
   con los permisos saltados, además, una cadena con una parte sin permitir pide permiso. Para
-  mirar ficheros, `Read`, y para buscar, `Grep` y `Glob` o, si la sesión no los trae, `grep -rnE`
-  y `find`, sueltos; para escribirlos, `Write` y `Edit`. Lo que no termina o tarda —el runtime,
-  la espera del CI— va en segundo plano con la propia herramienta, no con `&`, y se espera con
-  órdenes sueltas. La única excepción es la forma de la evidencia,
+  mirar ficheros, `Read`; para buscar, `Grep` y `Glob` o, si la sesión no los trae,
+  `grep -rnE` y `find`, sueltos; para escribir ficheros, `Write` y `Edit`. Lo que no termina o
+  tarda —el runtime, la espera del CI— va en segundo plano con la propia herramienta, no con
+  `&`, y se espera con órdenes sueltas. La única excepción es la forma de la evidencia,
   `<orden> > evidence/<ID>/<orden>.log 2>&1; echo "exit=$?"`
   (`obra/stack.md`), entera en una llamada: un `echo` suelto ya no da el código de esa orden.
 - Sin ramas: todo va a `main` local, que sube una vez por oleada. **Nunca `git add -A` ni

@@ -38,7 +38,7 @@ firmado, el candado y el rediseño abierto—, y en el paso 9, con su `cierre.md
 antes de aprobar: antes de proponer, un lector `Explore` por pantalla y otro que barra
 `DECISIONS.md` y `comun/armazon.md` buscando lo que un rediseño desharía; y en la relectura «por
 pantalla» del paso 6. Cada hallazgo vuelve con su `fichero:línea`, que compruebas antes de
-usarlo; los lectores, sin consola, no aprueban, no deciden ni escriben. Con menos de cinco,
+usarlo; los lectores solo leen: no aprueban, no deciden ni escriben. Con menos de cinco,
 léelas tú.
 
 ---

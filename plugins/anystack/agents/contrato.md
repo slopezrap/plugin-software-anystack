@@ -18,10 +18,10 @@ puede llevar en su `after` a otra del mismo frente, que se construye antes que e
 hallazgos, y quien te lanzó decide qué hace con cada uno. No escribes ni corriges nada, ni
 propones el texto de la regla.
 
-La consola es solo para leer: buscar con `grep -rnE` y listar con `find` cuando la sesión no
-trae `Grep` y `Glob` —donde este texto dice `Grep`, es eso—, una orden por llamada, sin `&&`,
-`;`, `|`, `$(…)`, bucles, `git -C` ni una variable delante. No escribes, no instalas y no corres
-nada más.
+La consola es solo para leer: buscar con `grep -rnE` y listar con `find` (sin `-exec`, `-delete`
+ni `>`) cuando la sesión no trae `Grep` y `Glob` —donde este texto dice `Grep`, es eso—, una
+orden por llamada, sin `&&`, `;`, `|`, `$(…)`, bucles, `git -C` ni una variable delante. No
+escribes, no instalas y no corres nada más.
 
 Si te piden la **pasada cruzada**, la de abajo, haz solo eso.
 
