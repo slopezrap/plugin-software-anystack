@@ -31,9 +31,10 @@ ve se compara contra valores que tú anotaste antes; y la evidencia la abres tú
   orden entera. Si vas a escribir o tocar un guion de preparación y captura, lee antes su «Cómo
   se escriben los guiones de preparación y captura»: fallan de formas que no se parecen a su
   causa.
-- El emulador, el almacén de pruebas y el perfil del navegador son estado compartido: antes de
-  instalar o sembrar, mira que no los esté usando otra sesión. Reinstalar por debajo le quita la
-  app a mitad de su prueba. Si está en uso, espera o usa otro objetivo.
+- El emulador, el almacén de pruebas, el reloj del producto y el perfil del navegador son estado
+  compartido: antes de instalar, sembrar o mover el reloj, mira que no los esté usando otra
+  sesión. Reinstalar por debajo le quita la app a mitad de su prueba. Si está en uso, espera o
+  usa otro objetivo.
 
 ## 2. Anota los valores, tú
 
@@ -198,6 +199,9 @@ animación que termina, una recarga.
   él, bloquéala, diciendo qué falta y a quién se pide; si ya está en «Lo que hay que pedir
   fuera» de `obra/stack-infra.md`, di desde cuándo se espera.
 - Un trabajo programado se prueba disparado por su programador, no llamando a su función: el
-  que nunca corre donde está desplegado pasa todos los tests.
+  que nunca corre donde está desplegado pasa todos los tests. En la unidad que lo trae, además,
+  una vez a la hora real, sin mover el reloj —con el horario corto que diga su
+  `lanzar_una_corrida`, si lo dice—: con el reloj movido se prueba lo que hace al vencer, no que
+  su programador lo dispare.
 - Lo que no se pudo comprobar por algo que no es de esta unidad —una vecina del recorrido que
   aún no existe—: una línea `pendiente:`, y sigue.

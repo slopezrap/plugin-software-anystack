@@ -46,6 +46,19 @@ el formato separa las líneas —la coma de un JSON—, la nueva va antes de la 
 
 - `<RUTA>` — `<QUÉ REGISTRA>` — `<DEC-nnn>`
 
+### El reloj del producto
+
+Lo que el producto decide o enseña con la hora —una caducidad, una edad, «hoy», un recuento del
+día, cuándo reintentar o disparar— la lee de su reloj, y lo que espera para eso lo espera con
+él; el núcleo puro de un motor la sigue recibiendo por parámetro, y lo que la pone por su cuenta
+—un valor por defecto del almacén, una librería con su reloj— no decide nada de eso. Lo mueve
+su orden de «Órdenes canónicas», solo en el objetivo local; en producción no trae con qué
+moverlo, y un test con su configuración lo prueba. Lo construye, con su orden y ese test, la
+primera unidad que lee la hora; si la línea de abajo dice «no aplica», ésa la sustituye con su
+decisión.
+
+- `<DÓNDE VIVE Y CÓMO SE LEE — o «no aplica»: nada depende de la hora>` — `<DEC-nnn>`
+
 ## Órdenes canónicas
 
 Una trampa que muerde al correr una orden va en una línea de comentario junto a ella (forma y
@@ -90,6 +103,14 @@ aquí va su llamada.
 # consultar el almacén: una consulta suelta, de solo lectura, contra el objetivo local.
 # Es la mitad «BD» de BD == API == pantalla
 <COMMAND_DB_QUERY>
+
+# mover el reloj del producto (Patrones), o «no aplica»; solo en el objetivo local —con otro,
+# sale distinto de cero sin tocar nada—. Sin argumento, dice su hora y si está movido.
+# `adelantar <duración>` vence en orden lo que esperaba en ese tramo (lo programado que no vence
+# así, con la orden de su flujo a esa hora); `fijar <hora>`, solo hacia delante; `volver`, con
+# el runtime parado, a la hora real y con el almacén local como antes de moverlo; sin nada
+# movido, no hace nada
+<COMMAND_CLOCK>
 
 # lint y comprobaciones estáticas
 <COMMAND_LINT>
@@ -171,10 +192,10 @@ aquí va su llamada.
 - **Ninguna comprobación informa éxito de lo que no ha verificado.** Lo que no se comprobó se
   dice pendiente.
 - Datos de prueba aislados y desechables. Ningún secreto en la evidencia: se tapa antes de guardar.
-- **Migrar, sembrar y rellenar, solo contra el objetivo de «URLs locales».** Nunca contra un
-  almacén compartido o de producción salvo que una persona lo nombre aquí. Si hace falta una
-  reparación en producción: la unidad se bloquea, se escribe el plan seguro y lo aprueba una
-  persona fuera de este flujo.
+- **Migrar, sembrar, rellenar y mover el reloj, solo contra el objetivo de «URLs locales».**
+  Nunca contra un almacén compartido o de producción salvo que una persona lo nombre aquí; el
+  reloj, en producción ni así. Si hace falta una reparación en producción: la unidad se bloquea,
+  se escribe el plan seguro y lo aprueba una persona fuera de este flujo.
 
 ## Dónde leer los registros
 

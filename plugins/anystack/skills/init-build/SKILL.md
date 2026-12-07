@@ -130,10 +130,11 @@ Se decide cuando:
   contradicen;
 - un huérfano del paso 2;
 - una decisión de cómo que va a condicionar todo el producto: dónde vive el estado, cómo se
-  manejan los errores, cómo se autoriza, qué forma tienen las respuestas de la API. El
-  blueprint no habla de técnica, así que no está escrito, y la primera unidad que lo resuelva
-  lo estaría decidiendo para todas. Su qué va a «Patrones» de `obra/stack.md` o a su `ARM-n`,
-  como dice `decidir.md` §3.
+  manejan los errores, cómo se autoriza, qué forma tienen las respuestas de la API, y el reloj
+  del producto, si algo depende de la hora —un horario, una espera, una caducidad, una cuota,
+  una edad—. El blueprint no habla de técnica, así que no está escrito, y la primera unidad que
+  lo resuelva lo estaría decidiendo para todas. Su qué va a «Patrones» de `obra/stack.md` o a
+  su `ARM-n`, como dice `decidir.md` §3.
 
 Lo que falta siempre: la lista de `cortar.md`, contra el blueprint entero; lo técnico, a
 `obra/stack-infra.md` y al resumen.

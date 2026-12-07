@@ -41,7 +41,9 @@ En una tanda:
   hay antes y qué viene después de cada una;
 - el índice de `blueprint/DECISIONS.md`, entero, y los cuerpos que nombren estas unidades o sus
   reglas: eres la única lectura que, antes de construir, cruza estas unidades con una decisión
-  general.
+  general;
+- de `obra/stack.md`, la sección «Patrones», entera: el cómo ya decidido, que un criterio no
+  promete de otra forma.
 
 `blueprint/ORIGINAL.md`, cuando busques la línea que contesta una intención. De las unidades ya
 firmadas, solo lo que las del frente usan: no se releen.
@@ -100,7 +102,38 @@ que no está en su `after`; algo compartido que hoy vive dentro de otra unidad.
 
 **7. Lo que choca con una decisión ya tomada**, o con una línea de `PRODUCT.md`: un criterio
 que construiría algo de la lista de fuera de alcance; una palabra prohibida en un texto de
-pantalla.
+pantalla; una respuesta o un formato que un criterio promete distinto de una línea de
+«Patrones», o sin lo que esa línea pide.
+
+**8. El borde de una acción, sin criterio.** Por cada acción de la unidad —la de su actor, o la
+que lanza un horario o un evento— y cada dato que enseña o cuenta, cada clase de esta lista que
+la acción cumple y que no cubre ningún criterio: ni uno suyo, ni uno de la unidad que construye
+la pieza compartida que la resuelve —el cliente de la API, el enrutado, el marco—. Lo que hace
+el servicio con dos a la vez ya es de su `DOM-*`; aquí, lo que hace la acción de la unidad. Una
+clase que la acción no cumple no es hallazgo, ni pide una línea «no aplica». En una unidad con
+`history/<ID>/` —una reconstrucción—, solo las acciones de los criterios re-derivados en este
+contrato, que te da quien te lanza; sin ellos, ninguna: lo demás ya se firmó así.
+
+```
+   dos veces        la misma acción repetida, o lanzada otra vez antes de que vuelva la
+                    anterior: cuántas veces ocurre y qué se ve
+   sin respuesta    hecha, y la respuesta no llega, llega tarde o rota: qué dice la
+                    pantalla; y reintentar manda lo que se ve ahora, por la misma validación
+   en otro sitio    lo mismo, cambiado en otra pestaña, otra sesión o por otra persona: qué
+                    se ve después; y tras cambiar de identidad, nada de la anterior
+   volver           atrás, adelante, recargar, o volver de segundo plano o de una caché: qué
+                    se conserva y qué se pide otra vez
+   la dirección     su ruta o su enlace, escritos de otra forma: mayúsculas, la barra final,
+                    la raíz
+   accesible        lo que declara ARM-7: la acción con el teclado, con el lector de
+                    pantalla, en los modos de contraste
+   en el límite     lo que enseña, vacío, en cero —también un negativo que redondea a cero—
+                    o en su largo máximo
+   la hora          desde qué instante cuenta una edad o un plazo que enseña —no desde que
+                    se pinta—, y qué pasa al cambiar el día en su zona
+   el recuento      un total o un recuento que enseña o registra: lo hecho, no lo previsto,
+                    también si algo falla a mitad
+```
 
 No es hallazgo lo que el molde deja a otros: los huecos marcados «la fija /build-unit» —la
 consulta, la sonda, el selector— los fija quien construye, y los nombres de orden `<COMMAND_*>`
@@ -121,7 +154,7 @@ sección de la unidad que la usa.
 Por unidad, una lista. Cada hallazgo:
 
 - **qué**, en una frase, y **dónde**: `fichero:línea`;
-- **de cuál de los siete** es;
+- **de cuál de los ocho** es;
 - si es un **hecho** —se puede señalar: un puntero roto, un ID que falta— o **intención** —hay
   que decidir qué debería pasar—;
 - si es intención y hay una línea escrita que la conteste —en `PRODUCT.md`, en `ORIGINAL.md`,
@@ -137,7 +170,8 @@ una sola unidad.
 ## Reglas
 
 - **No inventas casos.** «También podría fallar si…» sin nada declarado ni usado que lo
-  sostenga no es un hallazgo.
+  sostenga no es un hallazgo. Una clase del punto 8 la sostiene la acción declarada que la
+  cumple.
 - **No juzgas el diseño ni el alcance**: qué entra en la primera versión ya lo decidió una
   persona.
 - Cada hallazgo, con su puntero. Uno que no puedes señalar no lo devuelves.

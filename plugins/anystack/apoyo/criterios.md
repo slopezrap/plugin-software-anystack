@@ -53,6 +53,43 @@ afirmado sin criterio no tiene test ni prueba en vivo, y se firma sin existir.
 - en una `ui`, lo que dibuja su `design_ref`: sus estados, sus controles obligatorios y sus
   textos.
 
+**Y los bordes de cada acción**, que el fichero no escribe y es por donde se escapan los fallos.
+Por cada acción de la unidad —la de su actor, o la que lanza un horario o un evento— y cada dato
+que enseña o cuenta, recorre estas clases: donde la acción la cumple, un criterio que diga qué
+pasa y qué se ve; donde no, nada, ni criterio ni «no aplica».
+
+```
+   dos veces        la misma acción repetida, o lanzada otra vez antes de que vuelva la
+                    anterior: cuántas veces ocurre y qué se ve
+   sin respuesta    hecha, y la respuesta no llega, llega tarde o rota: qué dice la
+                    pantalla; y reintentar manda lo que se ve ahora, por la misma validación
+   en otro sitio    lo mismo, cambiado en otra pestaña, otra sesión o por otra persona: qué
+                    se ve después; y tras cambiar de identidad, nada de la anterior
+   volver           atrás, adelante, recargar, o volver de segundo plano o de una caché: qué
+                    se conserva y qué se pide otra vez
+   la dirección     su ruta o su enlace, escritos de otra forma: mayúsculas, la barra final,
+                    la raíz
+   accesible        lo que declara ARM-7: la acción con el teclado, con el lector de
+                    pantalla, en los modos de contraste
+   en el límite     lo que enseña, vacío, en cero —también un negativo que redondea a cero—
+                    o en su largo máximo
+   la hora          desde qué instante cuenta una edad o un plazo que enseña —no desde que
+                    se pinta—, y qué pasa al cambiar el día en su zona
+   el recuento      un total o un recuento que enseña o registra: lo hecho, no lo previsto,
+                    también si algo falla a mitad
+```
+
+Lo que hace el servicio con dos a la vez o con un cliente atrasado ya lo dice el «A la vez y a
+destiempo» de su `DOM-*`, y la batería lo provoca: aquí va lo que hace la acción de esta unidad.
+No es el «por si acaso» de la regla 1 de `bateria.md`: una clase entra solo si la acción la
+cumple, y al escribirla queda declarada. Un criterio puede cubrir la misma clase en varias
+acciones. Lo que resuelve para todas una pieza compartida —el cliente de la API, el enrutado,
+el marco— es criterio de la unidad que la construye; las que la usan escriben solo lo que añade
+su acción. En una reconstrucción —tiene `history/<ID>/`—, solo las acciones de los criterios
+que re-derivas: lo demás ya se firmó así. Su origen es la regla que ya lo diga; si no la hay,
+es `juicio:` (abajo), y todos los de los bordes de una unidad van a una sola entrada de
+`DECISIONS.md`, que cada uno cita entre paréntesis.
+
 Cada uno con las formas del molde —«Cuando…», «Si…», «Mientras…», «Donde…»—, que pase el test
 de la frase (`blueprint/README.md`), sin palabras-señal ni cifras sin origen, y acabado en su
 origen entre paréntesis: el ID de la regla de la que sale —`(ERR-2)`, `(DOM-pedido/TP-1)`,
@@ -60,7 +97,8 @@ origen entre paréntesis: el ID de la regla de la que sale —`(ERR-2)`, `(DOM-p
 que valida)`, `(Cómo ocurre)` para una variante, `(ui_states)`, `(Mide)`, `(design_ref)`; y lo
 de `compartido/` sin ID propio, su fichero y su campo: `(ENG-<motor>/umbral)`,
 `(PIPE-<flujo>/reintentos)`. Por esa cita se sabe qué criterios toca un cambio de regla o de
-diseño (§3), y quien revisa ve de dónde viene cada uno.
+diseño (§3), y quien revisa ve de dónde viene cada uno. Lo que promete de una respuesta o de un
+formato es como lo fija «Patrones» de `obra/stack.md`, con lo que esa línea pide.
 
 Lo que no se puede escribir como hecho es intención: se decide con `decidir.md` y se escribe en
 el fichero. Si la decides con `juicio:`, va además a `DECISIONS.md` con `unidad: <ID>`, aunque
@@ -125,7 +163,7 @@ commits dicen dónde se cortó.
 
 **1. Los criterios, una unidad cada vez.** Las del frente que llevan la marca y las que piden
 re-derivar (§3), en el orden del frente. Lee una vez, enteros, `PRODUCT.md`, `comun/`,
-`blueprint/README.md` —el test de la frase— y el molde
+`blueprint/README.md` —el test de la frase—, «Patrones» de `obra/stack.md` y el molde
 `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/unidades/unidad.md`; y por cada unidad, su fichero,
 sus `uses`, lo que apunte su `design_ref`, los `JOUR-*` que la nombran en `pantallas:` y lo que
 la toca de `DECISIONS.md`, con las búsquedas de `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §6.
@@ -135,7 +173,8 @@ commit `contrato: criterios <ID>` con su fichero y las entradas de `DECISIONS.md
 escribiste para ella, ruta a ruta; de un fichero con cambios de otro, solo tus trozos
 (`${CLAUDE_PLUGIN_ROOT}/apoyo/commit-a-trozos.md`).
 
-**2. El agente lee el frente.** Lanza `anystack:contrato` con los ID del frente. Devuelve
+**2. El agente lee el frente.** Lanza `anystack:contrato` con los ID del frente y, de cada una
+con `history/<ID>/`, los criterios que re-derivaste: su punto 8 solo mira sus acciones. Devuelve
 hallazgos y no escribe nada. En cuanto vuelva, su respuesta tal cual a
 `evidence/OLEADA-<fecha>-<desde>/contrato.md`, antes de tocar nada.
 
@@ -212,7 +251,8 @@ escribir nada más, una línea `contrato: <AAAA-MM-DD>` en `evidence/<ID>/result
 1. Sus criterios, como en el §4.1, sin commit propio. Si resulta tener dos objetivos (§2), no
    los escribas: quita la línea `contrato:` —o la carpeta, si la abriste para ella—, suelta el
    cursor, para sin bloquearla y di que partirla es de la persona.
-2. `anystack:contrato` con su ID; su respuesta, tal cual, a `evidence/<ID>/revisiones/contrato.md`.
+2. `anystack:contrato` con su ID —con `history/<ID>/`, y los criterios que re-derivó—; su
+   respuesta, tal cual, a `evidence/<ID>/revisiones/contrato.md`.
 3. Las correcciones, como en el §4.3, con `trigger: /build-unit <ID>`. Y un solo commit:
 
 ```
