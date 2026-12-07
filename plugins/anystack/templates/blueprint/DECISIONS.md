@@ -24,8 +24,7 @@ Las completas, en `apoyo/decidir.md` del plugin. Toda entrada cumple éstas:
 - **Lleva la alternativa que descartó, su `trip_wire` y su porqué.** Sin ellos es una opinión.
 - **Lo irreversible** —la lista de `decidir.md` §2— lleva `irreversible: true`: lo mira una
   persona antes de que la oleada suba.
-- **Su `written_to` no está vacío**: vacío, la decisión no se aplicó —salvo la que solo corrige
-  la etiqueta de otra—.
+- **Su `written_to` no está vacío**: vacío, la decisión no se aplicó.
 
 ## Los campos
 

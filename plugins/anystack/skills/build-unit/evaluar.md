@@ -10,17 +10,14 @@ abriera otra revisión entera, la unidad no terminaría nunca.
 
 ### Antes de lanzar
 
-- **Cada `derivada`, antes que el revisor**: la de cada línea `decisión:` de `result.txt`, la de
-  cada entrada de `DECISIONS.md` que escribiste en esta unidad y la de cada una que leíste en el
-  paso 2 —en una reconstrucción, solo las posteriores a la firma de su línea
-  `reconstrucción:`; ninguna que otra posterior ya nombre en `supersedes`—. Abre la línea que
-  cita —sin ninguna, es `juicio:`— y la cabecera de su fichero, y contesta con `decidir.md` §1:
-  ¿la escribió una persona —o, en un cómo, es un hecho del proyecto—?, ¿prohíbe toda la
+- **Cada `derivada` tuya, antes que el revisor**: la de cada línea `decisión:` de `result.txt`
+  y la de cada entrada de `DECISIONS.md` que escribiste en esta unidad. Abre la línea que cita
+  —sin ninguna, es `juicio:`— y la cabecera de su fichero, y contesta con `decidir.md` §1: ¿la
+  escribió una persona —o, en un cómo, es un hecho del proyecto—?, ¿prohíbe toda la
   alternativa, no una parte? Si no, di lo que es —`inclinada:` con una línea que `decidir.md`
-  §1 deje citar (si es de un fichero que redactó una herramienta, la de `ORIGINAL.md` de la que
-  sale), o `juicio:`—; cambia la etiqueta, no lo decidido. Sin commitear, ahí mismo; una
-  commiteada no se edita: una línea `decisión:` nueva que la corrige, o una entrada que la
-  nombra en `supersedes`, con `written_to: []` y sin `reopens`.
+  §1 deje citar, o `juicio:`—; cambia la etiqueta, no lo decidido. Una entrada que aún no se
+  commiteó se corrige ahí mismo; una línea `decisión:` ya commiteada, con una nueva que la
+  corrige.
 - La última suite, posterior al último cambio de código, está en verde, y la prueba en vivo del
   paso 5, hecha: no se manda a revisar lo que ya se sabe roto. «En verde», aquí y hasta el paso
   10, admite el rojo esperado de `retirar-prueba.md`, apuntado test a test.
@@ -211,7 +208,7 @@ vuelta acaba en verde, o la unidad se bloquea: no pidas el cierre con la suite e
 - Cada decisión de producto tomada al arreglar —una regla que resultó estar mal— deja su línea
   `decisión:` en `result.txt`, con su `DEC-nnn` si la hereda otra unidad: es lo único de la
   vuelta que nadie más ha mirado, y así queda a la vista de `cierre`. Si dice `derivada`, antes
-  de pedir el cierre hazle la pregunta de «Cada `derivada`», arriba.
+  de pedir el cierre hazle la pregunta de «Cada `derivada` tuya», arriba.
 - Solo los bloqueos. Lo que toques sin que un bloqueo lo pida no lo ha mirado nadie ni lo va a
   mirar `cierre`.
 
