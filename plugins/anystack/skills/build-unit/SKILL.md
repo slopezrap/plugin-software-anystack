@@ -184,9 +184,10 @@ Al final de este paso alguien tiene que poder usar la capacidad de principio a f
 estaba mal cortada: bloquéala con esa razón.
 
 Abre `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/construir.md`: lo que cada capa tiene que llevar
-—su módulo, el dato y sus restricciones, los estados, los tokens, lo que se corre dos veces—.
-Escribe cada capa y pasa su test antes de abrir la siguiente, contra lo real que acabas de
-escribir, nunca contra una simulación de lo que vendrá:
+—su módulo, el dato y sus restricciones, los estados, los tokens, lo que se corre dos veces— y,
+al cerrar la última, dónde se cita cada criterio. Escribe cada capa y pasa su test antes de
+abrir la siguiente, contra lo real que acabas de escribir, nunca contra una simulación de lo que
+vendrá:
 
 ```
    dato / esquema / migración          <COMMAND_TEST_DATA>
