@@ -105,6 +105,12 @@ Mientras conduce, no edites lo que ese runtime sirve: una recarga a mitad deja e
 evidencia capturas de dos versiones, y un criterio que falla ya no se sabe contra cuál. Lo que
 veas tú mientras tanto, apúntalo en `result.txt` y arréglalo cuando vuelva.
 
+**Cuando vuelve, ha terminado**, diga lo que diga su último mensaje. Si dice que espera —un
+ciclo, un temporizador—, no espera: lo que dejó en segundo plano ya no lo lee nadie, y tú no
+esperes su resultado. Relánzalo con lo que le faltó y con que espere con `sleep` en primer
+plano. En una oleada, terminar tu turno a esperar algo que ya no está en marcha la para: nadie
+te despierta.
+
 - Si actúan dos personas que se afectan —una envía y la otra recibe—, las dos a la vez, cada
   una en su sesión. Por turnos se prueban dos pantallas; lo que se rompe es lo que pasa entre
   ellas. Sin con qué abrir dos sesiones, ese criterio no está probado: dilo así.
