@@ -3,7 +3,7 @@ name: blueprint
 description: Convierte la idea de un producto, en las palabras de quien lo quiere, en el blueprint —PRODUCT.md, DECISIONS.md y las zonas comun/, compartido/ y unidades/— desde los moldes. Sirve para escribirlo desde cero, preguntando, o para bajar a él un documento que ya existe. Se ejecuta después de /arranque y antes de /audit-blueprint.
 disable-model-invocation: true
 argument-hint: "[ruta a la idea, a un brief, a las respuestas de las preguntas o a una carpeta de notas]"
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *)
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(grep *)
 ---
 
 # /blueprint

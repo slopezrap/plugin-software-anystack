@@ -3,7 +3,7 @@ name: audit-blueprint
 description: Con el blueprint ya escrito —por /blueprint o a mano—, repasa que nada del original se pierda y que cada regla llegue a una unidad que la prueba (vertical), y que cada fichero cumpla su molde y los ficheros cuadren entre sí (horizontal). Arregla lo que es un hecho, pregunta o decide lo que es intención, y se relanza hasta que sale en verde. Se ejecuta en sesión nueva, después de /blueprint y antes de /init-build, y otra vez cada vez que el blueprint cambie antes de arrancar.
 disable-model-invocation: true
 argument-hint: "[entera = otra pasada de cero, aunque ya haya una]"
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(mkdir *)
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(mkdir *), Bash(grep *)
 ---
 
 # /audit-blueprint
@@ -208,8 +208,9 @@ unidad declara, de donde saldrá. La tabla va a `result.txt`, apartado a apartad
 pueden repartir en lectores —agentes `Explore`, uno por zona o por apartado del original,
 lanzados en un mismo mensaje—: cada uno devuelve hechos con su `fichero:línea`, y **compruebas
 cada puntero antes de usarlo**, porque también inventan. Dile a cada uno que lea con `Read`,
-`Grep` y `Glob`, sin consola. Los cruces del 2c y el juicio de lo que sale son tuyos: necesitan
-el blueprint entero en una sola cabeza.
+`Grep` y `Glob` —o, si la sesión no los trae, `grep -rnE` y `find` en la consola, una orden por
+llamada—, sin escribir ni cambiar nada. Los cruces del 2c y el juicio de lo que sale son tuyos:
+necesitan el blueprint entero en una sola cabeza.
 
 ## 3. Lo que salga
 

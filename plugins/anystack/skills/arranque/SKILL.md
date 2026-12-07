@@ -3,7 +3,7 @@ name: arranque
 description: Prepara un repo para construir un producto nuevo con anystack — copia el CLAUDE.md, las reglas, los permisos, los servidores MCP y el blueprint en blanco, e instala las skills de diseño si habrá pantallas. Se ejecuta una vez, antes de /blueprint.
 disable-model-invocation: true
 argument-hint: "[web | movil | web+movil | sin-pantallas]"
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(npx *), Bash(ls *)
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(npx *), Bash(ls *), Bash(grep *)
 ---
 
 # /arranque

@@ -3,7 +3,7 @@ name: audit-product
 description: Mira el conjunto, no una unidad — que el dato que se ve sea el que hay y el mismo en todas las pantallas, que los recorridos se puedan empezar, seguir y terminar, que lo compartido se use entero y que motores y flujos estén terminados —, y arregla lo que ninguna evidencia afirma o le retira la prueba a la unidad. Tras cada oleada, con sus ID; o `repaso` sobre lo que una pasada anterior reabrió.
 disable-model-invocation: true
 argument-hint: "[repaso] [IDs, un JOUR-*, o nada = todo lo firmado]"
-allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *)
+allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *), Bash(grep *)
 ---
 
 # /audit-product
@@ -181,12 +181,13 @@ Apartarse a propósito y escribirlo es una decisión; si está en `DECISIONS.md`
 ## 7. Lo que pide juicio sobre mucho código
 
 Tres preguntas, escritas enteras en `${CLAUDE_PLUGIN_ROOT}/skills/audit-product/juicio.md`:
-¿cuadra con el blueprint?, ¿cuadra el flujo?, ¿están terminados los motores y los flujos?
-**Con cinco unidades o más en el alcance, repártelas en lectores** —agentes `Explore`, uno por
+¿cuadra con el blueprint?, ¿cuadra el flujo?, ¿están terminados los motores y los flujos? **Con
+cinco unidades o más en el alcance, repártelas en lectores** —agentes `Explore`, uno por
 pregunta y con ella tal cual, en un mismo mensaje—; con menos, o si un lector falla, las
 contestas tú. Cada hallazgo vuelve con su `fichero:línea`, y compruebas el puntero antes de
-usarlo. Dile a cada lector que lea con `Read`, `Grep` y `Glob`, sin consola. No aprueban, no
-deciden y no arreglan.
+usarlo. Dile a cada lector que lea con `Read`, `Grep` y `Glob` —o, si la sesión no los trae,
+`grep -rnE` y `find` en la consola, una orden por llamada—, sin escribir ni cambiar nada. No
+aprueban, no deciden y no arreglan.
 
 ## 8. Los recorridos, en vivo
 

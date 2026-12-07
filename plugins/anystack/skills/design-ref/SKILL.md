@@ -3,7 +3,7 @@ name: design-ref
 description: Diseña o rediseña pantallas — propone el diseño, lo hace aprobar a una persona pantalla a pantalla, lo materializa en design/screens/, lo cablea como design_ref y retira la prueba de lo que cambió. Úsala antes de construir pantallas, cuando algo del producto hecho no gusta, y para la pasada de cierre de un rediseño.
 disable-model-invocation: true
 argument-hint: "[qué quieres rediseñar, o los IDs]"
-allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *)
+allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *), Bash(grep *)
 ---
 
 # /design-ref

@@ -2,7 +2,7 @@
 name: build-loop
 description: Construye una oleada — revisa el contrato de las unidades que ya se pueden construir, las construye y firma en serie con /build-unit, pasa /higiene y sube a main. Úsala cuando una persona pida construir lo que toca o seguir con la obra, cuando AHORA.md tenga una oleada abierta que retomar, o con `cerrar` para cerrar con lo firmado una oleada que se quedó parada.
 argument-hint: "[cuántas unidades como mucho] | cerrar"
-allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *)
+allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *), Bash(grep *)
 ---
 
 # /build-loop

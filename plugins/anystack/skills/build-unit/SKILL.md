@@ -2,7 +2,7 @@
 name: build-unit
 description: "Construye una unidad del blueprint de principio a fin: código, tests, prueba en vivo, una evaluación, como mucho dos vueltas de arreglos y la firma en un commit. La invoca /build-loop por cada unidad; a mano, cuando una persona pide construir o rehacer una unidad, o para retomar la que nombra AHORA.md sin oleada."
 argument-hint: "[ID] [rehacer]"
-allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *)
+allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *), Bash(grep *)
 ---
 
 # /build-unit

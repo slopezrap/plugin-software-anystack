@@ -3,7 +3,7 @@ name: new-unit
 description: Añade al blueprint algo que el producto aún no hace (una pantalla, una funcionalidad, un módulo) — decide si es unidad nueva, trozo de otra o ya existe, escribe sus reglas y su fichero con la forma que /build-unit necesita, lo comprueba contra el plan entero y lo reconcilia. Úsala con la obra empezada, cuando la persona pida una capacidad nueva.
 disable-model-invocation: true
 argument-hint: "<qué quieres que haga el producto, en tus palabras>"
-allowed-tools: Read, Grep, Glob, Bash(git *)
+allowed-tools: Read, Grep, Glob, Bash(git *), Bash(grep *)
 ---
 
 # /new-unit

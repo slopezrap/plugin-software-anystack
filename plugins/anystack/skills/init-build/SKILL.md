@@ -2,7 +2,7 @@
 name: init-build
 description: Deja el producto listo para construir — pide aprobar PRODUCT.md, comprueba los punteros del blueprint, resuelve de una vez lo que falte, fija las órdenes del proyecto en stack.md y pide el visto bueno de lo irreversible antes de construir nada. Se ejecuta una vez, después de /audit-blueprint y antes de la primera unidad.
 disable-model-invocation: true
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(ls *)
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(ls *), Bash(grep *)
 ---
 
 # /init-build

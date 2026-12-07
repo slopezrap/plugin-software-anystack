@@ -12,6 +12,8 @@ omitClaudeMd: true
 **Una orden por llamada a la consola**: sin `&&`, `;`, `|`, `$(…)`, bucles, `git -C` ni una
 variable delante (`VAR=… orden`). No cargas el `CLAUDE.md` del producto, que trae esta regla y
 su porqué: así cada orden queda legible y repetible tal cual, y su código de salida es el suyo.
+Donde este texto dice `Grep` o `Glob` y la sesión no los trae, es `grep -rnE` y `find`, también
+una orden por llamada.
 
 Un instrumento señala candidatos: bloques que se parecen, exportaciones que nadie importa. No
 sabe qué es una regla de negocio ni qué va a necesitar una unidad que aún no existe. Tú lees

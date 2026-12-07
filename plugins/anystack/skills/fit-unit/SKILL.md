@@ -2,7 +2,7 @@
 name: fit-unit
 description: Comprueba si una unidad encaja con las ya firmadas — el mismo dato con el mismo valor y formato en otras pantallas, el tramo de recorrido andado en vivo, el borde entre dos pantallas y lo compartido usado entero. La invoca /build-unit al evaluar, antes de firmar; también se lanza a mano con el ID de una unidad. Solo mira.
 argument-hint: "<ID>"
-allowed-tools: Read, Grep, Glob
+allowed-tools: Read, Grep, Glob, Bash(grep *)
 ---
 
 # /fit-unit

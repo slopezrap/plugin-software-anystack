@@ -2,7 +2,7 @@
 name: reslice
 description: Reconcilia lo construido con un blueprint que cambió — obedece los reopens:, retira la prueba de las unidades cuyo contrato cambió, archiva las borradas, conserva la firma de las renombradas y apaga la señal, sin perder nada. La invocan /build-loop, /design-ref, /new-unit y /audit-product; a mano, cuando una persona cambió el blueprint fuera de una unidad.
 argument-hint: "[motivo]"
-allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *)
+allowed-tools: Read, Grep, Glob, Bash(git *), Bash(mkdir *), Bash(grep *)
 ---
 
 # /reslice
