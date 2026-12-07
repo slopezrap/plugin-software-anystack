@@ -73,10 +73,8 @@ casi valga.
 De quién es una línea lo dice la cabecera de su fichero, no el ID que la nombra: un `ERR-4` o un
 `INV-3` son de quien redactó el suyo —salvo lo que escribió en él una decisión (abajo); un
 criterio, además, como dice arriba—, y aprobar `PRODUCT.md` no hace suyo ningún otro fichero.
-Una entrada de `DECISIONS.md` es de una persona solo si su `decided_by` la nombra: `derivada:`,
-`inclinada:` y `juicio:` son de la obra, también las del contrato de una oleada. Para la
-intención, en un blueprint que redactó `/blueprint`, eso deja casi siempre tres fuentes:
-`ORIGINAL.md`, `PRODUCT.md` aprobado y una entrada a nombre de una persona.
+Para la intención, en un blueprint que redactó `/blueprint`, eso deja casi siempre tres
+fuentes: `ORIGINAL.md`, `PRODUCT.md` aprobado y una entrada a nombre de una persona.
 
 Si el original y un fichero se contradicen, gana el fichero si lo escribió o lo aprobó una
 persona: es lo que revisó, y el original lo que dijo antes de pensarlo. Si lo redactó una

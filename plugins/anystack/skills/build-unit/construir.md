@@ -70,3 +70,19 @@ en ella.
   `engines-pipelines.md`— no se cargaron solas, ábrelas con `Read` y deja `pendiente:` con el
   glob que no casa. **Esta skill no escribe en `.claude/`**: es la configuración de la
   persona; lo que aprende va a `obra/`.
+
+**Al cerrar la última capa, antes del paso 4**, mira dónde se cita cada criterio, con su fichero
+—sin salida, en ningún sitio—:
+
+```
+   git grep --untracked -o -w -E '<ID> AC[0-9]+((,| y) AC[0-9]+)*'
+            -- ':^blueprint' ':^evidence' ':^history'
+```
+
+Es una ayuda para leer, no un veredicto: solo dice que la cita existe, y si el test afirma el
+criterio lo juzga `review-unit`. Por cada criterio vivo —no uno «anulado»; en una
+reconstrucción, también los que no se rehacen— sin cita en un test ni en una orden de `obra/`
+—un comentario en el código no cuenta—: si ya lo prueba un test que lo cita de otra forma, una
+orden de `obra/` o la corrida del paso 4, di en `result.txt` qué lo prueba, sin renombrar ni
+duplicar nada; si no lo prueba nada, escribe ahora su test, que lo cite como pide `SKILL.md` §3,
+y míralo en rojo una vez (`.claude/rules/testing.md`).

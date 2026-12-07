@@ -60,18 +60,20 @@ Detalle: evidence/SCR-013/result.txt
   construye (§3): entre unidad y unidad no se recalcula el mapa entero. **`hechas`** es un
   resumen: qué unidades están hechas lo dice el disco (§2), que es quien manda.
 - **`tope`**, cuántas entran como mucho en el `frente`, o `—` si nadie lo ha dicho. Antes de
-  escribir el `frente`, el número de `$ARGUMENTS` es el `tope`. Sin él, al calcular el frente
-  (`/build-loop` §1), si tiene más de una, enséñaselo a la persona —cuántas y cuáles, en su
-  orden— y pregúntale cuántas: cada una es una `/build-unit` entera, con su prueba en vivo y sus
-  revisores, y el contrato escribe los criterios de todas antes de la primera. Su respuesta va
-  al `tope`; sin respuesta no se construye nada, y `/build-loop <n>` sigue desde ahí. Con el
-  `frente` ya escrito, un número menor que su largo lo acorta y pasa a ser su `tope`: se le
-  quitan del final, hasta que quede ese número, las que la oleada aún no ha lanzado —detrás de
-  la del cursor o, con `unidad: —`, de la última con un commit `<ID>: …` en `desde`..HEAD—. Uno
-  mayor no lo alarga: lo de detrás no pasó por su contrato.
+  escribir el `frente`, el número de `$ARGUMENTS` es el `tope`. Sin número ni `tope` en el
+  cursor, al calcular el frente (`/build-loop` §1), si tiene más de una, enséñaselo a la
+  persona —cuántas y cuáles, en su orden— y pregúntale cuántas: cada una es una `/build-unit`
+  entera, con su prueba en vivo y sus revisores, y el contrato escribe los criterios de todas
+  antes de la primera. Sin respuesta no se construye nada: antes de preguntar, si no se retomó
+  ninguna unidad, borra el cursor —`/build-loop <n>` vuelve a empezar—, y con su respuesta
+  escríbelo otra vez igual, con ese `tope`. Con el `frente` ya escrito, un número menor que su
+  largo lo acorta y pasa a ser su `tope`: se le quitan del final, hasta que quede ese número,
+  las que la oleada aún no ha lanzado —detrás de la del cursor o, con `unidad: —`, de la última
+  con un commit `<ID>: …` en `desde`..HEAD—, cada una al `fuera:` con «tope». Uno mayor no lo
+  alarga: lo de detrás no pasó por su contrato.
 - **`fuera`**, `[<ID> — <por qué>, …]`: lo que el contrato sacó del frente (`criterios.md` §2
-  y §4) y la que paró sin dejar nada, con lo que dijo (`/build-loop` §3d). No queda en ningún
-  otro sitio del disco: el resumen lo lee de aquí.
+  y §4), la que paró sin dejar nada, con lo que dijo (`/build-loop` §3d), y las que quitó un
+  `tope` más bajo. No queda en ningún otro sitio del disco: el resumen lo lee de aquí.
 - Una oleada abierta se retoma siempre, sea de hoy o de otro día: no se abre otra encima.
 - **Es el candado.** Mientras nombra una unidad, `/higiene` espera. Mientras existe, otra
   sesión no empieza otra unidad —solo la oleada que lo abrió lanza las suyas—, y esperan también

@@ -59,6 +59,7 @@ caber, y `/status` avisa de las que pasan de 200 caracteres.
 id: DEC-001
 date: AAAA-MM-DD
 decided_by: "<PERSONA | derivada: LÍNEA DE UNA PERSONA | inclinada: LÍNEA | juicio: RAZÓN>"
+                                # en un cómo, la derivada puede citar un HECHO DEL PROYECTO
 irreversible: false
 trigger: "<uno de los de «Los campos»>"
 unidad:                         # si se tomó construyendo una
