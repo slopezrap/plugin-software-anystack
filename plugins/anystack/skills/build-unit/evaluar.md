@@ -17,10 +17,10 @@ abriera otra revisión entera, la unidad no terminaría nunca.
   cita —sin ninguna, es `juicio:`— y la cabecera de su fichero, y contesta con `decidir.md` §1:
   ¿la escribió una persona —o, en un cómo, es un hecho del proyecto—?, ¿prohíbe toda la
   alternativa, no una parte? Si no, di lo que es —`inclinada:` con una línea que `decidir.md`
-  §1 deje citar (si no la escribió una persona, la de `ORIGINAL.md` de la que sale), o
-  `juicio:`—; cambia la etiqueta, no lo decidido. Sin commitear, ahí mismo; una commiteada no se
-  edita: una línea `decisión:` nueva que la corrige, o una entrada que la nombra en
-  `supersedes`.
+  §1 deje citar (si es de un fichero que redactó una herramienta, la de `ORIGINAL.md` de la que
+  sale), o `juicio:`—; cambia la etiqueta, no lo decidido. Sin commitear, ahí mismo; una
+  commiteada no se edita: una línea `decisión:` nueva que la corrige, o una entrada que la
+  nombra en `supersedes`, con `written_to: []` y sin `reopens`.
 - La última suite, posterior al último cambio de código, está en verde, y la prueba en vivo del
   paso 5, hecha: no se manda a revisar lo que ya se sabe roto. «En verde», aquí y hasta el paso
   10, admite el rojo esperado de `retirar-prueba.md`, apuntado test a test.
