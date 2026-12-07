@@ -11,8 +11,8 @@
 
 Las completas, en `apoyo/decidir.md` del plugin. Toda entrada cumple éstas:
 
-- **Solo se añade.** Una decisión no se edita ni se borra: la revierte otra que la nombra en
-  `supersedes`, y la vieja queda como historia.
+- **Solo se añade.** Una decisión commiteada no se edita ni se borra: la revierte otra que la
+  nombra en `supersedes`, y la vieja queda como historia.
 - **Una decisión, una entrada**, con su sección `## DEC-nnn` y su fila en el índice.
 - **`decided_by` dice el apoyo que hubo, no uno mejor.** Una persona, solo si decidió ella; si
   no, `derivada:` —una línea de una persona que prohíbe la alternativa—, `inclinada:` —una que

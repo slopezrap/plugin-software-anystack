@@ -71,7 +71,8 @@ hace cierto no se prueba llamándolo en la suite: lo cubre la evaluación del mo
 `eval_result` en el umbral—, y el test de ese criterio afirma lo que decide el código.
 
 **¿Se sostienen las decisiones de quien construyó?** Eres el único que las mira sin haberlas
-tomado: las de `DECISIONS.md` que leíste y las líneas `decisión:` de su `result.txt`.
+tomado: las de `DECISIONS.md` que leíste y las líneas `decisión:` de su `result.txt` —una que
+dice cuál corrige (`result.txt:<n>`) le cambia la etiqueta—.
 
 - Una `derivada:` se sostiene si la línea de su `measured_by` existe, prohíbe la alternativa
   descartada —no solo la hace menos atractiva— y la escribió una persona: de `ORIGINAL.md`,
