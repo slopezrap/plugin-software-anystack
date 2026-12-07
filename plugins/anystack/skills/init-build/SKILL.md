@@ -131,10 +131,10 @@ Se decide cuando:
 - un huérfano del paso 2;
 - una decisión de cómo que va a condicionar todo el producto: dónde vive el estado, cómo se
   manejan los errores, cómo se autoriza, qué forma tienen las respuestas de la API, y el reloj
-  del producto, si algo depende de la hora —un horario, una espera, una caducidad, una cuota,
-  una edad—. El blueprint no habla de técnica, así que no está escrito, y la primera unidad que
-  lo resuelva lo estaría decidiendo para todas. Su qué va a «Patrones» de `obra/stack.md` o a
-  su `ARM-n`, como dice `decidir.md` §3.
+  del producto, si algo decide con la hora —un plazo, una caducidad, una cuota, un horario, la
+  espera de un reintento—. El blueprint no habla de técnica, así que no está escrito, y la
+  primera unidad que lo resuelva lo estaría decidiendo para todas. Su qué va a «Patrones» de
+  `obra/stack.md` o a su `ARM-n`, como dice `decidir.md` §3.
 
 Lo que falta siempre: la lista de `cortar.md`, contra el blueprint entero; lo técnico, a
 `obra/stack-infra.md` y al resumen.
@@ -157,15 +157,16 @@ con el cambio exacto, para que lo aplique la persona.
 - **Stack**: runtime, frameworks, estado en cliente, enrutado, almacén, tests, URLs, despliegue,
   el framework de agentes con su versión exacta si algún motor llama a un modelo, y el soporte
   de navegadores si hay web —si nada lo dice, «Baseline Widely available» como `juicio:`—.
-- **Órdenes**: todas las del molde, cada una resuelta o «no aplica». Un runner de test por
-  capa: `/build-unit` cierra cada capa probándola. Las de higiene: `<COMMAND_DUPLICATION>`
+- **Órdenes**: todas las del molde, cada una resuelta o «no aplica»; la del reloj, además,
+  «la construye la primera unidad que decide con la hora». Un runner de test por capa:
+  `/build-unit` cierra cada capa probándola. Las de higiene: `<COMMAND_DUPLICATION>`
   —`jscpd` vale para casi cualquier lenguaje— y `<COMMAND_DEAD_CODE>`, la herramienta de código
   muerto de este lenguaje, las dos con salida a fichero y sin umbrales.
 - **Patrones**: los del paso 3, una línea cada uno con su `DEC-nnn`; sin ninguno, «ninguno
-  todavía». La del reloj del producto, siempre: dónde vivirá —su orden la construye la primera
-  unidad que lee la hora—, o «no aplica» en las dos si nada depende de la hora. Y debajo, los
-  «Ficheros de registro» que ya existan o que este stack va a tener, con la prueba que pide el
-  molde: una línea nueva no cambia lo que hacen las demás.
+  todavía». La del reloj, siempre: dónde vivirá, con su `DEC-nnn`, o «no aplica», sin él, si
+  nada decide con la hora o el objetivo es remoto. Y debajo, los «Ficheros de registro» que ya
+  existan o que este stack va a tener, con la prueba que pide el molde: una línea nueva no
+  cambia lo que hacen las demás.
 - **Dónde leer los registros**, una línea por fuente.
 - **Los huecos marcados «la fija /init-build»**: el fichero de tokens y la convención de la API
   en `comun/armazon.md`, dónde vivirá cada componente compartido, cada número `sin fijar` de la

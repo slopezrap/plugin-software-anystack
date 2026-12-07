@@ -152,7 +152,9 @@ cambio toca:
                           el BD == API == pantalla de los valores que tocan. Y una pasada
                           rápida que captura cada estado de ui_states por plataforma,
                           abierta y comprobada como manda prueba-en-vivo.md §8, sin
-                          comparar valores: es lo que review-unit pone junto al diseño
+                          comparar valores: es lo que review-unit pone junto al diseño. Un
+                          criterio de borde que su test ya provoca de punta a punta no va
+                          en vivo (prueba-en-vivo.md §4)
    6 evaluar              sin /fit-unit; /security-review, si lo que cambió toca una
                           frontera (evaluar.md)
 ```

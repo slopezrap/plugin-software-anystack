@@ -13,9 +13,7 @@ Las completas, en `apoyo/decidir.md` del plugin. Toda entrada cumple éstas:
 
 - **Solo se añade.** Una decisión no se edita ni se borra: la revierte otra que la nombra en
   `supersedes`, y la vieja queda como historia.
-- **Una decisión, una entrada**, con su sección `## DEC-nnn` y su fila en el índice. Salvo los
-  bordes que decide el contrato de una unidad: una entrada, con una alternativa por borde
-  (`criterios.md` §2 del plugin).
+- **Una decisión, una entrada**, con su sección `## DEC-nnn` y su fila en el índice.
 - **`decided_by` dice el apoyo que hubo, no uno mejor.** Una persona, solo si decidió ella; si
   no, `derivada:` —una línea de una persona que prohíbe la alternativa—, `inclinada:` —una que
   solo inclina—, las dos con su `fichero:línea` en `measured_by`, o `juicio:`. Llamar

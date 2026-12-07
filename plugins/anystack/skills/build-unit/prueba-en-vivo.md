@@ -88,11 +88,11 @@ Empieza sin contexto: lo que no le pases, no lo sabe. Dale:
 - el ID, la plataforma, la ruta de la unidad y las URLs locales;
 - el asidero del runtime que arrancaste —el puerto de depuración o el DTD, no la orden de
   arranque—, y que trae el código de esta unidad;
-- los criterios numerados, menos los anulados y los de borde —`borde:` en su origen— que su
+- los criterios numerados, menos los anulados y los de borde —`(borde: …)` en su origen— que su
   test ya provoca de punta a punta, por la pantalla y la API reales; y los estados de
-  `ui_states`, exactamente ésos.
-  En una reconstrucción acotada, solo los criterios de sus líneas `en vivo:`, y los estados
-  todos, para capturar cada uno sin comparar valores;
+  `ui_states`, exactamente ésos. En una reconstrucción acotada, solo los criterios de sus líneas
+  `en vivo:`, menos esos de borde, y los estados todos, para capturar cada uno sin comparar
+  valores;
 - los valores que anotaste, el recuento de filas y la fila que debe estar ausente;
 - el bloque «Cómo se comprueba» de la unidad, entero: la consulta, la sonda, dónde se ve, los
   anchos y la evidencia que pide;

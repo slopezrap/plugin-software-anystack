@@ -56,6 +56,13 @@ en ella.
   conjunto no se rehace: copia ese fichero de `history/<ID>/<la fecha más reciente>/` a la
   carpeta nueva; si cambió una regla del motor, el mismo encargo solo para ella, y su respuesta
   se añade debajo y al conjunto, provisional.
+- **El reloj del producto**, si `obra/stack.md` dice que su orden «la construye la primera
+  unidad que decide con la hora» y un criterio de ésta decide con la hora del servidor o de la
+  app —un plazo, una caducidad, una cuota, un horario, la espera de un reintento; no una marca
+  de hora ni una línea de registro—: lo construyes ahora. Lo que decide con la hora la lee de él
+  y espera con él —un núcleo puro la recibe por parámetro—; su orden corre aparte, como dice su
+  comentario en `stack.md`; y un test con la configuración de producción prueba que allí no
+  arranca movido. En el paso 10, la orden va a «Órdenes canónicas».
 - Si el proyecto no existe, esta unidad crea el esqueleto, solo lo que ella necesita, en las
   carpetas que fijó `/init-build`.
 - Si al escribir tests, un motor o un flujo sus reglas —`.claude/rules/testing.md`,

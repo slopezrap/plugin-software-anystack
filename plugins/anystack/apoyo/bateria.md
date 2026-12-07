@@ -145,14 +145,21 @@ se repiten aquí, salvo que ese diseño haya cambiado: entonces son de `/design-
 - Lo que depende de la hora en el servidor o en la app —un reintento con su espera, una
   caducidad, una cuota del día, el cambio de día, correr como si fuera una hora dada— se
   provoca con `<COMMAND_CLOCK>`, no esperándola: una instancia aparte, con el reloj movido y su
-  copia del almacén en una carpeta propia de `var/vivo/`; el runtime compartido no se mueve
-  nunca. Justo antes de que venza, aún no; al vencer, sí. Su efecto se mira en el almacén y la
-  API de esa instancia, y en pantalla solo si `stack.md` dice cómo llega a ella un cliente; si
-  no, la pantalla la cubre el test del criterio, y la evidencia lo dice. Lo que solo mide el
-  navegador o el dispositivo —una edad que cuenta el cliente, un temporizador suyo— no se
-  mueve: lo prueba su test, y en vivo se espera si hace falta. Sin la orden se espera, como
-  hasta ahora; y si `stack.md` no la nombra —un producto anterior a ella—, no la escribe
-  ninguna unidad: la hora que leen las firmadas no se movería con ella.
+  copia del almacén en una subcarpeta de la carpeta propia de `var/vivo/`, parada al acabar; el
+  runtime compartido no se mueve nunca. Justo antes de que venza, aún no; al vencer, sí. Su
+  efecto se mira en el almacén y la API de esa instancia, y en pantalla solo si `stack.md` dice
+  cómo llega a ella un cliente; si no, la pantalla la cubre el test del criterio, y la evidencia
+  lo dice. Lo que solo mide el navegador o el dispositivo —una edad que cuenta el cliente, un
+  temporizador suyo— no se mueve: lo prueba su test, y en vivo se espera si hace falta. Sin la
+  orden, se espera; si `stack.md` no la nombra —un producto anterior a ella—, no la escribe
+  ninguna unidad: la hora que leen las firmadas no se movería con ella. Una espera que pasaría
+  de diez minutos no se hace: el caso queda `pendiente:`, cubierto por el test de su criterio.
+- Si `stack.md` dice que la orden del reloj «la construye la primera unidad que decide con la
+  hora», la construye en su paso 3 de `/build-unit` la primera con un criterio que decide con la
+  hora del servidor o de la app —un plazo, una caducidad, una cuota, un horario, la espera de un
+  reintento; no una marca de hora ni una línea de registro—, como dice
+  `skills/build-unit/construir.md`, y la pone en `obra/stack.md` §Órdenes canónicas: se
+  commitea con la unidad (paso 10). Hasta entonces, sin la orden se espera.
 - Lo de usar y tirar, en una carpeta propia bajo `var/vivo/`, dentro del repo y fuera de git
   —compruébalo antes con `git check-ignore -q var/vivo/x`; si no lo está, ahí no va ningún
   secreto—, nunca en `/tmp`; la borra quien la escribió cuando termina; si el borrado pide

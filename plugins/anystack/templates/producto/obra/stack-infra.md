@@ -22,8 +22,9 @@ En responsabilidades y consecuencias, no como lista de tecnologías.
 
 - Entornos que existen y para qué: `<LOCAL / DESARROLLO / PRE / PRODUCCIÓN — y quién toca cada uno>`
 - Cómo sale: `<CONTENEDORES, IMÁGENES, ORQUESTADOR O NINGUNO, CI>`
-- El único objetivo contra el que la obra construye, migra, siembra y corre con el reloj
-  movido: `<LOCAL O DESARROLLO — el de «URLs locales» de stack.md>`
+- El único objetivo contra el que la obra construye, migra y siembra: `<LOCAL O DESARROLLO — el de «URLs locales» de stack.md>`
+- Si ese objetivo es remoto, la orden que corre aparte con el reloj movido es «no aplica» en
+  `stack.md`: trabaja sobre una copia del almacén local.
 - Versiones fijadas en producción: `<CÓMO, o «no aplica»>`
 - Inquilinos, regiones o residencia del dato, si condicionan algo: `<… o «no aplica»>`
 

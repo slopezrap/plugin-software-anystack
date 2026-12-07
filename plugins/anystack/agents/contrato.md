@@ -43,7 +43,11 @@ En una tanda:
   reglas: eres la única lectura que, antes de construir, cruza estas unidades con una decisión
   general;
 - de `obra/stack.md`, la sección «Patrones», entera: el cómo ya decidido, que un criterio no
-  promete de otra forma.
+  promete de otra forma;
+- para el punto 8, `Grep` de `borde:` y de `ARM-` en `blueprint/unidades/`: qué unidad cubre ya
+  un borde para todas —la que construye el cliente de la API, el enrutado o el marco—. Si su
+  criterio no lleva `borde:` —un producto anterior a la lista—, busca entre los suyos uno que lo
+  diga para todas.
 
 `blueprint/ORIGINAL.md`, cuando busques la línea que contesta una intención. De las unidades ya
 firmadas, solo lo que las del frente usan: no se releen.
@@ -116,23 +120,21 @@ añadidos en este contrato, que te da quien te lanza; sin ellos, ninguna: lo dem
 así.
 
 ```
-   dos veces        la misma acción repetida, o lanzada otra vez antes de que vuelva la
-                    anterior: cuántas veces ocurre y qué se ve
-   sin respuesta    hecha, y la respuesta no llega, llega tarde o rota: qué dice la
-                    pantalla; y reintentar manda lo que se ve ahora, por la misma validación
-   en otro sitio    lo mismo, cambiado en otra pestaña, otra sesión o por otra persona: qué
-                    se ve después; y tras cambiar de identidad, nada de la anterior
-   volver           atrás, adelante, recargar, o volver de segundo plano o de una caché: qué
-                    se conserva y qué se pide otra vez
-   la dirección     su ruta o su enlace, escritos de otra forma: mayúsculas, la barra final,
-                    la raíz
-   accesible        lo que ARM-7 fija con un número —un contraste, un tamaño de toque—,
-                    comprobado en el árbol de accesibilidad o emulándolo
-   en el límite     lo que enseña, vacío o con un negativo que redondea a cero
-   la hora          desde qué instante cuenta una edad o un plazo que enseña —no desde que
-                    se pinta—, y qué pasa al cambiar el día en su zona
-   el recuento      un total o un recuento que enseña o registra: lo hecho, no lo previsto,
-                    también si algo falla a mitad
+   dos veces        si manda una petición o lanza un trabajo: repetida, o lanzada otra vez
+                    antes de que vuelva la anterior, cuántas veces ocurre y qué se ve
+   sin respuesta    si manda una petición: hecha, y la respuesta no llega, llega tarde o
+                    rota, qué se ve; y que reintentar manda lo que se ve ahora, validado
+   en otro sitio    si enseña un dato que otra sesión puede cambiar: qué se ve cuando
+                    cambia; y, si es de una identidad, nada suyo tras cambiar a otra
+   volver           si su pantalla guarda algo escrito o un estado que volver puede perder
+                    o reenviar: atrás, adelante, recargar, volver de segundo plano
+   la dirección     si tiene ruta o enlace: escritos de otra forma —mayúsculas, la barra
+                    final, la raíz—
+   en el límite     si enseña un número o un texto: vacío, o un negativo que redondea a cero
+   la hora          si enseña una edad, un plazo o «hoy»: desde qué instante cuenta —no
+                    desde que se pinta—, y qué pasa al cambiar el día en su zona
+   el recuento      si cuenta o resume: lo hecho, no lo previsto, también si algo falla a
+                    mitad
 ```
 
 No es hallazgo lo que el molde deja a otros: los huecos marcados «la fija /build-unit» —la

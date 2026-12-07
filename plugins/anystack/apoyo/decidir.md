@@ -220,7 +220,7 @@ y leerlo entero haría que cada unidad costara más cuanto más grande es el pro
 construye, escribe o revisa una unidad lee, con el cuerpo entero de cada entrada que salga:
 
 ```
-   lo que la nombra       Grep -E '\b(<su ID>|<cada ID que cita>)\b' en el fichero.
+   lo que la nombra       Grep -E '\b(<su ID>|<cada ID de regla que cita>)\b' en el fichero.
                           Con el límite de palabra: SCR-01 no es SCR-012, ni INV-1 es INV-10
    lo que no aterrizó     las entradas con `written_to: []`: su verdad solo existe ahí
    lo que ya no es de     las posteriores a la `approved_through` de PRODUCT.md cuyo

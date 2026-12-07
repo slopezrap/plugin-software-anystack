@@ -33,9 +33,7 @@ sin volver a decidirlo. Quien lo cambia escribe la decisión que sustituye a la 
 reescribe la línea con su ID.
 
 - `<LO QUE SE HACE SIEMPRE ASÍ, EN UNA LÍNEA>` — `<DEC-nnn>`
-- El reloj del producto, `<DÓNDE VIVE — o «no aplica»: nada depende de la hora>`: lo que
-  decide o enseña con la hora la lee de él y espera con él —un núcleo puro, por parámetro—;
-  en producción no arranca movido, y lo prueba un test — `<DEC-nnn>`
+- El reloj: `<DÓNDE VIVE, del que lee la hora lo que decide con ella — DEC-nnn; o «no aplica»>`
 
 ### Ficheros de registro
 
@@ -94,11 +92,9 @@ aquí va su llamada.
 # Es la mitad «BD» de BD == API == pantalla
 <COMMAND_DB_QUERY>
 
-# correr aparte con el reloj movido —una vez el flujo, o arrancado solo el servicio que lee la
-# hora— desde <hora>, y más deprisa si se pide, contra una copia del almacén local en la carpeta
-# de var/vivo/ que se le da, borrada al acabar o al pararlo; dice su dirección y cómo consultar
-# la copia. El runtime compartido no se mueve nunca. «no aplica» si nada depende de la hora; si
-# aún no existe, «la construye la primera unidad que lee la hora»
+# correr aparte —una vez el flujo, o solo el servicio que lee la hora— con el reloj desde una
+# hora dada, y más deprisa si se pide, sobre una copia del almacén local en una subcarpeta de la
+# de var/vivo/ que se le da; dice su dirección y cómo consultarla, y al pararse borra la copia
 <COMMAND_CLOCK>
 
 # lint y comprobaciones estáticas
@@ -181,10 +177,11 @@ aquí va su llamada.
 - **Ninguna comprobación informa éxito de lo que no ha verificado.** Lo que no se comprobó se
   dice pendiente.
 - Datos de prueba aislados y desechables. Ningún secreto en la evidencia: se tapa antes de guardar.
-- **Migrar, sembrar, rellenar y correr con el reloj movido, solo contra el objetivo de «URLs
-  locales».** Nunca contra un almacén compartido o de producción salvo que una persona lo
-  nombre aquí; el reloj, en producción ni así. Si hace falta una reparación en producción: la
-  unidad se bloquea, se escribe el plan seguro y lo aprueba una persona fuera de este flujo.
+- **Migrar, sembrar y rellenar, solo contra el objetivo de «URLs locales».** Nunca contra un
+  almacén compartido o de producción salvo que una persona lo nombre aquí. Si hace falta una
+  reparación en producción: la unidad se bloquea, se escribe el plan seguro y lo aprueba una
+  persona fuera de este flujo. El reloj movido, solo en una instancia aparte sobre una copia del
+  almacén local; nunca sobre un almacén compartido ni de producción.
 
 ## Dónde leer los registros
 

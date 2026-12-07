@@ -160,12 +160,14 @@ números.
   delante ni con `chmod`: dilo pendiente, con la orden que falta.
 - Lo que depende de la hora en el servidor o en la app —un reintento con su espera, una
   caducidad, una cuota del día, el cambio de día—, con la orden de `obra/stack.md` que corre
-  aparte con el reloj movido, si la trae, y no esperando: su copia del almacén, en tu carpeta de
-  `var/vivo/`; justo antes de que venza, aún no, y al vencer, sí. Míralo en el almacén y la API
-  de esa instancia, y en pantalla solo si `stack.md` dice cómo llega a ella; si no, dilo: esa
-  parte la cubre el test del criterio. El runtime compartido no se mueve nunca. Lo que solo
-  mide el navegador o el dispositivo —una edad que cuenta el cliente, un temporizador suyo—
-  no se mueve: se espera, si te lo piden. Sin esa orden, se espera, a la condición.
+  aparte con el reloj movido, si la trae, y no esperando. Esa instancia es la excepción a «no
+  arranques otro»: en una subcarpeta de tu carpeta de `var/vivo/`, y parada antes de devolver.
+  Justo antes de que venza, aún no; al vencer, sí. Míralo en el almacén y la API de esa
+  instancia, y en pantalla solo si `stack.md` dice cómo llega a ella; si no, dilo: esa parte la
+  cubre el test del criterio. El runtime compartido no se mueve nunca. Lo que solo mide el
+  navegador o el dispositivo —una edad que cuenta el cliente, un temporizador suyo— no se
+  mueve: se espera, si te lo piden. Sin esa orden, se espera, a la condición; una espera que
+  pasaría de diez minutos no se hace: dilo pendiente, que lo cubre el test del criterio.
 - Si notas que la app cambió a mitad de tu pasada, dilo: tu evidencia sería de dos versiones.
 
 ## Tu memoria
