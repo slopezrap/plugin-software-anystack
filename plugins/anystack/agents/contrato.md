@@ -107,12 +107,13 @@ pantalla; una respuesta o un formato que un criterio promete distinto de una lí
 
 **8. El borde de una acción, sin criterio.** Por cada acción de la unidad —la de su actor, o la
 que lanza un horario o un evento— y cada dato que enseña o cuenta, cada clase de esta lista que
-la acción cumple y que no cubre ningún criterio: ni uno suyo, ni uno de la unidad que construye
-la pieza compartida que la resuelve —el cliente de la API, el enrutado, el marco—. Lo que hace
+le toca y que no cubre ningún criterio: ni uno suyo, ni uno que la cubra para todas, de la
+unidad que construye la pieza compartida que la resuelve o de una firmada antes. Lo que hace
 el servicio con dos a la vez ya es de su `DOM-*`; aquí, lo que hace la acción de la unidad. Una
-clase que la acción no cumple no es hallazgo, ni pide una línea «no aplica». En una unidad con
-`history/<ID>/` —una reconstrucción—, solo las acciones de los criterios re-derivados en este
-contrato, que te da quien te lanza; sin ellos, ninguna: lo demás ya se firmó así.
+clase que no le toca no es hallazgo, ni pide una línea «no aplica». En una unidad con
+`history/<ID>/` —una reconstrucción—, solo las acciones de los criterios re-derivados o
+añadidos en este contrato, que te da quien te lanza; sin ellos, ninguna: lo demás ya se firmó
+así.
 
 ```
    dos veces        la misma acción repetida, o lanzada otra vez antes de que vuelva la
@@ -125,10 +126,9 @@ contrato, que te da quien te lanza; sin ellos, ninguna: lo demás ya se firmó a
                     se conserva y qué se pide otra vez
    la dirección     su ruta o su enlace, escritos de otra forma: mayúsculas, la barra final,
                     la raíz
-   accesible        lo que declara ARM-7: la acción con el teclado, con el lector de
-                    pantalla, en los modos de contraste
-   en el límite     lo que enseña, vacío, en cero —también un negativo que redondea a cero—
-                    o en su largo máximo
+   accesible        lo que ARM-7 fija con un número —un contraste, un tamaño de toque—,
+                    comprobado en el árbol de accesibilidad o emulándolo
+   en el límite     lo que enseña, vacío o con un negativo que redondea a cero
    la hora          desde qué instante cuenta una edad o un plazo que enseña —no desde que
                     se pinta—, y qué pasa al cambiar el día en su zona
    el recuento      un total o un recuento que enseña o registra: lo hecho, no lo previsto,
@@ -170,8 +170,8 @@ una sola unidad.
 ## Reglas
 
 - **No inventas casos.** «También podría fallar si…» sin nada declarado ni usado que lo
-  sostenga no es un hallazgo. Una clase del punto 8 la sostiene la acción declarada que la
-  cumple.
+  sostenga no es un hallazgo. Una clase del punto 8 la sostiene la acción declarada a la que le
+  toca.
 - **No juzgas el diseño ni el alcance**: qué entra en la primera versión ya lo decidió una
   persona.
 - Cada hallazgo, con su puntero. Uno que no puedes señalar no lo devuelves.

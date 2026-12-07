@@ -120,9 +120,10 @@ Los deriva de lo que afirma este fichero el contrato de la oleada que la constru
 línea de arriba; hasta entonces, debajo solo van los que trae una persona, cada uno con su línea
 (`apoyo/criterios.md` del plugin). Numerados —los tests los citan: uno nuevo va al final, uno
 que se quita se queda «anulado» y ningún número se reutiliza—, cada uno con un hecho observable
-y, entre paréntesis, su origen: el ID de la regla de la que sale, o, si no tiene, `(Al
-terminar)`, `(Lo que valida)`, `(Cómo ocurre)`, `(ui_states)`, `(Mide)` o `(design_ref)`. Las formas: «Cuando…»,
-«Si…», «Mientras `<estado>`…», «Donde `<contexto o rol>`…».
+y, entre paréntesis, su origen: el ID de la regla o de la decisión, `DEC-nnn`, de la que sale,
+o, si no tiene, `(Al terminar)`, `(Lo que valida)`, `(Cómo ocurre)`, `(ui_states)`, `(Mide)` o
+`(design_ref)`; uno de los bordes lleva delante `borde: <clase>`. Las formas: «Cuando…», «Si…»,
+«Mientras `<estado>`…», «Donde `<contexto o rol>`…».
 
 - **AC1:** Cuando `<…>`, el sistema `<…>`. (`<BR-n>`)
 - **AC2:** Si `<la condición de ERR-1>`, el sistema `<lo que ERR-1 promete>`. (ERR-1)

@@ -148,7 +148,7 @@ En un solo mensaje, todas las lecturas a la vez:
   unidad de esta oleada escribió en «Patrones», el cómo ya decidido. Sin esa sección —un
   producto anterior a ella—, las filas del índice de `DECISIONS.md` que deciden un cómo;
 - de `blueprint/DECISIONS.md`, el cuerpo entero de cada entrada que salga de (`decidir.md` §6):
-  - `Grep -E '\b(<su ID>|<cada ID de regla que cita>)\b'`, con el límite de palabra;
+  - `Grep -E '\b(<su ID>|<cada ID que cita>)\b'`, con el límite de palabra;
   - las de `written_to: []`, que solo existen ahí;
   - las posteriores a la `approved_through` de `PRODUCT.md` que nombran `PRODUCT.md` o un
     `BR-*` en su `written_to`;

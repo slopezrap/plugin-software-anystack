@@ -129,8 +129,8 @@ Desde el molde, `blueprint/unidades/<ID>-<slug>.md`. Cada fichero que crees, és
 
 **Si es un trozo**: lo suyo se declara en la unidad que lo contiene, y lo observable de la
 petición va como criterio al final de su lista —lleve o no la marca—, para no renumerar los que
-ya tienen test. Si la unidad ya tiene criterios, cada afirmación que añadiste lleva el suyo,
-también al final (`criterios.md` §2–§3).
+ya tienen test. Si la unidad ya tiene criterios, cada afirmación que añadiste lleva el suyo, y
+cada acción nueva sus bordes, también al final (`criterios.md` §2–§3).
 
 **Y comprueba lo que tocaste**, con el alcance de lo escrito y con `Grep`, no de memoria: cada
 puntero resuelve; cada ID que creaste lo cita alguien; un paso, una variante o un criterio que

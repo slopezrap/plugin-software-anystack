@@ -31,10 +31,9 @@ ve se compara contra valores que tú anotaste antes; y la evidencia la abres tú
   orden entera. Si vas a escribir o tocar un guion de preparación y captura, lee antes su «Cómo
   se escriben los guiones de preparación y captura»: fallan de formas que no se parecen a su
   causa.
-- El emulador, el almacén de pruebas, el reloj del producto y el perfil del navegador son estado
-  compartido: antes de instalar, sembrar o mover el reloj, mira que no los esté usando otra
-  sesión. Reinstalar por debajo le quita la app a mitad de su prueba. Si está en uso, espera o
-  usa otro objetivo.
+- El emulador, el almacén de pruebas y el perfil del navegador son estado compartido: antes de
+  instalar o sembrar, mira que no los esté usando otra sesión. Reinstalar por debajo le quita la
+  app a mitad de su prueba. Si está en uso, espera o usa otro objetivo.
 
 ## 2. Anota los valores, tú
 
@@ -89,7 +88,9 @@ Empieza sin contexto: lo que no le pases, no lo sabe. Dale:
 - el ID, la plataforma, la ruta de la unidad y las URLs locales;
 - el asidero del runtime que arrancaste —el puerto de depuración o el DTD, no la orden de
   arranque—, y que trae el código de esta unidad;
-- los criterios numerados, menos los anulados, y los estados de `ui_states`, exactamente ésos.
+- los criterios numerados, menos los anulados y los de borde —`borde:` en su origen— que su
+  test ya provoca de punta a punta, por la pantalla y la API reales; y los estados de
+  `ui_states`, exactamente ésos.
   En una reconstrucción acotada, solo los criterios de sus líneas `en vivo:`, y los estados
   todos, para capturar cada uno sin comparar valores;
 - los valores que anotaste, el recuento de filas y la fila que debe estar ausente;
@@ -199,9 +200,10 @@ animación que termina, una recarga.
   él, bloquéala, diciendo qué falta y a quién se pide; si ya está en «Lo que hay que pedir
   fuera» de `obra/stack-infra.md`, di desde cuándo se espera.
 - Un trabajo programado se prueba disparado por su programador, no llamando a su función: el
-  que nunca corre donde está desplegado pasa todos los tests. En la unidad que lo trae, además,
-  una vez a la hora real, sin mover el reloj —con el horario corto que diga su
-  `lanzar_una_corrida`, si lo dice—: con el reloj movido se prueba lo que hace al vencer, no que
-  su programador lo dispare.
+  que nunca corre donde está desplegado pasa todos los tests. En la unidad que lo trae, una vez
+  sobre el runtime compartido y a la hora real, como diga su `lanzar_una_corrida` —«cómo se
+  hace que su programador dispare una ahora»—; si su flujo no lo dice, no se espera el horario:
+  es un hueco, que se decide con `decidir.md` o queda `pendiente:`. Lo que hace al vencer, con
+  el reloj movido (`bateria.md`).
 - Lo que no se pudo comprobar por algo que no es de esta unidad —una vecina del recorrido que
   aún no existe—: una línea `pendiente:`, y sigue.

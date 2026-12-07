@@ -142,16 +142,17 @@ se repiten aquí, salvo que ese diseño haya cambiado: entonces son de `/design-
   no la hay, en `/build-unit` escríbela —un script del fichero de paquetes o un guion en
   `obra/`— y ponla en `obra/stack.md` §Órdenes canónicas: se commitea con la unidad (paso 10, o
   el 4 de `bloquear.md`). En las demás, ese fallo queda `pendiente:` con la orden que falta.
-- Lo que depende de la hora —la espera antes de un reintento, una caducidad, un cambio de día,
-  una cuota diaria— se provoca moviendo el reloj del producto con `<COMMAND_CLOCK>`, no
-  esperándola: justo antes de que venza, aún no; al vencer, sí. Va al final de la pasada, con lo
-  demás ya visto a la hora real, y lo mueve un solo agente cada vez. Al acabar, quien arrancó el
-  runtime lo para, corre `volver` y `<COMMAND_MIGRATE>`, y lo arranca otra vez: lo que dejó la
-  prueba —una cuota agotada hasta mañana— no se queda. Lo mismo antes de empezar, si la orden
-  sin argumento dice que una pasada que se cortó lo dejó movido. Lo que no lee ese reloj —el
-  navegador, un sistema de fuera— se espera; sin la orden, se espera todo, y en un `stack.md`
-  sin «El reloj del producto» no la escribe ninguna unidad: la hora que leen las firmadas no se
-  movería con ella.
+- Lo que depende de la hora en el servidor o en la app —un reintento con su espera, una
+  caducidad, una cuota del día, el cambio de día, correr como si fuera una hora dada— se
+  provoca con `<COMMAND_CLOCK>`, no esperándola: una instancia aparte, con el reloj movido y su
+  copia del almacén en una carpeta propia de `var/vivo/`; el runtime compartido no se mueve
+  nunca. Justo antes de que venza, aún no; al vencer, sí. Su efecto se mira en el almacén y la
+  API de esa instancia, y en pantalla solo si `stack.md` dice cómo llega a ella un cliente; si
+  no, la pantalla la cubre el test del criterio, y la evidencia lo dice. Lo que solo mide el
+  navegador o el dispositivo —una edad que cuenta el cliente, un temporizador suyo— no se
+  mueve: lo prueba su test, y en vivo se espera si hace falta. Sin la orden se espera, como
+  hasta ahora; y si `stack.md` no la nombra —un producto anterior a ella—, no la escribe
+  ninguna unidad: la hora que leen las firmadas no se movería con ella.
 - Lo de usar y tirar, en una carpeta propia bajo `var/vivo/`, dentro del repo y fuera de git
   —compruébalo antes con `git check-ignore -q var/vivo/x`; si no lo está, ahí no va ningún
   secreto—, nunca en `/tmp`; la borra quien la escribió cuando termina; si el borrado pide

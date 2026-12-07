@@ -135,9 +135,10 @@ Escapan: la forma del contrato de algo compartido · dónde vive el estado · la
 que otras van a extender · una dependencia nueva · un patrón que se va a repetir —cómo se
 manejan los errores, cómo se pagina, cómo se autoriza— · y en cliente, que se olvida: cómo se
 gestiona el estado, cómo se enruta, qué es una página y qué un componente, cómo se piden los
-datos · un fichero de registro nuevo, al que otras van a añadir sus líneas: su línea va bajo
-«Ficheros de registro». Lo que no está en la lista y contesta «sí» a la pregunta, escapa igual.
-No escapan los nombres de fichero ni la estructura interna.
+datos · el reloj del producto, en su línea de «Patrones» · un fichero de registro nuevo, al
+que otras van a añadir sus líneas: su línea va bajo «Ficheros de registro». Lo que no está en
+la lista y contesta «sí» a la pregunta, escapa igual. No escapan los nombres de fichero ni la
+estructura interna.
 
 ## 4. Dónde aterriza
 
@@ -219,7 +220,7 @@ y leerlo entero haría que cada unidad costara más cuanto más grande es el pro
 construye, escribe o revisa una unidad lee, con el cuerpo entero de cada entrada que salga:
 
 ```
-   lo que la nombra       Grep -E '\b(<su ID>|<cada ID de regla que cita>)\b' en el fichero.
+   lo que la nombra       Grep -E '\b(<su ID>|<cada ID que cita>)\b' en el fichero.
                           Con el límite de palabra: SCR-01 no es SCR-012, ni INV-1 es INV-10
    lo que no aterrizó     las entradas con `written_to: []`: su verdad solo existe ahí
    lo que ya no es de     las posteriores a la `approved_through` de PRODUCT.md cuyo

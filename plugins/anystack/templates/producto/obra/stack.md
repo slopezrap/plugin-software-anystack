@@ -33,6 +33,9 @@ sin volver a decidirlo. Quien lo cambia escribe la decisión que sustituye a la 
 reescribe la línea con su ID.
 
 - `<LO QUE SE HACE SIEMPRE ASÍ, EN UNA LÍNEA>` — `<DEC-nnn>`
+- El reloj del producto, `<DÓNDE VIVE — o «no aplica»: nada depende de la hora>`: lo que
+  decide o enseña con la hora la lee de él y espera con él —un núcleo puro, por parámetro—;
+  en producción no arranca movido, y lo prueba un test — `<DEC-nnn>`
 
 ### Ficheros de registro
 
@@ -45,19 +48,6 @@ uno. Al rehacer una unidad, añadirles líneas no cuenta como tocar código comp
 el formato separa las líneas —la coma de un JSON—, la nueva va antes de la última.
 
 - `<RUTA>` — `<QUÉ REGISTRA>` — `<DEC-nnn>`
-
-### El reloj del producto
-
-Lo que el producto decide o enseña con la hora —una caducidad, una edad, «hoy», un recuento del
-día, cuándo reintentar o disparar— la lee de su reloj, y lo que espera para eso lo espera con
-él; el núcleo puro de un motor la sigue recibiendo por parámetro, y lo que la pone por su cuenta
-—un valor por defecto del almacén, una librería con su reloj— no decide nada de eso. Lo mueve
-su orden de «Órdenes canónicas», solo en el objetivo local; en producción no trae con qué
-moverlo, y un test con su configuración lo prueba. Lo construye, con su orden y ese test, la
-primera unidad que lee la hora; si la línea de abajo dice «no aplica», ésa la sustituye con su
-decisión.
-
-- `<DÓNDE VIVE Y CÓMO SE LEE — o «no aplica»: nada depende de la hora>` — `<DEC-nnn>`
 
 ## Órdenes canónicas
 
@@ -104,12 +94,11 @@ aquí va su llamada.
 # Es la mitad «BD» de BD == API == pantalla
 <COMMAND_DB_QUERY>
 
-# mover el reloj del producto (Patrones), o «no aplica»; solo en el objetivo local —con otro,
-# sale distinto de cero sin tocar nada—. Sin argumento, dice su hora y si está movido.
-# `adelantar <duración>` vence en orden lo que esperaba en ese tramo (lo programado que no vence
-# así, con la orden de su flujo a esa hora); `fijar <hora>`, solo hacia delante; `volver`, con
-# el runtime parado, a la hora real y con el almacén local como antes de moverlo; sin nada
-# movido, no hace nada
+# correr aparte con el reloj movido —una vez el flujo, o arrancado solo el servicio que lee la
+# hora— desde <hora>, y más deprisa si se pide, contra una copia del almacén local en la carpeta
+# de var/vivo/ que se le da, borrada al acabar o al pararlo; dice su dirección y cómo consultar
+# la copia. El runtime compartido no se mueve nunca. «no aplica» si nada depende de la hora; si
+# aún no existe, «la construye la primera unidad que lee la hora»
 <COMMAND_CLOCK>
 
 # lint y comprobaciones estáticas
@@ -192,10 +181,10 @@ aquí va su llamada.
 - **Ninguna comprobación informa éxito de lo que no ha verificado.** Lo que no se comprobó se
   dice pendiente.
 - Datos de prueba aislados y desechables. Ningún secreto en la evidencia: se tapa antes de guardar.
-- **Migrar, sembrar, rellenar y mover el reloj, solo contra el objetivo de «URLs locales».**
-  Nunca contra un almacén compartido o de producción salvo que una persona lo nombre aquí; el
-  reloj, en producción ni así. Si hace falta una reparación en producción: la unidad se bloquea,
-  se escribe el plan seguro y lo aprueba una persona fuera de este flujo.
+- **Migrar, sembrar, rellenar y correr con el reloj movido, solo contra el objetivo de «URLs
+  locales».** Nunca contra un almacén compartido o de producción salvo que una persona lo
+  nombre aquí; el reloj, en producción ni así. Si hace falta una reparación en producción: la
+  unidad se bloquea, se escribe el plan seguro y lo aprueba una persona fuera de este flujo.
 
 ## Dónde leer los registros
 

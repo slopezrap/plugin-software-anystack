@@ -158,11 +158,14 @@ números.
 - Un fallo que pide otra configuración o quitar un permiso, solo con una orden de
   `obra/stack.md` o la que te pasen; si no hay ninguna, no lo improvises con una variable
   delante ni con `chmod`: dilo pendiente, con la orden que falta.
-- Lo que depende de la hora —una espera, una caducidad, un cambio de día—, con la orden de
-  `obra/stack.md` que mueve el reloj del producto, si la trae, y no esperando: justo antes de
-  que venza, aún no; al vencer, sí. Después de todo lo demás y solo hacia delante; `volver` no
-  es tuyo —pide parar el runtime—: di hasta qué hora lo moviste. Lo que te pidan a la hora real,
-  sin moverlo. Sin esa orden, se espera, a la condición.
+- Lo que depende de la hora en el servidor o en la app —un reintento con su espera, una
+  caducidad, una cuota del día, el cambio de día—, con la orden de `obra/stack.md` que corre
+  aparte con el reloj movido, si la trae, y no esperando: su copia del almacén, en tu carpeta de
+  `var/vivo/`; justo antes de que venza, aún no, y al vencer, sí. Míralo en el almacén y la API
+  de esa instancia, y en pantalla solo si `stack.md` dice cómo llega a ella; si no, dilo: esa
+  parte la cubre el test del criterio. El runtime compartido no se mueve nunca. Lo que solo
+  mide el navegador o el dispositivo —una edad que cuenta el cliente, un temporizador suyo—
+  no se mueve: se espera, si te lo piden. Sin esa orden, se espera, a la condición.
 - Si notas que la app cambió a mitad de tu pasada, dilo: tu evidencia sería de dos versiones.
 
 ## Tu memoria

@@ -162,8 +162,10 @@ con el cambio exacto, para que lo aplique la persona.
   —`jscpd` vale para casi cualquier lenguaje— y `<COMMAND_DEAD_CODE>`, la herramienta de código
   muerto de este lenguaje, las dos con salida a fichero y sin umbrales.
 - **Patrones**: los del paso 3, una línea cada uno con su `DEC-nnn`; sin ninguno, «ninguno
-  todavía». Y debajo, los «Ficheros de registro» que ya existan o que este stack va a tener,
-  con la prueba que pide el molde: una línea nueva no cambia lo que hacen las demás.
+  todavía». La del reloj del producto, siempre: dónde vivirá —su orden la construye la primera
+  unidad que lee la hora—, o «no aplica» en las dos si nada depende de la hora. Y debajo, los
+  «Ficheros de registro» que ya existan o que este stack va a tener, con la prueba que pide el
+  molde: una línea nueva no cambia lo que hacen las demás.
 - **Dónde leer los registros**, una línea por fuente.
 - **Los huecos marcados «la fija /init-build»**: el fichero de tokens y la convención de la API
   en `comun/armazon.md`, dónde vivirá cada componente compartido, cada número `sin fijar` de la
