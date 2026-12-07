@@ -10,14 +10,14 @@ abriera otra revisión entera, la unidad no terminaría nunca.
 
 ### Antes de lanzar
 
-- **Cada `derivada` tuya, antes que el revisor**: la de cada línea `decisión:` de `result.txt`
-  y la de cada entrada de `DECISIONS.md` que escribiste en esta unidad. Abre la línea que cita
-  —sin ninguna, es `juicio:`— y la cabecera de su fichero, y contesta con `decidir.md` §1: ¿la
-  escribió una persona —o, en un cómo, es un hecho del proyecto—?, ¿prohíbe toda la
-  alternativa, no una parte? Si no, di lo que es —`inclinada:` con una línea que `decidir.md`
-  §1 deje citar, o `juicio:`—; cambia la etiqueta, no lo decidido. Una entrada que aún no se
-  commiteó se corrige ahí mismo; una línea `decisión:` ya commiteada, con una nueva que la
-  corrige.
+- **Cada `derivada` tuya, antes que el revisor**: la de cada línea `decisión:` de `result.txt` y
+  la de cada entrada de `DECISIONS.md` que escribiste en esta unidad y aún no se commiteó —una
+  commiteada la mira `review-unit`—. Abre la línea que cita —sin ninguna, es `juicio:`— y la
+  cabecera de su fichero, y contesta con `decidir.md` §1: ¿la escribió una persona —o, en un
+  cómo, es un hecho del proyecto—?, ¿prohíbe toda la alternativa, no una parte? Si no, di lo que
+  es —`inclinada:` con una línea que `decidir.md` §1 deje citar, o `juicio:`—; cambia la
+  etiqueta, no lo decidido. Lo que aún no se commiteó se corrige ahí mismo; una línea
+  `decisión:` ya commiteada, con una nueva que dice cuál corrige (`result.txt:<n>`).
 - La última suite, posterior al último cambio de código, está en verde, y la prueba en vivo del
   paso 5, hecha: no se manda a revisar lo que ya se sabe roto. «En verde», aquí y hasta el paso
   10, admite el rojo esperado de `retirar-prueba.md`, apuntado test a test.
