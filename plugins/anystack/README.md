@@ -1,4 +1,4 @@
-# anystack
+# MaSer anystack
 
 A Claude Code plugin that builds a software product of any stack — web, mobile, API, CLI —
 from a plain-language idea, one vertical slice at a time, with tests, live verification in the
