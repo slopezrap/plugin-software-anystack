@@ -105,7 +105,8 @@ pregunta de borde (3) y, por cada firmada que usa lo que esta unidad cambió (4)
    dónde corre    sobre el runtime que ya está vivo: pásale su asidero, no la orden de
                   arranque, que reconstruiría la app entera. Si no lo hay —lanzada a mano, o
                   se cayó—, arráncalo tú una vez con la orden de obra/stack.md, deja listo el
-                  objetivo con <COMMAND_PREPARE_TARGET> y di que fue un arranque aparte
+                  objetivo con <COMMAND_PREPARE_TARGET> y di que fue un arranque aparte;
+                  lanzada a mano, páralo al acabar
    qué guarda     desde /build-unit, en evidence/<ID>/revisiones/fit/. A mano, nada: que solo
                   lo devuelva. Un fichero sin commitear en la carpeta de una unidad firmada la
                   haría pasar por «a medias»

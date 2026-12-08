@@ -220,6 +220,7 @@ saca con ella del `frente` del cursor, y en la obra `/build-loop` §3 no las lan
    <ID>: revertida — <DEC>        su código, deshecho por un «no» a una irreversible
                                   (/build-loop §6); lo lee build-unit/retirar-prueba.md §Rehacer
    <ID>: contrato                 sus criterios, escritos por ella sin tocar reglas de otros
+                                  y, si acaso, un literal de su maqueta
    reslice:                       el blueprint quedó reconciliado
    init-build:                    el plan inicial
    contrato:                      el contrato: `contrato: criterios <ID>`, los criterios de una

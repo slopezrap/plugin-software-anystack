@@ -174,7 +174,7 @@ Lo que para la oleada entera es lo que van a compartir todas:
 ```
    ¿lo que la ha parado le va a pasar igual a sus hermanas?
    no →  bloqueada esa unidad, y la oleada sigue
-   sí →  para la oleada: un token caducado, un servidor que no conecta, la red caída. Una
+   sí →  para la oleada y detén el runtime vivo (3b): un token caducado, la red caída. Una
          causa, dicha una vez, y qué hace falta para seguir. El cursor se queda: al
          relanzar se retoma, o con `cerrar` se cierra con lo firmado
 ```
@@ -185,9 +185,9 @@ firmado. Las que faltan quedan para otra oleada.
 
 ## 4. Higiene
 
-`fase: higiene`; para el runtime vivo (paso 3b). Si desde el último `higiene: … — cierre` —o en todo el historial, si no lo
-hay— ningún commit toca código, fuera de `evidence/`, `history/`, `blueprint/`, `design/`,
-`obra/` y `.claude/`, no corre: al paso 5. Si alguno lo toca, invoca `anystack:higiene` con la
+`fase: higiene`; detén el runtime vivo (3b). Si desde el último `higiene: … — cierre` —o en
+todo el historial, si no lo hay— ningún commit toca código, fuera de `evidence/`, `history/`,
+`blueprint/`, `design/`, `obra/` y `.claude/`, no corre: al paso 5. Si alguno lo toca, invoca `anystack:higiene` con la
 herramienta `Skill` y síguela entera: deja lo suyo en la `higiene/` de la oleada, y si se cortó
 a medias, ella misma se retoma. Si se niega porque la suite está en rojo, la oleada no sube así:
 el paso 6 lo dice.

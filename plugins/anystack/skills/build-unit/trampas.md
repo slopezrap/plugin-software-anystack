@@ -31,9 +31,10 @@ medidas», con su fecha.
 
 ## El tamaño
 
-Lo abre el paso 10 de `SKILL.md` si la unidad tocó `obra/stack.md` o `CLAUDE.md`. Se cargan en
-cada sesión, pero su total no es la señal: «Patrones» y cada orden con su trampa se quedan,
-midan lo que midan —los lee o los corre cada unidad—. Lo que sí sale, al escribirlo: la orden
+Lo abre el paso 10 de `SKILL.md` si la unidad tocó `obra/stack.md` o `CLAUDE.md`. Los dos se
+cargan en cada sesión. El total de `stack.md` no es la señal —el de `CLAUDE.md` lo mide
+`/status`—: «Patrones» y cada orden con su trampa se quedan, midan lo que midan, porque los lee
+o los corre cada unidad. Lo que sí sale de cualquiera de los dos, al escribirlo: la orden
 que solo vale para una unidad, a su «Cómo se comprueba» (paso 10); el relato largo de una
 trampa, a «Trampas medidas» (arriba); lo que la obra no ejecuta, a `obra/stack-infra.md`; y una
 nota que ya no es cierta —«aún no hay código», con el esqueleto firmado—, fuera.

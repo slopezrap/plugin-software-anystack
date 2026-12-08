@@ -14,11 +14,12 @@ Quedan cosas que una revisión por unidad no puede ver:
   pintado de dos formas, el mismo dato con dos formatos, dos versiones del mismo control.
 - **Una vuelta como una persona**, con `anystack:validate-runtime`, por un camino que cruce
   varias de las rediseñadas —entrar, hacer algo que escriba, salir—, con el objetivo listo
-  antes y el runtime parado después (`prueba-en-vivo.md` §1). Es lo que solo se ve enlazando.
+  antes. Es lo que solo se ve enlazando.
 - **La batería declarada, con su alcance de `/design-ref`**: los errores visibles —su mensaje,
   su salida y sobre todo lo que no puede pasar— y los estados declarados de cada pantalla
   tocada. Provocados, no mirados en la maqueta. **Mientras quede uno, no se escribe la entrada
-  de cierre**: un estado que se pierde es producto.
+  de cierre**: un estado que se pierde es producto. Con la batería hecha, detén el runtime
+  (`${CLAUDE_PLUGIN_ROOT}/skills/build-unit/prueba-en-vivo.md` §1).
 
 Lo que salga es una tarea: pequeño y claro, se arregla ahora, con su test y la suite; si cambia
 lo que afirma la evidencia de una unidad, se le retira la prueba y vuelve por su `/build-unit`;

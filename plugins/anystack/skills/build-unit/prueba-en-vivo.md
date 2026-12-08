@@ -23,12 +23,16 @@ ve se compara contra valores que tú anotaste antes; y la evidencia la abres tú
   agente: lo que arranca un agente no lo vigila nadie cuando él termina, y muere con la sesión;
   y `/fit-unit` anda su tramo sobre esa misma instancia. Recorre los escenarios sobre ella:
   cada relanzamiento reconstruye la app entera. En móvil, `<COMMAND_ANDROID_RUN>` o `<COMMAND_IOS_RUN>` la dejan enganchable.
-- Quien lo arranca lo para, con la propia herramienta, cuando deja de necesitarlo —`/build-unit`
+- Quien lo arranca lo para, con la propia herramienta, cuando deja de necesitarlo: `/build-unit`
   sin oleada, al soltar el cursor; en una oleada, `/build-loop`, al dejar de construir;
-  `/audit-product` y `/design-ref`, al acabar lo que miran en vivo— y comprueba que sus URLs
-  locales ya no responden: lo que queda vivo puede servir el código con que arrancó, y una sesión
-  sin nadie delante no termina mientras quede algo en segundo plano. Quien quiera ver la app la
-  arranca con `<COMMAND_DEV>`.
+  `/fit-unit` lanzada a mano, al devolver; `/audit-product` y `/design-ref`, al acabar lo que
+  miran en vivo. Después comprueba que ya no responde, ni por su URL ni por su asidero. Lo que
+  queda vivo puede servir el código con que arrancó. Y una sesión sin nadie delante no termina
+  mientras quede algo en segundo plano. Quien quiera ver la app la arranca con `<COMMAND_DEV>`.
+- Una suite que aún escribe en el almacén del runtime —un producto anterior a esa regla de la
+  «Política de evidencia» de `stack.md`— es una trampa que se cierra de clase (`trampas.md`):
+  dale su propio almacén. Hasta entonces, siembra la prueba en vivo después de correr la suite,
+  nunca antes.
 - Si ya hay un runtime vivo, solo vale si trae el código de esta unidad: en una oleada la app
   lleva viva desde la primera unidad, y engancharse a un binario que no lleva lo que acabas de
   escribir da un verde falso sin avisar. Si tocaste código que debería estar sirviendo,
@@ -37,7 +41,7 @@ ve se compara contra valores que tú anotaste antes; y la evidencia la abres tú
   orden entera. Si vas a escribir o tocar un guion de preparación y captura, lee antes su «Cómo
   se escriben los guiones de preparación y captura»: fallan de formas que no se parecen a su
   causa.
-- El emulador, el almacén de pruebas y el perfil del navegador son estado compartido: antes de
+- El emulador, el almacén del runtime y el perfil del navegador son estado compartido: antes de
   instalar o sembrar, mira que no los esté usando otra sesión. Reinstalar por debajo le quita la
   app a mitad de su prueba. Si está en uso, espera o usa otro objetivo.
 

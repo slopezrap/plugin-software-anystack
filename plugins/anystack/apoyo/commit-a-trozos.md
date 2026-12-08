@@ -1,16 +1,17 @@
 # Commitear solo tus trozos de un fichero compartido
 
-Para cuando un fichero de `blueprint/` lleva, además de lo tuyo, cambios que no escribiste:
-otra sesión o una persona lo está editando a la vez.
+Para cuando un fichero de `blueprint/` —o la maqueta de la que el contrato corrigió un literal,
+`criterios.md` §2— lleva, además de lo tuyo, cambios que no escribiste: otra sesión o una
+persona lo está editando a la vez.
 
 No lo añadas entero. Lo ajeno es una edición a medias: bajo el ID de una unidad viajaría a
 `main` sin reconciliar —un commit de unidad no enciende la señal de blueprint cambiado
 (`estado.md` §4)—, y bajo cualquier otro prefijo lo reconciliaría `/reslice` a medio escribir.
 
 Tuyos son: los ficheros de unidad que escribe tu tarea; las reglas que nombra el `written_to:`
-de tus entradas de `DECISIONS.md`; y esas entradas, con su fila en el índice. Tus entradas se
-reconocen en disco por su `unidad:` o su `trigger:`, también tras compactar. Lo demás es de
-otro, y se queda en el árbol.
+de tus entradas de `DECISIONS.md`; el literal de maqueta que corrigió el contrato; y esas
+entradas, con su fila en el índice. Tus entradas se reconocen en disco por su `unidad:` o su
+`trigger:`, también tras compactar. Lo demás es de otro, y se queda en el árbol.
 
 1. `git diff -U0 <fichero>`: todos los trozos, sin contexto.
 2. Escribe un parche solo con los tuyos. **Recalcula el número de después del `+` de cada

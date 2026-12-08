@@ -51,10 +51,10 @@ afirmado sin criterio no tiene test ni prueba en vivo, y se firma sin existir.
   que trae; las `guardas` del arnés por el que corre; los filtros, el orden y la paginación de
   la vista que pinta;
 - en una `ui`, lo que dibuja su `design_ref`: sus estados, sus controles obligatorios y sus
-  textos. Un texto que también fija el blueprint —el de una regla, un `ERR-n`, sus «Textos»— se
-  toma del blueprint; si la maqueta dibuja otro, corrige ese literal en ella, y solo ése, en el
-  commit del contrato que lo vea, con su rastro (`decidir.md` §5) y la unidad en su
-  `written_to`: un texto fijado es producto, no diseño (`/design-ref` §5), y la maqueta que lo
+  textos. Un texto que también fija el blueprint —el de una regla, un `ERR-n`, los «Textos» de
+  la unidad— se toma del blueprint. Si la maqueta dibuja otro, corrige en ella ese literal y nada
+  más, en el commit del contrato que lo vea. Deja su rastro (`decidir.md` §5), con la unidad en
+  su `written_to`. Un texto fijado es producto, no diseño (`/design-ref` §5): la maqueta que lo
   contradice engaña a quien la abra después.
 
 **Y los bordes de cada acción**, que el fichero no escribe y es por donde se escapan los fallos.
@@ -196,9 +196,10 @@ Con más de cinco unidades en el frente, una sola lectura de todas no cabe en un
 de cinco como mucho, agrupadas por los `uses` y los `JOUR-*` que comparten —lo que dos unidades
 pueden decir distinto de lo mismo va en la misma tanda—, y cada una, si cabe, con la del frente
 que lleva en su `after`, que deja hecho lo que ella da por hecho; un `contrato` por tanda con
-sus ID —y los criterios de sus reconstrucciones, como arriba—, y otro con todos los ID y la
-orden «pasada cruzada», que mira entre tandas sobre el mapa. Todos en un mismo mensaje; cada
-respuesta, según vuelve, a `contrato.md`, bajo `## tanda <n>: <IDs>` o `## pasada cruzada`.
+sus ID —y sus literales de maqueta corregidos y los criterios de sus reconstrucciones, como
+arriba—, y otro con todos los ID y la orden «pasada cruzada», que mira entre tandas sobre el
+mapa. Todos en un mismo mensaje; cada respuesta, según vuelve, a `contrato.md`, bajo
+`## tanda <n>: <IDs>` o `## pasada cruzada`.
 
 **3. Las correcciones.** Con su lista, decides tú y corriges los ficheros, con
 `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`. Comprueba cada puntero antes de usarlo: el agente
@@ -247,9 +248,10 @@ De arriba abajo; vale la primera fila que case:
                                                 maqueta (§2), son tus correcciones a
                                                 medias: sigue la lista
    alguna del frente lleva la marca, pide       falta el paso 1: sigue por ella. Si su
-   re-derivar sin su `contrato: criterios       fichero tiene cambios sin commitear, son tus
-   <ID>` en `desde`..HEAD, o su fichero tiene   criterios a medias —quizá ya sin la marca—:
-   cambios sin commitear                        complétalos
+   re-derivar sin su `contrato: criterios       fichero o su maqueta tienen cambios sin
+   <ID>` en `desde`..HEAD, o su fichero o su    commitear, son tus criterios a medias —quizá
+   maqueta (§2) tienen cambios sin commitear    ya sin la marca—: complétalos, y van en su
+                                                commit
    ninguna                                      el agente nunca se lanzó: lánzalo
 ```
 

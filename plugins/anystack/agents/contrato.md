@@ -73,11 +73,11 @@ negación por la segunda identidad; cada lado de cada `BR-*` que hace cierto; ca
 resultado por defecto y sus casos de borde, y el `ejemplo_resuelto`, o el `umbral` y la
 `alternativa`, del motor; cada garantía, reintento, frescura y volumen del flujo que trae; las
 `guardas` del arnés por el que corre; los filtros, el orden y la paginación de la vista que
-pinta—; y lo que dibuja su `design_ref`. Un texto que dibuja y que el blueprint también fija —el
-de una regla, un `ERR-n`, sus «Textos»— dice lo mismo en los dos: si no, es un hecho, no
-diseño; y si te dan literales de maqueta ya corregidos, mira que cada uno diga ahora el del
-blueprint. Y una sección que aún lleva la línea «lo rellena el
-contrato de su oleada»: es un hecho.
+pinta—; y lo que dibuja su `design_ref`. Un texto que la maqueta dibuja y que el blueprint
+también fija —el de una regla, un `ERR-n`, los «Textos» de la unidad— dice lo mismo en los dos.
+Si no, es un hecho, no diseño. Si te dan literales de maqueta ya corregidos, mira que cada uno
+diga ahora el del blueprint. Y una sección que aún lleva la línea «lo rellena el contrato de su
+oleada»: es un hecho.
 
 **3. El caso que falta.** Lo que la unidad necesita y no declara. Empieza por «Qué usa y por
 qué», línea a línea: cada una con su puntero, o con su «no aplica porque…». El hueco peligroso

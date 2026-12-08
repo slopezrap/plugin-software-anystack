@@ -181,11 +181,11 @@ aquí va su llamada.
   almacén suyo —otro fichero, otro esquema, una copia—. Aquél es el de la prueba en vivo, con lo
   sembrado y lo ya recogido de verdad, que sembrar otra vez no rehace. Ningún secreto en la
   evidencia: se tapa antes de guardar.
-- **Migrar, sembrar y rellenar, solo contra el objetivo de «URLs locales».** Nunca contra un
-  almacén compartido o de producción salvo que una persona lo nombre aquí. Si hace falta una
-  reparación en producción: la unidad se bloquea, se escribe el plan seguro y lo aprueba una
-  persona fuera de este flujo. El reloj movido, solo en una instancia aparte sobre una copia del
-  almacén local; nunca sobre un almacén compartido ni de producción.
+- **Migrar, sembrar y rellenar, solo contra el objetivo de «URLs locales» o el almacén propio de
+  la suite.** Nunca contra un almacén compartido o de producción salvo que una persona lo nombre
+  aquí. Si hace falta una reparación en producción: la unidad se bloquea, se escribe el plan
+  seguro y lo aprueba una persona fuera de este flujo. El reloj movido, solo en una instancia
+  aparte sobre una copia del almacén local; nunca sobre un almacén compartido ni de producción.
 
 ## Dónde leer los registros
 
