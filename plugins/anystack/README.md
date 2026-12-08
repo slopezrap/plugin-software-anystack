@@ -75,7 +75,7 @@ them.
   - It also verifies with Claude in Chrome, the Chrome extension, when you turn it on.
 - **Impeccable's detector:** for products with a web, when Impeccable is installed, live tests,
   `/anystack:design-ref` and `/anystack:audit-product` run it; it opens its own browser on the
-  app's pages and on the mockups.
+  app's pages, and reads the mockups' HTML without one.
 - **Claude Design:** `/anystack:design-ref` sends screens to Claude Design (artifacts on
   claude.ai) only if the person chooses it as the designer.
 - **A third-party plugin:** the template's `.claude/settings.json` adds the
