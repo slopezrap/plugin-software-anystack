@@ -13,6 +13,8 @@ running app and independent review before each slice is signed.
 /plugin install anystack --marketplace slopezrap/plugin-software-anystack
 ```
 
+or, from a terminal: `claude plugin install anystack --marketplace slopezrap/plugin-software-anystack`.
+
 Then, in an empty git repository, run `/anystack:arranque`.
 
 ## How it works
@@ -46,34 +48,52 @@ them.
 
 - **Hooks** (all in `hooks/`):
   - `PreToolUse` on Bash runs `block-rm.sh`, which denies recursive forced removals
-    (`rm -rf` and variants). It reads the command and exits; it sends nothing.
-  - `SessionStart` and `PreCompact` run `session-start.sh` and `pre-compact.sh`: if the
-    project has an `AHORA.md` cursor, they print it with a short note so a resumed session
-    follows the cursor instead of memory. Without `AHORA.md` they print nothing.
+    (`rm -rf` and variants). It reads the command with `python3` and exits; it sends nothing.
+    Without `python3` it lets every command through.
+  - `SessionStart` runs `session-start.sh`: if the project has an `AHORA.md` cursor, it prints
+    it with a short note, so a resumed session follows the cursor instead of memory.
+    `PreCompact` runs `pre-compact.sh`, which prints only a note asking the compaction summary
+    to keep the cursor's wave, phase and step. Without `AHORA.md` neither prints anything.
 - **Installs, only in `/anystack:arranque` and only for products with screens:**
-  `npx skills@1.10.1 install -a claude-code` (restores the design skills pinned in
-  `skills-lock.json`, from GitHub) and `npx impeccable@4.13.2 install --project --no-hooks -y`.
-  Both write into the product's `.claude/`.
-- **MCP servers in the product's `.mcp.json` template:** `chrome-devtools-mcp@1.15.0` and
-  `@agent360/browser-mcp@1.33.0` (via `npx`) to drive the app in a browser, and `dart
-  mcp-server` for Flutter. Remove the ones you do not want before running.
+  - `npx skills@1.10.1 install -a claude-code` restores the design skills listed in
+    `skills-lock.json`, from GitHub, at their current upstream version (the lock holds content
+    hashes, not commits).
+  - `npx impeccable@4.13.2 install --project --no-hooks -y` installs Impeccable's skills, and
+    downloads its native program from GitHub into `~/.impeccable/`, outside the project.
+  - Both write into the product's `.claude/`, and a duplicate tree in `.agents/` that the
+    product's `.gitignore` ignores. What they install keeps its own license.
+- **Browsers and MCP servers**, from the product's `.mcp.json` template (remove what you do not
+  want before running):
+  - `@agent360/browser-mcp@1.33.0` (via `npx`), in every product: it drives your own Chrome,
+    signed in to your sites, through an extension you install.
+  - `dart mcp-server`, in every product, for Flutter apps.
+  - `chrome-devtools-mcp@1.15.0` (via `npx`), for products with a web: a temporary browser
+    profile on each run, with its usage statistics and its CrUX lookups turned off.
+  - It also verifies with Claude in Chrome, the Chrome extension, when you turn it on.
+- **A third-party plugin:** for products with a web, the template's `.claude/settings.json` adds
+  the `GoogleChrome/modern-web-guidance` marketplace and enables its plugin;
+  `/anystack:arranque` gives you the command that installs it.
 - **While building**, it runs the product's own commands (install, test, build, lint, dev
   server…) as declared in `obra/stack.md`, commits to the product's git repository, and pushes
   to the product's own remote at the end of a wave.
-- The plugin itself sends no telemetry. The product template sets
-  `IMPECCABLE_NO_TELEMETRY=1`.
+- **Telemetry:** the plugin itself sends none. The template's `.claude/settings.json` sets
+  `IMPECCABLE_NO_TELEMETRY=1` and `DO_NOT_TRACK=1` for the product's sessions. The two installs
+  that `/anystack:arranque` runs come before that file is loaded, and may send their own install
+  telemetry.
 
 ## Permissions and safety
 
-anystack is designed for long unattended runs. Whatever permission mode you choose, the
+anystack is designed for long unattended runs. After `/anystack:arranque` it asks you to
+restart Claude Code with `claude --dangerously-skip-permissions`; the product's `CLAUDE.md`
+says why. In that mode Claude Code asks nothing, and only two things still hold: the
 product's `.claude/settings.json` template denies destructive git commands (`git add -A`,
-`--amend`, force pushes, history rewrites, `reset --hard`, `clean -fd`…) and the plugin's hook
-blocks `rm -rf`. Review those rules before you rely on them, and run it in a repository you
-can afford to lose.
+`--amend`, force pushes, `rebase`, `reset --hard`, `clean -fd`…), and the plugin's hook blocks
+`rm -rf`. Review those rules before you rely on them, and run it in a repository you can
+afford to lose.
 
 ## Requirements and cost
 
-- Claude Code with plugins, git, and Node.js for `npx`. The stack of the product is up to you.
+- Claude Code with plugins, git, `python3` (for the `rm -rf` guard), and Node.js for `npx`. The stack of the product is up to you.
 - It is thorough and therefore slow and costly: in a real trial, about one to two hours and
   around US$40 of usage per unit. Use `/anystack:build-loop <n>` with a small *n*.
 
@@ -88,6 +108,7 @@ anystack is source-available, not open source. It is licensed under the
 [PolyForm Strict License 1.0.0](LICENSE): you may use it for noncommercial purposes —
 personal study, research, experiments, hobby projects, and use by charities, schools, public
 research and government institutions — but not to change it, build on it or redistribute it.
-The files it copies or writes into your project are yours, for any purpose (see the
-additional permission at the end of `LICENSE`). For commercial use or anything else, contact
-the author: Sergio López Rapado <s.lopezrap@gmail.com>.
+The files it copies or writes into a project built with it are yours, and belong to those who receive
+the project from you, for any purpose, as part of that project (see the additional permission
+at the end of `LICENSE`). For commercial use or anything else, contact the author: Sergio
+López Rapado <s.lopezrap@gmail.com>.

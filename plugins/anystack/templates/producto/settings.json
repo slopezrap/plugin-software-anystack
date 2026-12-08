@@ -3,7 +3,8 @@
   "env": {
     "CLAUDE_CODE_FORK_SUBAGENT": "0",
     "IMPECCABLE_CONTEXT_DIR": "blueprint",
-    "IMPECCABLE_NO_TELEMETRY": "1"
+    "IMPECCABLE_NO_TELEMETRY": "1",
+    "DO_NOT_TRACK": "1"
   },
   "permissions": {
     "allow": [

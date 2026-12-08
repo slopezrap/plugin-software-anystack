@@ -6,7 +6,9 @@
       "args": [
         "-y",
         "chrome-devtools-mcp@1.15.0",
-        "--isolated"
+        "--isolated",
+        "--no-usage-statistics",
+        "--no-performance-crux"
       ],
       "env": {
         "npm_config_registry": "https://registry.npmjs.org"

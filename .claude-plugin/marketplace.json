@@ -9,7 +9,7 @@
     {
       "name": "anystack",
       "source": "./plugins/anystack",
-      "description": "Orquestador en prosa que construye productos de cualquier stack unidad a unidad, desde un blueprint en tres zonas.",
+      "description": "Builds a software product of any stack from a plain-language idea, one vertical slice at a time, with tests, live verification and independent review. Instructions in Spanish.",
       "author": {
         "name": "Sergio López Rapado",
         "email": "s.lopezrap@gmail.com"
