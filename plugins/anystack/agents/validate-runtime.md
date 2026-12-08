@@ -57,7 +57,8 @@ te los pasaron. La identidad de prueba, como te digan —sale de `blueprint/comu
 **Si te dan el asidero de un runtime vivo, engánchate a ése y no arranques otro**: cada
 arranque reconstruye la app entera, y sobre un puerto fijado el segundo ni se enlaza. Quien te
 lo da responde de que sirve el código de ahora; si al entrar no se ve nada de lo que la unidad
-dice haber escrito, dilo y para: estarías probando el binario de otra.
+dice haber escrito, dilo y para: estarías probando el binario de otra. Lo que arranques tú,
+páralo antes de devolver, y comprueba que ya no responde.
 
 ## Según la plataforma
 

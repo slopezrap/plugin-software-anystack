@@ -109,9 +109,9 @@ pantalla por su cuenta. Dilo antes de preguntar nada.
 
 Si hay pantallas construidas, ábrelas en el runtime, no en la maqueta: lo que la app hace
 contra lo que la maqueta promete es la mitad del diagnóstico. Si son web y está
-`impeccable`, pásales su detector, una corrida por ancho, como dice
+`impeccable`, pásales su detector por ancho, como dice
 `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/prueba-en-vivo.md` §3. Lo que marque va al paso 2 como
-diagnóstico, nunca como propuesta. Y detén el runtime.
+diagnóstico, nunca como propuesta. Y detén el que arrancaste.
 
 ## 2. Preguntar, antes de nada
 
@@ -197,7 +197,7 @@ tiene: los escribe su contrato—:
 
 ```
    cambia color, tipografía, espaciado, posición, un texto
-   que la unidad no fija en «Textos»                         →  es DISEÑO. Adelante
+   que el blueprint no fija                                  →  es DISEÑO. Adelante
 
    se pierde o se funde un estado, falta un control o un
    texto fijado, deja de cumplirse algo que declara o un

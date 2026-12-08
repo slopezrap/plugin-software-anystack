@@ -160,8 +160,8 @@ herramienta `Skill`, con su ID, y síguelo de principio a fin.
                                              cortada —nada usable de punta a punta—, bloquéala
                                              con bloquear.md y esa razón: si no, vuelve a cada
                                              oleada sin que la mire nadie
-   dijo que lo sin commitear no es suyo      no la bloquees ni apartes nada: lo que hay es de
-   —estaba sin empezar—                      una persona. Para la oleada y di qué rutas son
+   dijo que lo sin commitear no es suyo      no la bloquees ni apartes nada: es de una persona.
+   —estaba sin empezar—                      Para la oleada y el runtime (3b); di qué rutas son
    nada de eso, y hay cosas suyas en el      se quedó a medias sin decirlo: bloquéala tú, con
    árbol                                     bloquear.md y la razón literal
 ```
@@ -174,7 +174,7 @@ Lo que para la oleada entera es lo que van a compartir todas:
 ```
    ¿lo que la ha parado le va a pasar igual a sus hermanas?
    no →  bloqueada esa unidad, y la oleada sigue
-   sí →  para la oleada y detén el runtime vivo (3b): un token caducado, la red caída. Una
+   sí →  para la oleada y el runtime (3b) —un token caducado, la red caída—. Una
          causa, dicha una vez, y qué hace falta para seguir. El cursor se queda: al
          relanzar se retoma, o con `cerrar` se cierra con lo firmado
 ```
@@ -187,8 +187,8 @@ firmado. Las que faltan quedan para otra oleada.
 
 `fase: higiene`; detén el runtime vivo (3b). Si desde el último `higiene: … — cierre` —o en
 todo el historial, si no lo hay— ningún commit toca código, fuera de `evidence/`, `history/`,
-`blueprint/`, `design/`, `obra/` y `.claude/`, no corre: al paso 5. Si alguno lo toca, invoca `anystack:higiene` con la
-herramienta `Skill` y síguela entera: deja lo suyo en la `higiene/` de la oleada, y si se cortó
+`blueprint/`, `design/`, `obra/` y `.claude/`, no corre: al paso 5. Si alguno lo toca, invoca
+`anystack:higiene` con la herramienta `Skill` y síguela entera: deja lo suyo en la `higiene/` de la oleada, y si se cortó
 a medias, ella misma se retoma. Si se niega porque la suite está en rojo, la oleada no sube así:
 el paso 6 lo dice.
 
