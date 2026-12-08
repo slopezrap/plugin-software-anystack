@@ -142,7 +142,7 @@ cambio toca:
 ```
    2 leer · 3 construir   como siempre: se cambia lo que pide la regla nueva
    4 correr               la suite entera, build, lint y smoke; cada criterio, con su test
-                          en la salida nueva —o su orden, en su línea correr:—
+                          en la salida nueva —o su orden, en su línea `correr:`—
    5 probar en vivo       los criterios que citan entre paréntesis una regla de su línea
                           `acotada:` o una que cambió después de la firma —también los
                           re-derivados y los nuevos del contrato—, los que esa línea nombra
@@ -167,9 +167,9 @@ tuyo.
 
 Lo que sale de una orden sin conducir la app se repite siempre: la suite y el `result.json` de
 un motor determinista (`prueba-en-vivo.md` §7), que `review-unit` abre en la carpeta nueva. Los
-criterios que no se prueban en vivo los cubren la suite nueva y esas capturas: la evidencia de
-la firma anterior no prueba nada de esta reconstrucción, y `history/` se abre solo como
-expediente.
+criterios que no se prueban en vivo los cubren la suite nueva —o su orden, en su línea
+`correr:`— y esas capturas: la evidencia de la firma anterior no prueba nada de esta
+reconstrucción, y `history/` se abre solo como expediente.
 
 El código compartido es un fichero de código de producto de las rutas de la unidad (`SKILL.md`
 §Las rutas de la unidad) que cumple una de éstas —un test no cuenta: la suite entera ya corre—:

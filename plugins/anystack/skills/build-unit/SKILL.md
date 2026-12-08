@@ -206,7 +206,7 @@ que tenía se quita.
 
 La comprobación de conjunto: `<COMMAND_TEST>`, `<COMMAND_BUILD>`, `<COMMAND_LINT>` y
 `<COMMAND_SMOKE>`, cada una con su salida como manda la «Política de evidencia» de `stack.md`,
-y su línea `correr:` con los criterios del paso 3.
+y las órdenes que el paso 3 deja a `correr:`.
 El código de salida es el hecho. Lo que falle aquí sin haber fallado capa a capa es de
 integración: arréglalo donde esté, con los tres intentos —salvo un rojo esperado:
 `retirar-prueba.md`—. En una reconstrucción acotada, al

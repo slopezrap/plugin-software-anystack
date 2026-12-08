@@ -223,17 +223,17 @@ reabre varias veces no terminaría nunca. Miras, con la vara de «Qué buscas»:
   en su línea `correr:`—; la prueba en vivo, con sus valores y su batería, de los criterios de
   sus líneas `en vivo:`; cada estado de `ui_states`, su captura nueva; el `result.json` de un
   motor determinista, siempre; y lo de un motor con modelo o un flujo, si cambió una regla suya
-  o su código. Los demás criterios los cubren esa suite y esas capturas, no la evidencia de
-  aquella firma: no pidas su prueba en vivo. Si el alcance escrito no cuadra con lo que ves —una
-  regla que cita y cambió después de aquella firma sin estar en ninguna de sus líneas
-  `reconstrucción:`, un criterio que la cita o que lo cambiado alcanza fuera de la lista, código
-  compartido sin pasar a entera—, es «la evidencia citada… que no prueba lo que se afirma de
-  ella». Código compartido es un fichero de producto de lo sin commitear, no un test, que
-  también tocó otra unidad o que usa el código de otra: `git log --format=%s -- <ruta>` enseña
-  un `<otro ID>: …`, o un `Grep` de lo que exporta —su ruta de importación o sus nombres— da un
-  fichero de producto que no es suyo. Suyo es lo que tocaron sus firmas,
-  `git log --name-only --format= --grep='^<ID>: firmada'`, y lo sin commitear. No cuenta un
-  «fichero de registro» de «Patrones» al que solo añade líneas
+  o su código. Los demás criterios los cubren esa suite —o su orden, en su línea `correr:`— y
+  esas capturas, no la evidencia de aquella firma: no pidas su prueba en vivo. Si el alcance
+  escrito no cuadra con lo que ves —una regla que cita y cambió después de aquella firma sin
+  estar en ninguna de sus líneas `reconstrucción:`, un criterio que la cita o que lo cambiado
+  alcanza fuera de la lista, código compartido sin pasar a entera—, es «la evidencia citada… que
+  no prueba lo que se afirma de ella». Código compartido es un fichero de producto de lo sin
+  commitear, no un test, que también tocó otra unidad o que usa el código de otra:
+  `git log --format=%s -- <ruta>` enseña un `<otro ID>: …`, o un `Grep` de lo que exporta —su
+  ruta de importación o sus nombres— da un fichero de producto que no es suyo. Suyo es lo que
+  tocaron sus firmas, `git log --name-only --format= --grep='^<ID>: firmada'`, y lo sin
+  commitear. No cuenta un «fichero de registro» de «Patrones» al que solo añade líneas
   —`git diff HEAD --numstat -- <ruta>`, 0 borradas—; si esa línea nueva cambia lo que hacen las
   de otra unidad, el fichero no era de registro: dilo;
 - las decisiones de esta vuelta.
