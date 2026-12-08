@@ -14,7 +14,7 @@ Quedan cosas que una revisión por unidad no puede ver:
   pintado de dos formas, el mismo dato con dos formatos, dos versiones del mismo control.
 - **Una vuelta como una persona**, con `anystack:validate-runtime`, por un camino que cruce
   varias de las rediseñadas —entrar, hacer algo que escriba, salir—, con el objetivo listo
-  antes. Es lo que solo se ve enlazando.
+  antes y el runtime parado después (`prueba-en-vivo.md` §1). Es lo que solo se ve enlazando.
 - **La batería declarada, con su alcance de `/design-ref`**: los errores visibles —su mensaje,
   su salida y sobre todo lo que no puede pasar— y los estados declarados de cada pantalla
   tocada. Provocados, no mirados en la maqueta. **Mientras quede uno, no se escribe la entrada

@@ -51,7 +51,11 @@ afirmado sin criterio no tiene test ni prueba en vivo, y se firma sin existir.
   que trae; las `guardas` del arnés por el que corre; los filtros, el orden y la paginación de
   la vista que pinta;
 - en una `ui`, lo que dibuja su `design_ref`: sus estados, sus controles obligatorios y sus
-  textos.
+  textos. Un texto que también fija el blueprint —el de una regla, un `ERR-n`, sus «Textos»— se
+  toma del blueprint; si la maqueta dibuja otro, corrige ese literal en ella, y solo ése, en el
+  commit del contrato que lo vea, con su rastro (`decidir.md` §5) y la unidad en su
+  `written_to`: un texto fijado es producto, no diseño (`/design-ref` §5), y la maqueta que lo
+  contradice engaña a quien la abra después.
 
 **Y los bordes de cada acción**, que el fichero no escribe y es por donde se escapan los fallos.
 Por cada acción de la unidad —la de su actor, o la que lanza un horario o un evento— y cada dato
@@ -177,13 +181,15 @@ Para los bordes, una vez, `Grep` de `borde:` y de `ARM-` en `blueprint/unidades/
 cubre ya uno para todas (§2).
 Escribe sus criterios y su «Cómo se comprueba» y repásalos contra la lista del §2, línea a
 línea: lo que falte se escribe ahora. Solo entonces quita la marca de las dos secciones, y
-commit `contrato: criterios <ID>` con su fichero y las entradas de `DECISIONS.md` que
-escribiste para ella, ruta a ruta; de un fichero con cambios de otro, solo tus trozos
+commit `contrato: criterios <ID>` con su fichero, el literal de su maqueta que corregiste (§2)
+y las entradas de `DECISIONS.md` que escribiste para ella, ruta a ruta; de un fichero con
+cambios de otro, solo tus trozos
 (`${CLAUDE_PLUGIN_ROOT}/apoyo/commit-a-trozos.md`).
 
-**2. El agente lee el frente.** Lanza `anystack:contrato` con los ID del frente y, de cada una
-con `history/<ID>/`, los criterios que re-derivaste o añadiste: su punto 8 solo mira sus
-acciones. Devuelve hallazgos y no escribe nada. En cuanto vuelva, su respuesta tal cual a
+**2. El agente lee el frente.** Lanza `anystack:contrato` con los ID del frente, los literales
+de maqueta que corregiste (§2) y, de cada una con `history/<ID>/`, los criterios que
+re-derivaste o añadiste: su punto 8 solo mira sus acciones. Devuelve hallazgos y no escribe
+nada. En cuanto vuelva, su respuesta tal cual a
 `evidence/OLEADA-<fecha>-<desde>/contrato.md`, antes de tocar nada.
 
 Con más de cinco unidades en el frente, una sola lectura de todas no cabe en una cabeza: tandas
@@ -226,8 +232,8 @@ del commit, con la pregunta del §2.
   de ellas (`estado.md` §3): se quedarían sin base cuando se le retire la prueba. Cada una, con
   su porqué, al `fuera:` del cursor: el resumen lo lee de ahí.
 
-Commit `contrato: oleada <fecha>` con lo tocado en `blueprint/` y la carpeta de la oleada, ruta
-a ruta; de un fichero con cambios de otro, solo tus trozos.
+Commit `contrato: oleada <fecha>` con lo tocado en `blueprint/` —y el literal de una maqueta,
+§2— y la carpeta de la oleada, ruta a ruta; de un fichero con cambios de otro, solo tus trozos.
 
 ### Al retomar con `fase: contrato`
 
@@ -237,8 +243,9 @@ De arriba abajo; vale la primera fila que case:
    `contrato: oleada` está en `desde`..HEAD     hecho: al paso 3 de /build-loop
    contrato.md existe                           el agente ya volvió: no lo relances —con
                                                 tandas, solo las que no tienen su apartado—.
-                                                Lo sin commitear en blueprint/ son tus
-                                                correcciones a medias: sigue la lista
+                                                Lo sin commitear en blueprint/, o en una
+                                                maqueta (§2), son tus correcciones a
+                                                medias: sigue la lista
    alguna del frente lleva la marca, pide       falta el paso 1: sigue por ella. Si su
    re-derivar sin su `contrato: criterios       fichero tiene cambios sin commitear, son tus
    <ID>` en `desde`..HEAD, o su fichero tiene   criterios a medias —quizá ya sin la marca—:
@@ -261,12 +268,14 @@ escribir nada más, una línea `contrato: <AAAA-MM-DD>` en `evidence/<ID>/result
    los escribas: quita la línea `contrato:` —o la carpeta, si la abriste para ella—, suelta el
    cursor, para sin bloquearla y di que partirla es de la persona.
 2. `anystack:contrato` con su ID —si tiene `history/<ID>/`, también los criterios que
-   re-derivaste o añadiste—; su respuesta, tal cual, a `evidence/<ID>/revisiones/contrato.md`.
+   re-derivaste o añadiste; si corregiste un literal de su maqueta (§2), también ése—; su
+   respuesta, tal cual, a `evidence/<ID>/revisiones/contrato.md`.
 3. Las correcciones, como en el §4.3, con `trigger: /build-unit <ID>`. Y un solo commit:
 
 ```
-   solo tocó su fichero, y sus entradas     `<ID>: contrato`, con eso y evidence/<ID>/
-   de DECISIONS.md
+   solo tocó su fichero, sus entradas de    `<ID>: contrato`, con eso y evidence/<ID>/
+   DECISIONS.md y, si acaso, un literal
+   de su maqueta (§2)
 
    tocó algo fuera de su fichero: una       `contrato: <ID>`, con eso mismo y las reglas
    regla de compartido/, comun/,            tocadas; y `/reslice` ahora, con la herramienta

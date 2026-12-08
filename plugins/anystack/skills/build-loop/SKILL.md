@@ -185,7 +185,7 @@ firmado. Las que faltan quedan para otra oleada.
 
 ## 4. Higiene
 
-`fase: higiene`. Si desde el último `higiene: … — cierre` —o en todo el historial, si no lo
+`fase: higiene`; para el runtime vivo (paso 3b). Si desde el último `higiene: … — cierre` —o en todo el historial, si no lo
 hay— ningún commit toca código, fuera de `evidence/`, `history/`, `blueprint/`, `design/`,
 `obra/` y `.claude/`, no corre: al paso 5. Si alguno lo toca, invoca `anystack:higiene` con la
 herramienta `Skill` y síguela entera: deja lo suyo en la `higiene/` de la oleada, y si se cortó

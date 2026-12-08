@@ -28,5 +28,12 @@ medidas», con su fecha.
 
 - Sin orden o hecho que la cierre no es una trampa: es una opinión, y no entra.
 - Lo que salió bien no se escribe: está en el código, en los tests y en las órdenes.
-- Si con la línea nueva `obra/stack.md` pasa de ~200 líneas, haz lo que dice el paso 10 de
-  `SKILL.md`.
+
+## El tamaño
+
+Lo abre el paso 10 de `SKILL.md` si la unidad tocó `obra/stack.md` o `CLAUDE.md`. Se cargan en
+cada sesión, pero su total no es la señal: «Patrones» y cada orden con su trampa se quedan,
+midan lo que midan —los lee o los corre cada unidad—. Lo que sí sale, al escribirlo: la orden
+que solo vale para una unidad, a su «Cómo se comprueba» (paso 10); el relato largo de una
+trampa, a «Trampas medidas» (arriba); lo que la obra no ejecuta, a `obra/stack-infra.md`; y una
+nota que ya no es cierta —«aún no hay código», con el esqueleto firmado—, fuera.

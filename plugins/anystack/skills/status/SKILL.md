@@ -72,7 +72,7 @@ números de ahora. No las repitas; si en vez de números ves un aviso, cuenta t�
 `Read` y `Grep`.
 
 ```!
-wc -l "${CLAUDE_PROJECT_DIR}"/CLAUDE.md "${CLAUDE_PROJECT_DIR}"/obra/stack.md 2>/dev/null || true
+wc -l "${CLAUDE_PROJECT_DIR}"/CLAUDE.md 2>/dev/null || true
 wc -l "${CLAUDE_PROJECT_DIR}"/obra/stack-infra.md 2>/dev/null || true
 grep -c '^| DEC-' "${CLAUDE_PROJECT_DIR}"/blueprint/DECISIONS.md 2>/dev/null || true
 grep -cE '^\| DEC-.{195}' "${CLAUDE_PROJECT_DIR}"/blueprint/DECISIONS.md 2>/dev/null || true
@@ -82,15 +82,16 @@ Las dos últimas cifras son las filas del índice de `DECISIONS.md` y, de ellas,
 200 caracteres.
 
 ```
-   ¿CLAUDE.md o stack.md pasa de ~200 líneas?     dilo, con su tamaño y sus tres secciones
-                                                  más largas: cargan en cada sesión, y lo que
+   ¿CLAUDE.md pasa de ~200 líneas? El molde       dilo, con su tamaño y sus tres secciones
+   trae 100                                       más largas: carga en cada sesión, y lo que
                                                   la obra no ejecuta va a stack-infra.md
    ¿stack-infra.md pasa de 2.000?                 dilo: es más de lo que enseña un Read
    ¿hay filas largas en el índice de decisiones?  dilo, con cuántas: una fila que trae el
                                                   cuerpo hace que el índice deje de caber
 ```
 
-Si nada pasa del listón, no digas nada de esto.
+Si nada pasa del listón, no digas nada de esto. `stack.md` no tiene listón: lo que puede salir
+lo saca quien lo escribe (`build-unit/trampas.md` §El tamaño).
 
 ---
 

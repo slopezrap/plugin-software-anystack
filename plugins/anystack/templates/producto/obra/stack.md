@@ -106,7 +106,7 @@ aquí va su llamada.
 <COMMAND_TEST_UNIT>             # dominio y aplicación
 <COMMAND_TEST_API>              # la frontera de la API o del servicio, contra dato real
 <COMMAND_TEST_UI>               # componentes de cliente
-<COMMAND_TEST_E2E>              # un flujo automatizado contra la API real (no es la prueba en vivo)
+<COMMAND_TEST_E2E>              # un flujo automatizado contra la API real y su propio almacén (no es la prueba en vivo)
 
 # build
 <COMMAND_BUILD>
@@ -176,7 +176,11 @@ aquí va su llamada.
   Establecerlo una vez hace pasar la primera y fallar la segunda sobre código idéntico.
 - **Ninguna comprobación informa éxito de lo que no ha verificado.** Lo que no se comprobó se
   dice pendiente.
-- Datos de prueba aislados y desechables. Ningún secreto en la evidencia: se tapa antes de guardar.
+- Datos de prueba aislados y desechables. **La suite no escribe en el almacén del runtime de
+  desarrollo**: cada capa, también el e2e —en su propia instancia, con sus puertos—, sobre un
+  almacén suyo —otro fichero, otro esquema, una copia—. Aquél es el de la prueba en vivo, con lo
+  sembrado y lo ya recogido de verdad, que sembrar otra vez no rehace. Ningún secreto en la
+  evidencia: se tapa antes de guardar.
 - **Migrar, sembrar y rellenar, solo contra el objetivo de «URLs locales».** Nunca contra un
   almacén compartido o de producción salvo que una persona lo nombre aquí. Si hace falta una
   reparación en producción: la unidad se bloquea, se escribe el plan seguro y lo aprueba una

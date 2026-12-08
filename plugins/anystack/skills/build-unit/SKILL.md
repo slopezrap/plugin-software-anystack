@@ -42,8 +42,9 @@ prefijo (`estado.md` §2). El paso 1 no escribe el cursor —salvo para su contr
 sabe que sigue—: mira antes, y así no pisa el de otra unidad.
 
 Al salir por cualquier camino —firmar, bloquear, abrir una fundación, parar—: en oleada,
-`unidad: —` y `fase: construir`; sin oleada, borra `AHORA.md`. Salvo si paras en el paso 1 sin
-haberlo escrito: ese cursor aún no es tuyo, y no lo tocas.
+`unidad: —` y `fase: construir`; sin oleada, borra `AHORA.md` y para el runtime que arrancaste
+(`prueba-en-vivo.md` §1). Salvo si paras en el paso 1 sin haberlo escrito: ese cursor aún no es
+tuyo, y no lo tocas.
 
 Si llegas tras compactar o reanudar y `AHORA.md` ya nombra esta unidad: lee el cursor y su
 `result.txt`, mira `git status`, **vuelve a hacer la tanda de lecturas del paso 2** —sin ella
@@ -261,8 +262,7 @@ retomada, bloqueada. Lo que se firma es lo que `cierre` miró.
   por herramienta o entorno, no por producto: `trampas.md`. Una orden que solo vale para ella
   —la consulta que de verdad comprueba lo que se ve, la semilla de un estado—: a «Cómo se
   comprueba» de su fichero, que sobrevive a una retirada de prueba y `result.txt` no. Si
-  tocaste `CLAUDE.md` o `stack.md` y pasa de ~200 líneas —se cargan en cada sesión—, mueve a
-  `stack-infra.md` lo que la obra no ejecuta; «Patrones» nunca: lo lee cada unidad.
+  tocaste `CLAUDE.md` o `stack.md`: `trampas.md` §El tamaño.
 - La evidencia, en `evidence/<ID>/`: ficheros de verdad —capturas, consola, red, registros,
   salidas de test, la consulta al almacén, `result.json` si es un motor— y el `result.txt` con
   los valores comparados y el porqué de lo decidido.

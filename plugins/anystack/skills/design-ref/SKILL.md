@@ -107,9 +107,9 @@ escribir el `design_ref` que alguien está leyendo le cambia el contrato a mitad
 **La diferencia del punto 4 es el número que importa**: son los estados que hoy se inventa cada
 pantalla por su cuenta. Dilo antes de preguntar nada.
 
-Si hay pantallas construidas, ábrelas en el runtime, no en la maqueta: lo que la app hace,
-contra lo que la maqueta promete, es la mitad del diagnóstico. Si son web y está
-`impeccable`, pásales su detector, una corrida por ancho declarado, como dice
+Si hay pantallas construidas, ábrelas en el runtime —páralo al acabar—, no en la maqueta: lo
+que la app hace, contra lo que la maqueta promete, es la mitad del diagnóstico. Si son web y
+está `impeccable`, pásales su detector, una corrida por ancho, como dice
 `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/prueba-en-vivo.md` §3. Lo que marque va al paso 2 como
 diagnóstico, nunca como propuesta.
 
