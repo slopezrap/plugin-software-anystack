@@ -188,9 +188,9 @@ firmado. Las que faltan quedan para otra oleada.
 `fase: higiene`; detén el runtime vivo (3b). Si desde el último `higiene: … — cierre` —o en
 todo el historial, si no lo hay— ningún commit toca código, fuera de `evidence/`, `history/`,
 `blueprint/`, `design/`, `obra/` y `.claude/`, no corre: al paso 5. Si alguno lo toca, invoca
-`anystack:higiene` con la herramienta `Skill` y síguela entera: deja lo suyo en la `higiene/` de la oleada, y si se cortó
-a medias, ella misma se retoma. Si se niega porque la suite está en rojo, la oleada no sube así:
-el paso 6 lo dice.
+`anystack:higiene` con la herramienta `Skill` y síguela entera: deja lo suyo en la `higiene/` de
+la oleada, y si se cortó a medias, ella misma se retoma. Si se niega porque la suite está en
+rojo, la oleada no sube así: el paso 6 lo dice.
 
 ## 5. Resumen
 

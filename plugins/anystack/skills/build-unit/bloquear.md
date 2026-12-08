@@ -43,9 +43,9 @@ vueltas de arreglos ya gastadas: al retomarla es lo único que dice por dónde s
 vuelta de arreglos, la razón nombra los bloqueos que siguieron abiertos.
 
 **4. Commitea todo lo suyo que no es código de producto**, ruta a ruta: lo de esta unidad que
-quede en el árbol tras el stash —`evidence/<ID>/`, lo que cambió en `blueprint/`, el literal de
-maqueta que corrigió su contrato (`criterios.md` §2), lo que escribió en `obra/`, lo que movió
-a `history/` y la memoria de `validate-runtime`—, y comprueba
+quede en el árbol tras el stash —`evidence/<ID>/`, lo que cambió en `blueprint/`, el literal
+de maqueta que corrigió su contrato (`apoyo/criterios.md` §2), lo que escribió en `obra/`, lo que
+movió a `history/` y la memoria de `validate-runtime`—, y comprueba
 con `git status` que no queda nada suyo. De un fichero con cambios de otro, solo tus trozos:
 `apoyo/commit-a-trozos.md`. Lo de otra sesión sin commitear en `blueprint/` o `design/` no se
 toca. Mensaje: `<ID>: bloqueada — <razón corta>`. Lo decidido en esta unidad vale aunque ella
