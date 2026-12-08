@@ -7,6 +7,14 @@ running app and independent review before each slice is signed.
 *Las instrucciones del plugin están en español; habla con cada persona en su idioma.*
 *The plugin's own instructions are written in Spanish; it talks to each person in their language.*
 
+## Install
+
+```
+/plugin install anystack --marketplace slopezrap/plugin-software-anystack
+```
+
+Then, in an empty git repository, run `/anystack:arranque`.
+
 ## How it works
 
 1. **`/anystack:arranque`** prepares an empty repository: product `CLAUDE.md`, rules,
@@ -73,3 +81,13 @@ can afford to lose.
 
 Version 0.2.0. Tested end to end on a real product (blueprint, design, three waves, blocks and
 unblocks, product audits, a rule change rebuilt in a bounded way).
+
+## License
+
+anystack is source-available, not open source. It is licensed under the
+[PolyForm Strict License 1.0.0](LICENSE): you may use it for noncommercial purposes —
+personal study, research, experiments, hobby projects, and use by charities, schools, public
+research and government institutions — but not to change it, build on it or redistribute it.
+The files it copies or writes into your project are yours, for any purpose (see the
+additional permission at the end of `LICENSE`). For commercial use or anything else, contact
+the author: Sergio López Rapado <s.lopezrap@gmail.com>.

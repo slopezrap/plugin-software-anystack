@@ -4,6 +4,7 @@
     "name": "Sergio López Rapado",
     "email": "s.lopezrap@gmail.com"
   },
+  "description": "anystack: a Claude Code plugin that builds a software product of any stack from a plain-language idea, one vertical slice at a time.",
   "plugins": [
     {
       "name": "anystack",

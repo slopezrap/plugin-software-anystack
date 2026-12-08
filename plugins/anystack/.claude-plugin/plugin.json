@@ -9,6 +9,7 @@
   },
   "homepage": "https://github.com/slopezrap/plugin-software-anystack",
   "repository": "https://github.com/slopezrap/plugin-software-anystack",
+  "license": "LicenseRef-PolyForm-Strict-1.0.0",
   "keywords": [
     "orchestrator",
     "blueprint",
