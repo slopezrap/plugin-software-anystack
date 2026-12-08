@@ -59,20 +59,31 @@ them.
     `skills-lock.json`, from GitHub, at their current upstream version (the lock holds content
     hashes, not commits).
   - `npx impeccable@4.13.2 install --project --no-hooks -y` installs Impeccable's skills, and
-    downloads its native program from GitHub into `~/.impeccable/`, outside the project.
+    downloads its native program from GitHub into `~/.impeccable/`, outside the project; it
+    also registers a Chrome native-messaging host (`style.impeccable.browser`, in Chrome's
+    `NativeMessagingHosts` folder) so Impeccable's browser extension can start that program.
   - Both write into the product's `.claude/`, and a duplicate tree in `.agents/` that the
     product's `.gitignore` ignores. What they install keeps its own license.
 - **Browsers and MCP servers**, from the product's `.mcp.json` template (remove what you do not
-  want before running):
+  want before restarting after `/anystack:arranque`):
   - `@agent360/browser-mcp@1.33.0` (via `npx`), in every product: it drives your own Chrome,
     signed in to your sites, through an extension you install.
   - `dart mcp-server`, in every product, for Flutter apps.
   - `chrome-devtools-mcp@1.15.0` (via `npx`), for products with a web: a temporary browser
     profile on each run, with its usage statistics and its CrUX lookups turned off.
   - It also verifies with Claude in Chrome, the Chrome extension, when you turn it on.
-- **A third-party plugin:** for products with a web, the template's `.claude/settings.json` adds
-  the `GoogleChrome/modern-web-guidance` marketplace and enables its plugin;
-  `/anystack:arranque` gives you the command that installs it.
+  - When Impeccable is installed, live tests, design and audits run its detector, which opens
+    its own browser on the app's pages.
+- **Claude Design:** `/anystack:design-ref` sends screens to Claude Design (artifacts on
+  claude.ai) only if the person chooses it as the designer.
+- **A third-party plugin:** the template's `.claude/settings.json` adds the
+  `GoogleChrome/modern-web-guidance` marketplace and enables its plugin; `/anystack:init-build`
+  turns the plugin off for products without a web, and `/anystack:arranque` gives you the
+  command that installs it.
+- **Your Claude Code history:** `/anystack:retro` reads this project's folder under
+  `~/.claude/projects/` — its memory and the session `.jsonl` files — and commits quotes of what
+  the person wrote into `evidence/RETRO-*/result.txt`, which goes to the product's remote with
+  the next push.
 - **While building**, it runs the product's own commands (install, test, build, lint, dev
   server…) as declared in `obra/stack.md`, commits to the product's git repository, and pushes
   to the product's own remote at the end of a wave.
@@ -108,7 +119,9 @@ anystack is source-available, not open source. It is licensed under the
 [PolyForm Strict License 1.0.0](LICENSE): you may use it for noncommercial purposes —
 personal study, research, experiments, hobby projects, and use by charities, schools, public
 research and government institutions — but not to change it, build on it or redistribute it.
-The files it copies or writes into a project built with it are yours, and belong to those who receive
-the project from you, for any purpose, as part of that project (see the additional permission
-at the end of `LICENSE`). For commercial use or anything else, contact the author: Sergio
+If you use it for a permitted purpose, you, and whoever receives the project from you, may
+use, change and distribute the files it copies or writes into that project, as part of that
+project, but not apart from it or as a kit for other projects; the product's own code, tests
+and designs are not limited, and files from third parties keep their own licenses (see the end
+of `LICENSE`). For commercial use or anything else, contact the author: Sergio
 López Rapado <s.lopezrap@gmail.com>.

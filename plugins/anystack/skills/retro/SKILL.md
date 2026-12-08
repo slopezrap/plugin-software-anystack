@@ -157,7 +157,8 @@ en orden:
 - **Enséñale a la persona los números** —al lado de los de la vez anterior— **y las
   propuestas, y para.** Elige ella.
 
-Aplicar una propuesta no es de esta skill: se hace en el repo del plugin, no en este producto,
+Aplicar una propuesta no es de esta skill: la aplica el autor del plugin —su licencia no deja a
+nadie más cambiarlo; quien lo usa se la manda—, en el repo del plugin, no en este producto,
 un cambio por commit, revisado por alguien que no lo escribió y recorrido sobre un producto de
 prueba antes de darlo por bueno. En un orquestador de prosa cada regla vive en varios sitios, y
 las costuras que deja un cambio no las ve quien lo escribe.

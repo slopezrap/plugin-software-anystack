@@ -95,12 +95,12 @@ terceros. Las del producto se añaden detrás, con su fecha.
   un puerto de un rango fijo. Ese rango es su techo de sesiones a la vez.
 - **El mismo servidor MCP en dos ámbitos → gana el que no querías.** Se declara en uno solo.
   Con el mismo nombre en el ámbito de usuario y en `.mcp.json`, la pestaña Code de la app de
-  escritorio usa el de usuario, entero —los campos no se mezclan—, que no lleva `--isolated` ni
-  el registro fijado. Se quita el de usuario (`claude mcp remove <nombre> -s user`); a una
+  escritorio usa el de usuario, entero —los campos no se mezclan—, que no lleva `--isolated`, ni
+  el registro fijado, ni las marcas que apagan su telemetría. Se quita el de usuario (`claude mcp remove <nombre> -s user`); a una
   carpeta que no tenga el servidor se le da su `.mcp.json`, no se vuelve a declarar en el de
   usuario.
-- **`npx skills@1.10.1 install` e `impeccable install` dejan además un árbol duplicado en `.agents/`**,
-  que Claude Code no lee. Va en `.gitignore`.
+- **`npx skills@1.10.1 install` y `npx impeccable@4.13.2 install` dejan además un árbol
+  duplicado en `.agents/`**, que Claude Code no lee. Va en `.gitignore`.
 
 ## Cómo se escriben los guiones de preparación y captura
 

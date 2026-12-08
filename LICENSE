@@ -66,15 +66,19 @@ The **licensor** is the individual or entity offering these terms, and the **sof
 ## Additional Permission: Your Project's Files
 
 If you use the software for a permitted purpose, or with the licensor's permission, you and
-anyone who receives your project from you may use, change, distribute and license, under any
-terms and for any purpose, the files the software copies or writes into a project built with
-it (for example `CLAUDE.md`, `.claude/`, `.mcp.json`, `blueprint/`, `design/`, `evidence/`,
-`obra/`, `AHORA.md`, and the product's code and tests), changed or not, as part of that
-project. This does not permit distributing those files apart from that project, or the
-software's skills, agents, hooks, support files or templates — alone, as a collection, or in
-any template, starter kit, plugin or other tool for building software. Files the software
-installs from third parties, such as those under `.claude/skills/` and `.claude/agents/`, keep
-their own licenses.
+anyone who receives your project from you may use, change and distribute, as part of that
+project, the files the software copies or writes into a project built with it (for example
+`CLAUDE.md`, `.claude/`, `.mcp.json`, `blueprint/`, `design/`, `evidence/`, `obra/`,
+`AHORA.md`), changed or not, and may license them as part of that project on terms that allow
+no more than this permission does. These terms place no limit on the product's own code,
+tests, designs and evidence.
+
+This permission does not let anyone offer the software's skills, agents, hooks, support files
+or templates, or copies of them taken from a project, for setting up or running other
+projects — alone, as a collection, or in a template, starter kit, plugin or other tool. A
+project whose own product is a developer tool is not such a tool for this purpose. Files the
+software installs from third parties, such as those under `.claude/skills/` and
+`.claude/agents/`, keep their own licenses.
 
 For any use these terms do not allow, including commercial use, contact the licensor:
 Sergio López Rapado <s.lopezrap@gmail.com>.
