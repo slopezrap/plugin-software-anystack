@@ -100,6 +100,9 @@ encuentre. Se escribe según ocurre, no al final.
 ```
    contrato:        empezó el contrato que hace la propia unidad (criterios.md §5)
    capa:            una capa cerrada, y con qué orden pasó
+   correr:          el paso 4, o una suite repetida: cada orden, su exit= y su log; y cada
+                    criterio que solo prueba una orden, AC<n>: <orden> → exit=<código> (<log>)
+                    (skills/build-unit/construir.md)
    intento:         un intento gastado contra un fallo
    causa:           lo que crees que falla y qué lo sostiene; obligatoria antes del segundo intento
    valor:           un valor anotado del almacén o de la API, antes de la prueba en vivo

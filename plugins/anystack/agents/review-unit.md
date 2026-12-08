@@ -64,13 +64,13 @@ que siempre lo son: la clave de idempotencia de un flujo —una restricción ún
 exactitud de un motor —el tipo con que se guarda es el declarado—.
 
 **¿Está cubierto cada criterio?** Cada `AC` con un test que lo cite —salvo uno «anulado», que ya
-no lleva—. Uno que una línea `correr:` da por probado por una orden de `obra/` o la corrida del
-paso 4 está cubierto si la salida guardada de esa orden lo prueba; si un test de la suite podía
-probarlo, no. Abre la aserción: si ese test seguiría en verde con el comportamiento roto, cuenta
+no lleva—. Abre la aserción: si ese test seguiría en verde con el comportamiento roto, cuenta
 como no cubierto; un test bien nombrado que no afirma nada parece cobertura. Busca su línea en
-la salida guardada de la suite: un test saltado no es un pase. Lo que solo un modelo hace cierto
-no se prueba llamándolo en la suite: lo cubre la evaluación del motor —su `eval_result` en el
-umbral—, y el test de ese criterio afirma lo que decide el código.
+la salida guardada de la suite: un test saltado no es un pase. Uno que una línea `correr:` da
+por probado por una orden de `obra/` o la corrida del paso 4 está cubierto si la salida guardada
+de esa orden lo prueba; si un test de la suite podía probarlo, no. Lo que solo un modelo hace
+cierto no se prueba llamándolo en la suite: lo cubre la evaluación del motor —su `eval_result`
+en el umbral—, y el test de ese criterio afirma lo que decide el código.
 
 **¿Se sostienen las decisiones de quien construyó?** Eres el único que las mira sin haberlas
 tomado: las de `DECISIONS.md` que leíste y las líneas `decisión:` de su `result.txt` —una que
@@ -253,7 +253,7 @@ Una línea por hecho, con una etiqueta puesta por ti:
 **bloqueo — solo si es uno de éstos:**
 
 ```
-   un criterio sin cumplir, o sin test que lo pruebe
+   un criterio sin cumplir, o sin test que lo pruebe —ni orden, si solo ella puede—
    un estado de ui_states que falta, o un control obligatorio del diseño que no está
    la puerta de un recorrido —la entrada o la salida— que falta o va a otro sitio
    el dato que no cuadra o se pierde

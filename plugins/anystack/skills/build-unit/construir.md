@@ -83,7 +83,7 @@ Es una ayuda para leer, no un veredicto: solo dice que la cita existe, y si el t
 criterio lo juzga `review-unit`. Por cada criterio vivo —no uno «anulado»; en una
 reconstrucción, también los que no se rehacen— sin cita en un test —un comentario en el código o
 una orden de `obra/` no cuentan—: si ya lo prueba un test —lo cite de otra forma o no—, añade
-`<ID> AC<n>` a su título, sin test nuevo; si en la suite no lo prueba nada y sí una orden de
-`obra/` o la corrida del paso 4, su línea `correr:` lo dirá —`AC<n>: <orden> → exit=0 (<log>)`—,
-y lo juzga `review-unit`; si no, escribe ahora su test, que lo cite como pide `SKILL.md` §3, y
-míralo en rojo una vez (`.claude/rules/testing.md`).
+`<ID> AC<n>` a su título, sin test nuevo; si solo puede probarlo una orden de `obra/` o la
+corrida del paso 4, su línea `correr:` lo dirá —`AC<n>: <orden> → exit=<código> (<log>)`—, y lo
+juzga `review-unit`; si no, escribe ahora su test, que lo cite como pide `SKILL.md` §3, y míralo
+en rojo una vez (`.claude/rules/testing.md`).

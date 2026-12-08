@@ -113,7 +113,7 @@ Cada hallazgo de los cuatro, a `result.txt`, en una línea.
 ### La lista cerrada de lo que bloquea
 
 ```
-   un criterio sin cumplir, o sin test que lo pruebe
+   un criterio sin cumplir, o sin test que lo pruebe —ni orden, si solo ella puede—
    un estado de ui_states que falta, o un control obligatorio del diseño que no está
    la puerta de un recorrido —la entrada o la salida— que falta o va a otro sitio
    el dato que no cuadra o se pierde
