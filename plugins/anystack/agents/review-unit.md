@@ -66,11 +66,11 @@ exactitud de un motor —el tipo con que se guarda es el declarado—.
 **¿Está cubierto cada criterio?** Cada `AC` con un test que lo cite —salvo uno «anulado», que ya
 no lleva—. Abre la aserción: si ese test seguiría en verde con el comportamiento roto, cuenta
 como no cubierto; un test bien nombrado que no afirma nada parece cobertura. Busca su línea en
-la salida guardada de la suite: un test saltado no es un pase. Uno que una línea `correr:` da
-por probado por una orden de `obra/` o la corrida del paso 4 está cubierto si la salida guardada
-de esa orden lo prueba; si un test de la suite podía probarlo, no. Lo que solo un modelo hace
-cierto no se prueba llamándolo en la suite: lo cubre la evaluación del motor —su `eval_result`
-en el umbral—, y el test de ese criterio afirma lo que decide el código.
+la salida guardada de la suite: un test saltado no es un pase. Un `AC` que una línea `correr:`
+da por probado por una orden de `obra/` o la corrida del paso 4 está cubierto si la salida
+guardada de esa orden lo prueba; si un test de la suite podía probarlo, no. Lo que solo un
+modelo hace cierto no se prueba llamándolo en la suite: lo cubre la evaluación del motor —su
+`eval_result` en el umbral—, y el test de ese criterio afirma lo que decide el código.
 
 **¿Se sostienen las decisiones de quien construyó?** Eres el único que las mira sin haberlas
 tomado: las de `DECISIONS.md` que leíste y las líneas `decisión:` de su `result.txt` —una que
@@ -219,22 +219,23 @@ reabre varias veces no terminaría nunca. Miras, con la vara de «Qué buscas»:
   `git diff <commit>`. Y lo que ese cambio alcanza aunque no salga en el diff: quién llama a lo
   que cambió, qué otra parte pinta el dato que ahora sale distinto;
 - **la evidencia**: es toda nueva. En una entera, cada criterio y cada estado vuelve a necesitar
-  su prueba. En una acotada: cada criterio, su test en la salida nueva de la suite; la prueba en
-  vivo, con sus valores y su batería, de los criterios de sus líneas `en vivo:`; cada estado de
-  `ui_states`, su captura nueva; el `result.json` de un motor determinista, siempre; y lo de un
-  motor con modelo o un flujo, si cambió una regla suya o su código. Los demás criterios los
-  cubren esa suite y esas capturas, no la evidencia de aquella firma: no pidas su prueba en
-  vivo. Si el alcance escrito no cuadra con lo que ves —una regla que cita y cambió después de
-  aquella firma sin estar en ninguna de sus líneas `reconstrucción:`, un criterio que la cita o
-  que lo cambiado alcanza fuera de la lista, código compartido sin pasar a entera—, es «la
-  evidencia citada… que no prueba lo que se afirma de ella». Código compartido es un fichero de
-  producto de lo sin commitear, no un test, que también tocó otra unidad o que usa el código de
-  otra: `git log --format=%s -- <ruta>` enseña un `<otro ID>: …`, o un `Grep` de lo que exporta
-  —su ruta de importación o sus nombres— da un fichero de producto que no es suyo. Suyo es lo
-  que tocaron sus firmas, `git log --name-only --format= --grep='^<ID>: firmada'`, y lo sin
-  commitear. No cuenta un «fichero de registro» de «Patrones» al que solo añade líneas —`git
-  diff HEAD --numstat -- <ruta>`, 0 borradas—; si esa línea nueva cambia lo que hacen las de otra
-  unidad, el fichero no era de registro: dilo;
+  su prueba. En una acotada: cada criterio, su test en la salida nueva de la suite —o su orden,
+  en su línea `correr:`—; la prueba en vivo, con sus valores y su batería, de los criterios de
+  sus líneas `en vivo:`; cada estado de `ui_states`, su captura nueva; el `result.json` de un
+  motor determinista, siempre; y lo de un motor con modelo o un flujo, si cambió una regla suya
+  o su código. Los demás criterios los cubren esa suite y esas capturas, no la evidencia de
+  aquella firma: no pidas su prueba en vivo. Si el alcance escrito no cuadra con lo que ves —una
+  regla que cita y cambió después de aquella firma sin estar en ninguna de sus líneas
+  `reconstrucción:`, un criterio que la cita o que lo cambiado alcanza fuera de la lista, código
+  compartido sin pasar a entera—, es «la evidencia citada… que no prueba lo que se afirma de
+  ella». Código compartido es un fichero de producto de lo sin commitear, no un test, que
+  también tocó otra unidad o que usa el código de otra: `git log --format=%s -- <ruta>` enseña
+  un `<otro ID>: …`, o un `Grep` de lo que exporta —su ruta de importación o sus nombres— da un
+  fichero de producto que no es suyo. Suyo es lo que tocaron sus firmas,
+  `git log --name-only --format= --grep='^<ID>: firmada'`, y lo sin commitear. No cuenta un
+  «fichero de registro» de «Patrones» al que solo añade líneas
+  —`git diff HEAD --numstat -- <ruta>`, 0 borradas—; si esa línea nueva cambia lo que hacen las
+  de otra unidad, el fichero no era de registro: dilo;
 - las decisiones de esta vuelta.
 
 Lo que aquella firma vio y nadie tocó no se vuelve a juzgar; si de paso ves ahí algo que

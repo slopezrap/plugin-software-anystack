@@ -142,7 +142,7 @@ cambio toca:
 ```
    2 leer · 3 construir   como siempre: se cambia lo que pide la regla nueva
    4 correr               la suite entera, build, lint y smoke; cada criterio, con su test
-                          en la salida nueva
+                          en la salida nueva —o su orden, en su línea correr:—
    5 probar en vivo       los criterios que citan entre paréntesis una regla de su línea
                           `acotada:` o una que cambió después de la firma —también los
                           re-derivados y los nuevos del contrato—, los que esa línea nombra

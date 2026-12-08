@@ -199,13 +199,14 @@ vendrá:
 Corre el test de la capa que cierras, no la suite entera, y deja una línea `capa:` con la orden
 con que pasó. Cada criterio acaba con un test que lo cita por su número —`"SCR-012 AC2: el
 estado vacío enseña la acción principal"`—, escrito en la capa donde el criterio se vuelve
-cierto —o, si solo una orden puede probarlo, en su línea `correr:` (`construir.md`)—; uno
-«anulado» no lleva test, y el que tenía se quita.
+cierto —o, si solo una orden puede, en su línea `correr:`—; uno «anulado» no lleva test, y el
+que tenía se quita.
 
 ## 4. Correr
 
 La comprobación de conjunto: `<COMMAND_TEST>`, `<COMMAND_BUILD>`, `<COMMAND_LINT>` y
-`<COMMAND_SMOKE>`, cada una con su salida como manda la «Política de evidencia» de `stack.md`.
+`<COMMAND_SMOKE>`, cada una con su salida como manda la «Política de evidencia» de `stack.md`,
+y su línea `correr:` con los criterios del paso 3.
 El código de salida es el hecho. Lo que falle aquí sin haber fallado capa a capa es de
 integración: arréglalo donde esté, con los tres intentos —salvo un rojo esperado:
 `retirar-prueba.md`—. En una reconstrucción acotada, al
