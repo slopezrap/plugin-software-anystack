@@ -60,8 +60,9 @@ them.
     hashes, not commits).
   - `npx impeccable@4.13.2 install --project --no-hooks -y` installs Impeccable's skills, and
     downloads its native program from GitHub into `~/.impeccable/`, outside the project; it
-    also registers a Chrome native-messaging host (`style.impeccable.browser`, in Chrome's
-    `NativeMessagingHosts` folder) so Impeccable's browser extension can start that program.
+    also registers a native-messaging host (`style.impeccable.browser`) in the
+    `NativeMessagingHosts` folders of Chrome, Chromium, Edge and Brave, so Impeccable's browser
+    extension can start that program.
   - Both write into the product's `.claude/`, and a duplicate tree in `.agents/` that the
     product's `.gitignore` ignores. What they install keeps its own license.
 - **Browsers and MCP servers**, from the product's `.mcp.json` template (remove what you do not
@@ -72,8 +73,9 @@ them.
   - `chrome-devtools-mcp@1.15.0` (via `npx`), for products with a web: a temporary browser
     profile on each run, with its usage statistics and its CrUX lookups turned off.
   - It also verifies with Claude in Chrome, the Chrome extension, when you turn it on.
-  - When Impeccable is installed, live tests, design and audits run its detector, which opens
-    its own browser on the app's pages.
+- **Impeccable's detector:** for products with a web, when Impeccable is installed, live tests,
+  `/anystack:design-ref` and `/anystack:audit-product` run it; it opens its own browser on the
+  app's pages and on the mockups.
 - **Claude Design:** `/anystack:design-ref` sends screens to Claude Design (artifacts on
   claude.ai) only if the person chooses it as the designer.
 - **A third-party plugin:** the template's `.claude/settings.json` adds the
@@ -121,7 +123,8 @@ personal study, research, experiments, hobby projects, and use by charities, sch
 research and government institutions — but not to change it, build on it or redistribute it.
 If you use it for a permitted purpose, you, and whoever receives the project from you, may
 use, change and distribute the files it copies or writes into that project, as part of that
-project, but not apart from it or as a kit for other projects; the product's own code, tests
-and designs are not limited, and files from third parties keep their own licenses (see the end
-of `LICENSE`). For commercial use or anything else, contact the author: Sergio
+project, but not apart from it or as a kit for other projects, and a license you put on the
+project gives no more than that for these files; the product's own code, tests, designs and
+evidence are not limited, and files from third parties keep their own licenses (see the end of
+`LICENSE`). For commercial use or anything else, contact the author: Sergio
 López Rapado <s.lopezrap@gmail.com>.
