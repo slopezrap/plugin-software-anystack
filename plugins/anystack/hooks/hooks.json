@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"$CLAUDE_PROJECT_DIR\"/AHORA.md ]; then echo 'AHORA.md: hay una obra en curso. Si la persona abrió esta sesión para otra cosa, no retomes nada: el cursor puede ser de otra sesión. Si viene a seguir: abre el fichero de Detalle y reinvoca con la herramienta Skill anystack:build-loop si el cursor tiene línea oleada (retoma la unidad y sigue la oleada), o anystack:build-unit <unidad> si no. No sigas de memoria. El cursor:'; cat \"$CLAUDE_PROJECT_DIR\"/AHORA.md; fi"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/session-start.sh"
           }
         ]
       }
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "if [ -f \"$CLAUDE_PROJECT_DIR\"/AHORA.md ]; then echo 'Si esta sesión seguía /build-loop o /build-unit: conserva en el resumen lo que dice AHORA.md tal cual —las líneas de oleada y, si hay unidad activa, su fase y su paso—, y que lo primero al continuar es releer AHORA.md y volver a invocar esa skill. Si seguía otra cosa, el cursor es de otra sesión: conserva tu skill y su paso.'; fi"
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/pre-compact.sh"
           }
         ]
       }

@@ -68,8 +68,7 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
   encender. Se enciende por máquina —`/chrome`, eligiendo que esté siempre— o por sesión, con
   `claude --chrome`. Si no está encendida, díselo a la persona.
 - **`.claude/settings.local.json`**: que cada sesión cargue solo los servidores de este
-  producto. El molde apaga los conectores de claude.ai, los plugins que traen MCP y no se usan,
-  y los servidores de esta máquina que ningún producto necesita. **Si el producto no tiene web,
+  producto. El molde apaga los conectores de claude.ai. **Si el producto no tiene web,
   añade `chrome-devtools` a su `deniedMcpServers`**, y también cualquier otro servidor MCP de tu
   listado de herramientas que no esté en la tabla —salvo, con pantallas, el de artefactos, que se
   quita de la lista si una corrida anterior lo puso: es el lienzo de Claude Design que usa
@@ -99,8 +98,8 @@ escribas a mano, y que `.claude/` pida permiso para `Write` y `Edit` (paso 2) no
 saltarte este paso.
 
 1. Copia `templates/producto/skills-lock.json` a la raíz del repo.
-2. `npx skills install -a claude-code` — las restaura desde ese fichero.
-3. `npx impeccable install --project --no-hooks -y`.
+2. `npx skills@1.10.1 install -a claude-code` — las restaura desde ese fichero.
+3. `npx impeccable@4.13.2 install --project --no-hooks -y`.
 4. Mira `.claude/skills/` con `ls`: lo que haya es lo que quedó instalado.
 
 Si una orden falla con `ETARGET` o un 403 del registro, dilo con la orden exacta para que la
