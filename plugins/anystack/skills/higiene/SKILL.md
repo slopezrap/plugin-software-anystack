@@ -80,6 +80,14 @@ Por cada propuesta, comprueba su puntero antes de usarla —el agente también s
    lo demás: conserva el comportamiento                        se aplica
 ```
 
+**Una clase que vuelve se cierra, no solo se unifica.** En el mismo grupo que la unifica: su
+`grep` entra en la orden de lint de `obra/stack.md` —o en lo que esa orden corre—, y falla si
+encuentra algo fuera de la definición única. Y lo que dice, una línea en «Patrones» con su
+`DEC-nnn`, como manda `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §3: así el contrato y el revisor
+de la siguiente unidad la ven antes de que se construya, y no una higiene después. Si no se
+puede buscar con `grep`, solo la línea. Si unificarla cambia la evidencia de una unidad
+firmada, la clase entera va al resumen, sin cerrar.
+
 Lo que sobra se borra, no se rodea. Aplica de uno en uno, o en grupos pequeños que se entiendan
 juntos, y después de cada grupo, la suite entera, con la salida a la carpeta:
 
@@ -107,8 +115,8 @@ anótalo.
   línea, `cerrada: <fecha>`: es lo que distingue una pasada terminada de una cortada.
 - Un último commit, `higiene: <fecha> — cierre`, con esa carpeta. Sin nada que aplicar,
   commitea igual: dice que se miró, y es desde donde mira la siguiente.
-- Di, corto: lo aplicado; lo que no se tocó porque cambiaría la evidencia de una unidad
-  firmada, con esa unidad —es candidato a `/audit-product`—; y lo que resultó ser una decisión
-  de producto.
+- Di, corto: lo aplicado, y las clases que se cerraron y con qué; lo que no se tocó porque
+  cambiaría la evidencia de una unidad firmada, con esa unidad —es candidato a
+  `/audit-product`—; y lo que resultó ser una decisión de producto.
 
 Invocada por `/build-loop`, devuélvele el control. A mano, para aquí: no se sube nada.

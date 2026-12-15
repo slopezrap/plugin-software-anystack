@@ -33,7 +33,9 @@ revisores de las unidades firmadas desde la última higiene, y desde qué commit
 - `Grep` de `^(id|uses):` en `blueprint/unidades/`, y qué unidades están firmadas —la última
   línea terminal commiteada de su `evidence/<ID>/result.txt` es `firmada:`—: lo necesitas para
   las dos preguntas de abajo. De una sin firmar a la que un candidato podría servir, su fichero;
-- `obra/stack.md`, para saber dónde vive el código y qué es compartido.
+- `obra/stack.md`, para saber dónde vive el código y qué es compartido;
+- los `result.txt` de las higienes anteriores, para saber qué se unificó ya: lo que vuelve
+  después es una clase.
 
 ## La vara
 
@@ -50,6 +52,13 @@ abstraer antes de tiempo es caro desde el primer día. Solo cuentan estas formas
                                    solo llamador; una capa que solo pasa la llamada
    capas cruzadas                  dominio dentro del manejador de la API, reglas de negocio
                                    dentro del componente
+   la clase que vuelve             la misma forma en tres sitios o más, o de vuelta tras una
+                                   higiene que ya la unificó: una regla de una línea —cuál
+                                   es la versión vigente, qué cuenta como activo— o un
+                                   literal de dominio —un estado, una zona horaria, un
+                                   código de error, su texto o su tono— escrito fuera de su
+                                   definición única. El instrumento de duplicación no la
+                                   ve, son líneas sueltas: búscala tú
 ```
 
 Dos bloques parecidos en sitios sin relación, de pocas líneas y sin regla de negocio dentro, se
@@ -77,7 +86,7 @@ así**, con la unidad: quien te lanzó no lo aplicará.
 Una lista de propuestas, las que más pesan primero. Cada una:
 
 - **qué y dónde**: los `fichero:línea` de cada sitio;
-- **de cuál de las cinco formas** es, y **qué lo sostiene**: la línea del instrumento, o lo que
+- **de cuál de las seis formas** es, y **qué lo sostiene**: la línea del instrumento, o lo que
   viste en el código;
 - **qué se haría**, en una frase: unificar aquí, borrar esto, sacar esto a tal módulo;
 - **si conserva el comportamiento**, o **cambia lo que afirma** una unidad firmada —cuál—;
@@ -86,6 +95,10 @@ Una lista de propuestas, las que más pesan primero. Cada una:
 
 Y aparte, corto:
 
+- **las clases**: por cada «clase que vuelve», su cierre —la función o la constante única, y
+  dónde vive— y el patrón de `grep` que la encontraría en código nuevo, comprobado: sobre el
+  repo ya unificado, solo daría la definición. Si no se puede buscar con `grep`, dilo, con su
+  porqué;
 - lo que los instrumentos señalaron y **descartas**, por clases, con una línea de por qué; y
   cada nota que no se volvió propuesta, con la suya;
 - lo que resulta ser **una decisión de producto** y no higiene: dos pantallas que hacen cosas
