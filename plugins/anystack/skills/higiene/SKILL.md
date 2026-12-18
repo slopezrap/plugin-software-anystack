@@ -1,6 +1,6 @@
 ---
 name: higiene
-description: Busca en todo el repo duplicación, código muerto y abstracciones de más — corre los instrumentos, el agente jardinero propone y se aplica lo que conserva el comportamiento, con la suite entera tras cada grupo. La invoca /build-loop al cerrar cada oleada; también se puede lanzar a mano.
+description: Busca en todo el repo duplicación, código muerto, abstracciones de más y módulos que mezclan responsabilidades — corre los instrumentos, el agente jardinero propone y se aplica lo que conserva el comportamiento, con la suite entera tras cada grupo. La invoca /build-loop al cerrar cada oleada; también se puede lanzar a mano.
 allowed-tools: Read, Grep, Glob, Bash(git *), Bash(grep *)
 ---
 

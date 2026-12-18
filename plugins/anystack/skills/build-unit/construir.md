@@ -11,7 +11,10 @@ en ella.
   cientos de líneas; cuando un motor, una transformación, un repositorio o una pantalla crece,
   repártelo en submódulos cohesivos (~150–350 líneas) con dependencias en un solo sentido y su
   propio fichero de tests por capa o submódulo —así se lee, se revisa, se arregla y se reutiliza
-  sin tocar todo a la vez—.
+  sin tocar todo a la vez—. Lo que se parte es lo que mezcla responsabilidades, no lo largo: lo
+  declarativo —un esquema de tablas, un catálogo de textos, una hoja de muestras— no se parte por
+  su tamaño. Al rehacer una unidad, parte así sus propios ficheros que lo pidan; los de otras
+  unidades los parte la higiene, sin cambiar lo que hacen.
 - Lo compartido que reutilices no lo vuelves a probar ni lo sustituyes por una simulación: lo
   tuyo es la costura —lees el campo que declara como salida, su modo de fallo aparece entre tus
   estados, y el `BD == API == pantalla` de ese campo—.

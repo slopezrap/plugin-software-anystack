@@ -1,6 +1,6 @@
 ---
 name: jardinero
-description: Lee lo que los instrumentos de duplicación y de código muerto señalan en todo el repo, lo comprueba contra el código y propone qué unificar, qué borrar y qué dejar. No edita. Lo lanza /higiene.
+description: Lee lo que los instrumentos de duplicación y de código muerto señalan en todo el repo, lo comprueba contra el código y propone qué unificar, qué borrar, qué partir y qué dejar. No edita. Lo lanza /higiene.
 model: inherit
 color: green
 tools: Read, Grep, Glob, Bash
@@ -52,6 +52,13 @@ abstraer antes de tiempo es caro desde el primer día. Solo cuentan estas formas
                                    solo llamador; una capa que solo pasa la llamada
    capas cruzadas                  dominio dentro del manejador de la API, reglas de negocio
                                    dentro del componente
+   el módulo que mezcla            un fichero de cientos de líneas —o una función— que hace
+                                   varias cosas que se pueden separar: se propone en qué
+                                   submódulos cohesivos (~150–350 líneas) se parte, con las
+                                   dependencias en un solo sentido y sus tests. Lo largo y
+                                   declarativo —un esquema, un catálogo de textos, una hoja
+                                   de muestras— no es candidato. Mídelo tú: ningún
+                                   instrumento lo señala
    la clase que vuelve             la misma forma en tres sitios o más, o de vuelta tras una
                                    higiene que ya la unificó: una regla de una línea —cuál
                                    es la versión vigente, qué cuenta como activo— o un
@@ -86,7 +93,7 @@ así**, con la unidad: quien te lanzó no lo aplicará.
 Una lista de propuestas, las que más pesan primero. Cada una:
 
 - **qué y dónde**: los `fichero:línea` de cada sitio;
-- **de cuál de las seis formas** es, y **qué lo sostiene**: la línea del instrumento, o lo que
+- **de cuál de las siete formas** es, y **qué lo sostiene**: la línea del instrumento, o lo que
   viste en el código;
 - **qué se haría**, en una frase: unificar aquí, borrar esto, sacar esto a tal módulo;
 - **si conserva el comportamiento**, o **cambia lo que afirma** una unidad firmada —cuál—;
