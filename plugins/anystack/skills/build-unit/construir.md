@@ -7,6 +7,11 @@ en ella.
 - **Cada capa, en su propio módulo**: el dominio, separado de los adaptadores y nunca dentro
   del manejador de la API ni del componente. Antes de abrir cada capa, vuelve a buscar qué
   existe ya, ahora por lo que hace y no por el nombre que le darías tú.
+- **Módulos cortos y acíclicos**: evita ficheros monolíticos de 1.000–2.000 líneas o funciones de
+  cientos de líneas; cuando un motor, una transformación, un repositorio o una pantalla crece,
+  repártelo en submódulos cohesivos (~150–350 líneas) con dependencias en un solo sentido y su
+  propio fichero de tests por capa o submódulo —así se lee, se revisa, se arregla y se reutiliza
+  sin tocar todo a la vez—.
 - Lo compartido que reutilices no lo vuelves a probar ni lo sustituyes por una simulación: lo
   tuyo es la costura —lees el campo que declara como salida, su modo de fallo aparece entre tus
   estados, y el `BD == API == pantalla` de ese campo—.
