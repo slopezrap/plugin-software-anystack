@@ -67,7 +67,7 @@ them.
     product's `.gitignore` ignores. What they install keeps its own license.
 - **Browsers and MCP servers**, from the product's `.mcp.json` template (remove what you do not
   want before restarting after `/anystack:arranque`):
-  - `@agent360/browser-mcp@1.33.0` (via `npx`), in every product: it drives your own Chrome,
+  - `@agent360/browser-mcp@latest` (via `npx`), in every product: it drives your own Chrome,
     signed in to your sites, through an extension you install.
   - `dart mcp-server`, in every product, for Flutter apps.
   - `chrome-devtools-mcp@1.15.0` (via `npx`), for products with a web: a temporary browser

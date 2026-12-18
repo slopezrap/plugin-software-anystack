@@ -19,7 +19,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@agent360/browser-mcp@1.33.0"
+        "@agent360/browser-mcp@latest"
       ],
       "env": {
         "npm_config_registry": "https://registry.npmjs.org"
