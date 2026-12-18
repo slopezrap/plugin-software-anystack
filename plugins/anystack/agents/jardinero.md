@@ -59,11 +59,14 @@ abstraer antes de tiempo es caro desde el primer día. Solo cuentan estas formas
                                    declarativo —un esquema, un catálogo de textos, una hoja
                                    de muestras— no es candidato. Ningún instrumento lo
                                    señala: empieza por `tamanos.log` de la carpeta, los
-                                   ficheros con más líneas, y lee si mezclan. En un lenguaje
-                                   donde lo privado es del fichero —en Dart, `_algo` lo es
-                                   de su biblioteca—, propón el corte por donde no obliga a
-                                   hacer público lo interno, o con `part`; si no lo hay,
-                                   déjalo y dilo
+                                   ficheros con más líneas, y lee si mezclan. Donde la
+                                   visibilidad es del fichero o del módulo —en Dart, por
+                                   ejemplo, `_algo` es privado de su biblioteca—, propón el
+                                   corte por donde no obliga a hacer público lo interno:
+                                   bibliotecas o módulos pequeños, con lo interno en la
+                                   parte privada del paquete (en Dart, `lib/src/`), no
+                                   ficheros `part`, que su equipo no recomienda salvo para
+                                   código generado; si no hay ese corte, déjalo y dilo
    la clase que vuelve             la misma forma en tres sitios o más, o de vuelta tras una
                                    higiene que ya la unificó: una regla de una línea —cuál
                                    es la versión vigente, qué cuenta como activo— o un

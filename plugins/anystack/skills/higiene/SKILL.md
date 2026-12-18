@@ -58,7 +58,8 @@ agente lee igual, con búsquedas.
 
 Y el tamaño, que ningún instrumento señala: los ficheros de código propios —con `Glob`, sin
 tests, generados, dependencias ni lo declarativo: esquemas, catálogos de textos, hojas de
-muestras— y sus líneas, con un `wc -l <fichero> <fichero> …` suelto, a `tamanos.log` en la
+muestras— y sus líneas, con un `grep -c '' <fichero> <fichero> …` suelto —una línea
+`fichero:recuento` por fichero, y cabe en el `Bash(grep *)` de esta skill—, a `tamanos.log` en la
 carpeta. Es por dónde empieza el agente a buscar «el módulo que mezcla»; el tamaño no decide
 nada por sí solo.
 

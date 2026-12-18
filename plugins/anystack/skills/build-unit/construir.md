@@ -14,9 +14,12 @@ en ella.
   sin tocar todo a la vez—. Lo que se parte es lo que mezcla responsabilidades, no lo largo: lo
   declarativo —un esquema de tablas, un catálogo de textos, una hoja de muestras— no se parte por
   su tamaño. Al rehacer una unidad, parte así sus propios ficheros que lo pidan; los de otras
-  unidades los parte la higiene, sin cambiar lo que hacen. Donde lo privado es del fichero —en
-  Dart, `_algo` lo es de su biblioteca—, corta por donde no haya que hacer público lo interno
-  solo para partir, o usa `part`: una API pública de más es otra forma de mezclar.
+  unidades los parte la higiene, sin cambiar lo que hacen. Donde la visibilidad es del fichero o
+  del módulo —en Dart, por ejemplo, `_algo` es privado de su biblioteca—, corta por donde no haya
+  que hacer público lo interno solo para partir: bibliotecas o módulos pequeños, con lo interno
+  en la parte privada del paquete (en Dart, `lib/src/`), no ficheros `part`, que su equipo no
+  recomienda salvo para código generado (dart.dev, «Creating packages»). Si no hay ese corte, no
+  partas: una API pública de más es otra forma de mezclar.
 - Lo compartido que reutilices no lo vuelves a probar ni lo sustituyes por una simulación: lo
   tuyo es la costura —lees el campo que declara como salida, su modo de fallo aparece entre tus
   estados, y el `BD == API == pantalla` de ese campo—.
