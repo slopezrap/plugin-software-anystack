@@ -56,6 +56,12 @@ Su código de salida no decide nada: un instrumento que «falla» porque encontr
 trabajo. Si una es «no aplica» o no está instalada, dilo y sigue con la otra; sin ninguna, el
 agente lee igual, con búsquedas.
 
+Y el tamaño, que ningún instrumento señala: los ficheros de código propios —con `Glob`, sin
+tests, generados, dependencias ni lo declarativo: esquemas, catálogos de textos, hojas de
+muestras— y sus líneas, con un `wc -l <fichero> <fichero> …` suelto, a `tamanos.log` en la
+carpeta. Es por dónde empieza el agente a buscar «el módulo que mezcla»; el tamaño no decide
+nada por sí solo.
+
 Y las notas: las líneas `hallazgo: … — nota` de los `result.txt` de las unidades firmadas desde
 el último `higiene: … — cierre`, las que hablan de código.
 

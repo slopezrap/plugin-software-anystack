@@ -57,8 +57,13 @@ abstraer antes de tiempo es caro desde el primer día. Solo cuentan estas formas
                                    submódulos cohesivos (~150–350 líneas) se parte, con las
                                    dependencias en un solo sentido y sus tests. Lo largo y
                                    declarativo —un esquema, un catálogo de textos, una hoja
-                                   de muestras— no es candidato. Mídelo tú: ningún
-                                   instrumento lo señala
+                                   de muestras— no es candidato. Ningún instrumento lo
+                                   señala: empieza por `tamanos.log` de la carpeta, los
+                                   ficheros con más líneas, y lee si mezclan. En un lenguaje
+                                   donde lo privado es del fichero —en Dart, `_algo` lo es
+                                   de su biblioteca—, propón el corte por donde no obliga a
+                                   hacer público lo interno, o con `part`; si no lo hay,
+                                   déjalo y dilo
    la clase que vuelve             la misma forma en tres sitios o más, o de vuelta tras una
                                    higiene que ya la unificó: una regla de una línea —cuál
                                    es la versión vigente, qué cuenta como activo— o un
