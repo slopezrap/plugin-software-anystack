@@ -99,7 +99,7 @@ terceros. Las del producto se añaden detrás, con su fecha.
   el registro fijado, ni las marcas que apagan su telemetría. Se quita el de usuario (`claude mcp remove <nombre> -s user`); a una
   carpeta que no tenga el servidor se le da su `.mcp.json`, no se vuelve a declarar en el de
   usuario.
-- **`npx skills@1.10.1 install` y `npx impeccable@4.13.2 install` dejan además un árbol
+- **`npx skills@latest install` y `npx impeccable@latest install` dejan además un árbol
   duplicado en `.agents/`**, que Claude Code no lee. Va en `.gitignore`.
 
 ## Cómo se escriben los guiones de preparación y captura

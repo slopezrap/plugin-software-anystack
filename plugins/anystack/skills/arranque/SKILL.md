@@ -98,8 +98,8 @@ escribas a mano, y que `.claude/` pida permiso para `Write` y `Edit` (paso 2) no
 saltarte este paso.
 
 1. Copia `templates/producto/skills-lock.json` a la raíz del repo.
-2. `npx skills@1.10.1 install -a claude-code` — las restaura desde ese fichero.
-3. `npx impeccable@4.13.2 install --project --no-hooks -y`.
+2. `npx skills@latest install -a claude-code` — las restaura desde ese fichero.
+3. `npx impeccable@latest install --project --no-hooks -y`.
 4. Mira `.claude/skills/` con `ls`: lo que haya es lo que quedó instalado.
 
 Si una orden falla con `ETARGET` o un 403 del registro, dilo con la orden exacta para que la

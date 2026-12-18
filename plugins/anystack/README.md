@@ -55,10 +55,10 @@ them.
     `PreCompact` runs `pre-compact.sh`, which prints only a note asking the compaction summary
     to keep the cursor's wave, phase and step. Without `AHORA.md` neither prints anything.
 - **Installs, only in `/anystack:arranque` and only for products with screens:**
-  - `npx skills@1.10.1 install -a claude-code` restores the design skills listed in
+  - `npx skills@latest install -a claude-code` restores the design skills listed in
     `skills-lock.json`, from GitHub, at their current upstream version (the lock holds content
     hashes, not commits).
-  - `npx impeccable@4.13.2 install --project --no-hooks -y` installs Impeccable's skills, and
+  - `npx impeccable@latest install --project --no-hooks -y` installs Impeccable's skills, and
     downloads its native program from GitHub into `~/.impeccable/`, outside the project; it
     also registers a native-messaging host (`style.impeccable.browser`) in the
     `NativeMessagingHosts` folders of Chrome, Chromium, Edge and Brave, so Impeccable's browser
@@ -70,7 +70,7 @@ them.
   - `@agent360/browser-mcp@latest` (via `npx`), in every product: it drives your own Chrome,
     signed in to your sites, through an extension you install.
   - `dart mcp-server`, in every product, for Flutter apps.
-  - `chrome-devtools-mcp@1.15.0` (via `npx`), for products with a web: a temporary browser
+  - `chrome-devtools-mcp@latest` (via `npx`), for products with a web: a temporary browser
     profile on each run, with its usage statistics and its CrUX lookups turned off.
   - It also verifies with Claude in Chrome, the Chrome extension, when you turn it on.
 - **Impeccable's detector:** for products with a web, when Impeccable is installed, live tests,
