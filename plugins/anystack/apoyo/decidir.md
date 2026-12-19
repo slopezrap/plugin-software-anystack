@@ -111,9 +111,9 @@ el almacén y la cadena de verificación que fija `/init-build`: cambiarlos desp
 construido encima. No para la unidad: decides, construyes y sigues. Pero la entrada va siempre
 a `DECISIONS.md` con `irreversible: true`, aunque no saliera de la unidad, y es lo que una
 persona mira antes de que la oleada suba: `/build-loop` las enseña las primeras y espera su
-visto bueno (salvo `Irreversibles sin pausa: sí, asumido por …` en `obra/stack.md`, con lo que
-quedan destacadas al principio del resumen y la oleada sube sin parar). Qué pasa con un «no» lo dice `/build-loop` §6. Las de `/init-build` las enseña él
-al cerrar, antes de que exista una unidad: ahí un «no» no cuesta código.
+visto bueno —en modo autónomo (§8), no espera: suben, y salen las primeras en el resumen—. Qué
+pasa con un «no» lo dice `/build-loop` §6. Las de `/init-build` las enseña él al cerrar, antes
+de que exista una unidad: ahí un «no» no cuesta código.
 
 ## 3. El cómo, cuando escapa de la unidad
 
@@ -252,3 +252,47 @@ entero con estas mismas reglas.
 
 Lo que bloquea una unidad lo dice `/build-unit` §Cuando se bloquea; una pregunta de producto
 nunca está en esa lista.
+
+## 8. Modo autónomo
+
+Si `obra/stack.md` dice `Modo: autónomo, asumido por <quién> el <fecha>`, ninguna skill para a
+preguntar: donde le haría una pregunta a la persona o le pediría su visto bueno, eliges tú la
+opción que le recomendarías —con el criterio del §1, «¿qué haría aquí quien escribió
+`PRODUCT.md`?»— y sigues. Una pregunta de intención que la skill prohíbe recomendar —las de
+`/design-ref` §2— se contesta igual, desde lo escrito y lo que hacen productos reales para ese
+usuario, y se dice así. Esa línea la escribe solo una persona, a mano: la obra no la escribe ni
+la cambia, tampoco `/init-build` al rellenar `stack.md`. Sin ella, se pregunta como dice cada
+skill.
+
+Lo que eliges en su lugar es tuyo, y no puede parecer de la persona:
+
+```
+   la decisión    a DECISIONS.md como `juicio:`, con `trigger: modo autónomo — <la
+                  pregunta>`, la opción que descartas y su trip_wire. Nunca a su nombre,
+                  y nunca fuente de una `derivada` (§1)
+   la aprobación  no se finge: ni `status: approved`, `approved_by`, `approved_through`
+                  o `last_reviewed` en PRODUCT.md, ni «aprobado por» en un commit, ni
+                  «la persona aprobó» en un diseño. Se sigue con PRODUCT.md sin aprobar
+                  —sus líneas inclinan— y todo lo que no ha visto una persona sigue
+                  contando como no visto (`estado.md` §5): al volver, lo mira de una vez
+   la respuesta   no va a ORIGINAL.md como suya. Si va ahí, marcada `supuesto (modo
+                  autónomo)`, que no cuenta como escrito por una persona (§1)
+   el resumen     cada cierre —el de la skill, `resumen.md` de la oleada— abre con
+                  «Elegido sin preguntar»: cada pregunta, lo elegido y su entrada; lo
+                  irreversible, lo primero
+```
+
+Un «no» que llega después, aunque ya haya subido: la persona da su sustituta —una entrada a su
+nombre con `supersedes` y su `reopens:`—, y `/build-loop` lo trata como el «no» del paso 6
+(`rechazo.md`) en su próxima subida; el revert es un commit más, nunca historia reescrita.
+
+No es una pregunta, y sigue igual en este modo:
+
+- lo que solo puede dar una persona —una credencial, una cuenta, un pago, aceptar unas
+  condiciones, un dato real que no se inventa—: no tiene opción recomendada. Se apunta en «Lo
+  que hay que pedir fuera» de `obra/stack-infra.md`, la unidad que lo necesita se bloquea
+  (`/build-unit` §Cuando se bloquea) y la oleada sigue con las demás;
+- las barreras: la suite o el CI en rojo, las lecturas antes de `git push`, lo que rechaza
+  `deny`, el hook. Paran igual: no se elige saltarlas;
+- lo que la obra no escribe —`.claude/settings.json`, el `redactado_por` de un fichero, esta
+  línea de `stack.md`—: sigue diciéndose para que lo aplique la persona.

@@ -5,7 +5,9 @@
 
 `/audit-product repaso <IDs>`; sin ID, las que la pasada más reciente (`estado.md` §2) reabrió
 y ya se firmaron otra vez, que son las que van en tu línea `alcance:`. Un ID que ninguna pasada
-reabrió no tiene nada que repasar: dilo, y pregunta si esa parte se quiere entera. **No es una
+reabrió no tiene nada que repasar: dilo, y pregunta si esa parte se quiere entera —en modo
+autónomo (`decidir.md` §8), no preguntes: se repasa lo que sí tiene lista, y el resto queda
+dicho—. **No es una
 pasada entera más pequeña, es otra pregunta**: no *¿qué está mal en el conjunto?*, que no tiene
 fondo, sino *¿quedó cerrado lo que encontró la anterior, y cerrarlo rompió algo?*, que es una
 lista cerrada y por eso termina.

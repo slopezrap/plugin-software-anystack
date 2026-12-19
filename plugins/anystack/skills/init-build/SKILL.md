@@ -67,7 +67,8 @@ todo lo que después se derive «de lo que escribió una persona» se apoyaría 
 redactó una máquina y nadie miró. Con un sí explícito, escribe `status: approved`,
 `last_reviewed: <hoy>`, `approved_by: <quien>` y `approved_through:` con la última entrada que
 tenga ahora `DECISIONS.md` —`—` si no tiene; las que escribas después en esta pasada no las ha
-visto—. **Sin él, para**: di qué falta por leer o por cambiar.
+visto—. **Sin él, para**: di qué falta por leer o por cambiar. En modo autónomo
+(`decidir.md` §8), ni se pregunta ni se aprueba: sigue con él sin aprobar.
 
 ## 2. Comprobar los punteros
 
@@ -146,7 +147,8 @@ Revisa los `order` con «Algo que se vea, cuanto antes» de `cortar.md`.
 
 ## 4. Las órdenes
 
-Rellena `obra/stack.md` entero —todo lo que lleva un `<…>`— y lo que cuelga de él.
+Rellena `obra/stack.md` entero —todo lo que lleva un `<…>`, salvo la línea `Modo:`, que es de
+la persona (`decidir.md` §8)— y lo que cuelga de él.
 
 Cuatro de estos ficheros son la configuración de la persona —las reglas de `.claude/rules/`,
 `.claude/settings.json`, `.claude/settings.local.json` y `.mcp.json`— y se ajustan aquí, con
@@ -244,7 +246,7 @@ día que el blueprint cambió sin reconciliar.
 firmadas encima, una reconstrucción por cada una. Abre con `Read`
 `${CLAUDE_PLUGIN_ROOT}/skills/init-build/visto-bueno.md` y síguelo entero: le enseñas a la
 persona el producto, lo que hay y lo decidido en su nombre —las irreversibles primero—, y
-preguntas una vez si se construye así.
+preguntas una vez si se construye así. En modo autónomo, se lo dices igual y no preguntas.
 
 Lo siguiente: `/anystack:design-ref` si hay pantallas sin contrato visual —antes de construir
 no hay evidencia que retirar; hecho al final cuesta una reconstrucción por pantalla—; si no,

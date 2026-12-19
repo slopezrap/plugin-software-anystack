@@ -79,7 +79,10 @@ documento lo trae, se queda en `ORIGINAL.md` para `/init-build`.
 respuesta, y después haz la pregunta sola, sin vistas previas. La respuesta va a `ORIGINAL.md`
 con su fecha: si la persona la escribió, como la dijo; si eligió una opción, la pregunta, las
 opciones y cuál eligió —las opciones las redactaste tú, y pulsar una no es escribirla—. Lo
-demás lo decides con `decidir.md`, con su apoyo dicho.
+demás lo decides con `decidir.md`, con su apoyo dicho. En modo autónomo (`decidir.md` §8),
+con un documento de partida no se pregunta: lo que falte se decide, y lo elegido va marcado
+`supuesto (modo autónomo)`. Sin documento sí se pide la descripción: sin ella no hay finalidad
+desde la que decidir.
 
 ## 3. Escribir, desde los moldes
 

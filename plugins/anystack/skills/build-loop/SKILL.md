@@ -18,7 +18,8 @@ unidades.
    3 construir   cada unidad con /build-unit, en serie
    4 higiene     todo el repo, con /higiene: duplicación y código muerto
    5 resumen     lo firmado, lo bloqueado, lo decidido
-   6 subir       si hay algo irreversible, espera el visto bueno; git push; el CI
+   6 subir       si hay algo irreversible, espera el visto bueno —en modo autónomo,
+                 no—; git push; el CI
 ```
 
 Cada unidad pasa su `/build-unit` entero, igual que lanzada a mano: la oleada no relaja nada.
@@ -65,7 +66,9 @@ si ya es `higiene` o `subir`.
   persona lo que cambió desde que se aprobó, si lo estuvo, y las irreversibles posteriores a su
   `approved_through` anterior, y pregunta si lo aprueba. Con su sí, `status: approved` y los
   tres campos que escribe la aprobación (`approved_by`, `last_reviewed`, `approved_through`), y
-  commit `blueprint: PRODUCT.md aprobado por <quien>`. Sin él, para.
+  commit `blueprint: PRODUCT.md aprobado por <quien>`. Sin él, para. En modo autónomo
+  (`decidir.md` §8) no se pregunta ni se aprueba: se sigue con él sin aprobar, y lo que
+  cambió va a «Elegido sin preguntar» del resumen.
 - **El cursor, ya**, si no venías de uno: `oleada: <hoy>`, `desde: <git rev-parse --short
   HEAD>`, `tope`, `frente: []`, `hechas: []`, `fuera: []`, `fase: abrir`; si `AHORA.md`
   nombraba una unidad lanzada a mano, conserva su `unidad`. Escríbelo antes de retomar nada: si
@@ -203,7 +206,8 @@ algo cambió en el blueprint mientras se construía la última unidad, `/reslice
 reabra entra en este resumen.
 
 Escríbelo en `resumen.md` y dilo, corto, de todo lo que va a subir —lo que va por delante del
-remoto, sea de esta oleada o de una que se quedó sin subir—:
+remoto, sea de esta oleada o de una que se quedó sin subir—. En modo autónomo abre con
+«Elegido sin preguntar» (`decidir.md` §8), y después:
 
 - qué se firmó, qué se bloqueó, por qué y qué la desbloquea (`build-unit/bloquear.md`, paso 7),
   y qué quedó fuera —«`/design-ref` primero», lo que esperó a una de su `after` que no firmó o
@@ -235,11 +239,13 @@ Un rojo esperado (`build-unit/retirar-prueba.md`) no se arregla aquí ni para es
 con su pregunta y su resumen, y la lectura «suite» deja la oleada en local.
 
 Si lo que va a subir —lo que no ha visto una persona, `estado.md` §5— trae alguna decisión
-irreversible y `obra/stack.md` no lleva `Irreversibles sin pausa: sí, asumido por …`, **espera el
-visto bueno de la persona**: enséñaselas y pregunta, una sola vez, si suben así. Es la única
-pregunta de esta fase. Mientras contesta, el cursor sigue en `fase: subir`: si la sesión se cierra,
-al relanzar `subir` entra por el paso 5, que sabe si ya contestó. Con `Irreversibles sin pausa: sí,
-asumido por …`, no preguntes: quedan destacadas al principio de `resumen.md` y se sube directo.
+irreversible, **espera el visto bueno de la persona**: enséñaselas y pregunta, una sola vez, si
+suben así. Es la única pregunta de esta fase. Mientras contesta, el cursor sigue en
+`fase: subir`: si la sesión se cierra, al relanzar `subir` entra por el paso 5, que sabe si ya
+contestó. En modo autónomo (`decidir.md` §8) no se pregunta: suben, y ya van las primeras en
+`resumen.md`. Pero antes, el «no» que llegó después: una entrada a nombre de una persona con
+`supersedes` que ningún commit `blueprint: … sustituye a …` nombra es un «no» a la que
+sustituye, y se sigue `rechazo.md` con ella como la del punto 2.
 
 - Con su sí, o sin ninguna irreversible: se sube.
 - Con un «no» a una, lo rechazado no sube, ni su código: qué va en su lugar y cómo se deshace,

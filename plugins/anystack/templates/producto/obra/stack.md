@@ -18,7 +18,10 @@ Aquí, solo lo que la obra ejecuta; lo demás, en `obra/stack-infra.md`.
   que abra el repo, se declara en .mcp.json>`
 - URLs locales: `<FRONTEND>`, `<BACKEND>`
 - Despliegue: `<CÓMO SALE>`
-- Irreversibles sin pausa: `<no | sí, asumido por <persona>>` — con «sí», `/build-loop` no para en el paso 6 a pedir visto bueno por decisiones `irreversible: true` (quedan destacadas al principio de `resumen.md`)
+- Modo: con pausas
+  <!-- Lo cambia solo una persona, a mano, a `autónomo, asumido por <quién> el <fecha>`: ninguna
+  skill vuelve a parar a preguntar; eligen la opción recomendada, la apuntan y siguen
+  (`decidir.md` §8 del plugin). La obra no escribe esta línea, tampoco `/init-build`. -->
 - IA, si la hay: `<LA FRONTERA: la pasarela o el proveedor por el que se alcanzan los modelos,
   nunca un cliente directo repartido por el código; y el proveedor del juez, si hay evaluación
   en vivo>`

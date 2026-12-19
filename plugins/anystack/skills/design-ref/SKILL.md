@@ -119,7 +119,10 @@ Aquí sí se pregunta la intención: qué le disgusta a una persona de usar su p
 escrito en ninguna parte, y adivinarlo son pantallas reconstruidas sin motivo. **De una en una,
 con su explicación en el chat antes, y lo que es intención, nunca con una opción
 recomendada**: recomendarla es inventarla. Elegir herramienta (paso 4) no es intención, y ahí sí
-va tu recomendación.
+va tu recomendación. En modo autónomo (`decidir.md` §8) no se pregunta nada de este paso ni se
+aprueba en el 5: contestas desde lo escrito y la referencia que encuentres, eliges la propuesta
+que recomendarías por pantalla con la misma vara del 5, y todo va como elegido por la obra,
+nunca como aprobado.
 
 - **¿Qué quieres arreglar?** No «hazlo bonito»: qué falla hoy —se pierde el usuario, no se ve
   la acción principal, hay tres formas de hacer lo mismo—.

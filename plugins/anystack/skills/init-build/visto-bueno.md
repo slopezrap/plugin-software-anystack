@@ -26,7 +26,9 @@ Enséñale a la persona, corto:
   probarla;
 - si el proyecto hay que crearlo desde cero.
 
-Y pregunta, una vez: «¿se construye así?».
+Y pregunta, una vez: «¿se construye así?». En modo autónomo (`decidir.md` §8) no preguntes:
+dilo, y sigue sin el commit de su sí —lo decidido queda sin ver, y `/build-loop` lo pone el
+primero en su resumen—.
 
 - Con su sí: en `PRODUCT.md`, `last_reviewed: <hoy>` y `approved_through:` con la última
   entrada de `DECISIONS.md`, y commit `init-build: aprobado por <quien>`. Lo que aprobó ya lo

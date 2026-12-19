@@ -35,6 +35,12 @@ Then, in an empty git repository, run `/anystack:arranque`.
    did not write the code, at most two rounds of fixes, and a signed commit. It ends with
    **`/anystack:higiene`** and a summary, and asks the person before pushing anything
    irreversible.
+
+   **Autonomous mode.** If a person writes `Modo: autónomo, asumido por <who> el <date>` in
+   `obra/stack.md`, no skill stops to ask: each one picks the option it would recommend,
+   records it in `DECISIONS.md` as the agent's own judgement (never as the person's, and
+   never as an approval), lists it under «Elegido sin preguntar» in the summary, and goes on.
+   Credentials, accounts and payments still block their unit; a red suite or CI still stops.
 7. **`/anystack:audit-product`** checks the whole product across units, live.
 8. **`/anystack:new-unit`**, **`/anystack:reslice`**, **`/anystack:retro`** and
    **`/anystack:status`** add to the blueprint, reconcile a changed blueprint with what is
