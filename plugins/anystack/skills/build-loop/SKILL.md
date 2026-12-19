@@ -67,8 +67,8 @@ si ya es `higiene` o `subir`.
   `approved_through` anterior, y pregunta si lo aprueba. Con su sí, `status: approved` y los
   tres campos que escribe la aprobación (`approved_by`, `last_reviewed`, `approved_through`), y
   commit `blueprint: PRODUCT.md aprobado por <quien>`. Sin él, para. En modo autónomo
-  (`decidir.md` §8) no se pregunta ni se aprueba: se sigue con él sin aprobar, y lo que
-  cambió va a «Elegido sin preguntar» del resumen.
+  (`decidir.md` §8) no se pregunta ni se aprueba: se sigue con él sin aprobar, y el resumen
+  lo dice en una línea.
 - **El cursor, ya**, si no venías de uno: `oleada: <hoy>`, `desde: <git rev-parse --short
   HEAD>`, `tope`, `frente: []`, `hechas: []`, `fuera: []`, `fase: abrir`; si `AHORA.md`
   nombraba una unidad lanzada a mano, conserva su `unidad`. Escríbelo antes de retomar nada: si
@@ -243,9 +243,7 @@ irreversible, **espera el visto bueno de la persona**: enséñaselas y pregunta,
 suben así. Es la única pregunta de esta fase. Mientras contesta, el cursor sigue en
 `fase: subir`: si la sesión se cierra, al relanzar `subir` entra por el paso 5, que sabe si ya
 contestó. En modo autónomo (`decidir.md` §8) no se pregunta: suben, y ya van las primeras en
-`resumen.md`. Pero antes, el «no» que llegó después: una entrada a nombre de una persona con
-`supersedes` que ningún commit `blueprint: … sustituye a …` nombra es un «no» a la que
-sustituye, y se sigue `rechazo.md` con ella como la del punto 2.
+`resumen.md`.
 
 - Con su sí, o sin ninguna irreversible: se sube.
 - Con un «no» a una, lo rechazado no sube, ni su código: qué va en su lugar y cómo se deshace,

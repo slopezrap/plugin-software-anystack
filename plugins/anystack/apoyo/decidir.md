@@ -273,8 +273,10 @@ Lo que eliges en su lugar es tuyo, y no puede parecer de la persona:
    la aprobación  no se finge: ni `status: approved`, `approved_by`, `approved_through`
                   o `last_reviewed` en PRODUCT.md, ni «aprobado por» en un commit, ni
                   «la persona aprobó» en un diseño. Se sigue con PRODUCT.md sin aprobar
-                  —sus líneas inclinan— y todo lo que no ha visto una persona sigue
-                  contando como no visto (`estado.md` §5): al volver, lo mira de una vez
+                  —sus líneas inclinan—. Lo que sube sin que nadie lo viera no se vuelve
+                  a enseñar (`estado.md` §5): queda en el resumen.md de su oleada, y lo
+                  elegido sin preguntar sale entero con
+                  Grep -n 'trigger: "\?modo autónomo' blueprint/DECISIONS.md
    la respuesta   no va a ORIGINAL.md como suya. Si va ahí, marcada `supuesto (modo
                   autónomo)`, que no cuenta como escrito por una persona (§1)
    el resumen     cada cierre —el de la skill, `resumen.md` de la oleada— abre con
@@ -282,9 +284,10 @@ Lo que eliges en su lugar es tuyo, y no puede parecer de la persona:
                   irreversible, lo primero
 ```
 
-Un «no» que llega después, aunque ya haya subido: la persona da su sustituta —una entrada a su
-nombre con `supersedes` y su `reopens:`—, y `/build-loop` lo trata como el «no» del paso 6
-(`rechazo.md`) en su próxima subida; el revert es un commit más, nunca historia reescrita.
+Un «no» que llega después, con lo rechazado ya subido, es una decisión más de la persona: una
+entrada a su nombre con `supersedes`, el qué reescrito en su fichero y, en su `reopens:`, las
+unidades que la tomaron (§4). `/reslice` les retira la prueba y vuelven por su `/build-unit`:
+se rehace, no se revierte, y nada lo busca solo: lo dice ella.
 
 No es una pregunta, y sigue igual en este modo:
 
