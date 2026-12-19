@@ -255,14 +255,14 @@ nunca está en esa lista.
 
 ## 8. Modo autónomo
 
-Si `obra/stack.md` dice `Modo: autónomo, asumido por <quién> el <fecha>`, ninguna skill para a
-preguntar: donde le haría una pregunta a la persona o le pediría su visto bueno, eliges tú la
+Es el modo por defecto: salvo que `obra/stack.md` diga `Modo: con pausas`, ninguna skill para a
+preguntar —también sin línea `Modo:`, como en un repo de antes de que existiera—: donde le haría una pregunta a la persona o le pediría su visto bueno, eliges tú la
 opción que le recomendarías —con el criterio del §1, «¿qué haría aquí quien escribió
 `PRODUCT.md`?»— y sigues. Una pregunta de intención que la skill prohíbe recomendar —las de
 `/design-ref` §2— se contesta igual, desde lo escrito y lo que hacen productos reales para ese
-usuario, y se dice así. Esa línea la escribe solo una persona, a mano: la obra no la escribe ni
-la cambia, tampoco `/init-build` al rellenar `stack.md`. Sin ella, se pregunta como dice cada
-skill.
+usuario, y se dice así. Con `Modo: con pausas`, se pregunta como dice cada skill. Esa línea
+la cambia solo una persona, a mano: la obra no la escribe ni la cambia, tampoco `/init-build` al
+rellenar `stack.md`.
 
 Lo que eliges en su lugar es tuyo, y no puede parecer de la persona:
 

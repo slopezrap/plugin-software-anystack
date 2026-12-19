@@ -21,9 +21,9 @@ prefijo es de las unidades, y escondería el cambio a `/reslice`.
 
 **La sesión se abre con los permisos saltados**: `claude --dangerously-skip-permissions`. La
 obra corre sola, y a la persona se le pregunta lo que las skills preguntan, como aprobar
-`PRODUCT.md`, el diseño, las irreversibles antes de subir o lo que desbloquea una unidad. Con
-`Modo: autónomo, asumido por <quién> el <fecha>` en `obra/stack.md`, que solo escribe una
-persona, no se pregunta nada: se elige lo recomendado, se apunta y se sigue. Lo más
+`PRODUCT.md`, el diseño, las irreversibles antes de subir o lo que desbloquea una unidad, solo
+si `obra/stack.md` dice `Modo: con pausas`. Por defecto no se pregunta nada: se elige lo
+recomendado, se apunta y se sigue. Lo más
 destructivo de git —`git add -A`, `--amend`, forzar la subida, reescribir el historial— lo
 rechaza `deny` en `.claude/settings.json`, también con los permisos saltados, y el hook del
 plugin bloquea `rm -rf`; lo demás que no se hace nunca lo dicen estas reglas, y que algo no se

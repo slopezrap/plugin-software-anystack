@@ -33,11 +33,11 @@ Then, in an empty git repository, run `/anystack:arranque`.
    each unit's acceptance criteria, then runs **`/anystack:build-unit`** for each one — code
    and tests layer by layer, the full suite, a live test of the real app, review by agents that
    did not write the code, at most two rounds of fixes, and a signed commit. It ends with
-   **`/anystack:higiene`** and a summary, and asks the person before pushing anything
-   irreversible.
+   **`/anystack:higiene`** and a summary, and pushes — with `Modo: con pausas`, it first asks
+   the person about anything irreversible.
 
-   **Autonomous mode.** If a person writes `Modo: autónomo, asumido por <who> el <date>` in
-   `obra/stack.md`, no skill stops to ask: each one picks the option it would recommend,
+   **Autonomous by default.** Unless a person writes `Modo: con pausas` in `obra/stack.md`,
+   no skill stops to ask: each one picks the option it would recommend,
    records it in `DECISIONS.md` as the agent's own judgement (never as the person's, and
    never as an approval), lists it under «Elegido sin preguntar» in the summary, and goes on.
    Credentials, accounts and payments still block their unit; a red suite or CI still stops.
