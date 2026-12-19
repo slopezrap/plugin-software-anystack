@@ -29,7 +29,8 @@ flujos una vez aprobados, los valores anotados, los recorridos hechos, los inten
 arreglo y cada retirada al hacerlos; tras compactar, o si te relanzan, léelo antes de seguir.
 Si hay una carpeta `evidence/AUDIT-*` sin commitear —sale en `git status --porcelain
 evidence/`; su commit va al final—, la pasada se cortó y se retoma en ella. Si su `result.txt`
-ya tiene los flujos aprobados —en un repaso, la lista copiada—, lo aprobado y los recorridos
+ya tiene los flujos aprobados —o «montados, sin aprobar (modo autónomo)»; en un repaso, la
+lista copiada—, lo aprobado y los recorridos
 hechos no se vuelven a pedir ni a andar; si no, se empieza de nuevo en esa carpeta.
 
 Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`,
@@ -45,10 +46,12 @@ Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`,
   un producto que cambia debajo mide otra cosa.
 - **¿Quedan unidades sin firmar o bloqueadas?** Nómbralas y, sin ID en `$ARGUMENTS`, pregunta
   si se audita lo firmado o se espera: **tú no recortas el alcance nunca**; la pantalla que se
-  escapa no se compara con ninguna. Con ID, no se pregunta.
+  escapa no se compara con ninguna. Con ID, no se pregunta. En modo autónomo —el de por defecto: todo repo cuyo `obra/stack.md` no diga `Modo: con pausas`; `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §8, ábrelo con `Read`—, tampoco: se audita
+  lo firmado, y lo que falta queda nombrado en `result.txt`.
 - **¿Está pendiente de repaso lo que te piden** (`estado.md` §5)? Le toca el repaso. Si no lo
   pidieron con esa palabra, dilo y pregunta —repaso, o entera otra vez—, sabiendo que una entera
-  sobre lo que otra acaba de reabrir no converge; la respuesta, a `result.txt`. Si el alcance
+  sobre lo que otra acaba de reabrir no converge; la respuesta, a `result.txt`. En modo
+  autónomo, el repaso, sin preguntar. Si el alcance
   mezcla reconstruidas y nuevas, son dos pasadas.
 - **Hacen falta al menos dos unidades firmadas que compartan algo** —un dato, un recorrido, un
   fichero de `compartido/`, una fundación—. Si no, dilo y para.
@@ -98,7 +101,9 @@ lleva a qué · qué enseña cada pantalla y de dónde sale · qué decide y qu�
 **Y los aprueba la persona**: enséñale los dos y su diferencia, y pregunta *vale* · *falta
 esto* · *para*. **No sigas sin esa respuesta**: todo lo demás se juzga contra este flujo, y solo
 aquí entra lo que nadie declaró, que no está en ninguno de los dos. Ella añade y corrige; tú no
-quitas nada. Queda en `result.txt`, como evidencia de lo aprobado, no como fichero propio.
+quitas nada. Queda en `result.txt`, como evidencia de lo aprobado, no como fichero propio. En
+modo autónomo no se pregunta ni se aprueba: los dos flujos quedan en `result.txt` como
+«montados, sin aprobar (modo autónomo)», con su diferencia, y se sigue contra ellos.
 
 ## 3. ¿Tiene lógica?
 

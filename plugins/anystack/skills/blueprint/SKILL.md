@@ -55,7 +55,8 @@ Antes de escribir, abre con `Read` —y otra vez si el contexto se compacta a mi
   vive en el repo se nombra —su ruta y su commit; si no está commiteado, commitéalo antes, solo
   ese fichero— en vez de copiarlo: dos copias se desvían, y lo que cuenta es lo que decía en
   ese commit. Uno que viene de fuera se copia entero. Si el documento no dice quién lo
-  escribió, **es la primera pregunta del paso 2**: de eso depende cuánto pesa cada línea suya.
+  escribió, **es la primera pregunta del paso 2**: de eso depende cuánto pesa cada línea suya
+  —en modo autónomo no se pregunta ni se elige: es «una herramienta, sin revisar»—.
 
 ## 2. Preguntar lo que no se puede decidir
 
@@ -79,7 +80,7 @@ documento lo trae, se queda en `ORIGINAL.md` para `/init-build`.
 respuesta, y después haz la pregunta sola, sin vistas previas. La respuesta va a `ORIGINAL.md`
 con su fecha: si la persona la escribió, como la dijo; si eligió una opción, la pregunta, las
 opciones y cuál eligió —las opciones las redactaste tú, y pulsar una no es escribirla—. Lo
-demás lo decides con `decidir.md`, con su apoyo dicho. En modo autónomo (`decidir.md` §8),
+demás lo decides con `decidir.md`, con su apoyo dicho. En modo autónomo —el de por defecto: todo repo cuyo `obra/stack.md` no diga `Modo: con pausas`; `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §8, ábrelo con `Read`—,
 con un documento de partida no se pregunta: lo que falte se decide, y lo elegido va marcado
 `supuesto (modo autónomo)`. Sin documento sí se pide la descripción: sin ella no hay finalidad
 desde la que decidir.

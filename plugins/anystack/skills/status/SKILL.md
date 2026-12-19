@@ -49,7 +49,9 @@ commitear en `evidence/`—, una por llamada y sin encadenar: `Grep` para las do
 ## 3. Lo que hay que saber antes de seguir
 
 - Si `blueprint/PRODUCT.md` **no está aprobado** —el `status` de su cabecera no dice
-  `approved`—: dilo. Lo preguntará `/build-loop` al abrir, o `/init-build` si aún no corrió.
+  `approved`—: dilo. Lo preguntará `/build-loop` al abrir, o `/init-build` si aún no corrió —en
+  modo autónomo (`decidir.md` §8) no lo pregunta nadie: para aprobarlo, `Modo: con pausas` en
+  `obra/stack.md` y `/build-loop`—. Y di el modo: lo que diga la línea `Modo:`, o autónomo.
 - Si **el blueprint cambió sin reconciliar** —la señal de `estado.md` §4, o cambios sin
   commitear en `blueprint/`—: dilo. `/build-loop` lo reconcilia solo; a mano, `/reslice`.
 - Si hay un **rediseño abierto** (`estado.md` §5): si quedan unidades de su `lote:` sin firmar

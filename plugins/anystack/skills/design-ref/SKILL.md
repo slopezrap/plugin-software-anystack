@@ -119,10 +119,13 @@ Aquí sí se pregunta la intención: qué le disgusta a una persona de usar su p
 escrito en ninguna parte, y adivinarlo son pantallas reconstruidas sin motivo. **De una en una,
 con su explicación en el chat antes, y lo que es intención, nunca con una opción
 recomendada**: recomendarla es inventarla. Elegir herramienta (paso 4) no es intención, y ahí sí
-va tu recomendación. En modo autónomo (`decidir.md` §8) no se pregunta nada de este paso ni se
-aprueba en el 5: contestas desde lo escrito y la referencia que encuentres, eliges la propuesta
-que recomendarías por pantalla con la misma vara del 5, y todo va como elegido por la obra,
-nunca como aprobado.
+va tu recomendación. En modo autónomo —el de por defecto: todo repo cuyo `obra/stack.md` no diga `Modo: con pausas`; `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §8, ábrelo con `Read`— no se pregunta nada de este paso, ni se confirma el alcance en
+el 3, ni se aprueba en el 5: contestas desde lo escrito y la referencia que encuentres, eliges
+la propuesta que recomendarías por pantalla con la misma vara del 5, y todo va como elegido
+por la obra, nunca como aprobado: las entradas de este paso y la del 7 conservan su `trigger`
+y llevan `decided_by: "juicio: modo autónomo — …"`, no el nombre de nadie. Y el lote, en este
+modo, es solo lo que nombra `$ARGUMENTS` y lo que no tiene evidencia: una pantalla firmada que
+nadie nombró no se reabre por una intención que escribiste tú.
 
 - **¿Qué quieres arreglar?** No «hazlo bonito»: qué falla hoy —se pierde el usuario, no se ve
   la acción principal, hay tres formas de hacer lo mismo—.
@@ -267,7 +270,7 @@ a la persona antes del commit, con tu propuesta; lo que decida, a su fichero y a
 ## 7. Anotar y retirar la prueba
 
 - **Una entrada en `DECISIONS.md` para todo el rediseño**, con `trigger: /design-ref`,
-  `decided_by` la persona, qué cambió y por qué, **todas las pantallas del rediseño en
+  `decided_by` la persona —en modo autónomo, `juicio: modo autónomo — …` (paso 2)—, qué cambió y por qué, **todas las pantallas del rediseño en
   `lote:`** —tengan o no evidencia— y, de ellas, las firmadas o a medias con evidencia **en
   `reopens:`**, como en la tabla del paso 3: es el único campo que lee `/reslice`. Las que la persona dejó sin contrato a propósito, en
   `sin_design_ref:`.

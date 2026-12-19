@@ -95,7 +95,8 @@ Comprobaciones baratas, en este orden, antes de la tanda del paso 2:
 - El candado. Si `AHORA.md` nombra otra unidad en curso, o tiene líneas de oleada, para —salvo
   que te lance `/build-loop`, que ya lo miró—. Si es de una sesión que murió —nadie la toca—, dilo y pregunta:
   retomarla —su `/build-unit`— o soltarla —`bloquear.md`, con la razón «abandonada por
-  <quien>»—. No borres el cursor sin más.
+  <quien>»—. No borres el cursor sin más. En modo autónomo (`decidir.md` §8) esto no se elige:
+  dilo y para.
 - Su estado, como dice `apoyo/estado.md` §2:
 
 ```

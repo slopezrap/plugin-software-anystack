@@ -6,7 +6,8 @@
 Si vienes del paso 1, mira antes si un «no» se cortó: `git status --porcelain blueprint/ obra/`
 enseña cambios, o la última entrada de `DECISIONS.md` lleva `supersedes` y ningún commit
 `init-build: … sustituye a …` la nombra. Entonces termina lo que le falte —lo que escribió la
-rechazada, rehecho con el paso 4—, enséñaselo y commitéalo; después pregunta.
+rechazada, rehecho con el paso 4—, enséñaselo y commitéalo; después pregunta. En modo autónomo
+(`decidir.md` §8) nadie pudo decir que no: no lo mires.
 
 Enséñale a la persona, corto:
 
@@ -39,4 +40,5 @@ primero en su resumen—.
   hay código que revertir: no se ha construido nada. Enséñale lo que cambió, commit
   `init-build: <DEC nueva> sustituye a <DEC rechazada>`, y después el de su sí.
 - Si la sesión se cierra sin respuesta, no se pierde nada: al relanzar, el paso 1 trae aquí. Y
-  si nadie contesta nunca, `/build-loop` las enseña antes de la primera subida.
+  si nadie contesta nunca, `/build-loop` las enseña antes de la primera subida —en modo
+  autónomo, las primeras de su resumen—.

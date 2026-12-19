@@ -64,7 +64,8 @@ Detalle: evidence/SCR-013/result.txt
   cursor, al calcular el frente (`/build-loop` §1), si tiene más de una, enséñaselo a la persona
   —cuántas y cuáles, en su orden— y pregúntale cuántas: cada una es una `/build-unit` entera,
   con su prueba en vivo y sus revisores, y el contrato escribe los criterios de todas antes de
-  la primera. Sin respuesta no se construye nada: antes de preguntar, si no hay ningún commit
+  la primera. En modo autónomo (`decidir.md` §8) no se pregunta: `tope: 1`, la oleada más
+  corta, dicho en su resumen. Sin respuesta no se construye nada: antes de preguntar, si no hay ningún commit
   `<ID>: …` en `desde`..HEAD, borra el cursor —`/build-loop <n>` vuelve a empezar—, y con su
   respuesta escríbelo otra vez igual, con ese `tope`. Con el `frente` ya escrito, un número
   menor que su largo lo acorta y pasa a ser su `tope`: se le quitan del final, hasta que quede
@@ -306,7 +307,8 @@ De lo que salga, las entradas hasta la de `approved_through` ya las vio una pers
 
 **La última oleada cerrada** es la del último commit que tocó un `resumen.md` de oleada:
 `git log -1 --format=%h -- 'evidence/OLEADA-*/resumen.md'`. `/build-loop` §6 lo commitea con lo
-que contestó la persona, antes de subir: hasta ese commit, lo que sube lo vio una persona.
+que contestó la persona, antes de subir: hasta ese commit, lo que sube lo vio una persona —o,
+en modo autónomo, subió sin que nadie lo viera y está en ese `resumen.md` (`decidir.md` §8)—.
 
 Medido desde `desde`, las de `/init-build`, del diseño o de un contrato anterior subirían sin
 que una persona las hubiera visto. Y sin la marca de la oleada cerrada, un repo sin remoto, que

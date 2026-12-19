@@ -28,7 +28,9 @@ fundación que abra una unidad —su fichero lo acaba de escribir una máquina y
 nadie—, entran en la siguiente, que abre una persona después de leer el resumen de ésta.
 
 Cómo se guarda y se lee el estado está en `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`: ábrelo con
-`Read` al empezar. Antes de cada fase, reescribe las líneas de oleada de `AHORA.md`. Lo que es
+`Read` al empezar. Y el modo: salvo que `obra/stack.md` diga `Modo: con pausas`, la oleada es
+autónoma —también sin línea `Modo:`— y no pregunta nada: qué se hace en cada pregunta lo dice
+`${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §8; ábrelo también. Antes de cada fase, reescribe las líneas de oleada de `AHORA.md`. Lo que es
 de la oleada y no de una unidad va a su carpeta, `evidence/OLEADA-<fecha>-<desde>/`:
 `contrato.md` (§2), `higiene/` (§4) y `resumen.md` (§5).
 
@@ -92,7 +94,7 @@ si ya es `higiene` o `subir`.
   `anystack:reslice` con la herramienta `Skill` y síguelo entero antes de calcular el frente: un
   reslice lo cambia.
 - **El frente**: el que define `estado.md` §3, en su orden y hasta el tope; sin él, pregunta
-  (`estado.md` §1). La fundación que abrió la unidad retomada arriba —su `<ID>: abre <otra>` ya
+  (`estado.md` §1) —en modo autónomo no: `tope: 1`, y el resumen lo dice—. La fundación que abrió la unidad retomada arriba —su `<ID>: abre <otra>` ya
   está en `desde`..HEAD— no entra: entra en la siguiente. Las bloqueadas sin resolver no se
   reintentan solas. Di lo que queda fuera y por qué.
 - **Si el frente está vacío** y hay commits sin subir —`git log origin/main..HEAD`; con remoto
@@ -197,8 +199,8 @@ rojo, la oleada no sube así: el paso 6 lo dice.
 
 ## 5. Resumen
 
-`fase: subir`. Si el `resumen.md` de esta oleada ya está commiteado, la persona ya contestó: a
-las lecturas del paso 6. Si en `desde`..HEAD hay un `blueprint: … sustituye a …` sin un
+`fase: subir`. Si el `resumen.md` de esta oleada ya está commiteado, la persona ya contestó, o
+no había pregunta: a las lecturas del paso 6. Si en `desde`..HEAD hay un `blueprint: … sustituye a …` sin un
 `reslice:` detrás, un «no» se cortó: sigue por el punto que le falte de
 `${CLAUDE_PLUGIN_ROOT}/skills/build-loop/rechazo.md` —el 3 si a esa entrada la tomó una unidad
 firmada y no hay `<ID>: revertida` detrás; si no, el 4—. Si no, la señal, una última vez: si

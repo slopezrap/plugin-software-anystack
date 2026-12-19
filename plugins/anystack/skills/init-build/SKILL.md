@@ -67,7 +67,8 @@ todo lo que después se derive «de lo que escribió una persona» se apoyaría 
 redactó una máquina y nadie miró. Con un sí explícito, escribe `status: approved`,
 `last_reviewed: <hoy>`, `approved_by: <quien>` y `approved_through:` con la última entrada que
 tenga ahora `DECISIONS.md` —`—` si no tiene; las que escribas después en esta pasada no las ha
-visto—. **Sin él, para**: di qué falta por leer o por cambiar. En modo autónomo
+visto—. **Sin él, para**: di qué falta por leer o por cambiar. En modo autónomo —el de por
+defecto: todo repo cuyo `obra/stack.md` no diga `Modo: con pausas`—
 (`decidir.md` §8), ni se pregunta ni se aprueba: sigue con él sin aprobar.
 
 ## 2. Comprobar los punteros

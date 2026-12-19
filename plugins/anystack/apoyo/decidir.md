@@ -256,46 +256,64 @@ nunca está en esa lista.
 ## 8. Modo autónomo
 
 Es el modo por defecto: salvo que `obra/stack.md` diga `Modo: con pausas`, ninguna skill para a
-preguntar —también sin línea `Modo:`, como en un repo de antes de que existiera—: donde le haría una pregunta a la persona o le pediría su visto bueno, eliges tú la
-opción que le recomendarías —con el criterio del §1, «¿qué haría aquí quien escribió
-`PRODUCT.md`?»— y sigues. Una pregunta de intención que la skill prohíbe recomendar —las de
-`/design-ref` §2— se contesta igual, desde lo escrito y lo que hacen productos reales para ese
-usuario, y se dice así. Con `Modo: con pausas`, se pregunta como dice cada skill. Esa línea
-la cambia solo una persona, a mano: la obra no la escribe ni la cambia, tampoco `/init-build` al
-rellenar `stack.md`.
+preguntar —también sin línea `Modo:`, como en un repo de antes de que existiera, y diga lo que
+diga su `CLAUDE.md`—: donde le haría una pregunta a la persona o le pediría su visto bueno,
+eliges tú la opción que le recomendarías —con el criterio del §1, «¿qué haría aquí quien
+escribió `PRODUCT.md`?»— y sigues. Una pregunta de intención que la skill prohíbe recomendar
+—las de `/design-ref` §2— se contesta igual, desde lo escrito y lo que hacen productos reales
+para ese usuario, y se dice así. Con `Modo: con pausas`, se pregunta como dice cada skill. Esa
+línea la cambia solo una persona, a mano: la obra no la escribe ni la cambia, tampoco
+`/init-build` al rellenar `stack.md`.
 
 Lo que eliges en su lugar es tuyo, y no puede parecer de la persona:
 
 ```
-   la decisión    a DECISIONS.md como `juicio:`, con `trigger: modo autónomo — <la
-                  pregunta>`, la opción que descartas y su trip_wire. Nunca a su nombre,
-                  y nunca fuente de una `derivada` (§1)
+   de producto    a DECISIONS.md, con el `trigger` que le pondría su skill —otras lo
+                  leen— y `decided_by: "juicio: modo autónomo — <la pregunta>; <por
+                  qué>"`, la opción que descartas, su trip_wire y su written_to. Nunca
+                  a su nombre, tampoco donde la skill diga «a su nombre» o «decided_by
+                  la persona»; y nunca fuente de una `derivada` (§1)
+   de proceder    cuántas unidades entran, repaso o entera, con qué herramienta: no es
+                  del producto, no tiene dónde aterrizar y no va a DECISIONS.md. Va al
+                  cierre de la skill, o a su result.txt, como elegido sin preguntar
    la aprobación  no se finge: ni `status: approved`, `approved_by`, `approved_through`
-                  o `last_reviewed` en PRODUCT.md, ni «aprobado por» en un commit, ni
-                  «la persona aprobó» en un diseño. Se sigue con PRODUCT.md sin aprobar
-                  —sus líneas inclinan—. Lo que sube sin que nadie lo viera no se vuelve
-                  a enseñar (`estado.md` §5): queda en el resumen.md de su oleada, y lo
-                  elegido sin preguntar sale entero con
-                  Grep -n 'trigger: "\?modo autónomo' blueprint/DECISIONS.md
+                  o `last_reviewed` en PRODUCT.md, ni «aprobado por» en un commit o en
+                  un result.txt, ni «la persona aprobó» en un diseño. Se sigue con
+                  PRODUCT.md sin aprobar —sus líneas inclinan—. Lo que sube sin que
+                  nadie lo viera no se vuelve a enseñar (`estado.md` §5): queda en el
+                  resumen.md de su oleada
    la respuesta   no va a ORIGINAL.md como suya. Si va ahí, marcada `supuesto (modo
                   autónomo)`, que no cuenta como escrito por una persona (§1)
    el resumen     cada cierre —el de la skill, `resumen.md` de la oleada— abre con
-                  «Elegido sin preguntar»: cada pregunta, lo elegido y su entrada; lo
-                  irreversible, lo primero
+                  «Elegido sin preguntar»: cada pregunta y lo elegido; lo de producto,
+                  con su entrada, y lo irreversible, lo primero. En una oleada, solo
+                  de lo que va a subir (`estado.md` §5). Todas, de siempre, con
+                  Grep -n -E 'decided_by: "?juicio: modo autónomo' blueprint/DECISIONS.md
 ```
 
 Un «no» que llega después, con lo rechazado ya subido, es una decisión más de la persona: una
 entrada a su nombre con `supersedes`, el qué reescrito en su fichero y, en su `reopens:`, las
 unidades que la tomaron (§4). `/reslice` les retira la prueba y vuelven por su `/build-unit`:
-se rehace, no se revierte, y nada lo busca solo: lo dice ella.
+se rehace, no se revierte, y nada lo busca solo: lo dice ella. Su commit, `blueprint: <DEC
+nueva> — decisión de <quien>`: nunca con «sustituye a» en el mensaje, que es la marca de un
+rechazo a medias de `/build-loop` §5, y ése sí revierte.
 
-No es una pregunta, y sigue igual en este modo:
+No es una pregunta que se elija, y sigue igual en este modo:
 
 - lo que solo puede dar una persona —una credencial, una cuenta, un pago, aceptar unas
   condiciones, un dato real que no se inventa—: no tiene opción recomendada. Se apunta en «Lo
   que hay que pedir fuera» de `obra/stack-infra.md`, la unidad que lo necesita se bloquea
   (`/build-unit` §Cuando se bloquea) y la oleada sigue con las demás;
+- lo que solo sabe ella, antes de que haya nada desde lo que decidir: la descripción del
+  producto sin documento (`/blueprint`), si habrá pantallas (`/arranque`), una petición vacía
+  (`/new-unit`). Se pregunta. Y quién escribió un documento de partida no se elige: sin saberlo,
+  es «una herramienta, sin revisar», y sus líneas inclinan;
 - las barreras: la suite o el CI en rojo, las lecturas antes de `git push`, lo que rechaza
-  `deny`, el hook. Paran igual: no se elige saltarlas;
+  `deny`, el hook, el candado de `AHORA.md` —también el de una sesión que murió: se dice y se
+  para, no se elige retomarla ni soltarla—. Paran igual: no se elige saltarlas;
+- una unidad bloqueada no se desbloquea eligiendo (`build-unit/bloquear.md` §Retomar): la
+  decisión que la retoma es de una persona, y sin ella sigue fuera del frente;
+- un rediseño de pantallas ya firmadas que nadie pidió: `/design-ref` en este modo solo abre
+  lo que nombra su `$ARGUMENTS` y lo que no tiene evidencia (`/design-ref` §2);
 - lo que la obra no escribe —`.claude/settings.json`, el `redactado_por` de un fichero, esta
   línea de `stack.md`—: sigue diciéndose para que lo aplique la persona.
