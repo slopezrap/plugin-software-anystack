@@ -111,7 +111,8 @@ el almacén y la cadena de verificación que fija `/init-build`: cambiarlos desp
 construido encima. No para la unidad: decides, construyes y sigues. Pero la entrada va siempre
 a `DECISIONS.md` con `irreversible: true`, aunque no saliera de la unidad, y es lo que una
 persona mira antes de que la oleada suba: `/build-loop` las enseña las primeras y espera su
-visto bueno. Qué pasa con un «no» lo dice `/build-loop` §6. Las de `/init-build` las enseña él
+visto bueno (salvo `Irreversibles sin pausa: sí, asumido por …` en `obra/stack.md`, con lo que
+quedan destacadas al principio del resumen y la oleada sube sin parar). Qué pasa con un «no» lo dice `/build-loop` §6. Las de `/init-build` las enseña él
 al cerrar, antes de que exista una unidad: ahí un «no» no cuesta código.
 
 ## 3. El cómo, cuando escapa de la unidad

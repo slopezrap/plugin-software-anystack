@@ -235,10 +235,11 @@ Un rojo esperado (`build-unit/retirar-prueba.md`) no se arregla aquí ni para es
 con su pregunta y su resumen, y la lectura «suite» deja la oleada en local.
 
 Si lo que va a subir —lo que no ha visto una persona, `estado.md` §5— trae alguna decisión
-irreversible, **espera el visto bueno de la persona**: enséñaselas y pregunta, una sola vez, si
-suben así. Es la única pregunta de esta fase. Mientras contesta, el cursor sigue en
-`fase: subir`: si la sesión se cierra, al relanzar `subir` entra por el paso 5, que sabe si ya
-contestó.
+irreversible y `obra/stack.md` no lleva `Irreversibles sin pausa: sí, asumido por …`, **espera el
+visto bueno de la persona**: enséñaselas y pregunta, una sola vez, si suben así. Es la única
+pregunta de esta fase. Mientras contesta, el cursor sigue en `fase: subir`: si la sesión se cierra,
+al relanzar `subir` entra por el paso 5, que sabe si ya contestó. Con `Irreversibles sin pausa: sí,
+asumido por …`, no preguntes: quedan destacadas al principio de `resumen.md` y se sube directo.
 
 - Con su sí, o sin ninguna irreversible: se sube.
 - Con un «no» a una, lo rechazado no sube, ni su código: qué va en su lugar y cómo se deshace,
