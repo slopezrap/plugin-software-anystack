@@ -28,7 +28,7 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
 - **¿Hay ya código de producto?** Dilo y sigue: qué se hace con él lo decide `/blueprint`.
   Apunta lo que haya sin commitear: va a su propio commit en el paso 5.
 - **¿Habrá pantallas?** Si `$ARGUMENTS` no lo dice, pregunta solo eso: web, móvil, las dos o
-  ninguna. De ello depende si va `chrome-devtools` y si se instalan las skills de diseño.
+  ninguna. De ello depende si se instalan las skills de diseño.
 
 ## 2. El molde del producto
 
@@ -60,20 +60,22 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
 - **Los servidores con los que se verifica:**
 
   ```
-     siempre       browser-mcp y dart, en .mcp.json; y Claude in Chrome
-     con web       además chrome-devtools, en .mcp.json
+     siempre       browser-mcp, playwright, chrome-devtools y dart, en .mcp.json;
+                   y Claude in Chrome
   ```
 
   Claude in Chrome no va en `.mcp.json`: es la extensión de Chrome, y un proyecto no la puede
   encender. Se enciende por máquina —`/chrome`, eligiendo que esté siempre— o por sesión, con
   `claude --chrome`. Si no está encendida, díselo a la persona.
 - **`.claude/settings.local.json`**: que cada sesión cargue solo los servidores de este
-  producto. El molde apaga los conectores de claude.ai. **Si el producto no tiene web,
-  añade `chrome-devtools` a su `deniedMcpServers`**, y también cualquier otro servidor MCP de tu
-  listado de herramientas que no esté en la tabla —salvo, con pantallas, el de artefactos, que se
+  producto. El molde apaga los conectores de claude.ai. Añade a su `deniedMcpServers`
+  cualquier otro servidor MCP de tu listado de herramientas que no esté en la tabla —salvo, con pantallas, el de artefactos, que se
   quita de la lista si una corrida anterior lo puso: es el lienzo de Claude Design que usa
   `/design-ref`—. Si ya existe, se le añaden las entradas que
-  falten. Es de esta máquina: no se commitea.
+  falten. **Nunca van a esa lista `browser-mcp`, `playwright`, `chrome-devtools` ni Claude in
+  Chrome** (`claude-in-chrome`), tenga el producto web o no, ni el `playwright` de un plugin
+  (`plugin:playwright:playwright`): si una corrida anterior puso alguno, se quita. Es de esta
+  máquina: no se commitea.
 - **`.gitignore`**, si ya existe: se le añaden las líneas del molde que no tenga.
 
 ## 3. El blueprint en blanco

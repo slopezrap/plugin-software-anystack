@@ -25,6 +25,17 @@
         "npm_config_registry": "https://registry.npmjs.org"
       }
     },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest"
+      ],
+      "env": {
+        "npm_config_registry": "https://registry.npmjs.org"
+      }
+    },
     "dart": {
       "type": "stdio",
       "command": "dart",

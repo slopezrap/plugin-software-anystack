@@ -76,9 +76,13 @@ them.
   - `@agent360/browser-mcp@latest` (via `npx`), in every product: it drives your own Chrome,
     signed in to your sites, through an extension you install.
   - `dart mcp-server`, in every product, for Flutter apps.
-  - `chrome-devtools-mcp@latest` (via `npx`), for products with a web: a temporary browser
+  - `@playwright/mcp@latest` (via `npx`), in every product: a browser Playwright drives.
+  - `chrome-devtools-mcp@latest` (via `npx`), in every product: a temporary browser
     profile on each run, with its usage statistics and its CrUX lookups turned off.
   - It also verifies with Claude in Chrome, the Chrome extension, when you turn it on.
+  - `/anystack:arranque` and `/anystack:init-build` never put browser-mcp, Playwright,
+    chrome-devtools or Claude in Chrome in the product's `deniedMcpServers`, and take them out
+    if an earlier run did.
 - **Impeccable's detector:** for products with a web, when Impeccable is installed, live tests,
   `/anystack:design-ref` and `/anystack:audit-product` run it; it opens its own browser on the
   app's pages, and reads the mockups' HTML without one.

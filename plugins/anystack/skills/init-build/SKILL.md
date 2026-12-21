@@ -180,9 +180,10 @@ con el cambio exacto, para que lo aplique la persona.
   comprueba. Escribe solo lo que tu listado de herramientas o `ToolSearch` confirme conectado
   en esta sesión, o «sin verificación automática, revisión manual»: un eslabón prometido y no
   conectado es una verificación que no ocurre. Si la cadena depende de un servidor MCP, va en
-  `.mcp.json` —la tabla de `/arranque`: `browser-mcp` y `dart` siempre, `chrome-devtools` con
-  web—; y si está en el `deniedMcpServers` de `.claude/settings.local.json`, se quita de ahí.
-  Uno que el producto deja de necesitar, al revés: fuera de `.mcp.json` y a esa lista.
+  `.mcp.json` —la tabla de `/arranque`: `browser-mcp`, `playwright`, `chrome-devtools` y `dart`
+  siempre—; y si está en el `deniedMcpServers` de `.claude/settings.local.json`, se quita de ahí.
+  Uno que el producto deja de necesitar, al revés: fuera de `.mcp.json` y a esa lista; salvo
+  `browser-mcp`, `playwright`, `chrome-devtools` y Claude in Chrome, que no se quitan nunca.
 - **Los `paths:` de `.claude/rules/testing.md` y `engines-pipelines.md`**: a las carpetas donde
   este stack va a tener sus tests, sus motores y sus flujos —y, en `engines-pipelines.md`, la
   carpeta del dominio, si tiene entidades con estados—; si el proyecto aún no existe, las que
