@@ -278,8 +278,9 @@ retomada, bloqueada. Lo que se firma es lo que `cierre` miró.
 - Antes del commit, la sincronía: `"${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh`. Si el repo no
   vive en una carpeta que sincroniza Google Drive para Escritorio, dice «no aplica» y se sigue.
   Si encuentra una copia en conflicto («nombre (1).ext») o un fichero resucitado —una ruta que
-  borró o movió un commit y que Drive volvió a bajar, con su fecha vieja; la evidencia que esta
-  unidad acaba de escribir al rehacerse no cuenta—, sale con 1: no es de la unidad, no se
+  borró o movió un commit y que Drive volvió a bajar, con su fecha vieja o idéntico a como ya
+  estuvo; la evidencia que esta unidad acaba de escribir al rehacerse no cuenta, mientras el
+  cursor la nombre—, sale con 1: no es de la unidad, no se
   commitea ni se borra. Dilo con sus rutas y pregunta qué hacer —también en modo autónomo: es un
   fichero de la persona—; con su respuesta, vuelve a correrlo. Sus avisos —lo que git sigue y
   falta en disco, cambios aún por sincronizar, copias en lo que git ignora— y el 2 de «sin

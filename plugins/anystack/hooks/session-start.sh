@@ -13,10 +13,15 @@ if [ -d "$dir/blueprint" ] || [ -f "$dir/AHORA.md" ]; then
   case "$sincronia" in
     ""|"no aplica"*) sincronia="" ;;
     *)
-      echo 'Google Drive: este repo vive en una carpeta que sincroniza Drive. Drive puede devolver ficheros que la obra borró o movió, un AHORA.md de una obra ya cerrada, o quitar ficheros que git sigue: lo que hay en disco sin commitear no es de fiar hasta compararlo con git (apoyo/estado.md §6 del plugin). La pasada rápida de apoyo/sincronia.sh dice:'
-      echo "$sincronia"
-      if [ "$codigo" -eq 1 ]; then
-        echo 'Hay cosas de Drive en el repo: díselo a la persona, con sus rutas, antes de nada. No retomes, no commitees y no borres nada de eso hasta que diga qué hacer.'
+      # Al día y sin avisos, una línea: el párrafo entero solo cuando hay algo que mirar.
+      if [ "$codigo" -eq 0 ] && ! printf '%s\n' "$sincronia" | grep -q '^aviso:'; then
+        echo 'Google Drive sincroniza este repo; ahora no hay nada suyo en él (apoyo/estado.md §6 del plugin).'
+      else
+        echo 'Google Drive: este repo vive en una carpeta que sincroniza Drive. Drive puede devolver ficheros que la obra borró o movió, un AHORA.md de una obra ya cerrada, o quitar ficheros que git sigue: lo que hay en disco sin commitear no es de fiar hasta compararlo con git (apoyo/estado.md §6 del plugin). La pasada rápida de apoyo/sincronia.sh dice:'
+        echo "$sincronia"
+        if [ "$codigo" -eq 1 ]; then
+          echo 'Hay cosas de Drive en el repo: díselo a la persona, con sus rutas, antes de nada. No retomes, no commitees y no borres nada de eso hasta que diga qué hacer.'
+        fi
       fi
       ;;
   esac

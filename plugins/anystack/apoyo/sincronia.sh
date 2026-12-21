@@ -6,7 +6,9 @@
 #
 # Uso, desde cualquier sitio dentro del repo:
 #   "${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh            entera
-#   "${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh --rapido   sin recorrer lo que git ignora (segundos)
+#   "${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh --rapido   la del hook de inicio de sesión: sin recorrer
+#                                                         lo que git ignora ni contar lo que Drive
+#                                                         tiene por subir, que solo importa al commitear
 #
 # Sale con 0 si no hay nada de Drive en el repo (o no aplica), con 1 si lo hay, y con 2 si Drive
 # está en la máquina y no ha podido averiguar qué sincroniza: sin comprobar, que no es «al día».
@@ -14,9 +16,12 @@
 #
 # Lo que mira:
 #   conflicto     un fichero sin seguir y no ignorado con « (n)» en su nombre
-#   resucitado    un fichero sin seguir y no ignorado cuya ruta borró o movió un commit, y cuya
-#                 fecha es anterior a ese commit: Drive conserva la fecha vieja. El que escribe de
-#                 nuevo una unidad que se rehace —su evidence/<ID>/— tiene fecha posterior y no cuenta
+#   resucitado    un fichero sin seguir y no ignorado cuya ruta borró o movió un commit, y que es
+#                 anterior a ese commit —Drive conserva la fecha vieja— o, con la fecha de ahora,
+#                 idéntico a una versión que ya tuvo esa ruta —Drive lo bajó al resolver un
+#                 conflicto—. El que escribe de nuevo una unidad que se rehace tiene fecha posterior
+#                 y no cuenta; y por contenido no se mira la evidence/<ID>/ de la unidad del cursor
+#                 —un log corto puede salir igual que el de antes— ni un fichero vacío
 #   cursor viejo  AHORA.md de una oleada cuyo resumen ya está commiteado, o de una unidad firmada o
 #                 bloqueada después de escribirse el cursor: git lo ignora, y es quien dice qué retomar
 #   aviso         ficheros que git sigue y faltan en disco sin que nadie haya preparado su borrado;
@@ -76,9 +81,16 @@ echo "Drive sincroniza el repo desde «${raiz}»: lo que hay en disco puede no s
 problemas=0
 cd "$real" || exit 1
 
-fecha_de() { stat -f %m "$1" 2>/dev/null || stat -c %Y "$1" 2>/dev/null; }
+# Primero la forma de GNU: allí `stat -f` es otra cosa —el sistema de ficheros— y sale con 0.
+fecha_de() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1" 2>/dev/null; }
 lista() { git -c core.quotepath=false ls-files "$@"; }
 con_numero() { [[ "${1##*/}" =~ \ \([0-9]+\)(\.[^.]*)?$ ]]; }
+campo() { sed -n "s/^$1: *//p" AHORA.md | head -1; }
+
+# La unidad que se está construyendo, si el cursor nombra una: su evidencia no se mira por contenido.
+en_curso=""
+[ -f AHORA.md ] && en_curso=$(campo unidad)
+[ "$en_curso" = "—" ] && en_curso=""
 
 # Lo que git no sigue ni ignora: copias en conflicto y ficheros resucitados.
 while IFS= read -r f; do
@@ -94,11 +106,22 @@ while IFS= read -r f; do
   if [ -n "$suya" ] && [ "$suya" -lt "${borrado#* }" ]; then
     echo "resucitado: $f (lo borró o movió ${borrado%% *}, y el fichero es anterior: Drive lo ha vuelto a bajar)"
     problemas=$((problemas + 1))
+    continue
+  fi
+  # Con la fecha de ahora: ¿es, byte a byte, una versión que ya tuvo esa ruta?
+  [ -s "$f" ] || continue
+  if [ -n "$en_curso" ]; then
+    case "$f" in "evidence/$en_curso/"*) continue ;; esac
+  fi
+  huella=$(git hash-object -- "$f" 2>/dev/null)
+  [ -n "$huella" ] || continue
+  if git --literal-pathspecs log --format= --raw --no-abbrev --no-renames -- "$f" 2>/dev/null | grep -q -- "$huella"; then
+    echo "resucitado: $f (lo borró o movió ${borrado%% *}, y es idéntico a una versión que ya tuvo esa ruta, aunque su fecha sea de ahora: Drive lo ha vuelto a bajar)"
+    problemas=$((problemas + 1))
   fi
 done < <(lista --others --exclude-standard)
 
 # El cursor: git lo ignora, y es lo primero que lee quien retoma.
-campo() { sed -n "s/^$1: *//p" AHORA.md | head -1; }
 if [ -f AHORA.md ]; then
   oleada=$(campo oleada)
   desde=$(campo desde)
@@ -140,7 +163,7 @@ while IFS= read -r f; do
   [ -n "$f" ] || continue
   echo "aviso: git sigue un fichero con « (n)» en su nombre, que es como llama Drive a sus copias: $f"
 done < <(lista --cached | grep -E ' \([0-9]+\)(\.[^./]*)?$')
-if [ -n "$cuenta" ] && [ -f "$drivefs/$cuenta/mirror_sqlite.db" ]; then
+if [ "$rapido" -eq 0 ] && [ -n "$cuenta" ] && [ -f "$drivefs/$cuenta/mirror_sqlite.db" ]; then
   pendientes=$(leer "$drivefs/$cuenta/mirror_sqlite.db" "SELECT (SELECT count(*) FROM pending_uploads) + (SELECT count(*) FROM pending_deletes) + (SELECT count(*) FROM queued_uploads)")
   if [ -n "$pendientes" ] && [ "$pendientes" -gt 0 ] 2>/dev/null; then
     echo "aviso: Drive aún tiene $pendientes cambios por sincronizar en toda la cuenta, no solo en este repo; si vas a commitear, espera y repite"
