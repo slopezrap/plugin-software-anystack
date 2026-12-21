@@ -253,7 +253,7 @@ contestó. En modo autónomo (`decidir.md` §8) no se pregunta: suben, y ya van 
 
 Después, lo que contestó al final de `resumen.md` —o nada, si no hubo pregunta—, y commit
 `oleada: <fecha> — resumen` con la carpeta de la oleada (`estado.md` §5). Antes de `git push`,
-cinco lecturas:
+seis lecturas:
 
 ```
    remoto   `git remote get-url origin` no está vacío. Sin remoto: dilo y cierra la oleada
@@ -267,6 +267,10 @@ cinco lecturas:
    retenido en lo que no ha subido, ningún `blueprint: … — sin revertir` (rechazo.md) tiene
             en el `reopens:` de su entrada una unidad del blueprint sin firmar después de
             ella (`estado.md` §5). Si la tiene, no se sube: dilo, con ellas, y cierra en local
+   nube     `"${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh` sale con 0: «no aplica» si el repo no
+            vive en una carpeta que sincroniza Google Drive. Si sale con 1, un fichero que
+            trajo Drive está en el árbol o entre lo que git sigue: no se sube; dilo con sus
+            rutas y pregunta qué hacer, también en modo autónomo
 ```
 
 Y `git push origin main` —la primera vez, `main` no sigue a ninguna rama—, nunca `--force`. Si

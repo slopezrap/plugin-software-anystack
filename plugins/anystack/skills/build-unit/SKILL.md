@@ -270,6 +270,13 @@ retomada, bloqueada. Lo que se firma es lo que `cierre` miró.
 - Si es una reconstrucción, los tests de las que la tienen en su `after` ya corrieron con la
   suite: el que afirma la regla vieja es rojo esperado (`retirar-prueba.md` §Rehacer). Dilo.
 - La línea: `firmada: <AAAA-MM-DD> — <qué se construyó>`, la última de `result.txt`.
+- Antes del commit, la sincronía: `"${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh`. Si el repo no
+  vive en una carpeta que sincroniza Google Drive para Escritorio, dice «no aplica» y se sigue.
+  Si encuentra una copia en conflicto («nombre (1).ext») o un fichero resucitado —una ruta que
+  borró un commit y Drive volvió a bajar—, sale con 1: no es de la unidad, no se commitea ni se
+  borra. Dilo con sus rutas y pregunta qué hacer —también en modo autónomo: es un fichero de la
+  persona—; con su respuesta, vuelve a correrlo. Sus avisos —cambios aún por sincronizar, copias
+  en lo que git ignora— no paran nada: se dicen en el resumen.
 - Un solo commit, `<ID>: firmada — <qué>`, con lo que es de la unidad, ruta a ruta: su código y
   sus tests, `evidence/<ID>/`, lo que tocó de `blueprint/` y de `obra/`, lo que movió a
   `history/` al retirar una prueba, y la memoria de `validate-runtime` si la escribió. De un
