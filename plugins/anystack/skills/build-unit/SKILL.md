@@ -90,6 +90,11 @@ commiteada, el código a medias apartado y el árbol limpio para la siguiente un
 
 Comprobaciones baratas, en este orden, antes de la tanda del paso 2:
 
+- La sincronía, antes de fiarte del disco: `"${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh`
+  (`apoyo/estado.md` §6). Fuera de una carpeta que sincroniza Google Drive dice «no aplica» y se
+  sigue —también si te lanza `/build-loop`, que ya la corrió al abrir: Drive actúa cuando
+  quiere—. Si sale con 1, lo que nombra lo trajo Drive: no es de esta unidad ni estado de
+  ninguna. Dilo con sus rutas, pregunta qué hacer —también en modo autónomo— y para.
 - ¿Existe `blueprint/unidades/<ID>-*.md`, y corrió `/init-build` —`git log -1
   --grep='^init-build:'` devuelve un commit—? Si no, para: falta `/init-build`, o `/new-unit`.
 - El candado. Si `AHORA.md` nombra otra unidad en curso, o tiene líneas de oleada, para —salvo
@@ -273,10 +278,12 @@ retomada, bloqueada. Lo que se firma es lo que `cierre` miró.
 - Antes del commit, la sincronía: `"${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh`. Si el repo no
   vive en una carpeta que sincroniza Google Drive para Escritorio, dice «no aplica» y se sigue.
   Si encuentra una copia en conflicto («nombre (1).ext») o un fichero resucitado —una ruta que
-  borró un commit y Drive volvió a bajar—, sale con 1: no es de la unidad, no se commitea ni se
-  borra. Dilo con sus rutas y pregunta qué hacer —también en modo autónomo: es un fichero de la
-  persona—; con su respuesta, vuelve a correrlo. Sus avisos —cambios aún por sincronizar, copias
-  en lo que git ignora— no paran nada: se dicen en el resumen.
+  borró o movió un commit y que Drive volvió a bajar, con su fecha vieja; la evidencia que esta
+  unidad acaba de escribir al rehacerse no cuenta—, sale con 1: no es de la unidad, no se
+  commitea ni se borra. Dilo con sus rutas y pregunta qué hacer —también en modo autónomo: es un
+  fichero de la persona—; con su respuesta, vuelve a correrlo. Sus avisos —lo que git sigue y
+  falta en disco, cambios aún por sincronizar, copias en lo que git ignora— y el 2 de «sin
+  comprobar» no paran nada: se dicen en el resumen (`apoyo/estado.md` §6).
 - Un solo commit, `<ID>: firmada — <qué>`, con lo que es de la unidad, ruta a ruta: su código y
   sus tests, `evidence/<ID>/`, lo que tocó de `blueprint/` y de `obra/`, lo que movió a
   `history/` al retirar una prueba, y la memoria de `validate-runtime` si la escribió. De un

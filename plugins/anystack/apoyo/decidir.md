@@ -310,7 +310,9 @@ No es una pregunta que se elija, y sigue igual en este modo:
   es «una herramienta, sin revisar», y sus líneas inclinan;
 - las barreras: la suite o el CI en rojo, las lecturas antes de `git push`, lo que rechaza
   `deny`, el hook, el candado de `AHORA.md` —también el de una sesión que murió: se dice y se
-  para, no se elige retomarla ni soltarla—. Paran igual: no se elige saltarlas;
+  para, no se elige retomarla ni soltarla—, y lo que `apoyo/sincronia.sh` encuentra en un repo
+  que sincroniza Google Drive (`estado.md` §6): no se elige commitearlo, retomarlo ni borrarlo.
+  Paran igual: no se elige saltarlas;
 - una unidad bloqueada no se desbloquea eligiendo (`build-unit/bloquear.md` §Retomar): la
   decisión que la retoma es de una persona, y sin ella sigue fuera del frente;
 - un rediseño de pantallas ya firmadas que nadie pidió: `/design-ref` en este modo solo abre

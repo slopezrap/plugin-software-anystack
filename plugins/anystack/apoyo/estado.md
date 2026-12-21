@@ -313,3 +313,45 @@ en modo autónomo, subió sin que nadie lo viera y está en ese `resumen.md` (`d
 Medido desde `desde`, las de `/init-build`, del diseño o de un contrato anterior subirían sin
 que una persona las hubiera visto. Y sin la marca de la oleada cerrada, un repo sin remoto, que
 nunca tiene `origin/main`, volvería a enseñar en cada oleada todas las ya aprobadas.
+
+---
+
+## 6. Si el repo vive en una carpeta que sincroniza Google Drive
+
+Todo lo de arriba da por hecho que el disco es lo que dejó la última orden. En una carpeta que
+sincroniza Google Drive para Escritorio no siempre lo es: Drive puede volver a bajar un fichero
+que un commit borró o movió —una `evidence/<ID>/` ya pasada a `history/`, un módulo que partió
+la higiene, el fichero de una unidad borrada—, un `AHORA.md` de una obra ya cerrada, o quitar
+ficheros que git sigue. Leídos como estado, son una unidad «a medias» que nadie dejó, un cursor
+que manda retomar lo cerrado y un cambio «de la persona» en `blueprint/` que nadie hizo.
+
+`"${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh` lo mira, y solo lee. Si el repo no está en una
+carpeta de Drive —o Drive no está en la máquina— dice «no aplica», sale con 0 y no hay nada
+más que hacer: la mayoría de los productos no pasan de ahí.
+
+```
+   cuándo    lo primero al abrir /build-loop y /build-unit —antes de leer el cursor, de buscar
+             unidades a medias y de commitear nada «encontrado sin commitear»—, antes del
+             commit de una firma y antes de subir. El hook de inicio de sesión corre su
+             pasada rápida y pone delante lo que diga
+   sale 0    nada de Drive en el repo. Sus líneas `aviso:` no paran nada y se dicen. La de
+             «faltan en disco»: si no hay una unidad a medias que los haya borrado, los quitó
+             Drive; se recuperan con `git restore -- <ruta>` y se dice cuáles
+   sale 1    hay algo que trajo Drive: un `conflicto:`, un `resucitado:` o un `cursor viejo:`.
+             No es de ninguna unidad ni de la persona: no se commitea, no cuenta como «a
+             medias», el cursor viejo no se retoma, y no se borra. Dilo con sus rutas y
+             pregunta qué hacer —también en modo autónomo (`decidir.md` §8)—; con su
+             respuesta, la orden otra vez
+   sale 2    Drive está en la máquina y no pudo averiguar qué sincroniza: sin comprobar, que
+             no es «al día». Se dice como pendiente y se sigue
+```
+
+**Borrar lo que trajo Drive tiene orden.** Drive puede tratar la copia vieja y la que git movió
+—`evidence/<ID>/` y su `history/<ID>/`— como el mismo fichero, y al borrar una quitar la otra.
+Cuando la persona diga que se borre: `git push` de lo commiteado, para que esté fuera de Drive;
+borrar lo que trajo; esperar un par de minutos a que Drive lo propague; `git ls-files --deleted`
+y `git restore -- <ruta>` de lo que falte y no borrara la obra; y `sincronia.sh` otra vez.
+
+Mira en momentos contados, y Drive actúa cuando quiere: que salga «al día» no promete que siga
+así un minuto después. Lo que quita el problema es sacar el repo de la carpeta sincronizada; eso
+es de la persona, y se le dice la primera vez que aparezca algo.

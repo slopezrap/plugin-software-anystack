@@ -34,9 +34,21 @@ autónoma —también sin línea `Modo:`— y no pregunta nada: qué se hace en 
 de la oleada y no de una unidad va a su carpeta, `evidence/OLEADA-<fecha>-<desde>/`:
 `contrato.md` (§2), `higiene/` (§4) y `resumen.md` (§5).
 
+## Lo primero: la sincronía
+
+Antes de leer `AHORA.md`, de buscar unidades a medias y de commitear nada:
+`"${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh` (`estado.md` §6). Si el repo no vive en una carpeta
+que sincroniza Google Drive dice «no aplica», y se sigue. Si sale con 1, lo que nombra lo trajo
+Drive y no es estado: un `cursor viejo:` no se retoma, un `resucitado:` no es una unidad a
+medias ni algo «encontrado sin commitear» en `blueprint/` o `design/`. Dilo con sus rutas,
+pregunta qué hacer —también en modo autónomo— y para hasta que conteste: no abras ni retomes
+una oleada sobre un disco que no es de fiar. Sus avisos, y el 2 de «sin comprobar», se dicen y
+van al resumen.
+
 ## Si se retoma
 
-`AHORA.md` existe: léelo antes de nada. Una oleada abierta se retoma siempre (`estado.md` §1).
+`AHORA.md` existe: léelo antes de nada —después de la sincronía—. Una oleada abierta se retoma
+siempre (`estado.md` §1).
 
 ```
    lleva `oleada:`           es esta oleada —si es de otro día, dilo, con lo que le queda—.
@@ -268,9 +280,10 @@ seis lecturas:
             en el `reopens:` de su entrada una unidad del blueprint sin firmar después de
             ella (`estado.md` §5). Si la tiene, no se sube: dilo, con ellas, y cierra en local
    nube     `"${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh` sale con 0: «no aplica» si el repo no
-            vive en una carpeta que sincroniza Google Drive. Si sale con 1, un fichero que
-            trajo Drive está en el árbol o entre lo que git sigue: no se sube; dilo con sus
-            rutas y pregunta qué hacer, también en modo autónomo
+            vive en una carpeta que sincroniza Google Drive. Si sale con 1, algo que trajo
+            Drive está en el árbol: no se sube; dilo con sus rutas y pregunta qué hacer,
+            también en modo autónomo. Con 2 no pudo mirar: dilo como pendiente, y sube
+            (`estado.md` §6)
 ```
 
 Y `git push origin main` —la primera vez, `main` no sigue a ninguna rama—, nunca `--force`. Si
