@@ -1,5 +1,9 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "statusLine": {
+    "type": "command",
+    "command": "input=$(cat); email=$(echo \"$input\" | jq -r '.account.email // .oauthAccount.emailAddress // empty' 2>/dev/null); if [ -z \"$email\" ]; then for f in \"${CLAUDE_CONFIG_DIR:-$HOME/.claude}/.claude.json\" \"$HOME/.claude.json\"; do [ -f \"$f\" ] && email=$(jq -r '.oauthAccount.emailAddress // empty' \"$f\" 2>/dev/null) && [ -n \"$email\" ] && break; done; fi; left=$(echo \"$input\" | jq -r '.rate_limits.seven_day.used_percentage // empty | 100 - . | round'); h5=$(echo \"$input\" | jq -r '.rate_limits.five_hour.used_percentage // empty | 100 - . | round'); out=\"$email\"; [ -n \"$h5\" ] && out=\"${out:+$out | }5 h: ${h5}% restante\"; [ -n \"$left\" ] && out=\"${out:+$out | }semana: ${left}% restante\"; printf '%s' \"$out\""
+  },
   "env": {
     "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "1000000",
     "CLAUDE_CODE_FORK_SUBAGENT": "0",
