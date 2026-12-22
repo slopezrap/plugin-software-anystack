@@ -15,6 +15,9 @@ Abre con `Read`: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md` —el estado de una uni
 blueprint sin reconciliar— y `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/retirar-prueba.md` —cómo
 se retira una prueba, que no se reescribe aquí—.
 
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
 ## 1. Qué cambió
 
 - Sin obra empezada (`estado.md` §2), no hay nada construido que reconciliar: es
@@ -116,12 +119,14 @@ Lo que no cambió, no se toca. Y en estos tres casos, como en el paso 2: si el �
 la evidencia de una unidad va detrás del commit que cambió su regla —`git rev-list --count
 <evidencia>..<ese commit>` da 0—, esa evidencia ya se hizo contra el cambio: se deja.
 
-**Lo que retires sin que una decisión lo ordenara deja su rastro**: una entrada en
-`DECISIONS.md` por pasada, con `trigger: /reslice`, las unidades en su `reopens:` y, por cada
-una, qué regla o qué criterio suyo cambió —por su ID o su número— y en qué commit; su cuerpo y
-su `written_to`, como dice `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §4. Es lo que cita la línea
-`reconstrucción:` de cada una al rehacerse, y lo que la deja rehacerse acotada
-(`retirar-prueba.md` §Rehacer): sin eso, se rehace entera.
+**Lo que cambió sin una decisión que lo diga deja su rastro, retires algo o no**: una entrada en
+`DECISIONS.md` por pasada, con `trigger: /reslice`, cada regla que cambió, por su ID, y en qué
+commit —por ella re-derivan sus criterios las que la citan y aún no se han construido o están
+bloqueadas (`${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §3)—; y las que pierden la prueba, en su
+`reopens:`, cada una con qué regla o qué criterio suyo cambió, por su ID o su número; su cuerpo y su
+`written_to`, como dice `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §4. Es lo que cita la línea
+`reconstrucción:` de cada una al rehacerse, y lo que la deja rehacerse acotada (`retirar-prueba.md`
+§Rehacer): sin eso, se rehace entera.
 
 ## 4. Retirar
 
@@ -149,11 +154,13 @@ fichero. Lo roto es un hecho y se arregla aquí.
 
 ## 6. Cerrar
 
-Un commit con lo movido y lo escrito —`history/`, `evidence/`, `blueprint/DECISIONS.md`—, ruta
-a ruta, con un mensaje que empiece por `reslice:` —`reslice: <motivo>` si te dieron uno—.
-**Si no había nada que reconciliar, commitea igual, vacío** (`git commit --allow-empty`): ese
-commit es lo que dice que este blueprint ya se miró. Sin él la señal sigue encendida, y
-`/build-loop` reconciliaría lo mismo antes de cada unidad.
+Un commit con lo movido y lo escrito —`history/`, `evidence/`, `blueprint/DECISIONS.md`—, con un
+mensaje que empiece por `reslice:` —`reslice: <motivo>` si te dieron uno— y las rutas también en la
+orden: `git commit -m "reslice: …" -- <ruta> <ruta> …`. Una unidad a medias puede tener algo suyo
+preparado en el índice, y sin ellas se iría en este commit. **Si no había nada que reconciliar,
+commitea igual, vacío** (`git commit --allow-empty --only -m "reslice: …"`): ese commit es lo que
+dice que este blueprint ya se miró. Sin él la señal sigue encendida, y `/build-loop` reconciliaría
+lo mismo antes de cada unidad.
 
 Di, corto: qué unidades perdieron la prueba y por qué —por una orden, por su contrato, por una
 regla—; cuáles se archivaron; cuáles se renombraron; y qué hay que reconstruir. No firmes

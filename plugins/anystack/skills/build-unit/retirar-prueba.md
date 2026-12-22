@@ -20,7 +20,8 @@ irreversible—:
             leerá quien la reconstruya
    mueve    mkdir -p history/<ID>
             git mv evidence/<ID> history/<ID>/<AAAA-MM-DD>
-            git mv no crea la carpeta de destino. Siempre bajo su fecha: una unidad puede
+            git mv no crea la carpeta de destino, y falla con una evidencia que nunca se
+            commiteó: ésa, con mv. Siempre bajo su fecha: una unidad puede
             perder la prueba dos veces, y result.txt es un nombre fijo. Si ya hay una de
             hoy, con sufijo: -b
    apunta   por qué, en la entrada de DECISIONS.md que la reabre —con su ID en el
@@ -28,7 +29,8 @@ irreversible—:
             de quien lo descubrió no lo lee la reconstrucción
    commitea ese movimiento con lo que lo causó, nunca solo: git add history/<ID>/<fecha>
             —git mv deja sin añadir lo que no estaba commiteado—. La salida de
-            evidence/<ID>/ ya la preparó git mv: no la añadas, esa ruta ya no existe.
+            evidence/<ID>/ ya la preparó git mv: no la añadas, esa ruta ya no existe
+            —salvo al bloquear una unidad, que vacía el índice (bloquear.md)—.
             Y dilo en el resumen
 ```
 
@@ -159,11 +161,11 @@ cambio toca:
                           frontera (evaluar.md)
 ```
 
-Si al rehacerla un test de otra unidad sale en rojo, mira qué afirma. Si afirma la regla vieja
-—o lo que esta unidad deja ahora distinto a propósito—, no lo arregles ni toques esa unidad:
-si aún tiene su evidencia, retírasela como arriba, con su entrada, y su test pasa a rojo
-esperado; la rehace su `/build-unit`. Si falla por otra cosa, lo rompiste tú: arréglalo en lo
-tuyo.
+Si al rehacerla un test de otra unidad sale en rojo en la suite del paso 4, mira qué afirma —en una
+vuelta de arreglos lo decide `evaluar.md` §Arreglar—. Si afirma la regla vieja —o lo que esta unidad
+deja ahora distinto a propósito—, no lo arregles ni toques esa unidad: si aún tiene su evidencia,
+retírasela como arriba, con su entrada, y su test pasa a rojo esperado; la rehace su `/build-unit`.
+Si falla por otra cosa, lo rompiste tú: arréglalo en lo tuyo.
 
 Lo que sale de una orden sin conducir la app se repite siempre: la suite y el `result.json` de
 un motor determinista (`prueba-en-vivo.md` §7), que `review-unit` abre en la carpeta nueva. Los
@@ -179,7 +181,8 @@ El código compartido es un fichero de código de producto de las rutas de la un
                          `<otro ID>: …` (apoyo/estado.md §4)
    lo usa otra unidad    Grep de lo que exporta —su ruta de importación o sus nombres—
                          en el código de producto que no es suyo da algún fichero:
-                         quién importa lo que tocó, como en /fit-unit §4
+                         quién importa lo que tocó, como en /fit-unit §4. Basta con que
+                         lo importe, aunque el nombre que usa no haya cambiado
 ```
 
 Un fichero de registro —los que lista «Patrones» de `obra/stack.md`— no cuenta si esta

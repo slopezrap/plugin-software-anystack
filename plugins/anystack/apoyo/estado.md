@@ -55,7 +55,7 @@ Detalle: evidence/SCR-013/result.txt
   Con `unidad: —`, es la de la oleada: `abrir · contrato · construir · higiene · subir`.
 - **`vuelta`** es la vuelta de arreglos empezada: 0 antes de la primera, y se escribe al
   empezarla. 1 o 2 en una obra seguida; cada retomada de una unidad bloqueada en una vuelta de
-  arreglos empieza la siguiente.
+  arreglos empieza la siguiente, y las dos siguientes si se evalúa otra vez.
 - **`frente`** se calcula una vez, al abrir la oleada, y se congela ahí, en el orden en que se
   construye (§3): entre unidad y unidad no se recalcula el mapa entero. **`hechas`** es un
   resumen: qué unidades están hechas lo dice el disco (§2), que es quien manda.
@@ -173,12 +173,14 @@ comillas: sin ellas, la shell expande el comodín, o falla si no casa con nada�
 ## 3. El mapa: se calcula
 
 Qué unidades hay, en qué orden y cuáles están hechas no se guarda en ningún sitio: sale de
-tres búsquedas, tenga el producto 30 unidades o 500.
+cuatro búsquedas, tenga el producto 30 unidades o 500.
 
 ```
    el plan      Grep  ^(order|after):                      en blueprint/unidades/*.md
    lo hecho     Grep  ^(firmada|bloqueada|retomada):       en evidence/*/result.txt
    lo abierto   git status --porcelain evidence/
+   lo retirado  ls history/                                la que tiene ahí su carpeta y no está
+                                                           firmada, se rehace
 ```
 
 Por eso `after:` va en una sola línea en la cabecera de cada unidad, y el nombre del fichero
@@ -193,16 +195,26 @@ entera cuando llegue—, salvo que una entrada de `DECISIONS.md` la nombre en su
 `sin_design_ref:`. Para ese filtro basta la cabecera de las candidatas:
 `Grep ^(kind|design_ref):` en sus ficheros, no en todos.
 
-Se recorren las candidatas —las a medias primero, después las demás por su `order` y, a igual
-`order`, por su ID— y entra cada una cuyo `after` esté entero firmado o ya en la lista, por
-delante de ella. El recorrido se repite con las que no entraron hasta que no entra ninguna más:
-una cuyo `order` va por delante del de su `after` entra en el recorrido siguiente, no se queda
-fuera. Así una cadena entra entera en una oleada, en vez de una oleada por eslabón, y cada
-unidad se construye después de lo que necesita. Lo que se queda fuera —sin diseño, bloqueada
-sin resolver— deja fuera también a lo que la lleva en su `after`. Una bloqueada que solo espera
-a que se firme otra unidad —la fundación, la que se rehacía— cuenta como resuelta si esa otra
-entra por delante: es un `after` más. Con tope, el frente son las primeras de la lista: el corte
-no deja a ninguna sin su base.
+Se recorren las candidatas en tres grupos, cada uno por su `order` y, a igual `order`, por su ID:
+
+```
+   1. las a medias
+   2. las que se rehacen —tienen history/<ID>/ y no están firmadas— y, con ellas, lo que les
+      falte por firmar de su `after`, directa o indirectamente: mientras una tenga un test en
+      rojo esperado, `main` no sube
+   3. las demás
+```
+
+Entra cada una cuyo `after` esté entero firmado o ya en la lista, por delante de ella. Cada grupo,
+junto con las que quedaron fuera de los anteriores, se recorre hasta que no entra ninguna más, y
+entonces se pasa al siguiente: una cuyo `order` va por delante del de su `after` entra en el
+recorrido siguiente, no se queda fuera. Así una cadena entra entera en una oleada, en vez de una
+oleada por eslabón, y cada unidad se construye después de lo que necesita. Lo que se queda fuera
+—sin diseño, bloqueada sin resolver— deja fuera también a lo que la lleva en su `after`. Una
+bloqueada que solo espera a que se firme otra unidad —la fundación, la que se rehacía— cuenta como
+resuelta si esa otra entra por delante: es un `after` más; o si es esa otra la que la lleva en su
+`after`: entonces no la espera (`skills/build-unit/bloquear.md` §Retomar). Con tope, el frente son
+las primeras de la lista: el corte no deja a ninguna sin su base.
 
 Si una del frente sale de él —el contrato la saca (`criterios.md` §2 y §4)— o no llega a
 firmarse —se bloquea, para, abre una fundación—, las que dependen de ella dentro del frente,
@@ -235,7 +247,8 @@ saca con ella del `frente` del cursor, y en la obra `/build-loop` §3 no las lan
    design-ref:  new-unit:         cambios del blueprint hechos por esas skills
    AUDIT-<fecha>-<commit>         lo de una pasada de /audit-product, con el nombre de su carpeta
    RETRO-<fecha>-<commit>         la pasada sobre el método; no toca el blueprint
-   oleada: <fecha> — resumen      el resumen de una oleada, con lo que contestó la persona (§5)
+   oleada: <fecha> — resumen: …   el resumen de una oleada, con los ID que firmó y lo que
+                                  contestó la persona (§5)
 ```
 
 ### El blueprint cambió sin reconciliar

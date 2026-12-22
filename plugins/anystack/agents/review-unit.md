@@ -231,7 +231,8 @@ reabre varias veces no terminaría nunca. Miras, con la vara de «Qué buscas»:
   no prueba lo que se afirma de ella». Código compartido es un fichero de producto de lo sin
   commitear, no un test, que también tocó otra unidad o que usa el código de otra:
   `git log --format=%s -- <ruta>` enseña un `<otro ID>: …`, o un `Grep` de lo que exporta —su
-  ruta de importación o sus nombres— da un fichero de producto que no es suyo. Suyo es lo que
+  ruta de importación o sus nombres— da un fichero de producto que no es suyo —basta con que lo
+  importe, aunque el nombre que usa no haya cambiado—. Suyo es lo que
   tocaron sus firmas, `git log --name-only --format= --grep='^<ID>: firmada'`, y lo sin
   commitear. No cuenta un «fichero de registro» de «Patrones» al que solo añade líneas
   —`git diff HEAD --numstat -- <ruta>`, 0 borradas—; si esa línea nueva cambia lo que hacen las

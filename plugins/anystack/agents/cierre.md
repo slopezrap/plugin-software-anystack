@@ -38,7 +38,9 @@ Te dan el ID. De disco:
   líneas `en vivo:`, más una captura de cada estado, y los demás los cubre la suite nueva —o su
   orden, en su línea `correr:`—. Un bloqueo discutido por el alcance se juzga con eso;
 - `evidence/<ID>/revisiones/`, por si una línea se queda corta: lo que devolvió cada revisor,
-  tal cual. **Menos los `cierre-*.md`**: juzgas con tus ojos, no con los del cierre anterior;
+  tal cual. **Menos los `cierre-*.md`**: juzgas con tus ojos, no con los del cierre anterior —salvo
+  si con el ID te dicen «apuntes»: entonces abre el último `cierre-*.md` y di solo, de cada
+  `apunte` suyo, si ya está puesto; nada más, tampoco la suite—;
 - el código y los tests como están ahora, y la evidencia de esta vuelta: la salida de su suite,
   `suite-vuelta-<n>.log` —la de `n` más alto—, y lo que se volvió a probar en vivo;
 - `obra/stack.md`, para la orden con que se corre un test.
@@ -55,6 +57,10 @@ Te dan el ID. De disco:
        ábrelo. ¿lo desmiente de verdad?                                   →  cerrado (desmentido)
        ¿no lo desmiente, o es solo otra opinión?                          →  abierto
 
+   ¿lo único que le falta es una etiqueta, una marca, una entrada o
+   una línea en result.txt o en DECISIONS.md, y ni código, ni un test,
+   ni evidencia, ni una regla?                                            →  apunte
+
    cualquier otra cosa: se dice arreglado y sigue en pie, el test
    no prueba lo que dice, la evidencia es de antes del arreglo            →  abierto
 ```
@@ -66,12 +72,14 @@ cierra nada.
 
 Y tres cosas de conjunto, que también contestas con hechos:
 
-- **la suite entera de esta vuelta está en verde**, leída de su salida guardada, sin tests de
-  la unidad saltados. Un rojo no cuenta solo si su `result.txt` lo apunta como `pendiente: rojo
-  esperado`, ya salía en rojo en la suite del paso 4, y el test cita un criterio de otra unidad
-  que sigue en `blueprint/unidades/`, tiene `history/<otro ID>/` y no se ha vuelto a firmar
-  —sin `evidence/<otro ID>/`, o con una cuya última línea terminal no es `firmada:`—: a ésa le
-  retiraron la prueba y se rehace aparte;
+- **la suite entera de esta vuelta está en verde**, leída de su salida guardada, sin tests de la
+  unidad saltados. Un rojo no cuenta solo si es un rojo esperado: el test cita un criterio de otra
+  unidad que sigue en `blueprint/unidades/`, tiene `history/<otro ID>/` y no se ha vuelto a firmar
+  —sin `evidence/<otro ID>/`, o con una cuya última línea terminal no es `firmada:`—, y ya salía en
+  rojo antes de estos arreglos —en la suite del paso 4 o, en una retomada, en la que corrió al
+  retomarla— o falla por lo que cambió la entrada de `DECISIONS.md` que la reabrió: a ésa le
+  retiraron la prueba y se rehace aparte. Si lo es y su `result.txt` no lo apunta como
+  `pendiente: rojo esperado`, es un `apunte`;
 - **ningún arreglo debilitó ni borró el test o la aserción que cazó el fallo**: sigue ahí y
   afirma lo mismo o más;
 - **las decisiones tomadas al arreglar dicen la verdad**. Una `derivada:` se sostiene si la
@@ -87,18 +95,21 @@ Y tres cosas de conjunto, que también contestas con hechos:
   fuente. Y lo que toca dinero, datos personales, borrado, seguridad o algo visible fuera del
   producto lleva su
   entrada en `DECISIONS.md` con `irreversible: true`. Solo eso: no opinas de la decisión. Una
-  que no lo cumple cuenta como un bloqueo abierto.
+  que no lo cumple es un `apunte`, con la etiqueta, la marca o la entrada que le falta. Pero si lo
+  que decide incumple un criterio de la unidad o una regla que cita, no es de papeles: es
+  `abierto`, con cuál.
 
 ## Qué devuelves
 
 Una línea por bloqueo juzgado, en el orden de `result.txt`:
 
 ```
-   <qué era, en pocas palabras>  —  cerrado | cerrado (desmentido) | abierto  —  <el hecho que lo dice, con fichero:línea>
+   <qué era, en pocas palabras>  —  cerrado | cerrado (desmentido) | apunte | abierto  —  <el hecho que lo dice, con fichero:línea; en un apunte, qué hay que poner y dónde>
 ```
 
 Y al final, la suite —en verde o no, con la ruta de su salida—, si algún test se debilitó, y
-las decisiones que no dicen la verdad, si las hay.
+las decisiones que no dicen la verdad y los rojos sin apuntar, si los hay, cada uno en su línea
+`apunte`.
 
 ## Reglas
 

@@ -235,10 +235,11 @@ construye, escribe o revisa una unidad lee, con el cuerpo entero de cada entrada
                           nadie, y no se citan para derivar (§1)
 ```
 
-El índice entero lo leen quienes miran el conjunto: el contrato de cada oleada —la única
-comprobación previa de choque con una decisión general—, `/audit-blueprint`, `/audit-product`,
-`/design-ref`, `/status` y el resumen de `/build-loop`. Quien lo lee y escribe repara por donde
-pasa:
+El índice entero —con `Read` y su `limit`, en tandas de 150 filas desde el principio del fichero:
+con cientos de decisiones, el fichero de una vez no cabe— lo leen quienes miran el conjunto: el
+contrato de cada oleada —la única comprobación previa de choque con una decisión general—,
+`/audit-blueprint`, `/audit-product`, `/design-ref`, `/status` y el resumen de `/build-loop`. Quien
+lo lee y escribe repara por donde pasa:
 
 - Un cuerpo sin fila: escríbele la fila ahí mismo. Es un hecho y cuesta una línea.
 - Una fila que trae el porqué y el relato: déjala en su qué. El porqué ya lo guarda el cuerpo
@@ -284,10 +285,11 @@ Lo que eliges en su lugar es tuyo, y no puede parecer de la persona:
                   resumen.md de su oleada
    la respuesta   no va a ORIGINAL.md como suya. Si va ahí, marcada `supuesto (modo
                   autónomo)`, que no cuenta como escrito por una persona (§1)
-   el resumen     cada cierre —el de la skill, `resumen.md` de la oleada— abre con
-                  «Elegido sin preguntar»: cada pregunta y lo elegido; lo de producto,
-                  con su entrada, y lo irreversible, lo primero. En una oleada, solo
-                  de lo que va a subir (`estado.md` §5). Todas, de siempre, con
+   el resumen     cada cierre —el de la skill, `resumen.md` de la oleada, bajo su línea
+                  `unidades:`— abre con «Elegido sin preguntar»: cada pregunta y lo
+                  elegido; lo de producto, con su entrada, y lo irreversible, lo primero.
+                  En una oleada, solo de lo que va a subir (`estado.md` §5). Todas, de
+                  siempre, con
                   Grep -n -E 'decided_by: "?juicio: modo autónomo' blueprint/DECISIONS.md
 ```
 

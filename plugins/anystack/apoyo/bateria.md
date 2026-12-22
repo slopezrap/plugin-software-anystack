@@ -136,12 +136,13 @@ se repiten aquí, salvo que ese diseño haya cambiado: entonces son de `/design-
   arranque: un segundo arranque reconstruye la app entera.
 - Provocando de verdad. Un error que se «comprueba» leyendo el código que lo contempla no se ha
   comprobado.
-- Un fallo que pide otra configuración o quitar un permiso —otro fichero, otra variable, un
-  `chmod`— se provoca con una orden de `stack.md` que lo recibe como argumento, no con una
-  variable delante: así la orden vive en `stack.md` y la evidencia se puede repetir tal cual. Si
-  no la hay, en `/build-unit` escríbela —un script del fichero de paquetes o un guion en
-  `obra/`— y ponla en `obra/stack.md` §Órdenes canónicas: se commitea con la unidad (paso 10, o
-  el 4 de `bloquear.md`). En las demás, ese fallo queda `pendiente:` con la orden que falta.
+- Un fallo que pide otra configuración o quitar un permiso —otro fichero, otra variable, un `chmod`—
+  se provoca con una orden de `stack.md` que lo recibe como argumento, no con una variable delante:
+  así la orden vive en `stack.md` y la evidencia se puede repetir tal cual. Si no la hay, en
+  `/build-unit` escríbela —un script del fichero de paquetes o un guion en `obra/`— y ponla en
+  `obra/stack.md` §Órdenes canónicas: se commitea con la unidad (paso 10; si se bloquea, qué se
+  queda lo dice el punto 4 de `bloquear.md`). En las demás, ese fallo queda `pendiente:` con la
+  orden que falta.
 - Lo que depende de la hora en el servidor o en la app —un reintento con su espera, una
   caducidad, una cuota del día, el cambio de día, correr como si fuera una hora dada— se
   provoca con `<COMMAND_CLOCK>`, no esperándola: una instancia aparte, con el reloj movido y su

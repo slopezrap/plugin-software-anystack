@@ -34,6 +34,9 @@ bloqueada, y las dos son resultados correctos; firmar algo flaco para salir no l
 Los ficheros de apoyo están en `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/` y en
 `${CLAUDE_PLUGIN_ROOT}/apoyo/`. Ábrelos con `Read` cuando el paso lo diga, no antes.
 
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
 ## El cursor, antes de cada paso
 
 **Desde el paso 2, antes de empezar cada paso reescribe las líneas de unidad de `AHORA.md`**
@@ -50,7 +53,18 @@ Si llegas tras compactar o reanudar y `AHORA.md` ya nombra esta unidad: lee el c
 `result.txt`, mira `git status`, **vuelve a hacer la tanda de lecturas del paso 2** —sin ella
 construyes sin los criterios delante— y entra por la fase del cursor, no por el paso 1
 —`paso: contrato` es el de `criterios.md` §5—. Relee, no redecidas: lo decidido ya está
-escrito. Lo cerrado —cada `capa:`— no se repite, y los intentos gastados cuentan.
+escrito. Lo cerrado —cada `capa:`— no se repite, y los intentos gastados cuentan. Dos salvedades:
+
+- si su último commit —`git log -1 --format=%s --grep='^<ID>: ' --grep='^contrato: <ID>$'`— es
+  `<ID>: firmada` o `<ID>: bloqueada`, y no hay nada suyo en el árbol, la sesión murió antes de
+  soltar el cursor: suéltalo como dice arriba —tras un bloqueo, con los puntos 5 y 6 de
+  `bloquear.md`— y para;
+- en una sesión nueva y sin oleada, antes la señal, como en el paso 1. Si está encendida, dilo y
+  para **sin soltar el cursor**: con él, `/reslice` la trata como en curso; sin él, le retiraría la
+  prueba y dejaría su código huérfano. Y si una regla que citas cambió después de tu último contrato
+  (`criterios.md` §3), o `/reslice` te acaba de decir que cambió, entra por `leer`: re-deriva sus
+  criterios, cierra otra vez las capas que toca y, si ya se había evaluado, evalúa de nuevo
+  (`bloquear.md` §Retomar, 5). Firmada contra la regla vieja, `/reslice` la daría por buena.
 
 ## Las rutas de la unidad
 
@@ -258,9 +272,10 @@ falló era la regla y no el código: `decidir.md` §5.
 ## 9. Cierre
 
 Lanza `anystack:cierre` con el ID y sigue `evaluar.md` §Cierre. Dice, bloqueo por bloqueo,
-cerrado o abierto, y no añade nada. Con todo cerrado y la suite en verde, al paso 10; con algo
+cerrado o abierto, y no añade nada; lo que solo pide corregir un papel lo devuelve como `apunte`,
+que ni gasta vuelta ni bloquea. Con todo cerrado y la suite en verde, al paso 10; con algo
 abierto tras la vuelta 1, la vuelta 2, con otro `cierre`; tras la vuelta 2 o la de una
-retomada, bloqueada. Lo que se firma es lo que `cierre` miró.
+retomada —dos, si se evaluó otra vez—, bloqueada. Lo que se firma es lo que `cierre` miró.
 
 ## 10. Firmar
 
@@ -274,6 +289,10 @@ retomada, bloqueada. Lo que se firma es lo que `cierre` miró.
   los valores comparados y el porqué de lo decidido.
 - Si es una reconstrucción, los tests de las que la tienen en su `after` ya corrieron con la
   suite: el que afirma la regla vieja es rojo esperado (`retirar-prueba.md` §Rehacer). Dilo.
+- La señal, otra vez (`estado.md` §4). Si alguien cambió y commiteó una regla que citas mientras la
+  construías, no firmes: `/reslice` daría por buena una prueba hecha contra la vieja. En una oleada,
+  `/reslice` ahora —con la unidad en el cursor, la trata como en curso— y entra por `leer`; lanzada
+  a mano, dilo y para sin soltar el cursor (§El cursor).
 - La línea: `firmada: <AAAA-MM-DD> — <qué se construyó>`, la última de `result.txt`.
 - Antes del commit, la sincronía: `"${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh`. Si el repo no
   vive en una carpeta que sincroniza Google Drive para Escritorio, dice «no aplica» y se sigue.

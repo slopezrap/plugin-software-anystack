@@ -119,7 +119,10 @@ Si al escribirlos la unidad resulta tener dos objetivos de un actor (`cortar.md`
 escribas: sale del frente y del `frente` del cursor —con las que dependen de ella dentro del
 frente (`estado.md` §3)—, cada una con su porqué al `fuera:` del cursor, de donde la nombra el
 resumen. Partirla es de la persona: edita el blueprint a mano y `/reslice`. `/new-unit` no
-parte una unidad que ya existe.
+parte una unidad que ya existe. Si con eso el `frente` se queda vacío, entra la siguiente
+candidata de `estado.md` §3 que no dependa de ella, y su contrato va ahora: sin esto, con
+`tope: 1`, cada oleada volvería a sacar la misma y no construiría nada. Si no queda ninguna, el
+contrato acaba ahí: al paso 4 de `/build-loop`, y el resumen lo dice.
 
 «Cómo se comprueba», desde el molde: en `tests`, los nombres de orden de `obra/stack.md` de las
 capas que tiene; en `semilla`, los escenarios que piden sus criterios, de su `DOM-*` o de «Lo
@@ -143,15 +146,18 @@ bloqueada que vuelve, o sin empezar que ya pasó por un contrato— conserva sus
 los que cita una regla que cambió después de su último contrato:
 
 ```
-   su último contrato   git log -1 --format=%h -E
+   su último contrato   git log -1 --format=%h -E \
                           --grep='^(contrato: (criterios )?<ID>|<ID>: contrato)$'
                         Sin ninguno —sus criterios los trajo una persona—, desde el principio.
                         De una unidad del frente de una oleada abierta, el `contrato: oleada`
                         de esa oleada si es posterior: lo de antes ya lo miró ese contrato
    las entradas         las que salen de «lo que la nombra» (decidir.md §6): su ID en un
                         `reopens:`, o una regla que cita
-   posteriores          git log --format=%h -S 'id: <DEC-ID>' <su último contrato>..HEAD
-                          -- blueprint/DECISIONS.md   devuelve un commit
+   posteriores          git log --format=%h -S 'id: <DEC-ID>' <su último contrato>..HEAD \
+                          -- blueprint/DECISIONS.md
+                        devuelve un commit. En una de /reslice cuenta el del cambio que ella
+                        nombra, no el suyo: git rev-list --count \
+                          <su último contrato>..<ese commit>   no da 0
    que cambiaron una    la entrada nombra una regla que la unidad cita, en su `written_to` o
    regla suya           en su cuerpo: las de /reslice y /audit-product la llevan en el cuerpo
 ```
@@ -241,6 +247,8 @@ Commit `contrato: oleada <fecha>` con lo tocado en `blueprint/` —y el literal 
 De arriba abajo; vale la primera fila que case:
 
 ```
+   el `frente` del cursor está vacío            no hay nada que contratar: al paso 4 de
+                                                /build-loop
    `contrato: oleada` está en `desde`..HEAD     hecho: al paso 3 de /build-loop
    contrato.md existe                           el agente ya volvió: no lo relances —con
                                                 tandas, solo las que no tienen su apartado—.

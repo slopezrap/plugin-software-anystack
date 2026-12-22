@@ -93,7 +93,9 @@ se toca: lo decidió el diseño aprobado, y si está mal, es de `/design-ref`.
 
 ## 4. `anystack:validate-runtime`, uno por plataforma
 
-Empieza sin contexto: lo que no le pases, no lo sabe. Dale:
+Lánzalo con la sesión en la raíz del repo: su memoria cuelga de la carpeta de trabajo, y desde
+otra la escribe donde nadie la vuelve a leer. Empieza sin contexto: lo que no le pases, no lo
+sabe. Dale:
 
 - el ID, la plataforma, la ruta de la unidad y las URLs locales;
 - el asidero del runtime que arrancaste —el puerto de depuración o el DTD, no la orden de

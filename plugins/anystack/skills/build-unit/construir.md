@@ -88,7 +88,7 @@ en ella.
 —sin salida, en ningún sitio—:
 
 ```
-   git grep --untracked -o -w -E '<ID> AC[0-9]+((,| y) AC[0-9]+)*'
+   git grep --untracked -o -w -E '<ID> AC[0-9]+((,| y) AC[0-9]+)*' \
             -- ':^blueprint' ':^evidence' ':^history'
 ```
 

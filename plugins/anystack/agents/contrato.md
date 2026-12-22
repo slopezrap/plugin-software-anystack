@@ -39,9 +39,9 @@ En una tanda:
 - los recorridos que las cruzan: `Grep` de sus ID en `pantallas:` de `compartido/JOUR-*.md`;
 - el mapa: `Grep` de `^(id|kind|order|after|uses):` en `blueprint/unidades/`, para saber qué
   hay antes y qué viene después de cada una;
-- el índice de `blueprint/DECISIONS.md`, entero, y los cuerpos que nombren estas unidades o sus
-  reglas: eres la única lectura que, antes de construir, cruza estas unidades con una decisión
-  general;
+- el índice de `blueprint/DECISIONS.md`, entero —con `Read` y su `limit`, en tandas: el fichero de
+  una vez puede no caber—, y los cuerpos que nombren estas unidades o sus reglas: eres la única
+  lectura que, antes de construir, cruza estas unidades con una decisión general;
 - de `obra/stack.md`, la sección «Patrones», entera: el cómo ya decidido, que un criterio no
   promete de otra forma;
 - para el punto 8, `Grep` de `borde:` y de `ARM-` en `blueprint/unidades/`: qué unidad cubre ya

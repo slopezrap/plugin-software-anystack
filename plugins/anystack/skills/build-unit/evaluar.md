@@ -97,7 +97,8 @@ volvió no se pierde si el contexto se compacta a mitad.
 Espera a todos. Si uno vuelve antes, no empieces a arreglar.
 
 Si la sesión se corta o se compacta aquí, al volver con `fase: evaluar`: el que tiene su
-fichero en `revisiones/` ya volvió, y no se relanza. Lanza solo los que faltan, con el mismo
+fichero en `revisiones/` —suelto: los de una `antes-<n>/` son de una evaluación anterior
+(`bloquear.md` §Retomar)— ya volvió, y no se relanza. Lanza solo los que faltan, con el mismo
 encargo: relanzarlos todos sería una segunda evaluación de cero.
 
 Si uno no se puede lanzar —esta versión no lo trae, el subagente vuelve sin informe—, es una
@@ -183,9 +184,14 @@ con los tres intentos de `SKILL.md`.
 ```
    ¿arreglarlo cambia lo que afirma la evidencia de otra unidad?
    no →  arréglalo aquí y corre los tests de la otra unidad
-   sí →  no lo arregles aquí: bloquea ésta diciendo qué se rompió y dónde, y retírale la
-         prueba a la otra (retirar-prueba.md). Arreglar lo que afirma es su propio
-         /build-unit. Así una cascada termina siempre en un salto
+   sí, y la otra lleva ésta en su `after`, directa o indirectamente
+      →  arréglalo aquí y retírale la prueba (retirar-prueba.md): se rehace después, sobre lo
+         que ésta deja. No la esperes: ella no entra sin tu firma, y ninguna de las dos
+         volvería
+   sí, y no depende de ésta
+      →  no lo arregles aquí: bloquea ésta diciendo qué se rompió y dónde, y retírale la
+         prueba a la otra. Arreglar lo que afirma es su propio /build-unit. Así una cascada
+         termina siempre en un salto
 ```
 
 Y en la misma vuelta, antes de pedir el cierre:
@@ -224,11 +230,19 @@ Escribe `fase: cierre` en el cursor y lanza `anystack:cierre` con el ID. Cuando 
 - Pon su veredicto, tal como lo devuelve, al final de cada línea `bloqueo:`: `cerrado`;
   `cerrado (desmentido)` —un discutido que da por desmentido: cuenta como cerrado, y `/retro`
   cuenta los desmentidos—; o `abierto`, que entra en la siguiente vuelta como cualquier otro.
+- **Un `apunte` no es un bloqueo.** Lo que le falta es una etiqueta, una marca, una entrada o una
+  línea en `result.txt` o en `DECISIONS.md` —una `derivada` que es juicio, un `irreversible: true`,
+  un rojo esperado sin apuntar—, no código, ni un test, ni una regla. Corrígelos ahora, todos a la
+  vez; no gastan vuelta y no bloquean la unidad. Si no queda ningún bloqueo abierto, otro
+  `anystack:cierre` con el ID y la palabra «apuntes» mira solo ésos, y su respuesta va a
+  `revisiones/cierre-<n>-apuntes.md`; si queda alguno abierto y otra vuelta, los mira el cierre de
+  esa vuelta. Uno que siga mal en ese segundo cierre cuenta ya como un bloqueo abierto.
 
-Su veredicto no se recurre. Con él:
+Su veredicto no se recurre. Con él, y sin apuntes por corregir:
 
 ```
-   todos cerrados, y la suite en verde     →  paso 10
+   todos cerrados, y la suite en verde     →  paso 10; o el 6, si en `revisiones/` no hay un
+                                              review-unit.md suelto: le toca evaluarse otra vez
    todos cerrados, pero la suite no está   →  cuenta como un bloqueo abierto más, y sigue la
    en verde o un test se debilitó              fila que toque de abajo
    queda alguno abierto, y era la vuelta 1 →  vuelta 2: otra vez 8 y 9, solo con los abiertos,
@@ -236,3 +250,6 @@ Su veredicto no se recurre. Con él:
    queda alguno abierto tras la vuelta 2,  →  bloqueada, con ésos como razón
    o tras la de una retomada
 ```
+
+Una retomada que se evaluó otra vez (`bloquear.md` §Retomar) tiene de nuevo dos vueltas, las dos
+siguientes a la última gastada: la primera de ellas cuenta aquí como la 1, y la otra, como la 2.
