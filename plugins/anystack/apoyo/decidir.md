@@ -317,7 +317,8 @@ No es una pregunta que se elija, y sigue igual en este modo:
   Paran igual: no se elige saltarlas;
 - una unidad bloqueada no se desbloquea eligiendo (`build-unit/bloquear.md` §Retomar): la
   decisión que la retoma es de una persona, y sin ella sigue fuera del frente;
-- un rediseño de pantallas ya firmadas que nadie pidió: `/design-ref` en este modo solo abre
-  lo que nombra su `$ARGUMENTS` y lo que no tiene evidencia (`/design-ref` §2);
+- un rediseño de pantallas ya firmadas que nadie pidió: `/design-ref` en este modo solo abre lo que
+  nombra su `$ARGUMENTS` o, si no nombra nada, lo que no tiene evidencia ni es de un lote abierto
+  (`/design-ref` §2);
 - lo que la obra no escribe —`.claude/settings.json`, el `redactado_por` de un fichero, esta
   línea de `stack.md`—: sigue diciéndose para que lo aplique la persona.

@@ -33,6 +33,9 @@ ya tiene los flujos aprobados —o «montados, sin aprobar (modo autónomo)»; e
 lista copiada—, lo aprobado y los recorridos
 hechos no se vuelven a pedir ni a andar; si no, se empieza de nuevo en esa carpeta.
 
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
 Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`,
 `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`,
 `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/retirar-prueba.md` y

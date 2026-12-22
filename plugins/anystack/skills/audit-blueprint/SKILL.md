@@ -59,6 +59,9 @@ sobre <commit>` o `alcance: repaso de <la carpeta de la anterior> — <fecha>, s
 deja ahí cada punto según lo compruebas: el contexto se compacta, y ese fichero es la única
 memoria de por dónde ibas.
 
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
 Abre con `Read` antes de empezar: `blueprint/README.md`,
 `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md` y
 `${CLAUDE_PLUGIN_ROOT}/apoyo/preguntas.md`.

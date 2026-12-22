@@ -25,6 +25,9 @@ mapa se calcula de ellos (`${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md` §3).
 Abre con `Read` antes de empezar: `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`,
 `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md` y `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`.
 
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
 ---
 
 ## 1. Leer — entero solo lo que hace falta
@@ -38,15 +41,18 @@ Antes de nada:
   5, a «El visto bueno».
 - Si `blueprint/unidades/` no tiene ninguna unidad, o `PRODUCT.md` sigue siendo el molde con
   sus `<…>`, para y dilo: el blueprint se escribe con `/blueprint` o a mano.
+- Si hay una carpeta `evidence/BLUEPRINT-*` sin commitear
+  —`git status --porcelain -- 'evidence/BLUEPRINT-*'`—, es un `/audit-blueprint` que se cortó, y lo
+  que haya sin commitear en `blueprint/` son sus arreglos a medias: para, y que se relance.
 - Si hay cambios sin commitear en `blueprint/`: si aún no existe el commit `blueprint: <nombre
   del producto>` y alguno lleva `redactado_por: /blueprint`, o `ORIGINAL.md` tiene sin commitear
   su línea «Añadido por /blueprint», es un `/blueprint` que se cortó: para, y que se relance. Si no, son de quien lo escribió a mano: commitéalos tal cual,
   solo esas rutas, `blueprint: encontrado sin commitear al arrancar`.
-- Si ningún `evidence/BLUEPRINT-*/result.txt` tiene una línea que empiece por `en verde`, o
-  hay commits en `blueprint/` posteriores al último que tocó la carpeta de uno que sí —`git log
-  -1 --format=%h -- <esas carpetas>`; no el `<commit>` de su nombre, que es de antes de sus
-  arreglos—, dilo —lo que encuentre `/audit-blueprint` es más barato antes de arrancar que
-  aquí— y sigue.
+- Si ningún `evidence/BLUEPRINT-*/result.txt` tiene una línea que empiece por `en verde` —o por
+  `veredicto: en verde`—, o hay commits en `blueprint/` posteriores al último que tocó la carpeta de
+  uno que sí —`git log -1 --format=%h -- <esas carpetas>`; no el `<commit>` de su nombre, que es de
+  antes de sus arreglos—, dilo —lo que encuentre `/audit-blueprint` es más barato antes de arrancar
+  que aquí— y sigue.
 
 **Se lee completo:** `PRODUCT.md`; `comun/`, los cuatro; `ORIGINAL.md` y el documento que
 nombre. De ahí sale la diferencia entre `derivada` y `juicio`: un hueco que aquí sale `juicio:`

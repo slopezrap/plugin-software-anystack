@@ -21,6 +21,9 @@ contra las ya firmadas, ahora que aún no está firmada y su runtime sigue vivo.
   primera unidad de un producto no tiene con qué, ni una vecina sin construir. Un verde que no
   comparó nada es el fallo que este método persigue.
 
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
 Primero se lee y se busca (1 a 4); después, todo lo que se anda en vivo va junto (5).
 
 ---

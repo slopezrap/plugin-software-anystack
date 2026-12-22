@@ -13,6 +13,9 @@ llamador.
 Una pasada, sin umbrales ni porcentaje que cumplir: no se repite hasta que salga limpia, y lo
 que encuentra no impide subir.
 
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
 ## 1. Mirar
 
 - **El candado**: con una unidad en curso en `AHORA.md`, espera. Invocada por `/build-loop`, ya
@@ -40,7 +43,8 @@ que encuentra no impide subir.
   la `alcance:` de ese apartado, y lo que mira, «todo el repo desde <el commit del paso 3>».
   Todo lo que sigue se guarda en ella.
 - **La suite, en verde antes de tocar nada**: `<COMMAND_TEST>`, con la salida a `antes.log` en
-  esa carpeta. En rojo, esto no corre: dilo, con la unidad dueña del rojo si se sabe.
+  esa carpeta. En rojo, esto no corre: dilo, con la unidad dueña del rojo si se sabe. Verde, aquí y
+  tras cada grupo, admite el rojo esperado de `build-unit/retirar-prueba.md`.
 
 ## 2. Los instrumentos
 
@@ -88,13 +92,13 @@ Por cada propuesta, comprueba su puntero antes de usarla —el agente también s
    lo demás: conserva el comportamiento                        se aplica
 ```
 
-**Una clase que vuelve se cierra, no solo se unifica.** En el mismo grupo que la unifica: su
-`grep` entra en la orden de lint de `obra/stack.md` —o en lo que esa orden corre—, y falla si
-encuentra algo fuera de la definición única. Y lo que dice, una línea en «Patrones» con su
-`DEC-nnn`, como manda `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §3: así el contrato y el revisor
-de la siguiente unidad la ven antes de que se construya, y no una higiene después. Si no se
-puede buscar con `grep`, solo la línea. Si unificarla cambia la evidencia de una unidad
-firmada, la clase entera va al resumen, sin cerrar.
+**Una clase que vuelve se cierra, no solo se unifica.** En el mismo grupo que la unifica: su `grep`
+entra en la orden de lint de `obra/stack.md` —o en lo que esa orden corre—, y falla si encuentra
+algo fuera de la definición única. Y lo que dice, una línea en «Patrones» con su `DEC-nnn`
+—`trigger: /higiene`—, como manda `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §3: así el contrato y el
+revisor de la siguiente unidad la ven antes de que se construya, y no una higiene después. Si no se
+puede buscar con `grep`, solo la línea. Si unificarla cambia la evidencia de una unidad firmada, la
+clase entera va al resumen, sin cerrar.
 
 Lo que sobra se borra, no se rodea. Aplica de uno en uno, o en grupos pequeños que se entiendan
 juntos, y después de cada grupo, la suite entera, con la salida a la carpeta:
@@ -103,9 +107,9 @@ juntos, y después de cada grupo, la suite entera, con la salida a la carpeta:
    verde   commit del grupo —`higiene: <fecha> — <qué>`, ruta a ruta— y una línea en
            result.txt que lo dé por aplicado. Así el árbol queda limpio entre grupo y
            grupo, y un corte no deja nada a medias
-   rojo    revierte el grupo —`git checkout HEAD -- <sus rutas>`, y lo que creó,
-           `git clean -f -- <ruta>`— y anótalo en result.txt como revertido: aquí no se
-           depura
+   rojo    revierte el grupo —`git reset -q`, que un `git mv` deja preparado lo que creó;
+           `git checkout HEAD -- <sus rutas>`; y lo que creó, `git clean -f -- <ruta>`—
+           y anótalo en result.txt como revertido: aquí no se depura
 ```
 
 **Ningún test se borra ni se afloja para que un cambio pase**; un test que solo probaba el

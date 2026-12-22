@@ -2,7 +2,7 @@
 name: status
 description: Dice en qué punto está el producto — lo que hay en curso, el mapa de unidades, los avisos pendientes y la siguiente orden. Solo lectura. Para cuando la persona quiere saber dónde vamos, qué falta o qué toca.
 disable-model-invocation: true
-allowed-tools: Read, Grep, Glob, Bash(wc *), Bash(grep *), Bash(git status *), Bash(git log *)
+allowed-tools: Read, Grep, Glob, Bash(wc *), Bash(ls *), Bash(grep *), Bash(git status *), Bash(git log *)
 ---
 
 # /status
@@ -11,6 +11,9 @@ Dice dónde está el producto y qué toca ahora. **No escribe nada.**
 
 Cómo se guarda el estado, cómo se calcula el mapa y qué se lee de `DECISIONS.md` está en
 `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`: ábrelo con `Read` antes de nada.
+
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
 
 ## 1. El cursor
 
@@ -28,11 +31,11 @@ Lee `AHORA.md`, si existe. Sin él, no hay nada en curso. Con él, di:
 Si `blueprint/unidades/` no existe o está vacío, no hay plan: lo siguiente es `/blueprint`, o
 `/audit-blueprint` e `/init-build` si el blueprint ya está escrito. Dilo y termina.
 
-Si no, con las tres búsquedas de `estado.md` §3 —el `order:` y el `after:` de
-`blueprint/unidades/`, las líneas terminales de `evidence/*/result.txt` y lo que haya sin
-commitear en `evidence/`—, una por llamada y sin encadenar: `Grep` para las dos primeras y un
-`git status` suelto para la tercera. Las carpetas de las pasadas no son unidades (`estado.md`
-§2). Cuenta, corto:
+Si no, con las cuatro búsquedas de `estado.md` §3 —el `order:` y el `after:` de
+`blueprint/unidades/`, las líneas terminales de `evidence/*/result.txt`, lo que haya sin commitear
+en `evidence/` y las carpetas de `history/`—, una por llamada y sin encadenar: `Grep` para las dos
+primeras, un `git status` suelto para la tercera y un `ls` para la cuarta. Las carpetas de las
+pasadas no son unidades (`estado.md` §2). Cuenta, corto:
 
 - cuántas unidades hay y cuántas están firmadas;
 - cuáles están **bloqueadas**, cada una con la razón de su línea `bloqueada:`. Las que la
@@ -48,15 +51,23 @@ commitear en `evidence/`—, una por llamada y sin encadenar: `Grep` para las do
 
 ## 3. Lo que hay que saber antes de seguir
 
+- Si **no hay ningún commit `init-build:`** —`git log -1 --format=%h --grep='^init-build:'` no
+  devuelve nada—: el blueprint está escrito, pero aún no se puede construir. Lo siguiente es
+  `/init-build` si algún `evidence/BLUEPRINT-*/result.txt` ya commiteado tiene una línea que empiece
+  por `en verde` —o por `veredicto: en verde`—, y `/audit-blueprint` si no; nunca `/build-loop`.
+- Si hay **otra pasada a medias** —una carpeta `evidence/BLUEPRINT-*`, `AUDIT-*` o `DESIGN-*` sin
+  commitear, un fichero sin seguir con `redactado_por: /new-unit`, o una entrada sin commitear de
+  `DECISIONS.md` con `trigger: /new-unit`—: nómbrala. La termina relanzar esa misma skill, y
+  mientras tanto `/build-loop` no commitea nada de `blueprint/` ni de `design/`.
 - Si `blueprint/PRODUCT.md` **no está aprobado** —el `status` de su cabecera no dice
   `approved`—: dilo. Lo preguntará `/build-loop` al abrir, o `/init-build` si aún no corrió —en
   modo autónomo (`decidir.md` §8) no lo pregunta nadie: para aprobarlo, `Modo: con pausas` en
   `obra/stack.md` y `/build-loop`—. Y di el modo: lo que diga la línea `Modo:`, o autónomo.
 - Si **el blueprint cambió sin reconciliar** —la señal de `estado.md` §4, o cambios sin
   commitear en `blueprint/`—: dilo. `/build-loop` lo reconcilia solo; a mano, `/reslice`.
-- Si hay un **rediseño abierto** (`estado.md` §5): si quedan unidades de su `lote:` sin firmar
-  después de esa decisión, dilo con ellas; si ya están todas, **toca su pasada de cierre:
-  `/design-ref`**, que nadie más la lanza.
+- Si hay algún **rediseño abierto** (`estado.md` §5; puede haber más de uno): si quedan unidades de
+  su `lote:` sin firmar después de esa decisión, dilo con ellas; si ya están todas, **toca su pasada
+  de cierre: `/design-ref`**, que nadie más la lanza.
 - Si una unidad tiene dos retiradas o más en `history/<ID>/`: nómbrala, con las reglas que las
   causaron —el `reopens:` que las nombra—. Dos reglas que se pisan la reconstruyen por turnos, y
   cuál gana lo decide una persona.

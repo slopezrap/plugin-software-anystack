@@ -9,7 +9,7 @@ allowed-tools: Read, Grep, Glob, Bash(git *), Bash(grep *)
 # /new-unit
 
 `$ARGUMENTS` es lo que se quiere que el producto haga y hoy no hace, dicho como se diría. Si
-viene vacío, pídelo y espera.
+viene vacío, y no hay una pasada cortada que retomar (paso 1), pídelo y espera.
 
 Aquí se decide con el plan entero delante, antes de que `/build-unit` abra la unidad mirando solo
 lo suyo. **No construye nada**, y el aspecto no lo escribe: si se ve, lo aprueba una persona en
@@ -18,8 +18,19 @@ lo suyo. **No construye nada**, y el aspecto no lo escribe: si se ve, lo aprueba
 Abre con `Read`: `blueprint/README.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/cortar.md`,
 `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` y `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`.
 
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
 ## 1. Antes de empezar
 
+- **¿Se cortó un `/new-unit`?** Una entrada sin commitear de `DECISIONS.md` con
+  `trigger: /new-unit …`, o un fichero sin seguir por git con `redactado_por: /new-unit …`, es una
+  pasada que no llegó a su commit, y mientras siga ahí ninguna oleada commitea nada de `blueprint/`
+  ni de `design/`. Dilo y pregunta si la está escribiendo otra sesión —también en modo autónomo:
+  solo lo sabe quien te lanza—. Si no, termínala antes que nada, traiga lo que traiga `$ARGUMENTS`:
+  la petición está en esa entrada, con sus palabras; mira qué reglas, qué fichero de unidad y qué
+  diseño existen ya, y haz lo que falte de los pasos 4 a 7. Lo que dejó ella no es un «ya existe»
+  del paso 3. Si `$ARGUMENTS` pide otra cosa, es otra llamada.
 - **Sin obra empezada** (`estado.md` §2): lo que se quiera añadir se escribe en el blueprint y
   lo revisa `/init-build` con lo demás. Dilo y para.
 - **El candado.** Si `AHORA.md` nombra una unidad en curso y lo que decidas toca su fichero o una

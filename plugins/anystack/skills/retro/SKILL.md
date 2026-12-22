@@ -41,7 +41,8 @@ orquestador funcionó. Del periodo:
    bloqueadas             git log --grep ': bloqueada —' y las líneas `bloqueada:` que dejó
                           una pasada de conjunto, con su razón, y cuántas se
                           retomaron: las líneas `retomada:`
-   vueltas de arreglos    por unidad: 0, 1 o 2 —sus ficheros revisiones/cierre-*—, y qué
+   vueltas de arreglos    por unidad: 0, 1 o 2 —sus ficheros revisiones/cierre-*, sin contar
+                          los `-apuntes`, que no son una vuelta—, y qué
                           revisor trajo cada bloqueo: las líneas `bloqueo:`
    bloqueos discutidos    cuántos, y cuántos dio `cierre` por desmentidos
    intentos               las líneas `intento:` por unidad, y cuántas llegaron a tres
@@ -78,19 +79,23 @@ Las fuentes, de más a menos fiable:
   pasada; y **`evidence/OLEADA-*/`**, de cada oleada: lo que devolvió su contrato
   (`contrato.md`), su higiene (`higiene/`) y su resumen, con lo que contestó la persona
   (`resumen.md`);
-- **la carpeta de este proyecto en Claude Code**, bajo `~/.claude/projects/` —su nombre es la
-  ruta del repo con cada carácter que no es letra ni número cambiado por `-`; ese formato no
-  está documentado, y si no casa, es la que guarda la `memory/` de este proyecto—:
+- **la carpeta de este proyecto en Claude Code**, bajo el `projects/` de cada carpeta de
+  configuración de esta máquina: `~/.claude`, la de `CLAUDE_CONFIG_DIR` y las demás `~/.claude-*`
+  —`ls -d ~/.claude ~/.claude-*`—, porque quien trabaja con varias cuentas tiene las sesiones
+  repartidas. Di cuáles miraste. Su nombre es la ruta del repo con cada carácter que no es letra ni
+  número cambiado por `-`; ese formato no está documentado, y si no casa, es la que guarda la
+  `memory/` de este proyecto:
   - **`memory/`**, sobre todo las correcciones de la persona;
-  - **las sesiones, los `.jsonl`**. Son grandes: **no los leas enteros**. Saca lo que escribió
-    la persona en el periodo: las líneas `"type":"user"` que no son resumen de compactación
-    (`isCompactSummary`), ni de un subagente (`isSidechain`), ni avisos (`isMeta`), descartando
-    lo que empieza por `<system-reminder>` o `<local-command`. Lo que trae `<command-args>` se
-    queda: lo que alguien pega detrás de una orden una y otra vez es una petición repetida. Y
+  - **las sesiones, los `.jsonl`**. Son grandes: **no los leas enteros**. Saca lo que escribió la
+    persona en el periodo: las líneas `"type":"user"` que no son resumen de compactación
+    (`isCompactSummary`), ni de un subagente (`isSidechain`), ni avisos (`isMeta`), descartando las
+    que solo traen el resultado de una herramienta (`tool_result`) —son casi todas— y lo que empieza
+    por `<system-reminder>`, `<task-notification>` o `<local-command`. Lo que trae `<command-args>`
+    se queda: lo que alguien pega detrás de una orden una y otra vez es una petición repetida. Y
     aparte, sus respuestas a las preguntas, que llegan como resultado de la herramienta de
-    preguntar. Dentro: correcciones, peticiones repetidas, interrupciones (`[Request
-    interrupted`). Di qué fechas cubren: las sesiones viejas se borran solas
-    —`cleanupPeriodDays`, en los ajustes de usuario, lo alarga—, y pueden faltar semanas;
+    preguntar. Dentro: correcciones, peticiones repetidas, interrupciones (`[Request interrupted`).
+    Di qué fechas cubren: las sesiones viejas se borran solas —`cleanupPeriodDays`, en los ajustes
+    de usuario, lo alarga—, y pueden faltar semanas;
   - **cuántas veces se compactó cada sesión** —`isCompactSummary`; el formato es interno, y si
     sale cero en todas, míralo antes de creerlo—, y si después se retomó bien: tras cada
     compactación, ¿lo siguiente fue releer `AHORA.md` y volver a invocar la skill, o se siguió
@@ -103,9 +108,9 @@ Las fuentes, de más a menos fiable:
 Si lo de las sesiones no cabe en una lectura, es lo único que compensa repartir: un agente que
 las lea y devuelva citas cortas con su fecha. Lo demás son búsquedas, y las haces tú.
 
-**Y lee enteras las revisiones de `review-unit`** del periodo, las de `evidence/*/revisiones/` y
-las de `history/*/*/revisiones/`: es el juez, y no se afina con ejemplos sino mirando qué dejó
-pasar y qué subió a bloqueo sin serlo.
+**Y lee enteras las revisiones de `review-unit`** del periodo, las de `evidence/*/revisiones/` y las
+de `history/*/*/revisiones/`, con lo que haya en sus `antes-<n>/`: es el juez, y no se afina con
+ejemplos sino mirando qué dejó pasar y qué subió a bloqueo sin serlo.
 
 **Un patrón es lo que pasa dos veces o más**: en unidades u oleadas distintas; y lo que dice
 la persona, en sesiones o días distintos. Una vez es ruido. Y no es un defecto del producto: es

@@ -10,6 +10,9 @@ el estado son tres cosas, y cada una apunta a la siguiente.
    el mapa                       no se escribe: se calcula cuando hace falta
 ```
 
+**Donde aquí o en otra skill dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
 Lo que solo vive en la conversación se pierde al compactar o al cortarse la sesión. Por eso se
 escribe aquí según ocurre, y quien retoma lee el disco, no su memoria.
 
@@ -154,6 +157,8 @@ Lo que no es de una unidad va en una carpeta cuyo nombre dice de qué es y en qu
    evidence/BLUEPRINT-<fecha>-<commit>/  una pasada de /audit-blueprint, de /audit-product
    evidence/AUDIT-<fecha>-<commit>/      o de /retro
    evidence/RETRO-<fecha>-<commit>/
+   evidence/DESIGN-<fecha>-<commit>/     una pasada de /design-ref: lo contestado, el lote y cada
+                                         pantalla según se aprueba
    evidence/DESIGN-<DEC-ID>/             la pasada de cierre de un rediseño (/design-ref)
 ```
 
@@ -285,11 +290,12 @@ mismo día:
                         firma a la que después se le retiró la prueba no cuenta
 ```
 
-- **Rediseño abierto**: la última entrada cuyo `trigger` es exactamente `/design-ref` —no
+- **Rediseño abierto**: cada entrada cuyo `trigger` es exactamente `/design-ref` —no
   cuentan `/design-ref cierre …`, `/new-unit …` ni `conversación (…)`—, si no existe otra con
-  `trigger: /design-ref cierre <su DEC-ID>`. Mientras alguna unidad de su `lote:` no se haya
-  firmado después de esa decisión, faltan ésas; cuando están todas, toca su pasada de cierre.
-  Se mide por `lote:`, no por `reopens:`.
+  `trigger: /design-ref cierre <su DEC-ID>`; puede haber más de uno. Mientras alguna unidad de su
+  `lote:` no se haya firmado después de esa decisión, faltan ésas —sin contar la que ya no tiene
+  fichero en `blueprint/unidades/`: borrada, partida o renombrada, no se va a firmar con ese ID—;
+  cuando están todas, toca su pasada de cierre. Se mide por `lote:`, no por `reopens:`.
 - **Repaso pendiente**: las unidades del `reopens:` de una entrada cuyo `trigger` nombra una
   pasada `AUDIT-…`, que se han firmado después, y que ninguna pasada `AUDIT-` posterior lleva en
   la línea `alcance:` de su `result.txt` —salir como vecina no cuenta—: a ésas les toca

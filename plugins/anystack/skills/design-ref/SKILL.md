@@ -34,6 +34,16 @@ firmado, el candado y el rediseño abierto—, y en el paso 9, con su `cierre.md
 `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md` y
 `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/retirar-prueba.md`.
 
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
+**Escribe según avanzas**: esta skill no tiene cursor, y el contexto se compacta. Al empezar el
+paso 2 abre `evidence/DESIGN-<AAAA-MM-DD>-<commit>/result.txt` —el nombre y su primera línea
+`alcance:`, como dice `estado.md` §2— y ve dejando ahí lo contestado, el lote, el encargo y cada
+pantalla en cuanto se aprueba, con la ruta de su propuesta. Nunca en `AHORA.md`: es el cursor de la
+obra. Si al empezar ya hay una carpeta así sin commitear, la pasada se cortó: síguela por donde iba,
+sin volver a preguntar lo contestado ni a pedir lo aprobado.
+
 **Con cinco pantallas o más en el lote, reparte la lectura**, que entera te ahoga el contexto
 antes de aprobar: antes de proponer, un lector `Explore` por pantalla y otro que barra
 `DECISIONS.md` y `comun/armazon.md` buscando lo que un rediseño desharía; y en la relectura «por
@@ -64,7 +74,8 @@ hay, no que invente su versión de la cabecera, de la tarjeta y del estado vací
    paso 7     el design_ref va a la cabecera de la unidad nueva. Una entrada en DECISIONS.md
               con lo aprobado y `trigger: /new-unit <ID>`; su `reopens:`, solo las pantallas
               ya hechas cuya maqueta cambió y /new-unit no reabrió. Sin `lote:` ni cierre,
-              y ni commit —tampoco el del paso 6— ni /reslice: los hace /new-unit, en uno solo
+              y ni commit —tampoco el del paso 6— ni /reslice: los hace /new-unit, en uno solo.
+              Tampoco abras carpeta en evidence/: lo aprobado va a esa entrada
 ```
 
 Si la persona no aprueba ninguna propuesta, el `design_ref` se queda vacío **y se escribe**, en
@@ -75,17 +86,20 @@ Después, vuelve a «El commit» del paso 6 de `/new-unit`.
 
 ## 1. Mirar
 
-**¿Hay un rediseño abierto?** Cómo se reconoce, y que se mide por su `lote:`, lo dice
-`estado.md` §5:
+**¿Hay rediseños abiertos?** Cómo se reconocen, y que cada uno se mide por su `lote:`, lo dice
+`estado.md` §5. Puede haber más de uno: cada cual tiene su entrada, su lote y su cierre, y uno
+a medias no impide empezar otro. De arriba abajo; vale la primera fila que case:
 
 ```
-   con unidades de su lote sin      di cuáles faltan y para. Las pantallas de $ARGUMENTS
-   firmar después de esa decisión   esperan a que cierre: un rediseño nuevo pasaría a ser
-                                    «el último», y éste se quedaría sin su pasada de cierre
-   todas firmadas después, y sin    toca el paso 9. Si $ARGUMENTS nombra pantallas,
-   su entrada de cierre             ciérralo primero, y para: ésas son otra llamada
-   cerrado, o no hay ninguno        empieza uno nuevo, con las pantallas de $ARGUMENTS si
-                                    las nombra
+   alguno tiene todo su lote        toca su paso 9. Si $ARGUMENTS nombra pantallas,
+   firmado después de su decisión,  ciérralo primero, y para: ésas son otra llamada
+   y no su entrada de cierre
+   $ARGUMENTS dice qué diseñar, o   empieza uno nuevo con eso, y di qué les falta a los que
+   hay `ui` sin design_ref que      sigan abiertos. Si una pantalla es también de un lote
+   nadie dejó así en                abierto, su contrato pasa a ser el nuevo, y aquel lote la
+   `sin_design_ref:`                espera firmada otra vez
+   nada de eso, y hay uno abierto   di qué unidades de su lote faltan por firmar, y para
+   nada de eso, y no hay ninguno    empieza uno nuevo
 ```
 
 **El candado.** Si `AHORA.md` existe —una unidad en curso o una oleada abierta—, espera:
@@ -115,17 +129,19 @@ diagnóstico, nunca como propuesta. Y detén el que arrancaste.
 
 ## 2. Preguntar, antes de nada
 
-Aquí sí se pregunta la intención: qué le disgusta a una persona de usar su producto no está
-escrito en ninguna parte, y adivinarlo son pantallas reconstruidas sin motivo. **De una en una,
-con su explicación en el chat antes, y lo que es intención, nunca con una opción
-recomendada**: recomendarla es inventarla. Elegir herramienta (paso 4) no es intención, y ahí sí
-va tu recomendación. En modo autónomo —el de por defecto: todo repo cuyo `obra/stack.md` no diga `Modo: con pausas`; `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §8, ábrelo con `Read`— no se pregunta nada de este paso, ni se confirma el alcance en
-el 3, ni se aprueba en el 5: contestas desde lo escrito y la referencia que encuentres, eliges
-la propuesta que recomendarías por pantalla con la misma vara del 5, y todo va como elegido
-por la obra, nunca como aprobado: las entradas de este paso y la del 7 conservan su `trigger`
-y llevan `decided_by: "juicio: modo autónomo — …"`, no el nombre de nadie. Y el lote, en este
-modo, es solo lo que nombra `$ARGUMENTS` y lo que no tiene evidencia: una pantalla firmada que
-nadie nombró no se reabre por una intención que escribiste tú.
+Aquí sí se pregunta la intención: qué le disgusta a una persona de usar su producto no está escrito
+en ninguna parte, y adivinarlo son pantallas reconstruidas sin motivo. **De una en una, con su
+explicación en el chat antes, y lo que es intención, nunca con una opción recomendada**:
+recomendarla es inventarla. Elegir herramienta (paso 4) no es intención, y ahí sí va tu
+recomendación. En modo autónomo —el de por defecto: todo repo cuyo `obra/stack.md` no diga
+`Modo: con pausas`; `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §8, ábrelo con `Read`— no se pregunta
+nada de este paso, ni se confirma el alcance en el 3, ni se aprueba en el 5: contestas desde lo
+escrito y la referencia que encuentres, eliges la propuesta que recomendarías por pantalla con la
+misma vara del 5, y todo va como elegido por la obra, nunca como aprobado: las entradas de este paso
+y la del 7 conservan su `trigger` y llevan `decided_by: "juicio: modo autónomo — …"`, no el nombre
+de nadie. Y el lote, en este modo, es solo lo que nombra `$ARGUMENTS`; si no nombra nada, lo que no
+tiene evidencia ni es de un lote abierto: una pantalla firmada que nadie nombró no se reabre por una
+intención que escribiste tú.
 
 - **¿Qué quieres arreglar?** No «hazlo bonito»: qué falla hoy —se pierde el usuario, no se ve
   la acción principal, hay tres formas de hacer lo mismo—.
@@ -172,10 +188,10 @@ aquí: ¿hay algún paso de un recorrido que ninguna unidad cubre? No lo arregle
 
 ## 4. Pedir el diseño
 
-**Una sola vez, con todo el lote.** Quién diseña lo elige la persona entre lo que tenga esta
-sesión —mira tus skills y herramientas—: Claude Design —la skill `design` con sus herramientas
-de artefactos—, `impeccable`, o maquetas HTML que escribes tú y ella abre. **Con Claude Design
-e `impeccable`, recomienda los dos juntos**: `impeccable` fija la dirección y el estilo, y
+**Una sola vez, con todo el lote.** Quién diseña lo elige la persona entre lo que tenga esta sesión
+—mira tus skills y herramientas—: Claude Design —las herramientas del servidor `claude-artifacts`, o
+la skill `design` si está—, `impeccable`, o maquetas HTML que escribes tú y ella abre. **Con Claude
+Design e `impeccable`, recomienda los dos juntos**: `impeccable` fija la dirección y el estilo, y
 Claude Design los baja a cada pantalla. Pregúntalo una vez, con lo que da cada uno y tu
 recomendación; si solo hay uno, dilo y sigue con él. Dale —a cada uno, si son dos—, por pantalla:
 
@@ -221,7 +237,8 @@ tiene criterios, con uno nuevo al final.
 se abre sola en un navegador no sirve de contrato. Si lo que te dieron no lo es, llévalo tú a
 HTML plano. Los tokens y las hojas compartidas se materializan una vez, no por pantalla.
 
-**Nada de lo que había se pierde: antes de escribir encima, archívalo.**
+**Nada de lo que había se pierde: antes de escribir encima, archívalo.** Si la carpeta de hoy ya
+existe y es de otro rediseño, con sufijo: `-b`.
 
 ```
    el design_ref apuntaba a un HTML de design/   se copia a history/design-<fecha>/, y el
@@ -230,7 +247,9 @@ HTML plano. Los tokens y las hojas compartidas se materializan una vez, no por p
                                                  La sección no se borra del blueprint: es una
                                                  regla; lo que cambia es que el design_ref
                                                  deja de apuntarla
-   ficheros de design/ que no cita nadie         a history/design-<fecha>/. Nunca se borran
+   ficheros de design/ que no cita nadie         a history/design-<fecha>/. Nunca se borran. Los
+                                                 que nombra el result.txt de esta pasada, no:
+                                                 son suyos, aún sin cablear
 ```
 
 **Si el `design_ref` cambia de destino, dilo**: es un cambio de contrato aunque diga lo mismo,
@@ -276,9 +295,10 @@ a la persona antes del commit, con tu propuesta; lo que decida, a su fichero y a
   `sin_design_ref:`.
 - **El campo `design_ref` de cada unidad del lote**, y nada más de su fichero: si hubo que
   tocarle algo de lo que declara, algo del lote era producto y no debía estar aquí.
-- **Commit** `design-ref: <qué>` con `design/`, `history/design-<fecha>/`, `DECISIONS.md` y
-  esas cabeceras, ruta a ruta. Este commit enciende la señal de blueprint sin reconciliar, a
-  propósito: si la sesión muere aquí, esa señal es lo que hace que alguien lo reconcilie.
+- **Commit** `design-ref: <qué>` con `design/`, `history/design-<fecha>/`, `DECISIONS.md`, esas
+  cabeceras y la carpeta `evidence/DESIGN-…` de la pasada, ruta a ruta. Este commit enciende la
+  señal de blueprint sin reconciliar, a propósito: si la sesión muere aquí, esa señal es lo que hace
+  que alguien lo reconcilie.
 - **Y `/reslice`, ahora**: invoca `anystack:reslice` con la herramienta `Skill` y síguelo entero. Entre cablear
   el `design_ref` y retirar la prueba no puede haber un momento con una unidad firmada sobre
   evidencia que ya no prueba nada.
