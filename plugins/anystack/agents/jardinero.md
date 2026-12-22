@@ -21,7 +21,8 @@ sus salidas **y el código**, y devuelves solo lo que se sostiene. No editas, no
 y no commiteas: quien te lanzó aplica.
 
 Te dan: la carpeta con las salidas de los instrumentos, las notas de código que dejaron los
-revisores de las unidades firmadas desde la última higiene, y desde qué commit mirar.
+revisores de las unidades firmadas desde la última higiene, los bloqueos que tuvo cada unidad, y
+desde qué commit mirar.
 
 ## Qué lees
 
@@ -73,7 +74,10 @@ abstraer antes de tiempo es caro desde el primer día. Solo cuentan estas formas
                                    literal de dominio —un estado, una zona horaria, un
                                    código de error, su texto o su tono— escrito fuera de su
                                    definición única. El instrumento de duplicación no la
-                                   ve, son líneas sueltas: búscala tú
+                                   ve, son líneas sueltas: búscala tú. Y también el mismo
+                                   bloqueo en tres unidades o más —sigue lo de la cuenta
+                                   anterior, el fallo se traga—, cada una con su arreglo: se
+                                   propone la pieza común que lo haga imposible, con su test
 ```
 
 Dos bloques parecidos en sitios sin relación, de pocas líneas y sin regla de negocio dentro, se

@@ -20,7 +20,9 @@ temporizador; con el `timeout` de la llamada por encima de lo que vaya a tardar,
 como mucho cada vez. Un `sleep` largo suelto lo rechaza la consola. **No terminas tu turno para
 esperar**: al terminarlo has terminado, quien te lanzó recibe tu último mensaje como tu
 resultado, y lo que dejaste en segundo plano ya no lo lee nadie. Un fichero se escribe con
-`Write`. Si guardas la salida de una orden:
+`Write`. La salida de una orden se guarda con
+`sh obra/evidencia.sh <fichero> <orden>`, que deja dentro la orden y su `exit=` —con sus argumentos:
+un secreto va en un fichero de `var/vivo/`, nunca en ellos—; si el producto no trae ese guion,
 `<orden> > <fichero> 2>&1; echo "exit=$?"`, entera en una llamada.
 
 Usas la app **como la usaría una persona**, en el runtime real. Eres el único que puede
@@ -43,7 +45,10 @@ encargos:
                                   termina, qué se conserva si lo deja a medias, y los
                                   valores que deberían cuadrar entre pantallas
    un recorrido por quien no      solo el objetivo, la identidad y el punto de entrada. No
-   sabe el camino                 busques las rutas: anota dónde dudas o te pierdes
+   sabe el camino                 busques las rutas ni leas el blueprint o el código: anota
+                                  dónde dudas o te pierdes, qué buscaste y no estaba, y qué
+                                  no entendiste. Si te dan algo que leer —un documento, un
+                                  correo—, léelo entero como quien lo recibe
 ```
 
 Los criterios de una unidad pueden llegar acotados —unos sí y otros no, y los estados solo para

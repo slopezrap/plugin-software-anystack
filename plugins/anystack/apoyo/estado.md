@@ -67,8 +67,9 @@ Detalle: evidence/SCR-013/result.txt
   cursor, al calcular el frente (`/build-loop` §1), si tiene más de una, enséñaselo a la persona
   —cuántas y cuáles, en su orden— y pregúntale cuántas: cada una es una `/build-unit` entera,
   con su prueba en vivo y sus revisores, y el contrato escribe los criterios de todas antes de
-  la primera. En modo autónomo (`decidir.md` §8) no se pregunta: `tope: 1`, la oleada más
-  corta, dicho en su resumen. Sin respuesta no se construye nada: antes de preguntar, si no hay ningún commit
+  la primera. En modo autónomo (`decidir.md` §8) no se pregunta: `tope: 3`, dicho en su resumen: el
+  contrato, la higiene y el cierre cuestan casi lo mismo con una unidad que con tres. Sin respuesta
+  no se construye nada: antes de preguntar, si no hay ningún commit
   `<ID>: …` en `desde`..HEAD, borra el cursor —`/build-loop <n>` vuelve a empezar—, y con su
   respuesta escríbelo otra vez igual, con ese `tope`. Con el `frente` ya escrito, un número
   menor que su largo lo acorta y pasa a ser su `tope`: se le quitan del final, hasta que quede
@@ -117,8 +118,9 @@ encuentre. Se escribe según ocurre, no al final.
                     de arreglos, cualquiera, con su DEC-nnn si va también a DECISIONS.md
    pendiente:       lo que no se pudo comprobar, dicho como pendiente
    reconstrucción:  la unidad ya estuvo firmada: de qué firma viene, qué la reabrió y si se
-                    rehace entera o acotada; las siguientes, qué se prueba en vivo o que pasó
-                    a entera (skills/build-unit/retirar-prueba.md §Rehacer)
+                    rehace entera o acotada; las siguientes, qué se prueba en vivo, que tocó
+                    código compartido (`con costura:`) o que pasó a entera
+                    (skills/build-unit/retirar-prueba.md §Rehacer)
    rehace:          a media obra cambió algo suyo: el DEC-nnn que lo dice, y qué. Las `capa:` de
                     antes son historia (skills/build-unit/SKILL.md §El cursor)
    retomada:        TERMINAL. Una unidad bloqueada que se vuelve a abrir

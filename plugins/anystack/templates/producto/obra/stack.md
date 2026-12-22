@@ -157,9 +157,11 @@ aquí va su llamada.
 - Se usan estas órdenes, no alternativas inventadas, y una orden no se adivina: si falta, se
   saca del proyecto —su fichero de paquetes, su `Makefile`— y se escribe aquí; si no se
   encuentra, la unidad se bloquea nombrándola.
-- **La salida de test, build y lint va a un fichero**, entera, en `evidence/<ID>/<orden>.log`,
-  con `echo "exit=$?"` justo detrás. El fallo se lee de ahí: una orden que falla vuelve
-  recortada, y lo copiado de la pantalla no es la salida tal cual.
+- **La salida de test, build y lint va a un fichero**, entera, con
+  `sh obra/evidencia.sh evidence/<ID>/<nombre>.log <orden>`: escribe la orden exacta en la primera
+  línea —con sus argumentos: ahí, ningún secreto— y su `exit=` en la última, y sale con su código.
+  El fallo se lee de ahí: una orden que falla vuelve recortada, y lo copiado de la pantalla no es la
+  salida tal cual.
 - **Un artefacto que no puede decir de dónde viene no es evidencia.** Empieza por la orden
   exacta que lo produjo, y su código de salida es el de la orden, nunca el del final de una
   tubería.

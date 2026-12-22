@@ -170,7 +170,8 @@ con el cambio exacto, para que lo aplique la persona.
   «la construye la primera unidad que decide con la hora». Un runner de test por capa:
   `/build-unit` cierra cada capa probándola. Las de higiene: `<COMMAND_DUPLICATION>`
   —`jscpd` vale para casi cualquier lenguaje— y `<COMMAND_DEAD_CODE>`, la herramienta de código
-  muerto de este lenguaje, las dos con salida a fichero y sin umbrales.
+  muerto de este lenguaje, las dos con salida a fichero y sin umbrales. Y la de la suite entera, en
+  paralelo si su corredor lo admite y cada test se aísla: se corre muchas veces por unidad.
 - **Patrones**: los del paso 3, una línea cada uno con su `DEC-nnn`; sin ninguno, «ninguno
   todavía». La del reloj, siempre: dónde vivirá, con su `DEC-nnn`, o «no aplica», sin él, si
   nada decide con la hora o el objetivo es remoto. Y debajo, los «Ficheros de registro» que ya

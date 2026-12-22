@@ -29,7 +29,9 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
 - **Los nombres con tilde**: `git config core.quotepath false`, para que git los escriba tal cual.
   Si no, una ruta copiada de `git status` a otra orden no casa con nada, y sale vacío sin error.
 - **¿Ya corrió?** Si existen `blueprint/README.md`, `obra/stack.md` y `.claude/settings.json`:
-  completa lo que falte de los pasos 2 y 3, dilo, y sigue en el 4.
+  completa lo que falte de los pasos 2 y 3, dilo, y sigue en el 4. Con una obra en marcha —un
+  `AHORA.md`, o una `evidence/<ID>/` sin commitear—, lo que haya sin commitear es de esa unidad: no va
+  al commit `punto de partida` del paso 5.
 - **¿Hay ya código de producto?** Dilo y sigue: qué se hace con él lo decide `/blueprint`.
   Apunta lo que haya sin commitear: va a su propio commit en el paso 5.
 - **¿Habrá pantallas?** Si `$ARGUMENTS` no lo dice, pregunta solo eso: web, móvil, las dos o
@@ -42,6 +44,7 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
 | `CLAUDE.md` | `CLAUDE.md` |
 | `obra/stack.md` | `obra/stack.md` |
 | `obra/stack-infra.md` | `obra/stack-infra.md` |
+| `obra/evidencia.sh` | `obra/evidencia.sh` |
 | `rules/testing.md` | `.claude/rules/testing.md` |
 | `rules/engines-pipelines.md` | `.claude/rules/engines-pipelines.md` |
 | `settings.json` | `.claude/settings.json` |

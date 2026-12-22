@@ -81,7 +81,7 @@ terceros. Las del producto se añaden detrás, con su fecha.
   `CONNECTION_CLOSED`, sin nada que apunte a la causa. Por eso los servidores de `.mcp.json`
   fijan `npm_config_registry` al registro público, solo para esos procesos.
 - **zsh: `PIPESTATUS` no existe**, y un guarda en rojo queda grabado en verde. Es `pipestatus`,
-  en minúscula y desde 1. Mejor no usar tubería: salida a fichero y `echo "exit=$?"` detrás.
+  en minúscula y desde 1. Mejor no usar tubería: `sh obra/evidencia.sh <fichero> <orden>`.
 - **Dos proyectos, un perfil de Chrome → «el navegador está ocupado».** `chrome-devtools-mcp`
   usa por defecto un solo perfil compartido, y solo un navegador puede usarlo a la vez. Aquí va
   con `--isolated`: un perfil temporal y un navegador limpio en cada corrida, sin estado de la

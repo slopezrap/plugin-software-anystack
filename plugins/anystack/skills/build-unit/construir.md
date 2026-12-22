@@ -69,14 +69,15 @@ en ella.
   conjunto no se rehace: copia ese fichero de `history/<ID>/<la fecha más reciente>/` a la
   carpeta nueva; si cambió una regla del motor, el mismo encargo solo para ella, y su respuesta
   se añade debajo y al conjunto, provisional.
-- **El reloj del producto**, si `obra/stack.md` dice que su orden «la construye la primera
-  unidad que decide con la hora» y un criterio de ésta decide con la hora del servidor o de la
-  app —un plazo, una caducidad, una cuota, un horario, la espera de un reintento; no una marca
-  de hora ni una línea de registro—: lo construyes ahora. Lo que decide con la hora la lee de él
-  y espera con él —un núcleo puro la recibe por parámetro—; su orden corre aparte, como dice su
-  comentario en `stack.md`; y un test con la configuración de producción prueba que allí no
-  arranca movido. La orden la pones ya en «Órdenes canónicas» —`validate-runtime` la lee de
-  ahí en el paso 5—, y se commitea con la unidad, en el paso 10.
+- **El reloj del producto**, si `obra/stack.md` dice que su orden «la construye la primera unidad
+  que decide con la hora» y un criterio de ésta decide con la hora del servidor o de la app —un
+  plazo, una caducidad, una cuota, un horario, la espera de un reintento; no una marca de hora ni
+  una línea de registro—: lo construyes ahora. Lo que decide con la hora la lee de él y espera con
+  él —un núcleo puro la recibe por parámetro—; su orden corre aparte, como dice su comentario en
+  `stack.md`; y un test con la configuración de producción prueba que allí no arranca movido. Y los
+  tests, con el mismo reloj: una fecha escrita a mano junto a la hora de verdad pasa hoy y falla
+  dentro de un mes, cuando nadie la mira. La orden la pones ya en «Órdenes canónicas»
+  —`validate-runtime` la lee de ahí en el paso 5—, y se commitea con la unidad, en el paso 10.
 - Si el proyecto no existe, esta unidad crea el esqueleto, solo lo que ella necesita, en las
   carpetas que fijó `/init-build`.
 - Si al escribir tests, un motor o un flujo sus reglas —`.claude/rules/testing.md`,
@@ -93,10 +94,11 @@ en ella.
 ```
 
 Es una ayuda para leer, no un veredicto: solo dice que la cita existe, y si el test afirma el
-criterio lo juzga `review-unit`. Por cada criterio vivo —no uno «anulado»; en una
-reconstrucción, también los que no se rehacen— sin cita en un test —un comentario en el código o
-una orden de `obra/` no cuentan—: si ya lo prueba un test —lo cite de otra forma o no—, añade
-`<ID> AC<n>` a su título, sin test nuevo; si solo puede probarlo una orden de `obra/` o la
-corrida del paso 4, su línea `correr:` lo dirá —`AC<n>: <orden> → exit=<código> (<log>)`—, y lo
-juzga `review-unit`; si no, escribe ahora su test, que lo cite como pide `SKILL.md` §3, y míralo
-en rojo una vez (`.claude/rules/testing.md`).
+criterio lo juzga `review-unit`. Léelos juntos ahora, el criterio entero al lado de su test: cada
+entrada, cada número, cada caso y cada «si…» que nombra lleva su aserción. Uno probado a medias es
+de lo que más bloquea. Por cada criterio vivo —no uno «anulado»; en una reconstrucción, también los
+que no se rehacen— sin cita en un test —un comentario en el código o una orden de `obra/` no
+cuentan—: si ya lo prueba un test —lo cite de otra forma o no—, añade `<ID> AC<n>` a su título, sin
+test nuevo; si solo puede probarlo una orden de `obra/` o la corrida del paso 4, su línea `correr:`
+lo dirá —`AC<n>: <orden> → exit=<código> (<log>)`—, y lo juzga `review-unit`; si no, escribe ahora
+su test, que lo cite como pide `SKILL.md` §3, y míralo en rojo una vez (`.claude/rules/testing.md`).

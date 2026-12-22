@@ -73,9 +73,9 @@ pasadas no son unidades (`estado.md` §2). Cuenta, corto:
   causaron —el `reopens:` que las nombra—. Dos reglas que se pisan la reconstruyen por turnos, y
   cuál gana lo decide una persona.
 - Si dos o más unidades firmadas no aparecen en la línea `alcance:` de ninguna pasada
-  `evidence/AUDIT-*` (`estado.md` §2): nómbralas —si pasan de diez, di cuántas y de cuál a
-  cuál—. No las ha mirado nadie juntas, y `/audit-product` con sus IDs es candidato a siguiente
-  orden.
+  `evidence/AUDIT-*` posterior a su última firma (`estado.md` §2) —una que se rehízo después vuelve
+  a contar, salvo las del repaso, abajo—: nómbralas —si pasan de diez, di cuántas y de cuál a cuál—.
+  No las ha mirado nadie juntas, y `/audit-product` con sus IDs es candidato a siguiente orden.
 - Si hay unidades **pendientes de repaso** (`estado.md` §5): el candidato para ésas es
   **`/audit-product repaso <IDs>`**, no otra pasada entera.
 

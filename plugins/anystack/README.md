@@ -29,8 +29,8 @@ Then, in an empty git repository, run `/anystack:arranque`.
    commands in `obra/stack.md` and shows the irreversible decisions.
 5. **`/anystack:design-ref`** designs or redesigns screens; the person approves them screen by
    screen, and each one becomes a standalone HTML mockup in `design/screens/`.
-6. **`/anystack:build-loop <n>`** builds a wave of up to *n* units: it writes and cross-checks
-   each unit's acceptance criteria, then runs **`/anystack:build-unit`** for each one — code
+6. **`/anystack:build-loop <n>`** builds a wave of up to *n* units —three, in autonomous mode, if you
+   do not say how many—: it writes and cross-checks each unit's acceptance criteria, then runs **`/anystack:build-unit`** for each one — code
    and tests layer by layer, the full suite, a live test of the real app, review by agents that
    did not write the code, at most two rounds of fixes, and a signed commit. It ends with
    **`/anystack:higiene`** and a summary, and pushes — with `Modo: con pausas`, it first asks

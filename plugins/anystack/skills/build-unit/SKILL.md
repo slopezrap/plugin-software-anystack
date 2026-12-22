@@ -236,12 +236,20 @@ que tenía se quita.
 ## 4. Correr
 
 La comprobación de conjunto: `<COMMAND_TEST>`, `<COMMAND_BUILD>`, `<COMMAND_LINT>` y
-`<COMMAND_SMOKE>`, cada una con su salida como manda la «Política de evidencia» de `stack.md`,
-y las órdenes que el paso 3 deja a `correr:`.
-El código de salida es el hecho. Lo que falle aquí sin haber fallado capa a capa es de
+`<COMMAND_SMOKE>`, cada una con su salida como manda la «Política de evidencia» de `stack.md`, y las
+órdenes que el paso 3 deja a `correr:`. Con
+`sh obra/evidencia.sh evidence/<ID>/<nombre>.log <orden>`, que deja dentro la orden exacta y su
+`exit=`: es lo que `review-unit` pide a un registro. Si el producto es de antes y no lo trae,
+cópialo tal cual de `${CLAUDE_PLUGIN_ROOT}/templates/producto/obra/evidencia.sh`; va en el commit de
+esta unidad. El código de salida es el hecho. Lo que falle aquí sin haber fallado capa a capa es de
 integración: arréglalo donde esté, con los tres intentos —salvo un rojo esperado:
-`retirar-prueba.md`—. En una reconstrucción acotada, al
-acabar, el código compartido y qué se prueba en vivo: `retirar-prueba.md` §Rehacer.
+`retirar-prueba.md`—. En una reconstrucción acotada, al acabar, el código compartido y qué se prueba
+en vivo: `retirar-prueba.md` §Rehacer.
+
+Y antes de evaluar, el tamaño de los ficheros que son tuyos: `grep -c -H '' <fichero> <fichero> …`.
+El que pasa de unas cuatrocientas líneas y mezcla cosas se parte ahora, como dice `construir.md`, y
+las cuatro órdenes otra vez: los revisores leen ya el definitivo, y después de firmar es de la
+higiene, que casi siempre lo aplaza.
 
 ## 5. Probar en vivo
 
@@ -258,10 +266,10 @@ mira otra vez el código compartido.
 ## 6. Evaluar — una vez, todos a la vez, unidad congelada
 
 Abre `evaluar.md` y síguelo de aquí al paso 9: dice cómo se lanzan, en un solo mensaje,
-`anystack:review-unit`, `/code-review`, `/security-review` si toca una frontera y `/fit-unit`
-—no en una reconstrucción acotada—, que aquí solo mira; y qué se hace con lo que vuelve.
-**Mientras leen, no toques la unidad**, y espera a todos antes del triaje (`evaluar.md`
-§Mientras leen).
+`anystack:review-unit`, `/code-review`, `/security-review` si toca una frontera y `/fit-unit` —en
+una reconstrucción acotada, solo si tocó código compartido—, que aquí solo mira; y qué se hace con
+lo que vuelve. **Mientras leen, no toques la unidad**, y espera a todos antes del triaje
+(`evaluar.md` §Mientras leen).
 
 ## 7. Triaje
 

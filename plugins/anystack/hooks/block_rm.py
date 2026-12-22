@@ -396,7 +396,13 @@ def orden_destructiva(palabras, hondura, tras_envoltorio=False):
             orden_destructiva(resto[k + 1:], hondura)
             for k, p in enumerate(resto) if p in ("-exec", "-execdir", "-ok", "-okdir")
         )
+    if orden == "evidencia.sh":  # obra/evidencia.sh <fichero> <orden>, del molde: corre lo que le sigue
+        return desde_cada(resto[1:], hondura)
     if orden in CONSOLAS or orden in ("su", "npx"):
+        guion = next((k for k, p in enumerate(resto) if not p.startswith("-")), len(resto))
+        con_c = any(re.fullmatch(r"-[A-Za-z]*c[A-Za-z]*|--command", p) for p in resto[:guion])
+        if guion < len(resto) and not con_c and nombre(resto[guion]) == "evidencia.sh":
+            return orden_destructiva(resto[guion:], hondura)
         if orden == "npx":  # su -c va antes del programa: npx jest -c es el de jest
             resto = resto[:next((k for k, p in enumerate(resto) if not p.startswith("-") and resto[k - 1] != "-c"), len(resto))]
         for k, p in enumerate(resto):

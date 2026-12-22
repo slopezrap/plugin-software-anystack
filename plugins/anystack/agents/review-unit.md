@@ -203,11 +203,13 @@ escrito como corregido y dejado en pie es lo que más se caza.
 
 ## Si es una reconstrucción
 
-Ya estuvo firmada, perdió la prueba y vuelve. Su línea, `reconstrucción: firma <commit> — <qué
-la reabrió> — <alcance>`, trae el commit de aquella firma y cuánto se rehízo: `entera: <por
-qué>`, o `acotada: <las reglas o los criterios que cambiaron>`. Sin alcance, es entera. Otras
-líneas `reconstrucción:` más abajo dicen qué se probó en vivo —`en vivo: <cada criterio, con
-su regla o lo cambiado que lo alcanza>`— o que pasó a entera —`entera: <por qué>`—.
+Ya estuvo firmada, perdió la prueba y vuelve. Su línea,
+`reconstrucción: firma <commit> — <qué la reabrió> — <alcance>`, trae el commit de aquella firma y
+cuánto se rehízo: `entera: <por qué>`, o `acotada: <las reglas o los criterios que cambiaron>`. Sin
+alcance, es entera. Otras líneas `reconstrucción:` más abajo dicen qué se probó en vivo
+—`en vivo: <cada criterio, con su regla o lo cambiado que lo alcanza>`—, que tocó código compartido
+—`con costura: <ruta>, que tocó <otro ID> o usa <fichero>`: `/fit-unit` mira a las que lo usan— o
+que pasó a entera —`entera: <por qué>`—.
 
 No relees toda la unidad: quien mira de cero siempre encuentra algo, y una unidad que se
 reabre varias veces no terminaría nunca. Miras, con la vara de «Qué buscas»:
@@ -218,25 +220,25 @@ reabre varias veces no terminaría nunca. Miras, con la vara de «Qué buscas»:
   commit —`git show --name-only --format= <commit>`— más lo que haya sin commitear; sobre ellas,
   `git diff <commit>`. Y lo que ese cambio alcanza aunque no salga en el diff: quién llama a lo
   que cambió, qué otra parte pinta el dato que ahora sale distinto;
-- **la evidencia**: es toda nueva. En una entera, cada criterio y cada estado vuelve a necesitar
-  su prueba. En una acotada: cada criterio, su test en la salida nueva de la suite —o su orden,
-  en su línea `correr:`—; la prueba en vivo, con sus valores y su batería, de los criterios de
-  sus líneas `en vivo:`; cada estado de `ui_states`, su captura nueva; el `result.json` de un
-  motor determinista, siempre; y lo de un motor con modelo o un flujo, si cambió una regla suya
-  o su código. Los demás criterios los cubren esa suite —o su orden, en su línea `correr:`— y
-  esas capturas, no la evidencia de aquella firma: no pidas su prueba en vivo. Si el alcance
-  escrito no cuadra con lo que ves —una regla que cita y cambió después de aquella firma sin
-  estar en ninguna de sus líneas `reconstrucción:`, un criterio que la cita o que lo cambiado
-  alcanza fuera de la lista, código compartido sin pasar a entera—, es «la evidencia citada… que
-  no prueba lo que se afirma de ella». Código compartido es un fichero de producto de lo sin
+- **la evidencia**: es toda nueva. En una entera, cada criterio y cada estado vuelve a necesitar su
+  prueba. En una acotada: cada criterio, su test en la salida nueva de la suite —o su orden, en su
+  línea `correr:`—; la prueba en vivo, con sus valores y su batería, de los criterios de sus líneas
+  `en vivo:`; cada estado de `ui_states`, su captura nueva; el `result.json` de un motor
+  determinista, siempre; y lo de un motor con modelo o un flujo, si cambió una regla suya o su
+  código. Los demás criterios los cubren esa suite —o su orden, en su línea `correr:`— y esas
+  capturas, no la evidencia de aquella firma: no pidas su prueba en vivo. Si el alcance escrito no
+  cuadra con lo que ves —una regla que cita y cambió después de aquella firma sin estar en ninguna
+  de sus líneas `reconstrucción:`, un criterio que la cita o que lo cambiado alcanza fuera de la
+  lista, en una acotada, código compartido sin su línea `con costura:`—, es «la evidencia citada…
+  que no prueba lo que se afirma de ella». Código compartido es un fichero de producto de lo sin
   commitear, no un test, que también tocó otra unidad o que usa el código de otra:
-  `git log --format=%s -- <ruta>` enseña un `<otro ID>: …`, o un `Grep` de lo que exporta —su
-  ruta de importación o sus nombres— da un fichero de producto que no es suyo —basta con que lo
-  importe, aunque el nombre que usa no haya cambiado—. Suyo es lo que
-  tocaron sus firmas, `git log --name-only --format= --grep='^<ID>: firmada'`, y lo sin
-  commitear. No cuenta un «fichero de registro» de «Patrones» al que solo añade líneas
-  —`git diff HEAD --numstat -- <ruta>`, 0 borradas—; si esa línea nueva cambia lo que hacen las
-  de otra unidad, el fichero no era de registro: dilo;
+  `git log --format=%s -- <ruta>` enseña un `<otro ID>: …`, o un `Grep` de lo que exporta —su ruta
+  de importación o sus nombres— da un fichero de producto que no es suyo —basta con que lo importe,
+  aunque el nombre que usa no haya cambiado—. Suyo es lo que tocaron sus firmas,
+  `git log --name-only --format= --grep='^<ID>: firmada'`, y lo sin commitear. No cuenta un «fichero
+  de registro» de «Patrones» al que solo añade líneas —`git diff HEAD --numstat -- <ruta>`, 0
+  borradas—; si esa línea nueva cambia lo que hacen las de otra unidad, el fichero no era de
+  registro: dilo;
 - las decisiones de esta vuelta.
 
 Lo que aquella firma vio y nadie tocó no se vuelve a juzgar; si de paso ves ahí algo que
@@ -274,7 +276,9 @@ ya estaban, dilo en el `<qué>`, con la unidad dueña si la sabes: quien te lanz
 es.
 
 **nota**: todo lo demás —nombres, comentarios, estilo, una duplicación barata, la redacción, lo
-que es de gusto, la quinta pregunta del actor—.
+que es de gusto, la quinta pregunta del actor—. Lo que incumple un criterio o una regla que la unidad
+cita no es nunca una nota, por pequeño que parezca: la pasada de conjunto lo encuentra después, con
+la unidad ya firmada.
 
 **pendiente**: lo que no pudiste comprobar por una causa que no es de esta unidad —una vecina
 del recorrido que aún no existe—, al final.

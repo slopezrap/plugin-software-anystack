@@ -34,7 +34,7 @@ orquestador funcionó. Del periodo:
    firmadas               git log --grep ': firmada —'                       por unidad
    re-firmas              las unidades con más de un commit de firma, qué las reabrió y
                           cuánto se rehizo: sus líneas `reconstrucción:` —entera o acotada, y
-                          cuáles pasaron a entera por código compartido—
+                          cuáles tocaron código compartido (`con costura:`)—
    pruebas retiradas      lo que entró en history/, y por qué: una regla reescrita, un
                           rediseño, un «no» a una irreversible, una pasada de conjunto; y
                           si las mismas unidades caen en pasadas seguidas

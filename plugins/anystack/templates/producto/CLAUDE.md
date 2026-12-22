@@ -81,10 +81,9 @@ No hay tabla de unidades: el mapa se calcula del blueprint y de `evidence/`.
   largo suelto lo rechaza la consola— y el `timeout` de la llamada por encima, diez minutos
   como mucho cada vez. Un subagente no termina su turno para esperar: al terminarlo ha
   terminado, y lo que dejó en segundo plano ya no lo lee nadie. Por eso un subagente que vuelve
-  ha terminado, diga lo que diga; si dice que espera, continúalo con `SendMessage`. La otra
-  excepción a una orden por llamada es la forma de la evidencia,
-  `<orden> > evidence/<ID>/<orden>.log 2>&1; echo "exit=$?"`
-  (`obra/stack.md`), entera en una llamada: un `echo` suelto ya no da el código de esa orden.
+  ha terminado, diga lo que diga; si dice que espera, continúalo con `SendMessage`. La salida
+  que es evidencia se guarda con `sh obra/evidencia.sh evidence/<ID>/<nombre>.log <orden>`
+  (`obra/stack.md`): una sola orden, que deja en el registro la orden exacta y su código de salida.
 - Sin ramas: todo va a `main` local, que sube una vez por oleada. **Nunca `git add -A` ni
   `--amend`**: se commitea ruta a ruta lo propio, y un commit hecho no se reescribe.
 

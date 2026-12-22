@@ -109,9 +109,9 @@ si ya es `higiene` o `subir`.
   `anystack:reslice` con la herramienta `Skill` y síguelo entero antes de calcular el frente: un
   reslice lo cambia.
 - **El frente**: el que define `estado.md` §3, en su orden y hasta el tope; sin él, pregunta
-  (`estado.md` §1) —en modo autónomo no: `tope: 1`, y el resumen lo dice—. La fundación que abrió la unidad retomada arriba —su `<ID>: abre <otra>` ya
-  está en `desde`..HEAD— no entra: entra en la siguiente. Las bloqueadas sin resolver no se
-  reintentan solas. Di lo que queda fuera y por qué.
+  (`estado.md` §1) —en modo autónomo no: `tope: 3`, y el resumen lo dice—. La fundación que abrió la
+  unidad retomada arriba —su `<ID>: abre <otra>` ya está en `desde`..HEAD— no entra: entra en la
+  siguiente. Las bloqueadas sin resolver no se reintentan solas. Di lo que queda fuera y por qué.
 - **Si el frente está vacío** y hay commits sin subir —`git log origin/main..HEAD`; con remoto
   y sin `origin/main`, todos; sin remoto, los de después de la última oleada cerrada, o todos
   si no hay ninguna (`estado.md` §5)—, la oleada no construye pero sigue: directa al paso 4. Si
@@ -304,10 +304,13 @@ rojo nombrado. Si el rojo es del instrumento, relánzalo. Y si subir despliega,
 
 Cierra: borra `AHORA.md`. Y la siguiente orden:
 
-- si la oleada firmó dos unidades o más, `/anystack:audit-product <IDs>`: cada una se firmó
-  mirando la suya, y lo que la oleada dejó entre ellas no lo ha mirado nadie. Las que volvían de
-  una pasada de conjunto —el repaso pendiente de `estado.md` §5— no cuentan para esas dos: para
-  ésas, aunque sea una, `/anystack:audit-product repaso <IDs>`;
+- si hay dos firmadas o más, de esta oleada o de las de antes, que ninguna pasada de conjunto
+  posterior a su última firma lleva en su `alcance:` —la primera línea de cada
+  `evidence/AUDIT-*/result.txt`, como las cuenta `/status`—, `/anystack:audit-product <esas IDs>`:
+  cada una se firmó mirando la suya, y lo que hay entre ellas no lo ha mirado nadie. Con oleadas de
+  una unidad, contando solo las de ésta no tocaría nunca. Las que volvían de una pasada de conjunto
+  —el repaso pendiente de `estado.md` §5— no cuentan para esas dos: para ésas, aunque sea una,
+  `/anystack:audit-product repaso <IDs>`;
 - si no, `/anystack:build-loop` otra vez, si se desbloqueó algo; o `/anystack:status`.
 
 Y para.

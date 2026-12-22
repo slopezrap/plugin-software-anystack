@@ -93,9 +93,22 @@ se toca: lo decidió el diseño aprobado, y si está mal, es de `/design-ref`.
 
 ## 4. `anystack:validate-runtime`, uno por plataforma
 
-Lánzalo con la sesión en la raíz del repo: su memoria cuelga de la carpeta de trabajo, y desde
-otra la escribe donde nadie la vuelve a leer. Empieza sin contexto: lo que no le pases, no lo
-sabe. Dale:
+**Antes, a ciegas**, si la unidad es nueva o se rehace entera y tiene pantalla: una vez, en el paso
+5 y no en una vuelta de arreglos, en una sola plataforma, su encargo «por quien no sabe el camino».
+Dale solo la plataforma, el asidero del runtime vivo, cómo se obtiene su identidad, qué quiere
+conseguir el actor —«Qué consigue el actor», con sus palabras— y por dónde entra; ni criterios, ni
+rutas, ni estados. Son unos minutos, y donde se pierde, busca algo que no está o no entiende lo que
+lee es lo que después obliga a rehacer una firmada. Su respuesta, tal cual y sin capturas, en
+`evidence/<ID>/revisiones/a-ciegas.md`; si ya está, también en una `antes-<n>/`, no se repite. Lo
+que se arregla sin tocar una regla ni lo que contrata el diseño aprobado, arréglalo aquí; lo demás,
+un `hallazgo:` con lo que propones, y al resumen. Si lo que la unidad entrega se lee fuera de la
+pantalla —un documento, un correo, un informe—, lo mismo: que lo lea entero como quien lo recibe,
+sin saber cómo se hizo. Y al acabar, anota otra vez los `valor:` y las filas del punto 2: habrá
+escrito en el almacén.
+
+Después, el encargo de la unidad. Lánzalo con la sesión en la raíz del repo: su memoria cuelga de la
+carpeta de trabajo, y desde otra la escribe donde nadie la vuelve a leer. Empieza sin contexto: lo
+que no le pases, no lo sabe. Dale:
 
 - el ID, la plataforma, la ruta de la unidad y las URLs locales;
 - el asidero del runtime que arrancaste —el puerto de depuración o el DTD, no la orden de

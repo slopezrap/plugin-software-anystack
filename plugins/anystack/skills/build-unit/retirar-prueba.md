@@ -128,8 +128,6 @@ primera línea y va en ella, porque tras compactar solo queda `result.txt`:
                            nueva, no una corrección
                          · se revirtió su código: hay un `<ID>: revertida` posterior a la
                            firma (/build-loop §6)
-                         · al rehacerla toca código compartido: se ve desde el paso 4
-                           (abajo)
 
    acotada: <reglas      ninguna de ésas: lo que la reabrió nombra reglas que cita —en el
    y criterios>          `written_to` de la entrada o en su cuerpo: las de /reslice y
@@ -158,8 +156,9 @@ cambio toca:
                           comparar valores: es lo que review-unit pone junto al diseño. Un
                           criterio de borde que su test ya provoca de punta a punta no va
                           en vivo (prueba-en-vivo.md §4)
-   6 evaluar              sin /fit-unit; /security-review, si lo que cambió toca una
-                          frontera (evaluar.md)
+   6 evaluar              /fit-unit, solo si tocó código compartido (abajo);
+                          /security-review, si lo que cambió toca una frontera
+                          (evaluar.md)
 ```
 
 Si al rehacerla un test de otra unidad sale en rojo en la suite del paso 4, mira qué afirma —en una
@@ -191,11 +190,11 @@ reconstrucción solo le añade líneas: `git diff HEAD --numstat -- <ruta>` da 0
 columna, las borradas. Si cambia o borra una que ya estaba, cuenta.
 
 Suyo es lo que tocaron sus firmas, `git log --name-only --format= --grep='^<ID>: firmada'`, y
-lo que tiene sin commitear. En una acotada, míralo al acabar el paso 4. Si toca alguno, pasa a
-entera —el paso 5 entero, y `/fit-unit`, que es quien visita a las firmadas que usan lo que
-cambió—, y lo dice otra línea: `reconstrucción: entera: <ruta>, que tocó <otro ID> o usa
-<fichero>`. Si no, qué se prueba en vivo y por qué, en otra línea antes del paso 5; la primera
-no se reescribe:
+lo que tiene sin commitear. En una acotada, míralo al acabar el paso 4. Tocar alguno no la hace
+entera: lo de esta unidad que ese cambio alcanza va en vivo con lo demás, y a las firmadas que lo
+usan las visita `/fit-unit` en el paso 6. Lo dice otra línea: `reconstrucción: con costura: <ruta>,
+que tocó <otro ID> o usa <fichero>`. Y siempre, qué se prueba en vivo y por qué, en otra línea antes
+del paso 5; la primera no se reescribe:
 
 ```
    reconstrucción: en vivo: <cada criterio, con la regla que cita o lo cambiado que lo alcanza>
@@ -204,15 +203,15 @@ no se reescribe:
 No lista los criterios de borde que su test ya provoca de punta a punta (`prueba-en-vivo.md`
 §4): ésos no van en vivo.
 
-Si después cambia lo que hay que probar —el paso 5 o un arreglo cambian código, o se retoma con
-otra regla cambiada—, mira otra vez el código compartido y añade otra línea `en vivo:` con lo
-nuevo: ninguna se reescribe, y cuentan todas. Sin ninguna al entrar al paso 5, escríbela antes.
-Si al retomarla la reabrió algo de lo que hace entera una reconstrucción —un rediseño, un fallo
-sin regla—, pasa a entera igual, con eso como razón. Si pasa a entera en una vuelta de
-arreglos, el paso 5 entero y `/fit-unit` van en esa vuelta, con lo que `evaluar.md` §Arreglar
-vuelve a probar.
+Si después cambia lo que hay que probar —el paso 5 o un arreglo cambian código, o se retoma con otra
+regla cambiada—, mira otra vez el código compartido —si ahora lo toca, su línea `con costura:`— y
+añade otra línea `en vivo:` con lo nuevo: ninguna se reescribe, y cuentan todas. Sin ninguna al
+entrar al paso 5, escríbela antes. Si al retomarla la reabrió algo de lo que hace entera una
+reconstrucción —un rediseño, un fallo sin regla—, pasa a entera igual, con eso como razón. Si pasa a
+entera en una vuelta de arreglos, el paso 5 entero y `/fit-unit` van en esa vuelta, con lo que
+`evaluar.md` §Arreglar vuelve a probar.
 
 Las demás que citan la misma regla encuentran ese código ya cambiado y commiteado por la
-primera: su cambio no lo toca, y siguen acotadas. Por eso converge: lo compartido se rehace una
+primera: su cambio no lo toca, y van sin `/fit-unit`. Por eso converge: lo compartido se rehace una
 vez, en la primera, que lo compara con las firmadas; la costura entre las reabiertas por la
 misma regla la mira `/audit-product` tras la oleada.

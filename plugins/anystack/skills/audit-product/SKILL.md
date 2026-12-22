@@ -139,6 +139,10 @@ Con las órdenes de `obra/stack.md`, cada una con su salida a `evidence/AUDIT-<f
   tocó por cambiar la evidencia de una unidad firmada entra en el triaje. Si no hay ninguna
   posterior a la última firma del alcance, dilo: lo que sobra en el código queda sin mirar
   hasta que corra `/anystack:higiene`;
+- **los fallos que un revisor vio en una unidad que no era la suya**: las líneas `hallazgo: … —
+  nota` de los `result.txt` del alcance que dicen que algo falla y nombran a otra dueña. Allí se
+  quedaron en nota porque no tocaba arreglarlos; aquí entran en el triaje, y el que sale en dos
+  unidades o más, el primero;
 - si es web y está `impeccable`, su detector sobre todas las pantallas, como dice
   `prueba-en-vivo.md` §3. **La misma regla saltando en varias** es un componente compartido, y
   se arregla una vez en él. Lo que marque como gusto no entra al triaje: el diseño está

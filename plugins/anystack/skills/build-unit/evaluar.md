@@ -18,6 +18,8 @@ abriera otra revisión entera, la unidad no terminaría nunca.
   es —`inclinada:` con una línea que `decidir.md` §1 deje citar, o `juicio:`—; cambia la
   etiqueta, no lo decidido. Lo que aún no se commiteó se corrige ahí mismo; una línea
   `decisión:` ya commiteada, con una nueva que dice cuál corrige (`result.txt:<n>`).
+- **Cada decisión de esta unidad, contra la lista de `decidir.md` §2**: la que esté en ella, ¿lleva su
+  `irreversible: true`? Es la marca que más se olvida, y lo que una persona mira antes de subir.
 - La última suite, posterior al último cambio de código, está en verde, y la prueba en vivo del
   paso 5, hecha: no se manda a revisar lo que ya se sabe roto. «En verde», aquí y hasta el paso
   10, admite el rojo esperado de `retirar-prueba.md`, apuntado test a test.
@@ -77,11 +79,11 @@ pantalla con el de las firmadas que sacan el mismo valor, anda su tramo del reco
 por el control, y mira si lo compartido se usó entero. Corre en tu contexto: síguela tú
 mientras los otros leen. Aquí no arregla nada: lo que encuentre es un hallazgo más del triaje.
 
-En una reconstrucción acotada (`retirar-prueba.md` §Rehacer), `/fit-unit` no se lanza: no tocó
+En una reconstrucción acotada (`retirar-prueba.md` §Rehacer), `/fit-unit` se lanza solo si tocó
 código compartido —un fichero de producto de sus rutas, no un test ni un fichero de registro al
-que solo añade líneas, que también tocó otra unidad o que usa el código de otra—, y si lo
-hubiera tocado sería entera. Dilo en el triaje con una
-línea `hallazgo:`. Y `/security-review`, solo si lo que cambió toca una frontera.
+que solo añade líneas, que también tocó otra unidad o que usa el código de otra—: lo dice su línea
+`con costura:`, y mira solo a las firmadas que usan lo que cambió. Si no lo tocó, dilo en el triaje
+con una línea `hallazgo:`. Y `/security-review`, solo si lo que cambió toca una frontera.
 
 ### Mientras leen
 
@@ -132,7 +134,9 @@ la redacción, lo que es de gusto.
 ### Quién pone la etiqueta
 
 - `review-unit` trae la suya —`bloqueo`, con su condición de cierre, o `nota`—. Cópiala sin
-  rebajarla: solo cambia de dueño, abajo, un fallo que no escribió esta unidad. Sus líneas
+  rebajarla: solo cambia de dueño, abajo, un fallo que no escribió esta unidad. Subirla, sí: una
+  `nota` que dice que algo no cumple un criterio o una regla que la unidad cita es «un criterio sin
+  cumplir», la llame como la llame. Sus líneas
   `pendiente — <qué> — <por qué>` van a `result.txt` con el prefijo `pendiente:` y al resumen;
   no abren vuelta.
 - Lo que `/security-review` informa en lo que esta unidad escribió es siempre un bloqueo. Lo
@@ -162,7 +166,7 @@ la redacción, lo que es de gusto.
 
 ```
    bloqueo: <revisor> — <qué> — <fichero:línea> — cierra cuando: <el hecho observable> — abierto
-            y al arreglarlo, al final: — arreglado: <el test que lo cierra, fichero:línea>
+            y al arreglarlo, al final: — arreglado: <el test que lo cierra, fichero:línea> — antes, en rojo
    hallazgo: <revisor> — <qué> — <fichero:línea> — nota
 ```
 
@@ -177,9 +181,20 @@ una orden>`. Lo juzga `cierre`, que no lo construyó ni lo encontró.
 Antes de tocar nada, el cursor: `fase: arreglar` y la `vuelta:` que empieza, que desde ahí
 cuenta como gastada.
 
-Cada bloqueo abierto se cierra con un test: primero el que lo reproduce y falla, después el
-arreglo que lo pone en verde. Uno de evidencia se cierra produciendo la que faltaba. Cada uno,
-con los tres intentos de `SKILL.md`.
+Cada bloqueo abierto se cierra con un test: primero el que lo reproduce, **corrido y visto en rojo
+por lo que dice el bloqueo**; después, el arreglo que lo pone en verde. Anótalo en su línea, `— antes,
+en rojo`. Si su `cierra cuando:` nombra varios casos, cada uno lleva su aserción, vista caer. Es lo
+primero que mira `cierre`, y lo que más segundas vueltas abre: un arreglo bueno con un test que
+pasaría igual sin él.
+
+Si el arreglo llegó antes que el test, o lo que faltaba era solo el test, míralo caer rompiendo un
+momento la línea que prueba: a mano, con `Edit`, y otra vez en su sitio. Nunca con git, que el código
+de la unidad está sin commitear y apartaría el fichero entero. Y antes, en el cursor, `paso: rota a
+propósito <fichero:línea> — decía: <la línea>`: si la sesión muere ahí, es lo único que lo dice, y al
+retomar lo primero es reponerla. Una migración ya aplicada no se deshace para esto.
+
+Uno de evidencia se cierra produciendo la que faltaba; uno de papeles, con su marca. Cada uno, con
+los tres intentos de `SKILL.md`.
 
 ```
    ¿arreglarlo cambia lo que afirma la evidencia de otra unidad?
@@ -197,13 +212,13 @@ con los tres intentos de `SKILL.md`.
 Y en la misma vuelta, antes de pedir el cierre:
 
 1. la suite entera, con la salida a `evidence/<ID>/suite-vuelta-<n>.log`, sin pisar la del
-   paso 4;
+   paso 4; y el lint y el build, que un arreglo también los rompe;
 2. la prueba en vivo de lo que cambió en lo que se ve o se guarda: los criterios, los estados y
    lo provocado que ese cambio alcanza, con `anystack:validate-runtime` sobre el runtime recargado con
    el código nuevo. Si solo cambiaron tests, nombres o comentarios, no hace falta;
 3. la costura, si se tocó algo compartido: la comparación de `/fit-unit` para ese dato. En una
-   reconstrucción acotada, mira antes el código compartido: si lo toca, pasa a entera
-   (`retirar-prueba.md` §Rehacer).
+   reconstrucción acotada, mira antes el código compartido: si lo toca por primera vez, su línea
+   `con costura:` (`retirar-prueba.md` §Rehacer) y `/fit-unit` con las firmadas que lo usan.
 
 Sustituye la evidencia que este arreglo deja vieja por la nueva, y di en `result.txt` cuál. La
 vuelta acaba en verde, o la unidad se bloquea: no pidas el cierre con la suite en rojo.
