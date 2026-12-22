@@ -33,6 +33,10 @@
 # ANYSTACK_SINCRONIA_FORZAR=1 se salta la pregunta de si el repo está en Drive: solo para probar
 # el propio script en un repo de usar y tirar.
 
+# Lanzado con «sh», que en Mac es bash en modo POSIX, no entiende su propia sintaxis y saldría con 2, que aquí
+# es «sin comprobar»: se relanza con bash.
+if [ -z "${BASH_VERSION:-}" ] || shopt -qo posix; then exec env -u POSIXLY_CORRECT bash "$0" "$@"; fi
+
 set -u
 
 rapido=0
