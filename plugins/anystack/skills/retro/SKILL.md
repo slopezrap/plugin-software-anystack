@@ -81,10 +81,10 @@ Las fuentes, de más a menos fiable:
   (`resumen.md`);
 - **la carpeta de este proyecto en Claude Code**, bajo el `projects/` de cada carpeta de
   configuración de esta máquina: `~/.claude`, la de `CLAUDE_CONFIG_DIR` y las demás `~/.claude-*`
-  —`ls -d ~/.claude ~/.claude-*`—, porque quien trabaja con varias cuentas tiene las sesiones
-  repartidas. Di cuáles miraste. Su nombre es la ruta del repo con cada carácter que no es letra ni
-  número cambiado por `-`; ese formato no está documentado, y si no casa, es la que guarda la
-  `memory/` de este proyecto:
+  —`find ~ -maxdepth 1 -type d -name '.claude*'`—, porque quien trabaja con varias cuentas tiene las
+  sesiones repartidas. Di cuáles miraste. Su nombre es la ruta del repo con cada carácter que no es
+  letra ni número cambiado por `-`; ese formato no está documentado, y si no casa, es la que guarda
+  la `memory/` de este proyecto:
   - **`memory/`**, sobre todo las correcciones de la persona;
   - **las sesiones, los `.jsonl`**. Son grandes: **no los leas enteros**. Saca lo que escribió la
     persona en el periodo: las líneas `"type":"user"` que no son resumen de compactación

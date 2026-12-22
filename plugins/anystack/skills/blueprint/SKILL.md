@@ -29,6 +29,9 @@ Antes de escribir, abre con `Read` —y otra vez si el contexto se compacta a mi
 - `${CLAUDE_PLUGIN_ROOT}/apoyo/preguntas.md` — las preguntas que contesta un blueprint completo
   y, en el «Va a» de cada apartado, a qué fichero va su respuesta.
 
+**Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
+normal—, es `grep -rnE` y `find`, una orden por llamada.
+
 ## 1. Antes de empezar
 
 - **¿Corrió `/arranque`?** Si no existe `blueprint/README.md`, para y mándalo primero.

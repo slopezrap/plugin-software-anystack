@@ -56,16 +56,21 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
 - **`CLAUDE.md`**, si ya existe y no trae la línea `@obra/stack.md`: se le añade el molde entero al
   final, detrás de lo que ya dice, y se avisa a la persona de que lo repase. Sin él no se cargan ni
   las órdenes del proyecto ni las reglas de la obra.
-- **`.claude/settings.json`**, si ya existe, no se sustituye: se le añaden las claves del molde
-  que le falten —también las de `env` y, en `permissions.allow` y `permissions.deny`, las reglas—,
-  sin tocar las suyas.
+- **`.claude/settings.json`**, si ya existe, no se sustituye: se le añaden las claves del molde que
+  le falten —también las de `env` y, en `permissions.allow` y `permissions.deny`, las reglas—, sin
+  tocar las suyas. Salvo una: si la orden de su `statusLine` empieza como la del molde,
+  `input=$(cat);`, y nombra `oauthAccount`, la puso un molde anterior: se cambia por la de ahora, y
+  se dice. Y si su `env` lleva `DO_NOT_TRACK`, dilo: lo puso un molde anterior, y apaga también
+  `/ship` y otras funciones de Claude Code; la persona decide si lo quita.
 - **La regla de lectura.** Las skills leen sus ficheros de apoyo y sus moldes de la carpeta del
   plugin, que queda fuera del repo; sin permiso, esa lectura se deniega en cuanto la sesión se
   reanuda. El molde trae `Read(~/.claude/plugins/**)`, que cubre un plugin instalado. **Si
-  `${CLAUDE_PLUGIN_ROOT}` no cuelga de `~/.claude/plugins/`** —se cargó con `--plugin-dir`—,
-  añade una segunda regla con su ruta absoluta, que se escribe con dos barras al principio,
-  `Read(//ruta/absoluta/al/plugin/**)`, al `permissions.allow` de `.claude/settings.local.json`: es
-  una ruta de esta máquina, y no se commitea.
+  `${CLAUDE_PLUGIN_ROOT}` no cuelga de `~/.claude/plugins/`**, añade una segunda regla al
+  `permissions.allow` de `.claude/settings.local.json` —es una ruta de esta máquina, y no se
+  commitea—, con la ruta absoluta escrita con dos barras al principio. Si se cargó con
+  `--plugin-dir`, la suya: `Read(//ruta/absoluta/al/plugin/**)`. Si está instalado en otra
+  configuración —`CLAUDE_CONFIG_DIR`, `~/.claude-<cuenta>`—, la de su carpeta de plugins,
+  `Read(//ruta/a/.claude-<cuenta>/plugins/**)`: la de esta versión cambia en cada actualización.
 - **Los servidores MCP: siempre éstos y solo éstos**, tenga el producto web o no:
 
   ```

@@ -93,8 +93,9 @@ them.
 - **Impeccable's detector:** for products with a web, when Impeccable is installed, live tests,
   `/anystack:design-ref` and `/anystack:audit-product` run it; it opens its own browser on the
   app's pages, and reads the mockups' HTML without one.
-- **Claude Design:** `/anystack:design-ref` sends screens to Claude Design (artifacts on
-  claude.ai) only if the person chooses it as the designer.
+- **Claude Design:** `/anystack:design-ref` sends screens to Claude Design (the Design artifact type
+  on claude.ai, private until you share it) only if the person chooses it as the designer. On Team
+  and Enterprise plans, an owner turns that type on in the Artifacts settings.
 - **A third-party plugin:** the template's `.claude/settings.json` adds the
   `GoogleChrome/modern-web-guidance` marketplace and enables its plugin; `/anystack:init-build`
   turns the plugin off for products without a web, and `/anystack:arranque` gives you the
@@ -104,6 +105,9 @@ them.
   account) — its memory and the session `.jsonl` files — and commits quotes of what
   the person wrote into `evidence/RETRO-*/result.txt`, which goes to the product's remote with
   the next push.
+- **Status line:** the template's `.claude/settings.json` sets one that shows in your terminal the
+  account's email, what is left of the 5-hour and weekly limits, and the context in use. It needs
+  `jq`, reads the email from Claude Code's own `.claude.json`, and sends nothing.
 - **While building**, it runs the product's own commands (install, test, build, lint, dev
   server…) as declared in `obra/stack.md`, commits to the product's git repository, and pushes
   to the product's own remote at the end of a wave.

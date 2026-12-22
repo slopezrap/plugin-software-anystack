@@ -53,8 +53,9 @@ pasadas no son unidades (`estado.md` §2). Cuenta, corto:
 
 - Si **no hay ningún commit `init-build:`** —`git log -1 --format=%h --grep='^init-build:'` no
   devuelve nada—: el blueprint está escrito, pero aún no se puede construir. Lo siguiente es
-  `/init-build` si algún `evidence/BLUEPRINT-*/result.txt` ya commiteado tiene una línea que empiece
-  por `en verde` —o por `veredicto: en verde`—, y `/audit-blueprint` si no; nunca `/build-loop`.
+  `/init-build` si el del último repaso commiteado
+  —`git log -1 --name-only --format=%h -- 'evidence/BLUEPRINT-*'`— tiene una línea que empiece por
+  `en verde` —o por `veredicto: en verde`—, y `/audit-blueprint` si no; nunca `/build-loop`.
 - Si hay **otra pasada a medias** —una carpeta `evidence/BLUEPRINT-*`, `AUDIT-*` o `DESIGN-*` sin
   commitear, un fichero sin seguir con `redactado_por: /new-unit`, o una entrada sin commitear de
   `DECISIONS.md` con `trigger: /new-unit`—: nómbrala. La termina relanzar esa misma skill, y
