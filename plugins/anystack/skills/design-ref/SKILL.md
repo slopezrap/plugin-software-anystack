@@ -37,12 +37,15 @@ firmado, el candado y el rediseño abierto—, y en el paso 9, con su `cierre.md
 **Donde aquí o en `apoyo/` dice `Grep` o `Glob` y la sesión no los trae** —en Mac y en Linux, lo
 normal—, es `grep -rnE` y `find`, una orden por llamada.
 
-**Escribe según avanzas**: esta skill no tiene cursor, y el contexto se compacta. Al empezar el
-paso 2 abre `evidence/DESIGN-<AAAA-MM-DD>-<commit>/result.txt` —el nombre y su primera línea
-`alcance:`, como dice `estado.md` §2— y ve dejando ahí lo contestado, el lote, el encargo y cada
-pantalla en cuanto se aprueba, con la ruta de su propuesta. Nunca en `AHORA.md`: es el cursor de la
-obra. Si al empezar ya hay una carpeta así sin commitear, la pasada se cortó: síguela por donde iba,
-sin volver a preguntar lo contestado ni a pedir lo aprobado.
+**Escribe según avanzas**: esta skill no tiene cursor, y el contexto se compacta. Al empezar el paso
+2 abre `evidence/DESIGN-<AAAA-MM-DD>-<commit>/result.txt` —el nombre y su primera línea `alcance:`,
+como dice `estado.md` §2— y ve dejando ahí lo contestado, el lote, el encargo y cada pantalla en
+cuanto se aprueba, con la ruta de su propuesta. Nunca en `AHORA.md`: es el cursor de la obra. Si al
+empezar ya hay una carpeta así sin commitear, es una pasada que no llegó a su commit: dilo y
+pregunta si la está escribiendo otra sesión —también en modo autónomo: solo lo sabe quien te lanza—.
+Si no, termínala antes que nada, traiga lo que traiga `$ARGUMENTS`, por donde iba y sin volver a
+preguntar lo contestado ni a pedir lo aprobado; si `$ARGUMENTS` pide otras pantallas, es otra
+llamada. Si la persona ya no la quiere, ciérrala sin diseño (paso 5).
 
 **Con cinco pantallas o más en el lote, reparte la lectura**, que entera te ahoga el contexto
 antes de aprobar: antes de proponer, un lector `Explore` por pantalla y otro que barra
@@ -139,9 +142,9 @@ nada de este paso, ni se confirma el alcance en el 3, ni se aprueba en el 5: con
 escrito y la referencia que encuentres, eliges la propuesta que recomendarías por pantalla con la
 misma vara del 5, y todo va como elegido por la obra, nunca como aprobado: las entradas de este paso
 y la del 7 conservan su `trigger` y llevan `decided_by: "juicio: modo autónomo — …"`, no el nombre
-de nadie. Y el lote, en este modo, es solo lo que nombra `$ARGUMENTS`; si no nombra nada, lo que no
-tiene evidencia ni es de un lote abierto: una pantalla firmada que nadie nombró no se reabre por una
-intención que escribiste tú.
+de nadie. Y el lote, en este modo, es solo lo que nombra `$ARGUMENTS`; si no nombra nada, las `ui`
+sin `design_ref` que nadie dejó así en `sin_design_ref:`: una pantalla firmada que nadie nombró no
+se reabre por una intención que escribiste tú.
 
 - **¿Qué quieres arreglar?** No «hazlo bonito»: qué falla hoy —se pierde el usuario, no se ve
   la acción principal, hay tres formas de hacer lo mismo—.
@@ -175,10 +178,10 @@ pantalla que se escape se queda firmada sobre evidencia que ya no prueba nada.
 **Y pon el precio de cada alcance, porque el precio es la decisión:**
 
 ```
-   firmada, o a medias con evidencia   pierde su prueba: rehacer su capa de pantalla, su
-                                       prueba en vivo y su firma
-   sin empezar                         gratis: nunca hubo evidencia que retirar
-   bloqueada                           gratis, y se dice: leerá el diseño nuevo al retomarse
+   firmada                  pierde su prueba: rehacer su capa de pantalla, su prueba en vivo y su firma
+   a medias con evidencia   lo mismo, al retomarla; no se le retira nada
+   sin empezar              gratis: nunca hubo evidencia que retirar
+   bloqueada                gratis, y se dice: leerá el diseño nuevo al retomarse
 ```
 
 **Mira los recorridos que cruzan el lote.** Si se rediseñan la primera y la tercera, la
@@ -189,11 +192,21 @@ aquí: ¿hay algún paso de un recorrido que ninguna unidad cubre? No lo arregle
 ## 4. Pedir el diseño
 
 **Una sola vez, con todo el lote.** Quién diseña lo elige la persona entre lo que tenga esta sesión
-—mira tus skills y herramientas—: Claude Design —las herramientas del servidor `claude-artifacts`, o
-la skill `design` si está—, `impeccable`, o maquetas HTML que escribes tú y ella abre. **Con Claude
-Design e `impeccable`, recomienda los dos juntos**: `impeccable` fija la dirección y el estilo, y
-Claude Design los baja a cada pantalla. Pregúntalo una vez, con lo que da cada uno y tu
-recomendación; si solo hay uno, dilo y sigue con él. Dale —a cada uno, si son dos—, por pantalla:
+—mira tus skills y herramientas—: Claude Design, `impeccable`, o maquetas HTML que escribes tú y
+ella abre. **Con Claude Design e `impeccable`, recomienda los dos juntos**: `impeccable` fija la
+dirección y el estilo, y Claude Design los baja a cada pantalla. Pregúntalo una vez, con lo que da
+cada uno y tu recomendación; si solo hay uno, dilo y sigue con él.
+
+**Claude Design es un tipo de artefacto, «Design»**, no un sitio aparte: claude.ai/design cerró. Se
+pide con el servidor `claude-artifacts` —`guide` con `intent: design`, que dice de qué tipo partir,
+y `create_from_type`— o, sin él, con la skill `design`. Un lienzo para todo el lote, con un tablero
+por pantalla y ancho; nace privado, y la persona lo abre por su enlace. Si `list_types` no enseña
+«Design», está apagado para esa cuenta: en un plan de equipo lo
+enciende, y elige para quién, quien administra la organización, en claude.ai, ajustes de Artefactos,
+«Tipos de artefactos». Dilo, y sigue con lo que haya.
+Una sesión sin terminal, `claude -p`, no tiene artefactos.
+
+Dale —a cada uno, si son dos—, por pantalla:
 
 - su `design_ref` actual, **sus `ui_states` declarados** y sus controles obligatorios: sin eso
   propondrá algo bonito que se come un estado;
@@ -231,11 +244,25 @@ tiene: los escribe su contrato—:
 Lo que es producto no se cuela como rediseño: se decide en el fichero de la unidad, y si ya
 tiene criterios, con uno nuevo al final.
 
+**Si no se aprueba ninguna** —la persona las descarta, deja la pasada, o todo resulta ser producto—,
+también se cierra. Antes, si llegó a escribir algo (pasos 6 y 7), déjalo todo como estaba, sin
+borrar nada de nadie, y en este orden: sus maquetas, a `evidence/DESIGN-…/descartado/`; lo que esa
+pasada archivó en `history/design-<fecha>/`, de vuelta a su sitio —también lo que movió de `design/`
+porque no lo citaba nadie, que puede no estar commiteado—; los `design_ref` que puso, como estaban;
+y su entrada del paso 7, la de `trigger: /design-ref`, fuera, con su fila: `/reslice` la obedecería.
+Y entonces, una línea `cerrada: <AAAA-MM-DD> — sin diseño nuevo: <por qué>` en su `result.txt`,
+commit `design-ref: sin cambios — <por qué>` con esa carpeta y las entradas del paso 2, ruta a ruta,
+y `anystack:reslice`. Sin él, `/build-loop` la tomaría siempre por una pasada a medias, y no
+commitearía nada de `blueprint/` ni de `design/`.
+
 ## 6. Materializar, y releer
 
-**Cada pantalla del lote acaba como un HTML en `design/screens/`**, autónomo: una maqueta que no
-se abre sola en un navegador no sirve de contrato. Si lo que te dieron no lo es, llévalo tú a
-HTML plano. Los tokens y las hojas compartidas se materializan una vez, no por pantalla.
+**Cada pantalla del lote acaba como un HTML en `design/screens/`**, autónomo: una maqueta que no se
+abre sola en un navegador no sirve de contrato. Si lo que te dieron no lo es, llévalo tú a HTML
+plano. Un tablero de Claude Design no lo es: es un `.dc.html` que solo se ve en su lienzo. Léelo
+—`read_file` de `project/<tablero>.dc.html`, como quedó tras lo que tocara la persona—, resuelve sus
+`{{…}}` y deja sus imágenes en `design/`. Los tokens y las hojas compartidas se materializan una
+vez, no por pantalla.
 
 **Nada de lo que había se pierde: antes de escribir encima, archívalo.** Si la carpeta de hoy ya
 existe y es de otro rediseño, con sufijo: `-b`.

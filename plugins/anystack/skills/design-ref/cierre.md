@@ -31,7 +31,8 @@ si pide criterios propios, es `/new-unit`. Toda la evidencia de la pasada, tambi
 <DEC-ID>`: qué se miró, qué salió, y que el rediseño queda cerrado; su cuerpo y su
 `written_to`, como dice `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §4. Es la única señal de que
 el lote terminó; si la pasada retiró alguna prueba, la lleva en su `reopens:`. Commit
-`design-ref: cierre <DEC-ID>`, ruta a ruta, con lo arreglado, `evidence/DESIGN-<DEC-ID>/`, lo
+`design-ref: cierre <DEC-ID>` —los dos con el ID del rediseño, no con el de esta entrada—, ruta a
+ruta, con lo arreglado, `evidence/DESIGN-<DEC-ID>/`, lo
 movido a `history/`, la memoria de `validate-runtime` si la escribió y la entrada; y después
 `anystack:reslice` con la herramienta `Skill`: ese commit enciende la señal, y es quien la
 apaga.
