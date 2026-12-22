@@ -83,10 +83,11 @@ Detalle: evidence/SCR-013/result.txt
   sesión no empieza otra unidad —solo la oleada que lo abrió lanza las suyas—, y esperan también
   `/audit-blueprint`, `/design-ref` y `/audit-product`. `/new-unit` puede escribir si no toca la unidad en curso ni sus reglas,
   pero no reconcilia: deja la señal encendida (§4).
-- **Se suelta** al salir de una unidad por cualquier camino —firmar, bloquear, abrir una
-  fundación, parar—: en oleada, `unidad: —` y `fase: construir`; sin oleada, se borra. Al
-  cerrar la oleada, se borra. Un cursor que nombra una unidad que nadie construye, o una oleada
-  que nadie cierra, se seguiría enseñando para siempre.
+- **Se suelta** al salir de una unidad por cualquier camino —firmar, bloquear, abrir una fundación,
+  parar—: en oleada, `unidad: —` y `fase: construir`; sin oleada, se borra. Una excepción: la que
+  para por la señal con cosas suyas en el árbol lo deja puesto, como dice
+  `skills/build-unit/SKILL.md` en «El cursor». Al cerrar la oleada, se borra. Un cursor que nombra
+  una unidad que nadie construye, o una oleada que nadie cierra, se seguiría enseñando para siempre.
 
 Tras compactar, reanudar o abrir sesión, el hook `SessionStart` del plugin pone `AHORA.md`
 delante y dice qué skill reinvocar. Si se viene a seguir, reinvócala con la herramienta `Skill`
@@ -118,6 +119,8 @@ encuentre. Se escribe según ocurre, no al final.
    reconstrucción:  la unidad ya estuvo firmada: de qué firma viene, qué la reabrió y si se
                     rehace entera o acotada; las siguientes, qué se prueba en vivo o que pasó
                     a entera (skills/build-unit/retirar-prueba.md §Rehacer)
+   rehace:          a media obra cambió algo suyo: el DEC-nnn que lo dice, y qué. Las `capa:` de
+                    antes son historia (skills/build-unit/SKILL.md §El cursor)
    retomada:        TERMINAL. Una unidad bloqueada que se vuelve a abrir
    bloqueada:       TERMINAL. Su formato, en skills/build-unit/bloquear.md, «3. La línea terminal»
    firmada:         TERMINAL. La fecha y qué se construyó
@@ -290,12 +293,13 @@ mismo día:
                         firma a la que después se le retiró la prueba no cuenta
 ```
 
-- **Rediseño abierto**: cada entrada cuyo `trigger` es exactamente `/design-ref` —no
-  cuentan `/design-ref cierre …`, `/new-unit …` ni `conversación (…)`—, si no existe otra con
+- **Rediseño abierto**: cada entrada cuyo `trigger` es exactamente `/design-ref` —no cuentan
+  `/design-ref cierre …`, `/new-unit …` ni `conversación (…)`—, si no existe otra con
   `trigger: /design-ref cierre <su DEC-ID>`; puede haber más de uno. Mientras alguna unidad de su
-  `lote:` no se haya firmado después de esa decisión, faltan ésas —sin contar la que ya no tiene
-  fichero en `blueprint/unidades/`: borrada, partida o renombrada, no se va a firmar con ese ID—;
-  cuando están todas, toca su pasada de cierre. Se mide por `lote:`, no por `reopens:`.
+  `lote:` no se haya firmado después de esa decisión, faltan ésas —la que se borró no cuenta; la
+  renombrada o partida se espera con los ID que la sustituyen, que los dice la entrada de
+  `/reslice`, y su firma se busca por el viejo y por el nuevo—; cuando están todas, toca su pasada
+  de cierre. Se mide por `lote:`, no por `reopens:`.
 - **Repaso pendiente**: las unidades del `reopens:` de una entrada cuyo `trigger` nombra una
   pasada `AUDIT-…`, que se han firmado después, y que ninguna pasada `AUDIT-` posterior lleva en
   la línea `alcance:` de su `result.txt` —salir como vecina no cuenta—: a ésas les toca
@@ -355,8 +359,8 @@ más que hacer: la mayoría de los productos no pasan de ahí.
              pasada rápida y pone delante lo que diga
    sale 0    nada de Drive en el repo. Sus líneas `aviso:` no paran nada y se dicen. La de
              «faltan en disco»: si no hay una unidad a medias que los haya borrado, los quitó
-             Drive; se recuperan con `git restore -- <ruta>` y se dice cuáles. La de «la
-             sesión se cortó antes de soltar el cursor» no es de Drive: se retoma
+             Drive; se recuperan con `git restore -- <ruta>` y se dice cuáles. La de «esa
+             unidad ya está hecha» se arregla retomando: se suelta el cursor y se sigue
    sale 1    hay algo que trajo Drive: un `conflicto:`, un `resucitado:` o un `cursor viejo:`.
              No es de ninguna unidad ni de la persona: no se commitea, no cuenta como «a
              medias», el cursor viejo no se retoma, y no se borra. Dilo con sus rutas y

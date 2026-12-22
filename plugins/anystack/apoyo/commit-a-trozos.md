@@ -23,3 +23,24 @@ entradas, con su fila en el índice. Tus entradas se reconocen en disco por su `
 4. Comprueba: en `git diff --cached -U0 <fichero>`, el número tras el `-` de cada trozo es el
    mismo que en el diff del paso 1, y `git diff -U0 <fichero>` ya solo enseña los ajenos. Si
    no, `git restore --staged <fichero>` y vuelve al paso 2.
+
+## Si el índice ya lleva algo de otro
+
+`git diff --cached --name-only`, antes del paso 3, enseña algo que no es tuyo: lo que una unidad a
+medias ya movió con git. Tu commit se lo llevaría, y `git commit -- <ruta>` no lo arregla: toma el
+fichero entero del disco, con los trozos ajenos. Commitea con un índice aparte; en el de siempre, lo
+preparado se queda como estaba. El parche, contra HEAD —`git diff HEAD -U0 <fichero>`—: contra un
+índice que el otro ya tocó, los números no casan. Son las únicas órdenes de la obra con una variable
+delante:
+
+```
+   GIT_INDEX_FILE=.git/indice-aparte git read-tree HEAD
+   GIT_INDEX_FILE=.git/indice-aparte git add -- <tus rutas enteras>    también las que moviste
+                                                                       y ya no están
+   GIT_INDEX_FILE=.git/indice-aparte git apply --cached --unidiff-zero <parche>
+   GIT_INDEX_FILE=.git/indice-aparte git commit -m "…"
+   git reset -q -- <todas las rutas de ese commit>    las pone al día en el índice de siempre
+   rm .git/indice-aparte
+```
+
+`git show --stat` tiene que enseñar solo lo tuyo.

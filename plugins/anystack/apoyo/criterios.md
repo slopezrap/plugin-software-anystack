@@ -247,14 +247,14 @@ Commit `contrato: oleada <fecha>` con lo tocado en `blueprint/` —y el literal 
 De arriba abajo; vale la primera fila que case:
 
 ```
-   el `frente` del cursor está vacío            no hay nada que contratar: al paso 4 de
-                                                /build-loop
    `contrato: oleada` está en `desde`..HEAD     hecho: al paso 3 de /build-loop
    contrato.md existe                           el agente ya volvió: no lo relances —con
                                                 tandas, solo las que no tienen su apartado—.
                                                 Lo sin commitear en blueprint/, o en una
                                                 maqueta (§2), son tus correcciones a
                                                 medias: sigue la lista
+   el `frente` del cursor está vacío            no hay nada que contratar: al paso 4 de
+                                                /build-loop
    alguna del frente lleva la marca, pide       falta el paso 1: sigue por ella. Si su
    re-derivar sin su `contrato: criterios       fichero o su maqueta tienen cambios sin
    <ID>` en `desde`..HEAD, o su fichero o su    commitear, son tus criterios a medias —quizá
@@ -294,6 +294,7 @@ escribir nada más, una línea `contrato: <AAAA-MM-DD>` en `evidence/<ID>/result
                                             demás que citan la regla, sí
 ```
 
-Al retomar con `paso: contrato`: si `revisiones/contrato.md` existe, sigue las correcciones; si
+Al retomar con `paso: contrato`: si `revisiones/contrato.md` existe y está sin commitear, sigue las
+correcciones —commiteado, es la respuesta de un contrato anterior—; si
 no, el paso 1 —lo ya escrito se repasa contra el §2, no se reescribe— y el agente. Después, el
 paso 1 de `/build-unit`, donde lo dejaste.

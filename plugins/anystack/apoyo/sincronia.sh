@@ -24,8 +24,8 @@
 #                 —un log corto puede salir igual que el de antes— ni un fichero vacío
 #   cursor viejo  AHORA.md de una oleada cuyo resumen ya está commiteado, o de una unidad firmada o
 #                 bloqueada después de escribirse el cursor, con otros commits de la obra detrás: git lo
-#                 ignora, y es quien dice qué retomar. Si detrás no hay ninguno de la obra, no lo trajo
-#                 Drive: la sesión murió antes de soltar el cursor, y es solo un aviso
+#                 ignora, y es quien dice qué retomar. Si detrás no hay ninguno de la obra, es solo un
+#                 aviso: lo dejara una sesión que murió o lo devolviera Drive, se suelta y se sigue
 #   aviso         ficheros que git sigue y faltan en disco sin que nadie haya preparado su borrado;
 #                 un fichero seguido con « (n)» en su nombre; lo que Drive aún no ha subido; y, en
 #                 la pasada entera, las copias « (n)» dentro de lo que git ignora
@@ -145,9 +145,10 @@ if [ -f AHORA.md ]; then
     cierre=$(git log -1 --format='%h %ct' --grep="^$unidad: firmada" --grep="^$unidad: bloqueada" 2>/dev/null)
     suya=$(fecha_de AHORA.md)
     if [ -n "$cierre" ] && [ -n "$suya" ] && [ "$suya" -lt "${cierre#* }" ]; then
-      # Solo cuentan los commits de la obra: uno de la persona no dice que alguien siguiera.
-      if [ -z "$(git log -1 -E --format=%h --grep='^([A-Z]+-[A-Za-z0-9-]+|contrato|higiene|oleada): ' "${cierre%% *}..HEAD" 2>/dev/null)" ]; then
-        echo "aviso: AHORA.md nombra $unidad, y su firma o su bloqueo es lo último que commiteó la obra (${cierre%% *}): la sesión se cortó antes de soltar el cursor. No lo trajo Drive: se retoma, y esa unidad ya está hecha"
+      # Solo cuentan los commits que hace la obra cuando ya nadie tiene ese cursor. Uno de la persona no
+      # dice que alguien siguiera, ni un reslice:, un new-unit: o un RETRO-, que corren con el cursor puesto.
+      if [ -z "$(git log -1 -E --format=%h --grep='^([A-Z]+-[A-Za-z0-9-]+|contrato|higiene|oleada|design-ref|init-build): ' --grep='^AUDIT-' "${cierre%% *}..HEAD" 2>/dev/null)" ]; then
+        echo "aviso: AHORA.md nombra $unidad, y esa unidad ya está hecha: su firma o su bloqueo es lo último que commiteó la obra (${cierre%% *}). O la sesión se cortó antes de soltar el cursor, o Drive lo ha vuelto a bajar. En los dos casos se retoma igual: se suelta el cursor y se sigue"
       else
         viejo="$unidad se firmó o se bloqueó después (${cierre%% *}) de escribirse el cursor"
       fi

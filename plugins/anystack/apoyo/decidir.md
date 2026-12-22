@@ -306,10 +306,11 @@ No es una pregunta que se elija, y sigue igual en este modo:
   condiciones, un dato real que no se inventa—: no tiene opción recomendada. Se apunta en «Lo
   que hay que pedir fuera» de `obra/stack-infra.md`, la unidad que lo necesita se bloquea
   (`/build-unit` §Cuando se bloquea) y la oleada sigue con las demás;
-- lo que solo sabe ella, antes de que haya nada desde lo que decidir: la descripción del
-  producto sin documento (`/blueprint`), si habrá pantallas (`/arranque`), una petición vacía
-  (`/new-unit`). Se pregunta. Y quién escribió un documento de partida no se elige: sin saberlo,
-  es «una herramienta, sin revisar», y sus líneas inclinan;
+- lo que solo sabe ella, antes de que haya nada desde lo que decidir: la descripción del producto
+  sin documento (`/blueprint`), si habrá pantallas (`/arranque`), una petición vacía (`/new-unit`),
+  o si una pasada a medias la está escribiendo otra sesión (`/new-unit`, `/design-ref`). Se
+  pregunta. Y quién escribió un documento de partida no se elige: sin saberlo, es «una herramienta,
+  sin revisar», y sus líneas inclinan;
 - las barreras: la suite o el CI en rojo, las lecturas antes de `git push`, lo que rechaza
   `deny`, el hook, el candado de `AHORA.md` —también el de una sesión que murió: se dice y se
   para, no se elige retomarla ni soltarla—, y lo que `apoyo/sincronia.sh` encuentra en un repo
@@ -318,7 +319,7 @@ No es una pregunta que se elija, y sigue igual en este modo:
 - una unidad bloqueada no se desbloquea eligiendo (`build-unit/bloquear.md` §Retomar): la
   decisión que la retoma es de una persona, y sin ella sigue fuera del frente;
 - un rediseño de pantallas ya firmadas que nadie pidió: `/design-ref` en este modo solo abre lo que
-  nombra su `$ARGUMENTS` o, si no nombra nada, lo que no tiene evidencia ni es de un lote abierto
-  (`/design-ref` §2);
+  nombra su `$ARGUMENTS` o, si no nombra nada, las `ui` sin `design_ref` que nadie dejó así en
+  `sin_design_ref:` (`/design-ref` §2);
 - lo que la obra no escribe —`.claude/settings.json`, el `redactado_por` de un fichero, esta
   línea de `stack.md`—: sigue diciéndose para que lo aplique la persona.

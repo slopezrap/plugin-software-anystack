@@ -21,13 +21,16 @@ normal—, es `grep -rnE` y `find`, una orden por llamada.
 ## 1. Qué cambió
 
 - Sin obra empezada (`estado.md` §2), no hay nada construido que reconciliar: es
-  `/init-build`, o nada. Dilo, deja el commit del paso 6 y para.
+  `/init-build`, o nada. Dilo, deja el commit del paso 6 y para. Pero si alguna
+  unidad ya pasó por su contrato —hay un `contrato: criterios <ID>`—, antes escribe el rastro del
+  paso 3: sus criterios salen de las reglas de entonces.
 - **Lo que haya sin commitear en `blueprint/`**: si te lanzó una persona a mano y no es de una
-  unidad en curso ni de un `/new-unit` a medias —una entrada sin commitear con `trigger:
-  /new-unit` o un fichero con `redactado_por: /new-unit`—, es suyo y lo sabe: commitéalo antes, solo esas rutas, `blueprint:
-  encontrado sin commitear`. **Si te invocó otra skill, no lo toques**: puede ser de alguien
-  que aún está escribiendo, y un fichero cortado para pegarlo en otro sitio parece una unidad
-  borrada. Reconcilia lo commiteado, y di lo que quedó fuera.
+  unidad a medias —la nombre `AHORA.md` o no: su fichero, sus entradas con `unidad: <ID>` y las
+  reglas de su `written_to`— ni de un `/new-unit` a medias —una entrada sin commitear con
+  `trigger: /new-unit` o un fichero con `redactado_por: /new-unit`—, es suyo y lo sabe: commitéalo
+  antes, solo esas rutas, `blueprint: encontrado sin commitear`. **Si te invocó otra skill, no lo
+  toques**: puede ser de alguien que aún está escribiendo, y un fichero cortado para pegarlo en otro
+  sitio parece una unidad borrada. Reconcilia lo commiteado, y di lo que quedó fuera.
 - **Lo que cambió está en los commits que encendieron la señal** (`estado.md` §4): los que
   tocan `blueprint/` desde el último `reslice:` o `init-build:` y no empiezan por el ID de una
   unidad. Lo que una unidad cambió en su propio commit ya lo reconcilió ella, y tomarlo por un
@@ -56,19 +59,19 @@ fecha: el mismo día cabe una firma antes y otra después—:
 ```
 
 - Sin `evidence/<ID>/`, no hay nada que retirar.
-- La segunda no devuelve ninguno, o `git ls-files evidence/<ID>/` no devuelve nada —la carpeta
-  está toda sin commitear, y lo que devolvió la segunda es el commit que le retiró la
-  anterior—: es una unidad a medias que aún no commiteó nada. No corras la tercera con un lado
-  vacío ni leas su error como «obedece»: no muevas nada y dilo —si la nombra `AHORA.md`, la
-  fila «en curso» del paso 4—.
+- La segunda no devuelve ninguno: es una unidad a medias que aún no commiteó nada. No corras la
+  tercera con un lado vacío ni leas su error como «obedece»: la fila «a medias» del paso 4.
+- La segunda devuelve uno, pero `git ls-files evidence/<ID>/` no devuelve nada: es el commit que le
+  retiró la anterior, y la de ahora está toda sin commitear. Corre la tercera con él. Da 0: es la
+  orden que ya está cumpliendo al rehacerse, y se deja. Otro número: la fila «a medias» del paso 4.
 - Su último commit —casi siempre el de su firma— va detrás de la decisión, o es el mismo: esa
   evidencia ya se hizo contra ella. Orden cumplida: se deja. Mirar la firma no basta: una
   reconstrucción que se bloqueó, o la que sigue a medias tras la retirada, no tiene firma nueva,
   y se le quitaría otra vez.
 - Va antes: se obedece.
 - Si la primera no encuentra la decisión, está sin commitear: commitéala antes, salvo que te
-  invocara otra skill o la entrada lleve `trigger: /new-unit`: entonces sáltala y dilo, porque
-  es de alguien que aún está escribiendo.
+  invocara otra skill, o la entrada lleve `trigger: /new-unit` o sea de una unidad a medias:
+  entonces sáltala y dilo, porque es de alguien que aún está escribiendo.
 
 `DECISIONS.md` no se limpia nunca: sin esta salida, cada `/reslice` futuro volvería a retirarle la prueba
 a las mismas unidades.
@@ -121,30 +124,30 @@ la evidencia de una unidad va detrás del commit que cambió su regla —`git re
 
 **Lo que cambió sin una decisión que lo diga deja su rastro, retires algo o no**: una entrada en
 `DECISIONS.md` por pasada, con `trigger: /reslice`, cada regla que cambió, por su ID, y en qué
-commit —por ella re-derivan sus criterios las que la citan y aún no se han construido o están
-bloqueadas (`${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §3)—; y las que pierden la prueba, en su
-`reopens:`, cada una con qué regla o qué criterio suyo cambió, por su ID o su número; su cuerpo y su
+commit, y cada unidad a medias a la que el cambio le toca el contrato —por una regla que cita o en
+su propio fichero—, por el suyo —por ella re-derivan sus criterios las que la citan y aún no se han
+construido o están bloqueadas (`${CLAUDE_PLUGIN_ROOT}/apoyo/criterios.md` §3)—; y las que pierden la
+prueba, en su `reopens:`, cada una con qué regla o qué criterio suyo cambió, por su ID o su número.
+Y cada unidad renombrada o partida, con el ID viejo y los que la sustituyen; su cuerpo y su
 `written_to`, como dice `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §4. Es lo que cita la línea
 `reconstrucción:` de cada una al rehacerse, y lo que la deja rehacerse acotada (`retirar-prueba.md`
 §Rehacer): sin eso, se rehace entera.
 
 ## 4. Retirar
 
-A cada unidad de los pasos 2 y 3 con contrato cambiado, según su estado:
+A cada unidad de los pasos 2 y 3 con contrato cambiado, según su estado en disco (`estado.md` §2),
+la nombre `AHORA.md` o no:
 
 ```
-   firmada, o con evidencia sin firmar   retírale la prueba, con retirar-prueba.md.
-                                         Que no esté firmada no la salva: esa evidencia
-                                         probaba la regla vieja igual
-   sin empezar                           nada: leerá el blueprint ya cambiado
-   bloqueada                             nada que retirar; su código apartado sigue en su
-                                         stash. Si el cambio resuelve lo que la bloqueaba,
-                                         dilo
-   en curso —la nombra AHORA.md—         el cambio también le aplica. Si te invocó la
-                                         oleada, la unidad en curso es suya y lo sabe: díselo
-                                         y que la rehaga desde el paso de leer. Si la sesión
-                                         que la construye es otra, no muevas su evidencia:
-                                         dilo, y que esa sesión pare y relance
+   firmada       retírale la prueba, con retirar-prueba.md. También si el cursor aún la nombra: la
+                 sesión murió antes de soltarlo
+   a medias      el cambio también le aplica, pero no le muevas la evidencia: su código está sin
+                 commitear en el árbol, y sin ella no sería de nadie. Con la entrada que dice qué
+                 cambió, basta: al seguir, su /build-unit entra por `leer` (su §El cursor). Si te
+                 invocó la oleada, díselo; si la construye otra sesión, dilo, y que pare y relance
+   bloqueada     nada que retirar; su código apartado sigue en su stash. Si el cambio resuelve lo
+                 que la bloqueaba, dilo
+   sin empezar   nada: leerá el blueprint ya cambiado
 ```
 
 ## 5. Comprobar el plan
@@ -154,13 +157,15 @@ fichero. Lo roto es un hecho y se arregla aquí.
 
 ## 6. Cerrar
 
-Un commit con lo movido y lo escrito —`history/`, `evidence/`, `blueprint/DECISIONS.md`—, con un
-mensaje que empiece por `reslice:` —`reslice: <motivo>` si te dieron uno— y las rutas también en la
-orden: `git commit -m "reslice: …" -- <ruta> <ruta> …`. Una unidad a medias puede tener algo suyo
-preparado en el índice, y sin ellas se iría en este commit. **Si no había nada que reconciliar,
-commitea igual, vacío** (`git commit --allow-empty --only -m "reslice: …"`): ese commit es lo que
-dice que este blueprint ya se miró. Sin él la señal sigue encendida, y `/build-loop` reconciliaría
-lo mismo antes de cada unidad.
+Un commit con lo movido y lo escrito —`history/`, `evidence/`, `blueprint/DECISIONS.md`—, ruta a
+ruta, con un mensaje que empiece por `reslice:` —`reslice: <motivo>` si te dieron uno—. Solo lo
+tuyo: si una unidad a medias o un `/new-unit` tiene algo preparado —`git diff --cached --name-only`,
+antes de mover nada— o entradas suyas sin commitear en `DECISIONS.md`, hazlo como dice
+`${CLAUDE_PLUGIN_ROOT}/apoyo/commit-a-trozos.md`, con su índice aparte. Con lo suyo dentro, nadie
+vería ya que esa pasada está a medias. **Si no había nada que reconciliar, commitea igual, vacío**
+(`git commit --allow-empty --only -m "reslice: …"`): ese commit es lo que dice que este blueprint ya
+se miró. Sin él la señal sigue encendida, y `/build-loop` reconciliaría lo mismo antes de cada
+unidad.
 
 Di, corto: qué unidades perdieron la prueba y por qué —por una orden, por su contrato, por una
 regla—; cuáles se archivaron; cuáles se renombraron; y qué hay que reconstruir. No firmes

@@ -44,27 +44,34 @@ normal—, es `grep -rnE` y `find`, una orden por llamada.
 prefijo (`estado.md` §2). El paso 1 no escribe el cursor —salvo para su contrato, cuando ya
 sabe que sigue—: mira antes, y así no pisa el de otra unidad.
 
-Al salir por cualquier camino —firmar, bloquear, abrir una fundación, parar—: en oleada,
-`unidad: —` y `fase: construir`; sin oleada, borra `AHORA.md` y para el runtime que arrancaste
-(`prueba-en-vivo.md` §1). Salvo si paras en el paso 1 sin haberlo escrito: ese cursor aún no es
-tuyo, y no lo tocas.
+Al salir por cualquier camino —firmar, bloquear, abrir una fundación, parar—: en oleada, `unidad: —`
+y `fase: construir`; sin oleada, borra `AHORA.md` —salvo si paras por la señal, abajo— y para el
+runtime que arrancaste (`prueba-en-vivo.md` §1). Salvo si paras en el paso 1 sin haberlo escrito:
+ese cursor aún no es tuyo, y no lo tocas.
 
 Si llegas tras compactar o reanudar y `AHORA.md` ya nombra esta unidad: lee el cursor y su
 `result.txt`, mira `git status`, **vuelve a hacer la tanda de lecturas del paso 2** —sin ella
 construyes sin los criterios delante— y entra por la fase del cursor, no por el paso 1
-—`paso: contrato` es el de `criterios.md` §5—. Relee, no redecidas: lo decidido ya está
-escrito. Lo cerrado —cada `capa:`— no se repite, y los intentos gastados cuentan. Dos salvedades:
+—`paso: contrato` es el de `criterios.md` §5; si la fase no es de las suyas (`estado.md` §1), sí por
+el paso 1—. Relee, no redecidas: lo decidido ya está escrito. Lo cerrado —cada `capa:` de detrás de
+la última `rehace:` o `retomada:`— no se repite, y los intentos gastados cuentan. Tres salvedades:
 
 - si su último commit —`git log -1 --format=%s --grep='^<ID>: ' --grep='^contrato: <ID>$'`— es
-  `<ID>: firmada` o `<ID>: bloqueada`, y no hay nada suyo en el árbol, la sesión murió antes de
-  soltar el cursor: suéltalo como dice arriba —tras un bloqueo, con los puntos 5 y 6 de
-  `bloquear.md`— y para;
-- en una sesión nueva y sin oleada, antes la señal, como en el paso 1. Si está encendida, dilo y
-  para **sin soltar el cursor**: con él, `/reslice` la trata como en curso; sin él, le retiraría la
-  prueba y dejaría su código huérfano. Y si una regla que citas cambió después de tu último contrato
-  (`criterios.md` §3), o `/reslice` te acaba de decir que cambió, entra por `leer`: re-deriva sus
-  criterios, cierra otra vez las capas que toca y, si ya se había evaluado, evalúa de nuevo
-  (`bloquear.md` §Retomar, 5). Firmada contra la regla vieja, `/reslice` la daría por buena.
+  `<ID>: firmada`, `<ID>: bloqueada` o `<ID>: abre …`, y no hay nada suyo en el árbol, la sesión
+  murió antes de soltar el cursor: suéltalo como dice arriba —tras un bloqueo, con los puntos 5 y 6
+  de `bloquear.md`— y para; o, si te han pedido `rehacer`, sigue por el paso 1;
+- en una sesión nueva y sin oleada, antes la señal, como en el paso 1: si está encendida, dilo y
+  para, **sin soltar el cursor**, que es el candado de lo que esta unidad tiene en el árbol;
+- **si algo tuyo cambió después de tu último contrato, entra por `leer`.** Lo dice una entrada de
+  `DECISIONS.md` que no es tuya, posterior a él (`criterios.md` §3), que te nombra en su `reopens:`
+  —o, si es de `/reslice`, entre las unidades a las que alcanza— o nombra una regla que citas, y que
+  ninguna `rehace:` ni `reconstrucción:` tuya nombra ya. Lo que alguien cambió a mano tiene la suya
+  en cuanto corre `/reslice`. Antes de nada, escríbelo, que tras otro corte es lo único que lo dice:
+  `rehace: <AAAA-MM-DD> — <DEC-nnn>: <qué cambió>` en `result.txt`, y los informes de `revisiones/`,
+  menos `contrato.md`, a `revisiones/antes-<n>/`. Mira otra vez tu `after`, como en el paso 1;
+  re-deriva los criterios que toca, cierra otra vez sus capas y, si ya se había evaluado, evalúa de
+  nuevo, con otras dos vueltas (`bloquear.md` §Retomar, 5). Firmada contra lo viejo, `/reslice` la
+  daría por buena.
 
 ## Las rutas de la unidad
 
@@ -122,7 +129,9 @@ Comprobaciones baratas, en este orden, antes de la tanda del paso 2:
    sin evidence/<ID>/ y con      ya le retiraron la prueba: es una reconstrucción.
    history/<ID>/                 `retirar-prueba.md` §Rehacer dice qué se anota
    sin empezar                   sigue
-   a medias                      retómala: su result.txt y el árbol dicen por dónde iba
+   a medias                      retómala: su result.txt y el árbol dicen por dónde iba.
+                                 Si cambió algo suyo desde su último contrato, por
+                                 `leer`, como dice §El cursor
    bloqueada                     ¿está resuelta la razón de su línea `bloqueada:`? Si no,
                                  para con la misma razón. Si sí: `bloquear.md` §Retomar,
                                  cuando pasen las comprobaciones de abajo
@@ -132,8 +141,9 @@ Comprobaciones baratas, en este orden, antes de la tanda del paso 2:
 ```
 
 - ¿Están firmadas todas las de su `after`? Si no, para, sin bloquearla: no tiene ningún defecto.
-  En una oleada, la de su `after` que entró en el frente por delante de ella sin estar firmada
-  ya tuvo su turno: si no firmó, para igual. Las demás del frente no cuentan.
+  Salvo si ya tiene código en el árbol: bloquéala con esa razón (`bloquear.md`), que con él ahí la
+  otra no podría empezar. En una oleada, la de su `after` que entró en el frente por delante de ella
+  sin estar firmada ya tuvo su turno: si no firmó, para igual. Las demás del frente no cuentan.
 - ¿Es una pantalla sin contrato visual? `kind: ui`, el `design_ref` vacío y ninguna decisión
   que la nombre en `sin_design_ref:`. Dilo —sin contrato, se reconstruye entera cuando llegue el
   diseño— y, si te lanzaron a mano, sigue contra `comun/armazon.md`.
@@ -289,10 +299,11 @@ retomada —dos, si se evaluó otra vez—, bloqueada. Lo que se firma es lo que
   los valores comparados y el porqué de lo decidido.
 - Si es una reconstrucción, los tests de las que la tienen en su `after` ya corrieron con la
   suite: el que afirma la regla vieja es rojo esperado (`retirar-prueba.md` §Rehacer). Dilo.
-- La señal, otra vez (`estado.md` §4). Si alguien cambió y commiteó una regla que citas mientras la
-  construías, no firmes: `/reslice` daría por buena una prueba hecha contra la vieja. En una oleada,
-  `/reslice` ahora —con la unidad en el cursor, la trata como en curso— y entra por `leer`; lanzada
-  a mano, dilo y para sin soltar el cursor (§El cursor).
+- La señal, otra vez (`estado.md` §4), y las entradas posteriores a tu último contrato (§El cursor).
+  Si alguien cambió algo tuyo mientras la construías, no firmes: `/reslice` daría por buena una
+  prueba hecha contra lo viejo. Entonces, con la señal encendida, en una oleada corre `/reslice`, y
+  lanzada a mano dilo y para, sin soltar el cursor; y con ella apagada —la entrada ya está—, entra
+  por `leer`. Si nada cambió, sigue.
 - La línea: `firmada: <AAAA-MM-DD> — <qué se construyó>`, la última de `result.txt`.
 - Antes del commit, la sincronía: `"${CLAUDE_PLUGIN_ROOT}"/apoyo/sincronia.sh`. Si el repo no
   vive en una carpeta que sincroniza Google Drive para Escritorio, dice «no aplica» y se sigue.

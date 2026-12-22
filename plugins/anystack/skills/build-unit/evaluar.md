@@ -251,5 +251,6 @@ Su veredicto no se recurre. Con él, y sin apuntes por corregir:
    o tras la de una retomada
 ```
 
-Una retomada que se evaluó otra vez (`bloquear.md` §Retomar) tiene de nuevo dos vueltas, las dos
+Una retomada que se evaluó otra vez (`bloquear.md` §Retomar), o una que volvió a `leer` a media obra
+(`SKILL.md` §El cursor), tiene de nuevo dos vueltas, las dos
 siguientes a la última gastada: la primera de ellas cuenta aquí como la 1, y la otra, como la 2.

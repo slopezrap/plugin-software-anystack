@@ -89,11 +89,10 @@ si ya es `higiene` o `subir`.
   lanzada a mano, conserva sus líneas, `fase` incluida. Escríbelo antes de retomar nada: si la
   sesión se corta dentro de esa unidad, lo que se reanuda es la oleada.
 - **¿Hay una unidad a medias?** Con las búsquedas de `estado.md` §3. Va la primera, antes que nada
-  de lo de abajo: lo que haya sin commitear en `blueprint/` es casi seguro suyo, y commitearlo como
-  «de fuera» haría que `/reslice` le retirara la prueba. Ponla en el `unidad:` del cursor, mira la
-  señal (`estado.md` §4) —encendida, `/reslice`: con ella en el cursor, la trata como en curso— y
+  de lo de abajo: lo que haya sin commitear en `blueprint/` es casi seguro suyo, y no es «de fuera».
+  Antes, la señal (`estado.md` §4): encendida, `/reslice`, que a una a medias no le quita nada. Y
   retómala con `/build-unit <ID>`; si hay varias, de una en una. Sigue aquí cuando firme o se
-  bloquee.
+  bloquee; si para sin una cosa ni la otra, la fila que case de la tabla del 3d.
 - **¿Hay otra skill a medias en otra sesión?** Un `/new-unit`: un fichero sin seguir con
   `redactado_por: /new-unit`, o una entrada sin commitear de `DECISIONS.md` con
   `trigger: /new-unit`. Un `/design-ref`, un `/audit-product` o un `/audit-blueprint`: una

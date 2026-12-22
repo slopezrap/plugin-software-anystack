@@ -15,15 +15,18 @@ entrada=""
 [ -t 0 ] || entrada=$(cat)
 case "$entrada" in *'"agent_id"'*) exit 0 ;; esac
 
-# Las líneas de sincronia.sh, hasta donde caben; cuántas faltan; y su línea final.
+# Las líneas de sincronia.sh, hasta donde caben; cuántas faltan; su línea final; y, si hay algo que borrar,
+# en qué orden: borrado de golpe, Drive puede llevarse también la copia que git movió.
 recorta() {
   awk '
-    /^Drive sincroniza el repo desde / || /^si dice que se borren: / { next }
+    /^Drive sincroniza el repo desde / { next }
+    /^si dice que se borren: / { borrar = $0; next }
     /^sincronía: / { final = $0; next }
     { n++; t += length($0) + 1; if (n <= 12 && t <= 3500) print; else faltan++ }
     END {
       if (faltan) print "… y " faltan " líneas más: las dice todas apoyo/sincronia.sh del plugin"
       if (final) print final
+      if (borrar) print borrar
     }'
 }
 

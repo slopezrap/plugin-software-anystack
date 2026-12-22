@@ -181,16 +181,16 @@ trae una por motor— no está probado.
 paso siguiente existe y va donde dice, y que lo que la pantalla anterior deja sigue llegando.
 Una pantalla puede cumplir sus criterios y ser un callejón sin salida.
 
-**¿Y lo que dejó de funcionar?** Qué funcionaba y ahora no, qué se quedó a medias, qué quedó
-muerto. Qué caso límite se rompe —vacío, cero, negativo, muy largo, dos a la vez—: uno que
-rompe un criterio es «un criterio sin cumplir»; si no rompe ninguno, nota. Si toca datos de
-varios usuarios: ¿podría uno ver lo de otro cambiando un id en la petición? Un test en rojo en
-la salida de la suite solo vale como `pendiente: rojo esperado` si cita un criterio de otra
-unidad que sigue en `blueprint/unidades/`, tiene `history/<otro ID>/` y no se ha vuelto a
-firmar —sin `evidence/<otro ID>/`, o con una cuya última línea terminal no es `firmada:`—: le
-retiraron la prueba y se rehace aparte. Ábrelo y mira que falla por lo que esa unidad tiene que
-rehacer, no por lo que cambió ésta. Un rojo de esta unidad, o de una firmada, es «un criterio
-sin cumplir».
+**¿Y lo que dejó de funcionar?** Qué funcionaba y ahora no, qué se quedó a medias, qué quedó muerto.
+Qué caso límite se rompe —vacío, cero, negativo, muy largo, dos a la vez—: uno que rompe un criterio
+es «un criterio sin cumplir»; si no rompe ninguno, nota. Si toca datos de varios usuarios: ¿podría
+uno ver lo de otro cambiando un id en la petición? Un test en rojo en la salida de la suite solo
+vale como `pendiente: rojo esperado` si cita un criterio de otra unidad que sigue en
+`blueprint/unidades/`, tiene `history/<otro ID>/` y no se ha vuelto a firmar —sin
+`evidence/<otro ID>/`, o con una cuya última línea terminal no es `firmada:`—: le retiraron la
+prueba y se rehace aparte. Ábrelo y mira que falla por lo que esa unidad tiene que rehacer —también
+si es ésta quien cambió la regla y la reabrió: lo dice su entrada de `DECISIONS.md`—, no por otra
+cosa que cambió ésta. Un rojo de esta unidad, o de una firmada, es «un criterio sin cumplir».
 
 **¿Sirven los registros?** Una operación importante deja rastro de que empezó y acabó. Y ni un
 dato privado ni un secreto, en el código o en la evidencia.
