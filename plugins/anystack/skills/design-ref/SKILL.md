@@ -43,7 +43,8 @@ como dice `estado.md` §2— y ve dejando ahí lo contestado, el lote, el encarg
 cuanto se aprueba, con la ruta de su propuesta. Nunca en `AHORA.md`: es el cursor de la obra. Si al
 empezar ya hay una carpeta así sin commitear, es una pasada que no llegó a su commit: dilo y
 pregunta si la está escribiendo otra sesión —también en modo autónomo: solo lo sabe quien te lanza—.
-Si no, termínala antes que nada, traiga lo que traiga `$ARGUMENTS`, por donde iba y sin volver a
+Si no, y con el candado del paso 1 mirado otra vez, termínala antes que nada, traiga lo que traiga
+`$ARGUMENTS`, por donde iba y sin volver a
 preguntar lo contestado ni a pedir lo aprobado; si `$ARGUMENTS` pide otras pantallas, es otra
 llamada. Si la persona ya no la quiere, ciérrala sin diseño (paso 5).
 
@@ -143,7 +144,7 @@ escrito y la referencia que encuentres, eliges la propuesta que recomendarías p
 misma vara del 5, y todo va como elegido por la obra, nunca como aprobado: las entradas de este paso
 y la del 7 conservan su `trigger` y llevan `decided_by: "juicio: modo autónomo — …"`, no el nombre
 de nadie. Y el lote, en este modo, es solo lo que nombra `$ARGUMENTS`; si no nombra nada, las `ui`
-sin `design_ref` que nadie dejó así en `sin_design_ref:`: una pantalla firmada que nadie nombró no
+sin firmar y sin `design_ref` que nadie dejó así en `sin_design_ref:`: una pantalla firmada que nadie nombró no
 se reabre por una intención que escribiste tú.
 
 - **¿Qué quieres arreglar?** No «hazlo bonito»: qué falla hoy —se pierde el usuario, no se ve

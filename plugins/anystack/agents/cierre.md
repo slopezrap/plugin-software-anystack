@@ -31,7 +31,8 @@ Te dan el ID. De disco:
   `fichero:línea`, su condición de cierre —`cierra cuando:`— y, detrás, `arreglado:` con el test
   que dice cerrarlo, o `discutido:` con lo que lo desmiente. Un cierre anterior deja su
   veredicto al final de la línea: juzgas las que ninguno dio por `cerrado` ni por
-  `cerrado (desmentido)`. Y las líneas `decisión:` escritas después de las `bloqueo:`: son las
+  `cerrado (desmentido)`, menos las que acaban en `— sustituido`, de una evaluación
+  anterior. Y las líneas `decisión:` escritas después de las `bloqueo:`: son las
   decisiones tomadas al arreglar. Si su primera línea es `reconstrucción:`, su alcance y el de
   las `reconstrucción:` que la siguen —`entera`, o `acotada` con sus reglas— es con el que
   juzgas, igual que `review-unit`: en una acotada se prueban en vivo solo los criterios de sus

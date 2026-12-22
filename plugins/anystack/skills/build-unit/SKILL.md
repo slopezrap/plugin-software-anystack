@@ -54,21 +54,25 @@ Si llegas tras compactar o reanudar y `AHORA.md` ya nombra esta unidad: lee el c
 construyes sin los criterios delante— y entra por la fase del cursor, no por el paso 1
 —`paso: contrato` es el de `criterios.md` §5; si la fase no es de las suyas (`estado.md` §1), sí por
 el paso 1—. Relee, no redecidas: lo decidido ya está escrito. Lo cerrado —cada `capa:` de detrás de
-la última `rehace:` o `retomada:`— no se repite, y los intentos gastados cuentan. Tres salvedades:
+la última `rehace:` o `retomada:`— no se repite, y los intentos gastados cuentan. Que a una de tu
+`after` le retiren la prueba mientras tanto no te para. Tres salvedades:
 
 - si su último commit —`git log -1 --format=%s --grep='^<ID>: ' --grep='^contrato: <ID>$'`— es
-  `<ID>: firmada`, `<ID>: bloqueada` o `<ID>: abre …`, y no hay nada suyo en el árbol, la sesión
+  `<ID>: firmada`, `<ID>: bloqueada` o, si es posterior a `AHORA.md`, `<ID>: abre …`, y no hay nada
+  suyo en el árbol, la sesión
   murió antes de soltar el cursor: suéltalo como dice arriba —tras un bloqueo, con los puntos 5 y 6
   de `bloquear.md`— y para; o, si te han pedido `rehacer`, sigue por el paso 1;
 - en una sesión nueva y sin oleada, antes la señal, como en el paso 1: si está encendida, dilo y
   para, **sin soltar el cursor**, que es el candado de lo que esta unidad tiene en el árbol;
-- **si algo tuyo cambió después de tu último contrato, entra por `leer`.** Lo dice una entrada de
+- **si algo tuyo cambió después de tu último contrato, entra por `leer`** —o de tu última firma, si es
+  posterior: lo de antes ya lo miró ella—. Lo dice una entrada de
   `DECISIONS.md` que no es tuya, posterior a él (`criterios.md` §3), que te nombra en su `reopens:`
   —o, si es de `/reslice`, entre las unidades a las que alcanza— o nombra una regla que citas, y que
   ninguna `rehace:` ni `reconstrucción:` tuya nombra ya. Lo que alguien cambió a mano tiene la suya
-  en cuanto corre `/reslice`. Antes de nada, escríbelo, que tras otro corte es lo único que lo dice:
-  `rehace: <AAAA-MM-DD> — <DEC-nnn>: <qué cambió>` en `result.txt`, y los informes de `revisiones/`,
-  menos `contrato.md`, a `revisiones/antes-<n>/`. Mira otra vez tu `after`, como en el paso 1;
+  en cuanto corre `/reslice`. En este orden, por si se corta: el cursor a `fase: leer`; los informes de
+  `revisiones/`, menos `contrato.md`, a `revisiones/antes-<n>/`; `— sustituido` al final de cada
+  `bloqueo:` sin cerrar; y en `result.txt`, la línea que lo da por visto,
+  `rehace: <AAAA-MM-DD> — <DEC-nnn>: <qué cambió>`. Mira otra vez tu `after`, como en el paso 1;
   re-deriva los criterios que toca, cierra otra vez sus capas y, si ya se había evaluado, evalúa de
   nuevo, con otras dos vueltas (`bloquear.md` §Retomar, 5). Firmada contra lo viejo, `/reslice` la
   daría por buena.
@@ -119,7 +123,9 @@ Comprobaciones baratas, en este orden, antes de la tanda del paso 2:
 - ¿Existe `blueprint/unidades/<ID>-*.md`, y corrió `/init-build` —`git log -1
   --grep='^init-build:'` devuelve un commit—? Si no, para: falta `/init-build`, o `/new-unit`.
 - El candado. Si `AHORA.md` nombra otra unidad en curso, o tiene líneas de oleada, para —salvo
-  que te lance `/build-loop`, que ya lo miró—. Si es de una sesión que murió —nadie la toca—, dilo y pregunta:
+  que te lance `/build-loop`, que ya lo miró—. Sin líneas de oleada, y con esa otra ya firmada en un
+  commit posterior a `AHORA.md` y nada suyo en el árbol, la sesión murió antes de soltarlo: bórralo, dilo
+  y sigue. Si es de una sesión que murió —nadie la toca—, dilo y pregunta:
   retomarla —su `/build-unit`— o soltarla —`bloquear.md`, con la razón «abandonada por
   <quien>»—. No borres el cursor sin más. En modo autónomo (`decidir.md` §8) esto no se elige:
   dilo y para.
@@ -307,7 +313,7 @@ retomada —dos, si se evaluó otra vez—, bloqueada. Lo que se firma es lo que
   los valores comparados y el porqué de lo decidido.
 - Si es una reconstrucción, los tests de las que la tienen en su `after` ya corrieron con la
   suite: el que afirma la regla vieja es rojo esperado (`retirar-prueba.md` §Rehacer). Dilo.
-- La señal, otra vez (`estado.md` §4), y las entradas posteriores a tu último contrato (§El cursor).
+- La señal, otra vez (`estado.md` §4), y las entradas posteriores que dice §El cursor.
   Si alguien cambió algo tuyo mientras la construías, no firmes: `/reslice` daría por buena una
   prueba hecha contra lo viejo. Entonces, con la señal encendida, en una oleada corre `/reslice`, y
   lanzada a mano dilo y para, sin soltar el cursor; y con ella apagada —la entrada ya está—, entra
@@ -322,7 +328,8 @@ retomada —dos, si se evaluó otra vez—, bloqueada. Lo que se firma es lo que
   commitea ni se borra. Dilo con sus rutas y pregunta qué hacer —también en modo autónomo: es un
   fichero de la persona—; con su respuesta, vuelve a correrlo. Sus avisos —lo que git sigue y
   falta en disco, cambios aún por sincronizar, copias en lo que git ignora— y el 2 de «sin
-  comprobar» no paran nada: se dicen en el resumen (`apoyo/estado.md` §6).
+  comprobar» no paran nada: se dicen en el resumen (`apoyo/estado.md` §6). El de un fichero «idéntico a
+  una versión que borró» un commit, además, se mira: si no lo escribiste tú, no va en el tuyo.
 - Un solo commit, `<ID>: firmada — <qué>`, con lo que es de la unidad, ruta a ruta: su código y
   sus tests, `evidence/<ID>/`, lo que tocó de `blueprint/` y de `obra/`, lo que movió a
   `history/` al retirar una prueba, y la memoria de `validate-runtime` si la escribió. De un

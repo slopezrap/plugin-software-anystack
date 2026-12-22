@@ -182,7 +182,8 @@ herramienta `Skill`, con su ID, y síguelo de principio a fin.
                                              con bloquear.md y esa razón: si no, vuelve a cada
                                              oleada sin que la mire nadie
    dijo que lo sin commitear no es suyo      no la bloquees ni apartes nada: es de una persona.
-   —estaba sin empezar—                      Para la oleada y el runtime (3b); di qué rutas son
+   —estaba sin empezar—, o lo paró lo que    Para la oleada y el runtime (3b); di qué rutas son
+   trajo Drive (`estado.md` §6)
    nada de eso, y hay cosas suyas en el      se quedó a medias sin decirlo: bloquéala tú, con
    árbol                                     bloquear.md y la razón literal
 ```

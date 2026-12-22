@@ -244,7 +244,8 @@ Escribe `fase: cierre` en el cursor y lanza `anystack:cierre` con el ID. Cuando 
   que haya en `revisiones/`.
 - Pon su veredicto, tal como lo devuelve, al final de cada línea `bloqueo:`: `cerrado`;
   `cerrado (desmentido)` —un discutido que da por desmentido: cuenta como cerrado, y `/retro`
-  cuenta los desmentidos—; o `abierto`, que entra en la siguiente vuelta como cualquier otro.
+  cuenta los desmentidos—; `abierto`, que entra en la siguiente vuelta como cualquier otro; o
+  `apunte`, que cambias por `cerrado` en cuanto otro cierre dice que ya está puesto.
 - **Un `apunte` no es un bloqueo.** Lo que le falta es una etiqueta, una marca, una entrada o una
   línea en `result.txt` o en `DECISIONS.md` —una `derivada` que es juicio, un `irreversible: true`,
   un rojo esperado sin apuntar—, no código, ni un test, ni una regla. Corrígelos ahora, todos a la

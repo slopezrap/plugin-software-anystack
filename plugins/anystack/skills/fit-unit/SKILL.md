@@ -16,7 +16,7 @@ contra las ya firmadas, ahora que aún no está firmada y su runtime sigue vivo.
 - **Aquí solo se mira.** Invocada desde `/build-unit` —`AHORA.md` nombra esta unidad—, la unidad
   está congelada: no toques su código, ni sus tests, ni su evidencia.
 - **Invocada por `/build-unit` en una reconstrucción acotada** —su `result.txt` trae una línea
-  `con costura: <ruta>…`—, mira solo a las firmadas que usan ese fichero —quién lo importa, y el
+  `con costura: <ruta>…` y ninguna `entera:` detrás—, mira solo a las firmadas que usan ese fichero —quién lo importa, y el
   dato que sale de él—: lo demás no cambió.
 - **Solo las firmadas afirman algo** (`${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md` §2). Una construida
   sin firmar, o que no existe todavía, no es con qué comparar.

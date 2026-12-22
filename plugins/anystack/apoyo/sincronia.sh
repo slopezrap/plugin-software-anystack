@@ -119,6 +119,13 @@ while IFS= read -r -d '' f; do
   huella=$(git hash-object -- "$f" 2>/dev/null)
   [ -n "$huella" ] || continue
   if git --literal-pathspecs log --format= --raw --no-abbrev --no-renames -- "$f" 2>/dev/null | grep -q -- "$huella"; then
+    # El código de la unidad en curso puede ser suyo: lo acaba de escribir igual que estaba
+    if [ -n "$en_curso" ]; then
+      case "$f" in evidence/* | history/* | blueprint/* | design/*) ;; *)
+        echo "aviso: $f es idéntico a una versión que borró o movió ${borrado%% *}. Si no lo acaba de escribir $en_curso, lo ha vuelto a bajar Drive, y no va en su commit"
+        continue ;;
+      esac
+    fi
     echo "resucitado: $f (lo borró o movió ${borrado%% *}, y es idéntico a una versión que ya tuvo esa ruta, aunque su fecha sea de ahora: Drive lo ha vuelto a bajar)"
     problemas=$((problemas + 1))
   fi
@@ -148,7 +155,7 @@ if [ -f AHORA.md ]; then
       # Solo cuentan los commits que hace la obra cuando ya nadie tiene ese cursor. Uno de la persona no
       # dice que alguien siguiera, ni un reslice:, un new-unit: o un RETRO-, que corren con el cursor puesto.
       if [ -z "$(git log -1 -E --format=%h --grep='^([A-Z]+-[A-Za-z0-9-]+|contrato|higiene|oleada|design-ref|init-build): ' --grep='^AUDIT-' "${cierre%% *}..HEAD" 2>/dev/null)" ]; then
-        echo "aviso: AHORA.md nombra $unidad, y esa unidad ya está hecha: su firma o su bloqueo es lo último que commiteó la obra (${cierre%% *}). O la sesión se cortó antes de soltar el cursor, o Drive lo ha vuelto a bajar. En los dos casos se retoma igual: se suelta el cursor y se sigue"
+        echo "aviso: AHORA.md nombra $unidad, y esa unidad ya está hecha: su firma o su bloqueo es lo último que commiteó la obra (${cierre%% *}). O la sesión se cortó antes de soltar el cursor, o Drive lo ha vuelto a bajar. En los dos casos se retoma igual: /build-loop, o /build-unit con ella, lo suelta y sigue"
       else
         viejo="$unidad se firmó o se bloqueó después (${cierre%% *}) de escribirse el cursor"
       fi

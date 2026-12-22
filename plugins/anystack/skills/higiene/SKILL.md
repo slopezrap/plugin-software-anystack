@@ -118,9 +118,8 @@ minutos, también tras cada grupo:
    rojo    revierte el grupo —`git reset -q`, que un `git mv` deja preparado lo que creó;
            `git checkout HEAD -- <sus rutas>`; y lo que creó, `git clean -f -- <ruta>`—
            y anótalo en result.txt como revertido: aquí no se depura. Corre otra vez lo que
-           fallaba: si sigue en rojo sin él, no era suyo. Revierte los ya aplicados, como al
-           final de este paso; si sin ninguno sigue, la suite ya estaba así y, como en el
-           paso 1, esto no sigue: dilo, con la unidad dueña
+           fallaba: si sigue en rojo sin él, no era suyo: aplícalo otra vez y sigue. De
+           quién es lo dice la suite entera del final
 ```
 
 **Ningún test se borra ni se afloja para que un cambio pase**; un test que solo probaba el
@@ -128,10 +127,9 @@ código borrado se va con él, y se dice.
 
 Al final, la suite entera —en verde como arriba, con su rojo esperado—, `<COMMAND_BUILD>` y
 `<COMMAND_LINT>`, con la salida a la carpeta. Si algo falla, busca el grupo que lo rompió: revierte
-primero el que toca lo que falla y, si no es ése, los demás de esta pasada, del último hacia atrás,
-y tras cada uno corre solo lo que fallaba, hasta que pase —`git revert --no-commit <commit>` y
+los de esta pasada, del último hacia atrás, y tras cada uno corre solo lo que fallaba, hasta que pase —`git revert --no-commit <commit>` y
 commit `higiene: <fecha> — revierte <qué>`—, y anótalo. Los que no eran, reponlos, revirtiendo su
-reversión, y al acabar, la suite entera otra vez. Si sin ninguno sigue fallando, no era de esta
+reversión —el que choque, `git revert --abort` y al resumen—, y al acabar, la suite entera otra vez. Si sin ninguno sigue fallando, no era de esta
 pasada: repónlos todos y dilo, con la unidad dueña si se sabe.
 
 ## 5. Cerrar

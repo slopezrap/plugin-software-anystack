@@ -20,7 +20,8 @@ Lo rechazado no sube, ni su código:
    firmadas que cumplen esa regla: su código no se revierte, se rehace, y hasta entonces no
    sube nada (punto 5). Commit `blueprint: <DEC nueva> sustituye a <DEC rechazada>`; en ese
    caso, acabado en ` — sin revertir`.
-3. Si la tomó una unidad firmada, se deshace su código, no su registro. Con un parche de vuelta de
+3. Si la tomó una unidad firmada, se deshace su código, no su registro —si ya lo deshizo otro «no», con
+   un `<ID>: revertida` posterior a su firma, directo al 4—. Con un parche de vuelta de
    su commit de firma, sin lo que es registro; el parche, fuera del repo:
 
    ```

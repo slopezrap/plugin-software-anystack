@@ -253,8 +253,8 @@ De arriba abajo; vale la primera fila que case:
                                                 Lo sin commitear en blueprint/, o en una
                                                 maqueta (§2), son tus correcciones a
                                                 medias: sigue la lista
-   el `frente` del cursor está vacío            no hay nada que contratar: al paso 4 de
-                                                /build-loop
+   el `frente` del cursor está vacío            entra la siguiente candidata (§2); si no queda
+                                                ninguna, al paso 4 de /build-loop
    alguna del frente lleva la marca, pide       falta el paso 1: sigue por ella. Si su
    re-derivar sin su `contrato: criterios       fichero o su maqueta tienen cambios sin
    <ID>` en `desde`..HEAD, o su fichero o su    commitear, son tus criterios a medias —quizá

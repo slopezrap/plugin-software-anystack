@@ -113,7 +113,8 @@ encuentre. Se escribe según ocurre, no al final.
    causa:           lo que crees que falla y qué lo sostiene; obligatoria antes del segundo intento
    valor:           un valor anotado del almacén o de la API, antes de la prueba en vivo
    hallazgo:        algo que devolvió un revisor, o por qué uno no se lanzó, y qué se hizo con él
-   bloqueo:         un hallazgo que bloquea, con su condición de cierre y si está abierto o cerrado
+   bloqueo:         un hallazgo que bloquea, con su condición de cierre; y si está abierto,
+                    cerrado o sustituido
    decisión:        una decisión, de producto o de cómo, que no sale de la unidad; en una vuelta
                     de arreglos, cualquiera, con su DEC-nnn si va también a DECISIONS.md
    pendiente:       lo que no se pudo comprobar, dicho como pendiente
@@ -362,7 +363,9 @@ más que hacer: la mayoría de los productos no pasan de ahí.
    sale 0    nada de Drive en el repo. Sus líneas `aviso:` no paran nada y se dicen. La de
              «faltan en disco»: si no hay una unidad a medias que los haya borrado, los quitó
              Drive; se recuperan con `git restore -- <ruta>` y se dice cuáles. La de «esa
-             unidad ya está hecha» se arregla retomando: se suelta el cursor y se sigue
+             unidad ya está hecha» se arregla retomando: `/build-loop`, o `/build-unit` con ella, lo
+             suelta. Un fichero «idéntico a una versión que borró» un commit: si no lo acaba
+             de escribir la unidad en curso, es de Drive y no va en su commit
    sale 1    hay algo que trajo Drive: un `conflicto:`, un `resucitado:` o un `cursor viejo:`.
              No es de ninguna unidad ni de la persona: no se commitea, no cuenta como «a
              medias», el cursor viejo no se retoma, y no se borra. Dilo con sus rutas y

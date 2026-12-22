@@ -38,9 +38,11 @@ delante:
    GIT_INDEX_FILE=.git/indice-aparte git add -- <tus rutas enteras>    también las que moviste
                                                                        y ya no están
    GIT_INDEX_FILE=.git/indice-aparte git apply --cached --unidiff-zero <parche>
-   GIT_INDEX_FILE=.git/indice-aparte git commit -m "…"
-   git reset -q -- <todas las rutas de ese commit>    las pone al día en el índice de siempre
+   GIT_INDEX_FILE=.git/indice-aparte git commit -m "…" && git reset -q -- <todas sus rutas>
    rm .git/indice-aparte
 ```
+
+El `git reset` pone esas rutas al día en el índice de siempre, y va en la misma llamada que el commit: si
+la sesión muriera entre los dos, el siguiente commit las devolvería a como estaban.
 
 `git show --stat` tiene que enseñar solo lo tuyo.
