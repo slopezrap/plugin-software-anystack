@@ -336,7 +336,8 @@ más que hacer: la mayoría de los productos no pasan de ahí.
              pasada rápida y pone delante lo que diga
    sale 0    nada de Drive en el repo. Sus líneas `aviso:` no paran nada y se dicen. La de
              «faltan en disco»: si no hay una unidad a medias que los haya borrado, los quitó
-             Drive; se recuperan con `git restore -- <ruta>` y se dice cuáles
+             Drive; se recuperan con `git restore -- <ruta>` y se dice cuáles. La de «la
+             sesión se cortó antes de soltar el cursor» no es de Drive: se retoma
    sale 1    hay algo que trajo Drive: un `conflicto:`, un `resucitado:` o un `cursor viejo:`.
              No es de ninguna unidad ni de la persona: no se commitea, no cuenta como «a
              medias», el cursor viejo no se retoma, y no se borra. Dilo con sus rutas y

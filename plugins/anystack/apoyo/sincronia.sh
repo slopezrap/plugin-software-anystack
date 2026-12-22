@@ -23,7 +23,9 @@
 #                 y no cuenta; y por contenido no se mira la evidence/<ID>/ de la unidad del cursor
 #                 —un log corto puede salir igual que el de antes— ni un fichero vacío
 #   cursor viejo  AHORA.md de una oleada cuyo resumen ya está commiteado, o de una unidad firmada o
-#                 bloqueada después de escribirse el cursor: git lo ignora, y es quien dice qué retomar
+#                 bloqueada después de escribirse el cursor, con otros commits de la obra detrás: git lo
+#                 ignora, y es quien dice qué retomar. Si detrás no hay ninguno de la obra, no lo trajo
+#                 Drive: la sesión murió antes de soltar el cursor, y es solo un aviso
 #   aviso         ficheros que git sigue y faltan en disco sin que nadie haya preparado su borrado;
 #                 un fichero seguido con « (n)» en su nombre; lo que Drive aún no ha subido; y, en
 #                 la pasada entera, las copias « (n)» dentro de lo que git ignora
@@ -92,8 +94,9 @@ en_curso=""
 [ -f AHORA.md ] && en_curso=$(campo unidad)
 [ "$en_curso" = "—" ] && en_curso=""
 
-# Lo que git no sigue ni ignora: copias en conflicto y ficheros resucitados.
-while IFS= read -r f; do
+# Lo que git no sigue ni ignora: copias en conflicto y ficheros resucitados. Con -z: sin él, git
+# entrecomilla un nombre con comillas o barra invertida, y esa ruta no existe.
+while IFS= read -r -d '' f; do
   [ -n "$f" ] || continue
   if con_numero "$f"; then
     echo "conflicto: $f"
@@ -119,7 +122,7 @@ while IFS= read -r f; do
     echo "resucitado: $f (lo borró o movió ${borrado%% *}, y es idéntico a una versión que ya tuvo esa ruta, aunque su fecha sea de ahora: Drive lo ha vuelto a bajar)"
     problemas=$((problemas + 1))
   fi
-done < <(lista --others --exclude-standard)
+done < <(lista -z --others --exclude-standard)
 
 # El cursor: git lo ignora, y es lo primero que lee quien retoma.
 if [ -f AHORA.md ]; then
@@ -142,7 +145,12 @@ if [ -f AHORA.md ]; then
     cierre=$(git log -1 --format='%h %ct' --grep="^$unidad: firmada" --grep="^$unidad: bloqueada" 2>/dev/null)
     suya=$(fecha_de AHORA.md)
     if [ -n "$cierre" ] && [ -n "$suya" ] && [ "$suya" -lt "${cierre#* }" ]; then
-      viejo="$unidad se firmó o se bloqueó después (${cierre%% *}) de escribirse el cursor"
+      # Solo cuentan los commits de la obra: uno de la persona no dice que alguien siguiera.
+      if [ -z "$(git log -1 -E --format=%h --grep='^([A-Z]+-[A-Za-z0-9-]+|contrato|higiene|oleada): ' "${cierre%% *}..HEAD" 2>/dev/null)" ]; then
+        echo "aviso: AHORA.md nombra $unidad, y su firma o su bloqueo es lo último que commiteó la obra (${cierre%% *}): la sesión se cortó antes de soltar el cursor. No lo trajo Drive: se retoma, y esa unidad ya está hecha"
+      else
+        viejo="$unidad se firmó o se bloqueó después (${cierre%% *}) de escribirse el cursor"
+      fi
     fi
   fi
   if [ -n "$viejo" ]; then
