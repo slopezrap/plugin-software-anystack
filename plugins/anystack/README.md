@@ -54,12 +54,15 @@ them.
 
 - **Hooks** (all in `hooks/`):
   - `PreToolUse` on Bash runs `block-rm.sh`, which denies recursive forced removals
-    (`rm -rf` and variants). It reads the command with `python3` and exits; it sends nothing.
-    Without `python3` it lets every command through.
+    (`rm -rf` and variants, also behind `sudo`, `xargs`, `find -exec`, `bash -c` or a full path).
+    It reads the command with `python3` and exits; it sends nothing. It cannot see what a script
+    or a variable will expand to, and without `python3` it lets every command through.
   - `SessionStart` runs `session-start.sh`: if the project has an `AHORA.md` cursor, it prints
-    it with a short note, so a resumed session follows the cursor instead of memory.
+    it with a short note, so a resumed session follows the cursor instead of memory. In a
+    folder that Google Drive for desktop syncs, it also says what Drive brought back.
     `PreCompact` runs `pre-compact.sh`, which prints only a note asking the compaction summary
-    to keep the cursor's wave, phase and step. Without `AHORA.md` neither prints anything.
+    to keep the cursor's wave, phase and step. Without a cursor, and outside Drive, neither prints
+    anything; nor do they in a subagent.
 - **Installs, only in `/anystack:arranque` and only for products with screens:**
   - `npx skills@latest install -a claude-code` restores the design skills listed in
     `skills-lock.json`, from GitHub, at their current upstream version (the lock holds content
@@ -95,27 +98,30 @@ them.
   `GoogleChrome/modern-web-guidance` marketplace and enables its plugin; `/anystack:init-build`
   turns the plugin off for products without a web, and `/anystack:arranque` gives you the
   command that installs it.
-- **Your Claude Code history:** `/anystack:retro` reads this project's folder under
-  `~/.claude/projects/` — its memory and the session `.jsonl` files — and commits quotes of what
+- **Your Claude Code history:** `/anystack:retro` reads this project's folder under `projects/` in
+  every Claude Code configuration folder on the machine (`~/.claude` and any `~/.claude-*`, one per
+  account) — its memory and the session `.jsonl` files — and commits quotes of what
   the person wrote into `evidence/RETRO-*/result.txt`, which goes to the product's remote with
   the next push.
 - **While building**, it runs the product's own commands (install, test, build, lint, dev
   server…) as declared in `obra/stack.md`, commits to the product's git repository, and pushes
   to the product's own remote at the end of a wave.
 - **Telemetry:** the plugin itself sends none. The template's `.claude/settings.json` sets
-  `IMPECCABLE_NO_TELEMETRY=1` and `DO_NOT_TRACK=1` for the product's sessions. The two installs
-  that `/anystack:arranque` runs come before that file is loaded, and may send their own install
+  `IMPECCABLE_NO_TELEMETRY=1` for the product's sessions, and `chrome-devtools-mcp` starts with its
+  own turned off. It does not set `DO_NOT_TRACK`, which would also turn off Claude Code features
+  such as `/ship`; set it yourself if you want every tool silent. The two installs that
+  `/anystack:arranque` runs come before that file is loaded, and may send their own install
   telemetry.
 
 ## Permissions and safety
 
-anystack is designed for long unattended runs. After `/anystack:arranque` it asks you to
-restart Claude Code with `claude --dangerously-skip-permissions`; the product's `CLAUDE.md`
-says why. In that mode Claude Code asks nothing, and only two things still hold: the
-product's `.claude/settings.json` template denies destructive git commands (`git add -A`,
-`--amend`, force pushes, `rebase`, `reset --hard`, `clean -fd`…), and the plugin's hook blocks
-`rm -rf`. Review those rules before you rely on them, and run it in a repository you can
-afford to lose.
+anystack is designed for long unattended runs. After `/anystack:arranque` it asks you to restart
+Claude Code with `claude --dangerously-skip-permissions`; the product's `CLAUDE.md` says why. In
+that mode Claude Code asks almost nothing. Beyond its own guard for system folders and your home,
+two things still hold: the product's `.claude/settings.json` template denies destructive git
+commands (`git add -A`, `--amend`, force pushes, `rebase`, `reset --hard`, `clean -fd`…), and the
+plugin's hook blocks `rm -rf`. Review those rules before you rely on them, and run it in a
+repository you can afford to lose.
 
 ## Requirements and cost
 

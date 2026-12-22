@@ -113,7 +113,7 @@ evaluacion:
   conjunto_de_referencia: "<ruta, o el DOM-* que lo guarda cuando hay evaluación en vivo>"
   de_partida: "<persona: la línea de ORIGINAL.md que trae los casos | agente: los escribe uno que no construye el motor, provisionales hasta que una persona los confirme | lista: los términos, excepciones y tests de la lista a mano que sustituye>"
   criterios: ["<CRITERIO>", "<CRITERIO>"]     # la rúbrica, con su versión
-  umbral: 0.9
+  umbral: <N>                           # la parte del conjunto que tiene que pasar, entre 0 y 1
   en_vivo:                              # AGT/EVAL: tráfico real, juez de otro fabricante, una persona confirma
     juzgado: "<qué parte de las ejecuciones reales lee el juez — un número>"
     revisado: "todo lo que el juez suspende + <qué parte de lo que aprueba — un número>"

@@ -34,7 +34,7 @@ relleno:
   repetirlo_es_seguro: true
 reintentos:
   politica: "<ninguna | lineal | exponencial>"
-  maximo: 3
+  maximo: <N>
   cola_muerta: "<dónde aterriza lo que agota los intentos>"
   como_provocar_un_fallo: "<cómo se fuerza en una prueba un fallo que se recupera y otro que agota los intentos: apuntar el destino a algo inalcanzable, cortar el trabajo a medias, una bandera solo de pruebas, pasada como argumento a una orden de `obra/stack.md`, nunca como variable delante. Nunca una dependencia real>"
 frescura:
@@ -43,8 +43,8 @@ frescura:
   se_mide_con: "<el campo de fecha o la métrica>"
 volumen:
   perfil: "<registros por corrida y cómo crece>"
-  tamano_de_lote: 500
-  concurrencia: 1
+  tamano_de_lote: <N>
+  concurrencia: <N>
   se_rompe_en: "<qué se rompe con diez veces más — con la orden que lo midió, o el literal «sin medir»>"
 registro_de_corridas: "<dónde queda cada corrida, con registros que entran y salen, duración y retraso>"
 como_se_demuestra_que_corrio: "<el identificador de corrida o la consulta que enseña la última buena>"

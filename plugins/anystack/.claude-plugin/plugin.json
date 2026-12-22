@@ -1,6 +1,7 @@
 {
   "name": "anystack",
   "displayName": "MaSer anystack",
+  "icon": "./.claude-plugin/icon.png",
   "description": "Builds a software product of any stack from a plain-language idea, one vertical slice at a time, with tests, live verification and independent review. Instructions in Spanish.",
   "author": {
     "name": "Sergio López Rapado",

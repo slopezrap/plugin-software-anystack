@@ -68,7 +68,7 @@ almacen:
   clase: "<base de datos relacional | documental | registro de eventos | almacén de estado | libro mayor | sistema externo | ficheros>"
   recursos: ["<tabla_o_colección>"]
   propiedad: "<usuario | inquilino | global | sistema>"
-  datos_personales: false        # si true: qué campos, quién los ve, si van cifrados, qué queda auditado y qué pasa al borrar y al exportar
+  datos_personales: <true | false>    # si true: qué campos, quién los ve, si van cifrados, qué queda auditado y qué pasa al borrar y al exportar
   conservacion: "<CUÁNTO SE GUARDA, Y QUÉ DESAPARECE Y QUÉ SE QUEDA CUANDO SE BORRA EL REGISTRO O LA CUENTA DE SU DUEÑO>"
 camino_de_escritura: ["<la acción o el PIPE-* que escribe>", "<recurso>"]
 como_se_genera: "<migración | semilla | relleno | trabajo | escritura por la API | acción de usuario | reproducción de eventos>"

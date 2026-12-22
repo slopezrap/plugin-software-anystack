@@ -15,14 +15,19 @@ Un plugin no puede traer el `CLAUDE.md`, las reglas por ruta, los permisos ni lo
 de un proyecto: los moldes de `${CLAUDE_PLUGIN_ROOT}/templates/` se copian al repo una vez, de
 uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
 
-**Lo que ya existe se queda como está**, y se dice. Solo se funden `settings.json`,
-`settings.local.json`, `.mcp.json` y `.gitignore`, como dice el paso 2.
+**Lo que ya existe se queda como está**, y se dice. Solo se funden `CLAUDE.md`,
+`settings.json`, `settings.local.json`, `.mcp.json` y `.gitignore`, como dice el paso 2.
 
 ## 1. Mirar dónde estamos
 
 - **¿Es la raíz de un repo de git?** `git rev-parse --show-toplevel` tiene que responder la
   carpeta actual. Sin repo, `git init -b main`. Si responde una carpeta de más arriba, para y
   dilo: el producto tiene que ser la raíz de su repo.
+- **¿La rama es `main`?** `git branch --show-current`. La obra trabaja y sube en `main`, y no se
+  entera de que falta hasta el final de la primera oleada. Si se llama de otra forma: sin ningún
+  commit, `git branch -m main`; con commits, di que hace falta y pregunta si la renombras.
+- **Los nombres con tilde**: `git config core.quotepath false`, para que git los escriba tal cual.
+  Si no, una ruta copiada de `git status` a otra orden no casa con nada, y sale vacío sin error.
 - **¿Ya corrió?** Si existen `blueprint/README.md`, `obra/stack.md` y `.claude/settings.json`:
   completa lo que falte de los pasos 2 y 3, dilo, y sigue en el 4.
 - **¿Hay ya código de producto?** Dilo y sigue: qué se hace con él lo decide `/blueprint`.
@@ -48,15 +53,19 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
   a fichero**, y no se puede aprobar de antemano. Si la sesión lo deniega, no lo escribas por
   otra vía: di cuáles faltan y que se relance en una sesión interactiva; como no pisa lo que ya
   existe, copiará solo ésos.
+- **`CLAUDE.md`**, si ya existe y no trae la línea `@obra/stack.md`: se le añade el molde entero al
+  final, detrás de lo que ya dice, y se avisa a la persona de que lo repase. Sin él no se cargan ni
+  las órdenes del proyecto ni las reglas de la obra.
 - **`.claude/settings.json`**, si ya existe, no se sustituye: se le añaden las claves del molde
-  que le falten —y, en `permissions.allow` y `permissions.deny`, las reglas que le falten—, sin
-  tocar las suyas.
+  que le falten —también las de `env` y, en `permissions.allow` y `permissions.deny`, las reglas—,
+  sin tocar las suyas.
 - **La regla de lectura.** Las skills leen sus ficheros de apoyo y sus moldes de la carpeta del
   plugin, que queda fuera del repo; sin permiso, esa lectura se deniega en cuanto la sesión se
   reanuda. El molde trae `Read(~/.claude/plugins/**)`, que cubre un plugin instalado. **Si
   `${CLAUDE_PLUGIN_ROOT}` no cuelga de `~/.claude/plugins/`** —se cargó con `--plugin-dir`—,
-  añade a `permissions.allow` una segunda regla con su ruta absoluta, que se escribe con dos
-  barras al principio: `Read(//ruta/absoluta/al/plugin/**)`.
+  añade una segunda regla con su ruta absoluta, que se escribe con dos barras al principio,
+  `Read(//ruta/absoluta/al/plugin/**)`, al `permissions.allow` de `.claude/settings.local.json`: es
+  una ruta de esta máquina, y no se commitea.
 - **Los servidores MCP: siempre éstos y solo éstos**, tenga el producto web o no:
 
   ```

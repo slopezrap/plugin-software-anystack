@@ -16,6 +16,9 @@ AHORA.md
 # Lo de usar y tirar de la prueba en vivo: tarros de cookies, guiones de un paso
 var/vivo/
 
+# Capturas, bocetos y revisiones de trabajo de impeccable
+.impeccable/
+
 # Copias sueltas de editor o de refactor
 *.bak
 

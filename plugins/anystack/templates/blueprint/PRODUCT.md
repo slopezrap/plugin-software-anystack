@@ -5,7 +5,7 @@ approved_by:             # estos tres, vacíos hasta entonces: los escribe la ap
 last_reviewed:
 approved_through:        # la última entrada de DECISIONS.md al aprobarlo («—» si no había)
 platforms: [<LAS_QUE_TENGA: web, android, ios, cli, desktop>]
-languages: [es]
+languages: [<LOS_QUE_TENGA: es, en…>]
 redactado_por: "<PERSONA | /blueprint AAAA-MM-DD>"
 ---
 
