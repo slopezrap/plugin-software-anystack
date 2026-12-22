@@ -16,7 +16,7 @@ de un proyecto: los moldes de `${CLAUDE_PLUGIN_ROOT}/templates/` se copian al re
 uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
 
 **Lo que ya existe se queda como está**, y se dice. Solo se funden `settings.json`,
-`settings.local.json` y `.gitignore`, como dice el paso 2.
+`settings.local.json`, `.mcp.json` y `.gitignore`, como dice el paso 2.
 
 ## 1. Mirar dónde estamos
 
@@ -57,25 +57,26 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
   `${CLAUDE_PLUGIN_ROOT}` no cuelga de `~/.claude/plugins/`** —se cargó con `--plugin-dir`—,
   añade a `permissions.allow` una segunda regla con su ruta absoluta, que se escribe con dos
   barras al principio: `Read(//ruta/absoluta/al/plugin/**)`.
-- **Los servidores con los que se verifica:**
+- **Los servidores MCP: siempre éstos y solo éstos**, tenga el producto web o no:
 
   ```
-     siempre       browser-mcp, playwright, chrome-devtools y dart, en .mcp.json;
-                   y Claude in Chrome
+     los instala .mcp.json    browser-mcp, chrome-devtools, dart y playwright, sin versión
+                              fijada (@latest)
+     los trae la sesión       claude-in-chrome, claude-artifacts y
+                              plugin:claude-for-nonprofits:gmail: no van en .mcp.json, y
+                              no se apagan
   ```
 
-  Claude in Chrome no va en `.mcp.json`: es la extensión de Chrome, y un proyecto no la puede
-  encender. Se enciende por máquina —`/chrome`, eligiendo que esté siempre— o por sesión, con
+  Si `.mcp.json` ya existe, no se sustituye: se le añaden los servidores del molde que le
+  falten, sin tocar los suyos. Claude in Chrome es la extensión de Chrome, y un proyecto no la
+  puede encender. Se enciende por máquina —`/chrome`, eligiendo que esté siempre— o por sesión, con
   `claude --chrome`. Si no está encendida, díselo a la persona.
-- **`.claude/settings.local.json`**: que cada sesión cargue solo los servidores de este
-  producto. El molde apaga los conectores de claude.ai. Añade a su `deniedMcpServers`
-  cualquier otro servidor MCP de tu listado de herramientas que no esté en la tabla —salvo, con pantallas, el de artefactos, que se
-  quita de la lista si una corrida anterior lo puso: es el lienzo de Claude Design que usa
-  `/design-ref`—. Si ya existe, se le añaden las entradas que
-  falten. **Nunca van a esa lista `browser-mcp`, `playwright`, `chrome-devtools` ni Claude in
-  Chrome** (`claude-in-chrome`), tenga el producto web o no, ni el `playwright` de un plugin
-  (`plugin:playwright:playwright`): si una corrida anterior puso alguno, se quita. Es de esta
-  máquina: no se commitea.
+- **`.claude/settings.local.json`**: que cada sesión cargue solo los servidores de esa
+  tabla y los que este repo ya trajera en su `.mcp.json`. El molde apaga los conectores de
+  claude.ai. Añade a su `deniedMcpServers` cualquier otro servidor MCP de tu listado de
+  herramientas; si el fichero ya existe, se le añaden las entradas que falten. **Ninguno de la
+  tabla va nunca a esa lista**, ni el `playwright` de un plugin (`plugin:playwright:playwright`):
+  si una corrida anterior puso alguno, se quita. Es de esta máquina: no se commitea.
 - **`.gitignore`**, si ya existe: se le añaden las líneas del molde que no tenga.
 
 ## 3. El blueprint en blanco
@@ -125,7 +126,8 @@ Di, corto: qué se copió y qué ya estaba, si las skills de diseño quedaron in
 - **Sal de la sesión y vuelve a entrar, con los permisos saltados**:
   `claude --dangerously-skip-permissions` (el `CLAUDE.md` del producto dice por qué).
   `CLAUDE.md`, las reglas, los permisos, los servidores de `.mcp.json` y los que apaga
-  `.claude/settings.local.json` se cargan al arrancar.
+  `.claude/settings.local.json` se cargan al arrancar. La primera vez, Claude Code pregunta si
+  se usan los servidores de `.mcp.json`: son los cuatro del paso 2, y hay que aceptarlos.
 - Con web, el plugin `modern-web-guidance` queda activado en `.claude/settings.json`, pero no
   carga hasta instalarlo, una vez por clon: `claude plugin install
   modern-web-guidance@googlechrome --scope project`.

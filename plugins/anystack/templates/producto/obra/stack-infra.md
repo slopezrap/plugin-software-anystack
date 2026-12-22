@@ -93,12 +93,11 @@ terceros. Las del producto se añaden detrás, con su fecha.
 - **Muchas sesiones a la vez → una más se queda sin `browser-mcp`.** No lanza Chrome: se
   engancha al tuyo por una extensión, y según su documentación cada sesión lleva su servidor en
   un puerto de un rango fijo. Ese rango es su techo de sesiones a la vez.
-- **El mismo servidor MCP en dos ámbitos → gana el que no querías.** Se declara en uno solo.
-  Con el mismo nombre en el ámbito de usuario y en `.mcp.json`, la pestaña Code de la app de
-  escritorio usa el de usuario, entero —los campos no se mezclan—, que no lleva `--isolated`, ni
-  el registro fijado, ni las marcas que apagan su telemetría. Se quita el de usuario (`claude mcp remove <nombre> -s user`); a una
-  carpeta que no tenga el servidor se le da su `.mcp.json`, no se vuelve a declarar en el de
-  usuario.
+- **El mismo servidor MCP en dos ámbitos → gana uno entero, los campos no se mezclan.** En la
+  terminal, el de `.mcp.json`; en la pestaña Code de la app de escritorio, el de usuario. Los
+  cuatro de `.mcp.json` pueden estar además en el ámbito de usuario de cada cuenta, para tenerlos
+  también fuera de un producto: no se quitan de ahí. Que las dos definiciones digan lo mismo,
+  sin versión fijada y, en `chrome-devtools`, con `--isolated`.
 - **`npx skills@latest install` y `npx impeccable@latest install` dejan además un árbol
   duplicado en `.agents/`**, que Claude Code no lee. Va en `.gitignore`.
 

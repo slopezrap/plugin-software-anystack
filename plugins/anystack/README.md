@@ -80,9 +80,12 @@ them.
   - `chrome-devtools-mcp@latest` (via `npx`), in every product: a temporary browser
     profile on each run, with its usage statistics and its CrUX lookups turned off.
   - It also verifies with Claude in Chrome, the Chrome extension, when you turn it on.
-  - `/anystack:arranque` and `/anystack:init-build` never put browser-mcp, Playwright,
-    chrome-devtools or Claude in Chrome in the product's `deniedMcpServers`, and take them out
-    if an earlier run did.
+  - Those four are the only servers it installs, always unpinned; a product that already has a
+    `.mcp.json` gets the ones it lacks. Claude Code asks you to approve them the first time.
+  - `/anystack:arranque` denies, in the product's `.claude/settings.local.json`, any other server
+    it finds in your session, except three it leaves on: Claude in Chrome, `claude-artifacts` and
+    `plugin:claude-for-nonprofits:gmail`. Neither these nor the four above are ever denied, and
+    one that an earlier run denied is taken out.
 - **Impeccable's detector:** for products with a web, when Impeccable is installed, live tests,
   `/anystack:design-ref` and `/anystack:audit-product` run it; it opens its own browser on the
   app's pages, and reads the mockups' HTML without one.
@@ -122,8 +125,11 @@ afford to lose.
 
 ## Status
 
-Version 0.2.0. Tested end to end on a real product (blueprint, design, three waves, blocks and
-unblocks, product audits, a rule change rebuilt in a bounded way).
+Tested end to end on a real product (blueprint, design, three waves, blocks and unblocks,
+product audits, a rule change rebuilt in a bounded way).
+
+It has no version number on purpose: every commit on `main` is an update, and
+`claude plugin update anystack@anystack-marketplace` brings it.
 
 ## License
 
