@@ -54,11 +54,10 @@ Si llegas tras compactar o reanudar y `AHORA.md` ya nombra esta unidad: lee el c
 construyes sin los criterios delante— y entra por la fase del cursor, no por el paso 1
 —`paso: contrato` es el de `criterios.md` §5; si la fase no es de las suyas (`estado.md` §1), sí por
 el paso 1—. Relee, no redecidas: lo decidido ya está escrito. Lo cerrado —cada `capa:` de detrás de
-la última `rehace:` o `retomada:`— no se repite, y los intentos gastados cuentan. Que a una de tu
-`after` le retiren la prueba mientras tanto no te para. Tres salvedades:
+la última `rehace:` o `retomada:`— no se repite, y los intentos gastados cuentan. Tres salvedades:
 
 - si su último commit —`git log -1 --format=%s --grep='^<ID>: ' --grep='^contrato: <ID>$'`— es
-  `<ID>: firmada`, `<ID>: bloqueada` o, si es posterior a `AHORA.md`, `<ID>: abre …`, y no hay nada
+  `<ID>: firmada`, `<ID>: bloqueada` o `<ID>: abre <otra>` con <otra> aún sin firmar, y no hay nada
   suyo en el árbol, la sesión
   murió antes de soltar el cursor: suéltalo como dice arriba —tras un bloqueo, con los puntos 5 y 6
   de `bloquear.md`— y para; o, si te han pedido `rehacer`, sigue por el paso 1;
@@ -123,9 +122,7 @@ Comprobaciones baratas, en este orden, antes de la tanda del paso 2:
 - ¿Existe `blueprint/unidades/<ID>-*.md`, y corrió `/init-build` —`git log -1
   --grep='^init-build:'` devuelve un commit—? Si no, para: falta `/init-build`, o `/new-unit`.
 - El candado. Si `AHORA.md` nombra otra unidad en curso, o tiene líneas de oleada, para —salvo
-  que te lance `/build-loop`, que ya lo miró—. Sin líneas de oleada, y con esa otra ya firmada en un
-  commit posterior a `AHORA.md` y nada suyo en el árbol, la sesión murió antes de soltarlo: bórralo, dilo
-  y sigue. Si es de una sesión que murió —nadie la toca—, dilo y pregunta:
+  que te lance `/build-loop`, que ya lo miró—. Si es de una sesión que murió —nadie la toca—, dilo y pregunta:
   retomarla —su `/build-unit`— o soltarla —`bloquear.md`, con la razón «abandonada por
   <quien>»—. No borres el cursor sin más. En modo autónomo (`decidir.md` §8) esto no se elige:
   dilo y para.
@@ -326,10 +323,10 @@ retomada —dos, si se evaluó otra vez—, bloqueada. Lo que se firma es lo que
   estuvo; la evidencia que esta unidad acaba de escribir al rehacerse no cuenta, mientras el
   cursor la nombre—, sale con 1: no es de la unidad, no se
   commitea ni se borra. Dilo con sus rutas y pregunta qué hacer —también en modo autónomo: es un
-  fichero de la persona—; con su respuesta, vuelve a correrlo. Sus avisos —lo que git sigue y
+  fichero de la persona—; con su respuesta, vuelve a correrlo —si era de la unidad, con su `git add` hecho deja
+  de salir—. Sus avisos —lo que git sigue y
   falta en disco, cambios aún por sincronizar, copias en lo que git ignora— y el 2 de «sin
-  comprobar» no paran nada: se dicen en el resumen (`apoyo/estado.md` §6). El de un fichero «idéntico a
-  una versión que borró» un commit, además, se mira: si no lo escribiste tú, no va en el tuyo.
+  comprobar» no paran nada: se dicen en el resumen (`apoyo/estado.md` §6).
 - Un solo commit, `<ID>: firmada — <qué>`, con lo que es de la unidad, ruta a ruta: su código y
   sus tests, `evidence/<ID>/`, lo que tocó de `blueprint/` y de `obra/`, lo que movió a
   `history/` al retirar una prueba, y la memoria de `validate-runtime` si la escribió. De un

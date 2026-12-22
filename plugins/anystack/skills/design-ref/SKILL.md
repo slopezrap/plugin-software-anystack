@@ -99,9 +99,9 @@ a medias no impide empezar otro. De arriba abajo; vale la primera fila que case:
    firmado después de su decisión,  ciérralo primero, y para: ésas son otra llamada
    y no su entrada de cierre
    $ARGUMENTS dice qué diseñar, o   empieza uno nuevo con eso, y di qué les falta a los que
-   hay `ui` sin design_ref que      sigan abiertos. Si una pantalla es también de un lote
-   nadie dejó así en                abierto, su contrato pasa a ser el nuevo, y aquel lote la
-   `sin_design_ref:`                espera firmada otra vez
+   hay `ui` sin firmar ni           sigan abiertos. Si una pantalla es también de un lote
+   design_ref que nadie dejó así    abierto, su contrato pasa a ser el nuevo, y aquel lote la
+   en `sin_design_ref:`             espera firmada otra vez
    nada de eso, y hay uno abierto   di qué unidades de su lote faltan por firmar, y para
    nada de eso, y no hay ninguno    empieza uno nuevo
 ```

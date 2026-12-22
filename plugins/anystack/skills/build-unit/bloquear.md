@@ -180,8 +180,7 @@ stash.** `drop` no acepta un commit: hay que darle su posición.
 gastados contra un fallo que sigue igual, contando. Si la línea no trae `en:` —la bloqueó una
 pasada de conjunto, no su obra—, por el paso 2.
 
-- Si se bloqueó en una vuelta de arreglos, y no le toca evaluarse otra vez —el punto siguiente—,
-  las líneas `bloqueo:` abiertas siguen siendo la
+- Si se bloqueó en una vuelta de arreglos, las líneas `bloqueo:` abiertas siguen siendo la
   lista: arréglalas y pasa por `cierre`, con una sola vuelta por retomada —en el cursor, la
   `vuelta:` siguiente a la última gastada; si `cierre` deja alguno abierto, se bloquea otra
   vez—. El fichero de ese cierre es `revisiones/cierre-<n>.md`, con `n` el siguiente al último
@@ -191,9 +190,7 @@ pasada de conjunto, no su obra—, por el paso 2.
   no cuenta: es de su contrato—, salvo en tres casos, y entonces sí, de nuevo y una sola vez, con lo
   que `evaluar.md` lanza para su alcance. En cuanto sepas que le toca —casi siempre al retomarla, en
   el punto 1—, mueve los informes de la vez anterior, menos `contrato.md`, a
-  `revisiones/antes-<n>/`: con ellos en su sitio, la evaluación pasaría por hecha. Y a cada
-  `bloqueo:` sin cerrar, `— sustituido` al final: lo que pedía puede no ser ya verdad, y lo que siga en
-  pie lo vuelven a encontrar los revisores. Evaluada otra
+  `revisiones/antes-<n>/`: con ellos en su sitio, la evaluación pasaría por hecha. Evaluada otra
   vez, tiene otra vez dos vueltas, las dos siguientes a la última gastada:
   - cambió una regla que la unidad cita, o un criterio de su fichero —al volver, su contrato
     re-deriva los que citan una regla cambiada (`apoyo/criterios.md` §3)—;

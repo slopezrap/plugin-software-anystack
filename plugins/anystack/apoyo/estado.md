@@ -364,8 +364,7 @@ más que hacer: la mayoría de los productos no pasan de ahí.
              «faltan en disco»: si no hay una unidad a medias que los haya borrado, los quitó
              Drive; se recuperan con `git restore -- <ruta>` y se dice cuáles. La de «esa
              unidad ya está hecha» se arregla retomando: `/build-loop`, o `/build-unit` con ella, lo
-             suelta. Un fichero «idéntico a una versión que borró» un commit: si no lo acaba
-             de escribir la unidad en curso, es de Drive y no va en su commit
+             suelta
    sale 1    hay algo que trajo Drive: un `conflicto:`, un `resucitado:` o un `cursor viejo:`.
              No es de ninguna unidad ni de la persona: no se commitea, no cuenta como «a
              medias», el cursor viejo no se retoma, y no se borra. Dilo con sus rutas y

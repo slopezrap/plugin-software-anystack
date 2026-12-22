@@ -119,13 +119,6 @@ while IFS= read -r -d '' f; do
   huella=$(git hash-object -- "$f" 2>/dev/null)
   [ -n "$huella" ] || continue
   if git --literal-pathspecs log --format= --raw --no-abbrev --no-renames -- "$f" 2>/dev/null | grep -q -- "$huella"; then
-    # El código de la unidad en curso puede ser suyo: lo acaba de escribir igual que estaba
-    if [ -n "$en_curso" ]; then
-      case "$f" in evidence/* | history/* | blueprint/* | design/*) ;; *)
-        echo "aviso: $f es idéntico a una versión que borró o movió ${borrado%% *}. Si no lo acaba de escribir $en_curso, lo ha vuelto a bajar Drive, y no va en su commit"
-        continue ;;
-      esac
-    fi
     echo "resucitado: $f (lo borró o movió ${borrado%% *}, y es idéntico a una versión que ya tuvo esa ruta, aunque su fecha sea de ahora: Drive lo ha vuelto a bajar)"
     problemas=$((problemas + 1))
   fi
