@@ -4,14 +4,16 @@
 # before the Bash tool runs. Hooks are session-wide, so this also guards every
 # subagent Bash call. La decision la toma block_rm.py, al lado.
 #
-# Lee la orden como la consola: respeta las comillas —un mensaje de commit o un grep que
-# nombra el borrado no bloquea— y mira tambien lo que se ejecuta desde dentro: $( ), ( ),
-# bash -c, eval, find -exec, xargs, sudo con sus opciones, una ruta absoluta a rm.
+# Dos miradas, y basta con que una lo vea. La de siempre parte la orden por los operadores de shell
+# sin respetar comillas, asi que un borrado citado DENTRO de una cadena, tras uno de esos operadores,
+# tambien bloquea. Es un falso positivo fail-closed: impide algo inocuo en lugar de dejar pasar un
+# borrado real. Para un guardarrail esa es la direccion correcta, y por eso no se "arregla". La otra lee
+# la orden como la consola, y solo suma: $( ), ( ), bash -c, eval, find -exec, sudo con sus opciones,
+# ssh, docker exec, una ruta absoluta a rm.
 #
-# Limitacion conocida y aceptada: un texto que se escribe en un fichero con <<FIN se mira
-# linea a linea, asi que una linea que empiece por el borrado bloquea. Es un falso positivo
-# fail-closed. Al reves, lo que no se ve en la orden no se caza: una variable, un guion que
-# ya existe, un alias. No sustituye a mirar lo que se borra.
+# Limitacion conocida y aceptada: lo que no se ve en la orden no se caza. Una variable, un guion que ya
+# existe, un alias, un trap, un programa que ejecuta lo que se le da entre comillas y empieza por el
+# borrado. No sustituye a mirar lo que se borra.
 #
 # Se registra sin "if" en hooks/hooks.json a proposito. A nivel de matcher ese campo se
 # ignora en silencio; a nivel de handler, Bash(rm *) solo casa comandos que EMPIEZAN
