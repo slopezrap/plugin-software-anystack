@@ -84,7 +84,8 @@ them.
     profile on each run, with its usage statistics and its CrUX lookups turned off.
   - It also verifies with Claude in Chrome, the Chrome extension, when you turn it on.
   - Those four are the only servers it installs, always unpinned; a product that already has a
-    `.mcp.json` gets the ones it lacks. Claude Code asks you to approve them the first time.
+    `.mcp.json` gets the ones it lacks, and a version that an earlier template pinned on any of
+    them goes back to `@latest`. Claude Code asks you to approve them the first time.
   - `/anystack:arranque` denies, in the product's `.claude/settings.local.json`, any other server
     it finds in your session, except three it leaves on: Claude in Chrome, `claude-artifacts` and
     `plugin:claude-for-nonprofits:gmail`. Neither these nor the four above are ever denied, and

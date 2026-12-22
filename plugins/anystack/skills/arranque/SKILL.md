@@ -76,17 +76,18 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
                               no se apagan
   ```
 
-  Si `.mcp.json` ya existe, no se sustituye: se le añaden los servidores del molde que le
-  falten, sin tocar los suyos. Claude in Chrome es la extensión de Chrome, y un proyecto no la
-  puede encender. Se enciende por máquina —`/chrome`, eligiendo que esté siempre— o por sesión, con
-  `claude --chrome`. Si no está encendida, díselo a la persona.
-- **`.claude/settings.local.json`**: que cada sesión cargue solo los servidores de esa
+  Si `.mcp.json` ya existe, no se sustituye: se le añaden los servidores del molde que le falten, y
+  a los de esa tabla que traigan una versión fijada —un molde anterior dejó
+  `chrome-devtools-mcp@1.15.0`— se les pone `@latest`. Los demás suyos no se tocan. Claude in Chrome
+  es la extensión de Chrome, y un proyecto no la puede encender. Se enciende por máquina —`/chrome`,
+  eligiendo que esté siempre— o por sesión, con `claude --chrome`. Si no está encendida, díselo a la
+  persona. - **`.claude/settings.local.json`**: que cada sesión cargue solo los servidores de esa
   tabla y los que este repo ya trajera en su `.mcp.json`. El molde apaga los conectores de
   claude.ai. Añade a su `deniedMcpServers` cualquier otro servidor MCP de tu listado de
-  herramientas; si el fichero ya existe, se le añaden las entradas que falten. **Ninguno de la
-  tabla va nunca a esa lista**, ni el `playwright` de un plugin (`plugin:playwright:playwright`):
-  si una corrida anterior puso alguno, se quita. Es de esta máquina: no se commitea.
-- **`.gitignore`**, si ya existe: se le añaden las líneas del molde que no tenga.
+  herramientas; si el fichero ya existe, se le añaden las entradas que falten. **Ninguno de la tabla
+  va nunca a esa lista**, ni el `playwright` de un plugin (`plugin:playwright:playwright`): si una
+  corrida anterior puso alguno, se quita. Es de esta máquina: no se commitea. - **`.gitignore`**, si
+  ya existe: se le añaden las líneas del molde que no tenga.
 
 ## 3. El blueprint en blanco
 
