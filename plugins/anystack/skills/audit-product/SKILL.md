@@ -165,9 +165,9 @@ Lo que un instrumento no ve, porque no sabe qué se declaró:
    almacén      los recursos declarados que ninguna consulta lee
    módulos      los motores y flujos sin consumidor construido ni planeado: ninguna
                 unidad sin construir los nombra en su `uses`
-   trampas      las de stack.md, ordenes.md y obra/patrones/ que ya no pueden pasar: su línea sale de donde mordía y
-                su relato se queda en stack-infra.md, marcado «retirada <fecha>: lo
-                cierra <la orden o el hecho>» —no porque alguien opine que ya no pasa—
+   trampas      las de stack.md, ordenes.md y obra/patrones/ que ya no pueden pasar: su
+                línea sale de donde mordía y su relato se queda en stack-infra.md, marcado
+                «retirada <fecha>: lo cierra <la orden o el hecho>» —no porque alguien opine que ya no pasa—
 ```
 
 Lo huérfano **se borra, no se rodea**: parece autoridad y no obliga a nada. Un estado declarado

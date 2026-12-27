@@ -57,13 +57,13 @@ escribirla:
    lo que ya no es cierto                  fuera
 ```
 
-Si `stack.md` pasa de 40.000 y en `HEAD` no pasaba —`git show HEAD:obra/stack.md | wc -m`—, no se
-firma así: saca a su zona o a `obra/ordenes.md` lo que no vale para cualquier unidad, empezando por
-lo tuyo, hasta que quepa. Si en `HEAD` ya pasaba, la unidad solo coloca lo suyo, y lo reparte entero
-la siguiente `/higiene`. Se mueve, no se resume ni se borra: cada línea que sale está entera en su
-destino, y se comprueba con `Grep` antes de seguir. Es mover un texto, no decidir: no lleva entrada
-en `DECISIONS.md`, y un `written_to` que dice `stack.md/Patrones` vale también para lo que está en
-su zona.
+Si `stack.md` pasa de 40.000 y en `HEAD` no pasaba —`git cat-file -s HEAD:obra/stack.md`, que da
+bytes: un poco más que caracteres—, no se firma así: saca a su zona o a `obra/ordenes.md` lo que no
+vale para cualquier unidad, empezando por lo tuyo, hasta que quepa. Si en `HEAD` ya pasaba, la
+unidad solo coloca lo suyo, y lo reparte entero la siguiente `/higiene`. Se mueve, no se resume ni
+se borra: cada línea que sale está entera en su destino, y se comprueba con `Grep` antes de seguir.
+Es mover un texto, no decidir: no lleva entrada en `DECISIONS.md`, y un `written_to` que dice
+`stack.md/Patrones` vale también para lo que está en su zona.
 
 En un producto anterior a las zonas, la primera línea que va a una crea lo que falta, copiado de
 `${CLAUDE_PLUGIN_ROOT}/templates/producto/`: «Por zona», con su párrafo, de `obra/stack.md`; y las

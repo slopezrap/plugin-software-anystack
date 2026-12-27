@@ -118,9 +118,9 @@ el arnés ya da. Apartarse a propósito se dice en el fichero de la unidad, con 
 apartarse sin decirlo es el hallazgo.
 
 **¿Sigue los «Patrones»?** Cada patrón que le aplica, de `stack.md` o de su zona —cómo se manejan
-los errores, cómo se pagina, cómo se autoriza, cómo se piden los datos—, contra su código. Ahí no basta con decirlo
-en su fichero: apartarse de un patrón pide una entrada nueva en `DECISIONS.md` que sustituya a
-la suya (`supersedes`); sin ella, es el hallazgo.
+los errores, cómo se pagina, cómo se autoriza, cómo se piden los datos—, contra su código. Ahí no
+basta con decirlo en su fichero: apartarse de un patrón pide una entrada nueva en `DECISIONS.md` que
+sustituya a la suya (`supersedes`); sin ella, es el hallazgo.
 
 **¿La pantalla es la que el diseño contrata?** Si tiene `design_ref`, pon las capturas de
 `evidence/<ID>/` al lado de lo que apunta —`Read` abre imágenes—: estructura, cada estado de

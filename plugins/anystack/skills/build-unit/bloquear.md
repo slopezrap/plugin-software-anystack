@@ -55,12 +55,12 @@ que corrigió su contrato (`apoyo/criterios.md` §2), lo que escribió en `obra/
 `history/` y la memoria de `validate-runtime`—, y comprueba con `git status` que no queda nada suyo.
 Dos cosas que se olvidan: si le retiró la prueba a otra, la salida de su `evidence/<otra>/` ya no
 está preparada, y se añade aunque la carpeta no exista
-—`git add history/<otra>/<fecha> evidence/<otra>`—; y una orden de `obra/stack.md`, o su variante en `obra/ordenes.md`, que corre
-código que acabas de apartar se deja como estaba, con ella apuntada en `result.txt`: la siguiente
-unidad la daría por buena. De un fichero con cambios de otro, solo tus trozos:
-`apoyo/commit-a-trozos.md`. Lo de otra sesión sin commitear en `blueprint/` o `design/` no se toca.
-Mensaje: `<ID>: bloqueada — <razón corta>`. Lo decidido en esta unidad vale aunque ella no se haya
-cerrado, y la línea `bloqueada:` solo cuenta commiteada.
+—`git add history/<otra>/<fecha> evidence/<otra>`—; y una orden de `obra/stack.md`, o su variante en
+`obra/ordenes.md`, que corre código que acabas de apartar se deja como estaba, con ella apuntada en
+`result.txt`: la siguiente unidad la daría por buena. De un fichero con cambios de otro, solo tus
+trozos: `apoyo/commit-a-trozos.md`. Lo de otra sesión sin commitear en `blueprint/` o `design/` no
+se toca. Mensaje: `<ID>: bloqueada — <razón corta>`. Lo decidido en esta unidad vale aunque ella no
+se haya cerrado, y la línea `bloqueada:` solo cuenta commiteada.
 
 **5. Reinicia el almacén y el runtime locales**, con `<COMMAND_RESET>` de `obra/stack.md`, y
 para el servidor que arrancaste: una migración o una semilla a medias de esta unidad no puede
