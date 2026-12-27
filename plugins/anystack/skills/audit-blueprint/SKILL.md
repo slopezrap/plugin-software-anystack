@@ -179,7 +179,8 @@ otra unidad dibuja su propio inicio de sesión.
    PRODUCT       ↔ pantallas     las palabras obligatorias y las prohibidas, respetadas
    DECISIONS     ↔ todo          cada trip_wire nombra una comprobación que existe; y cada
                                  cómo que escapa, si los hay, con su línea en «Patrones» de
-                                 obra/stack.md o en su ARM-n, y ese sitio en su written_to
+                                 obra/stack.md, en su zona de obra/patrones/ o en su ARM-n,
+                                 y ese sitio en su written_to
                                  (decidir.md §3): si no, la unidad siguiente no lo lee
 ```
 

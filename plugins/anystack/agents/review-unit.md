@@ -46,7 +46,8 @@ construyó sería su versión.
   que lo sin commitear fuera de `evidence/`, `history/`, `blueprint/`, `design/`, `obra/` y
   `.claude/` es su código y sus tests;
 - de `obra/stack.md`, la sección «Patrones», entera —el cómo ya decidido para todas las
-  unidades—, y lo demás si necesitas una orden. Sin esa sección —un producto anterior a ella—,
+  unidades—; de su tabla «Por zona», si la hay, el fichero entero de `obra/patrones/` de cada zona
+  que toca el cambio de código, que obliga igual; y lo demás si necesitas una orden. Sin esa sección —un producto anterior a ella—,
   las filas del índice de `DECISIONS.md` que deciden un cómo, con su cuerpo. La fuente de tokens
   es la que nombra `ARM-6` en `comun/armazon.md`.
 
@@ -114,7 +115,7 @@ sitio ya calcula; una llamada a un modelo fuera del arnés, o una herramienta es
 el arnés ya da. Apartarse a propósito se dice en el fichero de la unidad, con su porqué:
 apartarse sin decirlo es el hallazgo.
 
-**¿Sigue los «Patrones»?** Cada patrón que le aplica —cómo se manejan los errores, cómo se
+**¿Sigue los «Patrones»?** Cada patrón que le aplica, de `stack.md` o de su zona —cómo se manejan los errores, cómo se
 pagina, cómo se autoriza, cómo se piden los datos—, contra su código. Ahí no basta con decirlo
 en su fichero: apartarse de un patrón pide una entrada nueva en `DECISIONS.md` que sustituya a
 la suya (`supersedes`); sin ella, es el hallazgo.

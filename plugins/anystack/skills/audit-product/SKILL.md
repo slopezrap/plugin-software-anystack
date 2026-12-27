@@ -71,7 +71,8 @@ Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`,
    2. los punteros     lo citado que no existe · lo que existe y no cita nadie. Y
                        DECISIONS.md, al día como dice decidir.md §6 —solo esta pasada lo
                        recorre entero—, con cada cómo que escapa escrito en «Patrones» de
-                       obra/stack.md o en su ARM-n, y ese sitio en su written_to
+                       obra/stack.md, en su zona de obra/patrones/ o en su ARM-n, y ese
+                       sitio en su written_to —el de una zona, stack.md/Patrones—
                        (decidir.md §3): una unidad solo lee del registro lo que la nombra
    3. el valor único   cada VU y qué unidades lo pintan en «Lo que se ve» → el mismo
                        origen pintado por dos unidades es donde se compara

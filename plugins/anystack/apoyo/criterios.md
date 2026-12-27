@@ -179,7 +179,8 @@ commits dicen dónde se cortó.
 
 **1. Los criterios, una unidad cada vez.** Las del frente que llevan la marca y las que piden
 re-derivar (§3), en el orden del frente. Lee una vez, enteros, `PRODUCT.md`, `comun/`,
-`blueprint/README.md` —el test de la frase—, «Patrones» de `obra/stack.md` y el molde
+`blueprint/README.md` —el test de la frase—, «Patrones» de `obra/stack.md` —y, de las zonas que
+toca cada unidad, su fichero de `obra/patrones/`— y el molde
 `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/unidades/unidad.md`; y por cada unidad, su fichero,
 sus `uses`, lo que apunte su `design_ref`, los `JOUR-*` que la nombran en `pantallas:` y lo que
 la toca de `DECISIONS.md`, con las búsquedas de `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §6.

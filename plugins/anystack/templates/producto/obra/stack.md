@@ -1,6 +1,8 @@
 # Stack y órdenes canónicas
 
-Aquí, solo lo que la obra ejecuta; lo demás, en `obra/stack-infra.md`.
+Aquí, lo que vale para cualquier unidad y la llamada de cada orden, en 40.000 caracteres como mucho,
+porque se carga en cada sesión. Lo de una zona, en `obra/patrones/`; una orden larga, por extenso,
+en `obra/ordenes.md`; lo que la obra no ejecuta, en `obra/stack-infra.md`.
 
 ## Stack
 
@@ -39,6 +41,17 @@ reescribe la línea con su ID.
 - `<LO QUE SE HACE SIEMPRE ASÍ, EN UNA LÍNEA>` — `<DEC-nnn>`
 - El reloj: `<DÓNDE VIVE, del que lee la hora lo que decide con ella — DEC-nnn; o «no aplica»>`
 
+### Por zona
+
+Lo de arriba vale para cualquier unidad. Lo que solo vale al tocar una parte del producto va en
+`obra/patrones/<zona>.md`, y obliga igual: **antes de escribir, tocar o revisar algo de una zona, se
+lee su fichero entero**. Una unidad suele tocar varias; en la duda, se lee. La carpeta y cada fila
+las crea la primera unidad que escribe un patrón de esa zona (`trampas.md` §El tamaño, de
+`/build-unit`).
+
+| Fichero, en `obra/patrones/` | Se lee al tocar |
+|---|---|
+
 ### Ficheros de registro
 
 Los ficheros a los que cada unidad añade sus propias líneas sin cambiar lo que hacen las de las
@@ -54,7 +67,8 @@ el formato separa las líneas —la coma de un JSON—, la nueva va antes de la 
 ## Órdenes canónicas
 
 Una trampa que muerde al correr una orden va en una línea de comentario junto a ella (forma y
-sitio: `trampas.md` de `/build-unit`). Cada orden es una sola, sin cadenas ni una variable
+sitio: `trampas.md` de `/build-unit`). Lo que una orden necesite contar más allá de una o dos
+líneas, en su sección de `obra/ordenes.md`, y aquí se dice que está allí. Cada orden es una sola, sin cadenas ni una variable
 delante (`VAR=… orden`): la que necesite varios pasos o una variable —el reinicio, la espera del
 CI, otro fichero de configuración— es un guion en `obra/` o un script del fichero de paquetes, y
 aquí va su llamada.

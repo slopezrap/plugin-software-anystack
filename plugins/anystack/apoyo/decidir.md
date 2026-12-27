@@ -131,9 +131,11 @@ unidades firmadas, a qué obliga el almacén.
 ```
 
 **El qué de lo que escapa va donde lo lee toda unidad**: una línea en «Patrones» de
-`obra/stack.md`, con el ID de su decisión —ese fichero se carga en cada sesión—, o, si es la
+`obra/stack.md`, con el ID de su decisión —ese fichero se carga en cada sesión—; si solo vale al
+tocar una parte del producto, en el fichero de su zona, `obra/patrones/<zona>.md`, que «Patrones»
+nombra en «Por zona» (`skills/build-unit/trampas.md` §El tamaño); o, si es la
 forma de algo del armazón, en el `ARM-n` de `comun/armazon.md` que toque. Ese sitio
-va en su `written_to` —`stack.md/Patrones`, o el `ARM-n`—. Así, lo ya decidido está escrito en
+va en su `written_to` —`stack.md/Patrones`, también si es de una zona, o el `ARM-n`—. Así, lo ya decidido está escrito en
 un fichero que la siguiente unidad lee, y no depende de que encuentre la entrada en el registro.
 Lo que está en «Patrones» se sigue; apartarse es otra decisión, que sustituye a la de la línea
 (`supersedes`) y reescribe la línea.

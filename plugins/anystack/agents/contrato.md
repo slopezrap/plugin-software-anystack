@@ -42,8 +42,9 @@ En una tanda:
 - el índice de `blueprint/DECISIONS.md`, entero —con `Read` y su `limit`, en tandas: el fichero de
   una vez puede no caber—, y los cuerpos que nombren estas unidades o sus reglas: eres la única
   lectura que, antes de construir, cruza estas unidades con una decisión general;
-- de `obra/stack.md`, la sección «Patrones», entera: el cómo ya decidido, que un criterio no
-  promete de otra forma;
+- de `obra/stack.md`, la sección «Patrones», entera, y de su tabla «Por zona», si la hay, el
+  fichero de `obra/patrones/` de cada zona que tocan estas unidades: el cómo ya decidido, que un
+  criterio no promete de otra forma;
 - para el punto 8, `Grep` de `borde:` y de `ARM-` en `blueprint/unidades/`: qué unidad cubre ya
   un borde para todas —la que construye el cliente de la API, el enrutado o el marco—. Si su
   criterio no lleva `borde:` —un producto anterior a la lista—, busca entre los suyos uno que lo

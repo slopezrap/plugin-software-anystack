@@ -36,7 +36,9 @@ rechace no quiere decir que se pueda.
 - `evidence/<ID>/` — la bitácora y la prueba de cada unidad. `result.txt` dice su estado.
 - `history/<ID>/` — la evidencia de una unidad a la que se le retiró la prueba.
 - `design/` — referencias visuales y tokens.
-- `obra/stack.md` — las órdenes del proyecto; se importa al final de este fichero.
+- `obra/stack.md` — las órdenes y los patrones de toda unidad; se importa al final de este fichero.
+- `obra/patrones/` — los patrones de cada zona. No se cargan solos: antes de tocar una zona, su
+  fichero entero; la tabla «Por zona» de `stack.md` dice cuál. `obra/ordenes.md`, las órdenes largas.
 - `obra/stack-infra.md` — lo frío: despliegue, credenciales, trampas. Se lee cuando hace falta.
 - `.claude/rules/testing.md` y `engines-pipelines.md` — cargan solas al tocar su código.
 - `.mcp.json` — los servidores con los que se verifica. `.claude/settings.local.json` apaga en
@@ -94,7 +96,8 @@ revisor y no está en `revisiones/`, y lo pendiente de verificar, dicho como pen
 continuar, si existe `AHORA.md` y esta sesión seguía `/build-loop` o `/build-unit`, vuelve a
 invocarla; si no —el cursor es de otra sesión, o no hay—, relee de la carpeta de tu skill el
 paso en que ibas y su fichero de apoyo: tras compactar, de cada skill solo vuelve
-el principio, y de un fichero leído, a veces solo su ruta.
+el principio, y de un fichero leído, a veces solo su ruta. Los de `obra/patrones/` de lo que estés
+tocando se releen también.
 
 ## Las órdenes del proyecto
 

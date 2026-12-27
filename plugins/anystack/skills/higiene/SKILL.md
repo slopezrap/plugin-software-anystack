@@ -100,7 +100,8 @@ Por cada propuesta, comprueba su puntero antes de usarla —el agente también s
 
 **Una clase que vuelve se cierra, no solo se unifica.** En el mismo grupo que la unifica: su `grep`
 entra en la orden de lint de `obra/stack.md` —o en lo que esa orden corre—, y falla si encuentra
-algo fuera de la definición única. Y lo que dice, una línea en «Patrones» con su `DEC-nnn`
+algo fuera de la definición única. Y lo que dice, una línea en «Patrones», o en el fichero de su
+zona si solo vale ahí (`${CLAUDE_PLUGIN_ROOT}/skills/build-unit/trampas.md` §El tamaño), con su `DEC-nnn`
 —`trigger: /higiene`—, como manda `${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md` §3: así el contrato y el
 revisor de la siguiente unidad la ven antes de que se construya, y no una higiene después. Si no se
 puede buscar con `grep`, solo la línea. Si unificarla cambia la evidencia de una unidad firmada, la
@@ -135,6 +136,10 @@ pasada: repónlos todos y dilo, con la unidad dueña si se sabe.
 
 ## 5. Cerrar
 
+- **El tamaño de `obra/stack.md`**: `wc -m obra/stack.md`. Si pasa de 40.000 caracteres, repártelo
+  ahora como dice `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/trampas.md` §El tamaño: por zonas, a
+  `obra/patrones/`, y las órdenes por extenso, a `obra/ordenes.md`, sin perder una línea. En su
+  commit, `higiene: <fecha> — stack.md, repartido por zonas`. No toca código: no pide la suite.
 - `result.txt`, en la carpeta: qué señalaron los instrumentos, qué propuso el agente, qué se
   aplicó, qué se revirtió y qué no se tocó, con su porqué. Sin recuentos: qué y dónde. Su última
   línea, `cerrada: <fecha>`: es lo que distingue una pasada terminada de una cortada.

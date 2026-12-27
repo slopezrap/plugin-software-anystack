@@ -57,7 +57,8 @@ orquestador funcionó. Del periodo:
                           volvieron a salir como bloqueo en esa oleada
    higiene                qué aplicó y qué revirtió cada commit `higiene:`
    oleadas                cuántas, de cuántas unidades, y cuántas murieron sin cerrarse
-   lo que pesa            líneas de CLAUDE.md y de obra/stack.md, al principio y al final
+   lo que pesa            líneas de CLAUDE.md y caracteres de obra/stack.md —tope, 40.000—, al
+                          principio y al final
    la persona             correcciones, peticiones repetidas, interrupciones y
                           compactaciones — sale del paso 2
 ```

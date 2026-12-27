@@ -179,7 +179,10 @@ En un solo mensaje, todas las lecturas a la vez:
   convención de la API, `ARM-5`—;
 - `blueprint/PRODUCT.md`, entero: es lo único que dice para qué se construye lo demás;
 - `obra/stack.md`, con `Read` aunque ya esté cargado: la copia del arranque no trae lo que otra
-  unidad de esta oleada escribió en «Patrones», el cómo ya decidido. Sin esa sección —un
+  unidad de esta oleada escribió en «Patrones», el cómo ya decidido. Y de su tabla «Por zona»,
+  si la hay, el fichero entero de `obra/patrones/` de cada zona que esta unidad va a tocar —su
+  dato, su API, su pantalla, lo que encola o avisa—: obligan igual y no se cargan solos. En la
+  duda, se lee; y si al construir tocas otra, la suya, antes. Sin «Patrones» —un
   producto anterior a ella—, las filas del índice de `DECISIONS.md` que deciden un cómo;
 - de `blueprint/DECISIONS.md`, el cuerpo entero de cada entrada que salga de (`decidir.md` §6):
   - `Grep -E '\b(<su ID>|<cada ID de regla que cita>)\b'`, con el límite de palabra;
@@ -304,7 +307,8 @@ retomada —dos, si se evaluó otra vez—, bloqueada. Lo que se firma es lo que
   por herramienta o entorno, no por producto: `trampas.md`. Una orden que solo vale para ella
   —la consulta que de verdad comprueba lo que se ve, la semilla de un estado—: a «Cómo se
   comprueba» de su fichero, que sobrevive a una retirada de prueba y `result.txt` no. Si
-  tocaste `CLAUDE.md` o `stack.md`: `trampas.md` §El tamaño.
+  tocaste `CLAUDE.md`, `stack.md`, `obra/patrones/` u `obra/ordenes.md`: `trampas.md` §El tamaño,
+  con su tope de 40.000 caracteres para `stack.md`.
 - La evidencia, en `evidence/<ID>/`: ficheros de verdad —capturas, consola, red, registros,
   salidas de test, la consulta al almacén, `result.json` si es un motor— y el `result.txt` con
   los valores comparados y el porqué de lo decidido.

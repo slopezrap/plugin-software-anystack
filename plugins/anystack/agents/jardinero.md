@@ -34,7 +34,8 @@ desde qué commit mirar.
 - `Grep` de `^(id|uses):` en `blueprint/unidades/`, y qué unidades están firmadas —la última
   línea terminal commiteada de su `evidence/<ID>/result.txt` es `firmada:`—: lo necesitas para
   las dos preguntas de abajo. De una sin firmar a la que un candidato podría servir, su fichero;
-- `obra/stack.md`, para saber dónde vive el código y qué es compartido;
+- `obra/stack.md`, para saber dónde vive el código y qué es compartido; y de `obra/patrones/`, si
+  existe, los ficheros de las zonas que tocan los candidatos;
 - los `result.txt` de las higienes anteriores, para saber qué se unificó ya: lo que vuelve
   después es una clase.
 

@@ -31,10 +31,33 @@ medidas», con su fecha.
 
 ## El tamaño
 
-Lo abre el paso 10 de `SKILL.md` si la unidad tocó `obra/stack.md` o `CLAUDE.md`. Los dos se
-cargan en cada sesión. El total de `stack.md` no es la señal —el de `CLAUDE.md` lo mide
-`/status`—: «Patrones» y cada orden con su trampa se quedan, midan lo que midan, porque los lee
-o los corre cada unidad. Lo que sí sale de cualquiera de los dos, al escribirlo: la orden
-que solo vale para una unidad, a su «Cómo se comprueba» (paso 10); el relato largo de una
-trampa, a «Trampas medidas» (arriba); lo que la obra no ejecuta, a `obra/stack-infra.md`; y una
-nota que ya no es cierta —«aún no hay código», con el esqueleto firmado—, fuera.
+Lo abre el paso 10 de `SKILL.md` si la unidad tocó `obra/stack.md`, `obra/patrones/`,
+`obra/ordenes.md` o `CLAUDE.md`; y `/higiene`, al cerrar. `stack.md` y `CLAUDE.md` se cargan
+enteros en cada sesión, y Claude Code avisa cuando entre todos pasan de 150.000 caracteres:
+**`stack.md` no pasa de 40.000**. Mídelo con `wc -m obra/stack.md`. Cada cosa, en su sitio al
+escribirla:
+
+```
+   un patrón que vale para cualquier       «Patrones» de obra/stack.md
+   unidad, toque lo que toque
+   el que solo vale al tocar una parte     obra/patrones/<zona>.md: su línea, con su DEC-nnn.
+   —las rutas y la API de una sección,     Una zona nueva, además, su fila en «Por zona» de
+   un motor, un flujo, una capa entera—    «Patrones»: qué se toca cuando hay que leerla
+   una orden                               «Órdenes canónicas» de obra/stack.md: su llamada,
+                                           qué hace en una o dos líneas, y su trampa
+   lo demás de esa orden —variantes,       su sección de obra/ordenes.md. Una bandera nueva
+   códigos de salida, qué deja—            de una orden que ya está va ahí, no a stack.md
+   la orden que solo vale para una unidad  su «Cómo se comprueba» (paso 10)
+   el relato largo de una trampa           «Trampas medidas» (arriba)
+   lo que la obra no ejecuta               obra/stack-infra.md
+   lo que ya no es cierto                  fuera
+```
+
+Si `stack.md` pasa de 40.000, no se firma así: saca a su zona o a `obra/ordenes.md` lo que no
+vale para cualquier unidad, empezando por lo tuyo, hasta que quepa. Se mueve, no se resume ni se
+borra: cada línea que sale está entera en su destino, y se comprueba con `Grep` antes de seguir. Es
+mover un texto, no decidir: no lleva entrada en `DECISIONS.md`, y un `written_to` que dice
+`stack.md/Patrones` vale también para lo que está en su zona. Un producto anterior a este tope,
+muy por encima, lo reparte entero la siguiente `/higiene`: la unidad solo coloca lo suyo.
+
+Un fichero de zona que pase de 20.000 se parte en dos zonas, cada una con su fila.
