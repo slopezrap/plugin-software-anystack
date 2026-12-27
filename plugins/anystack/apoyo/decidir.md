@@ -66,7 +66,7 @@ casi valga.
   los demás los escribió un contrato (`criterios.md`).
 - Una entrada de `DECISIONS.md` cuyo `decided_by` es una persona: lo que decidió ella, con sus
   palabras en el cuerpo. Lo que la entrada no le atribuye, no.
-- Para el cómo valen además los hechos de este proyecto —`stack.md`, el código de una unidad
+- Para el cómo valen además los hechos de este proyecto —`stack.md`, `obra/patrones/`, el código de una unidad
   firmada, una restricción del almacén—: ahí lo que te desmiente no depende de la decisión. Para
   la intención, no.
 
@@ -135,8 +135,8 @@ unidades firmadas, a qué obliga el almacén.
 tocar una parte del producto, en el fichero de su zona, `obra/patrones/<zona>.md`, que «Patrones»
 nombra en «Por zona» (`skills/build-unit/trampas.md` §El tamaño); o, si es la
 forma de algo del armazón, en el `ARM-n` de `comun/armazon.md` que toque. Ese sitio
-va en su `written_to` —`stack.md/Patrones`, también si es de una zona, o el `ARM-n`—. Así, lo ya decidido está escrito en
-un fichero que la siguiente unidad lee, y no depende de que encuentre la entrada en el registro.
+va en su `written_to` —`stack.md/Patrones`, también si es de una zona, o el `ARM-n`—. Así, lo ya
+decidido está escrito en un fichero que la siguiente unidad lee, y no depende de que encuentre la entrada en el registro.
 Lo que está en «Patrones» se sigue; apartarse es otra decisión, que sustituye a la de la línea
 (`supersedes`) y reescribe la línea.
 

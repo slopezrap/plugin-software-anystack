@@ -307,8 +307,7 @@ retomada —dos, si se evaluó otra vez—, bloqueada. Lo que se firma es lo que
   por herramienta o entorno, no por producto: `trampas.md`. Una orden que solo vale para ella
   —la consulta que de verdad comprueba lo que se ve, la semilla de un estado—: a «Cómo se
   comprueba» de su fichero, que sobrevive a una retirada de prueba y `result.txt` no. Si
-  tocaste `CLAUDE.md`, `stack.md`, `obra/patrones/` u `obra/ordenes.md`: `trampas.md` §El tamaño,
-  con su tope de 40.000 caracteres para `stack.md`.
+  tocaste `CLAUDE.md`, `stack.md`, `obra/patrones/` u `obra/ordenes.md`: `trampas.md` §El tamaño.
 - La evidencia, en `evidence/<ID>/`: ficheros de verdad —capturas, consola, red, registros,
   salidas de test, la consulta al almacén, `result.json` si es un motor— y el `result.txt` con
   los valores comparados y el porqué de lo decidido.

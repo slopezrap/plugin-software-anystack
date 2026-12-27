@@ -47,7 +47,8 @@ construyó sería su versión.
   `.claude/` es su código y sus tests;
 - de `obra/stack.md`, la sección «Patrones», entera —el cómo ya decidido para todas las
   unidades—; de su tabla «Por zona», si la hay, el fichero entero de `obra/patrones/` de cada zona
-  que toca el cambio de código, que obliga igual; y lo demás si necesitas una orden. Sin esa sección —un producto anterior a ella—,
+  que toca el cambio de código, que obliga igual; y lo demás si necesitas una orden. Sin «Patrones»
+  —un producto anterior a ella—,
   las filas del índice de `DECISIONS.md` que deciden un cómo, con su cuerpo. La fuente de tokens
   es la que nombra `ARM-6` en `comun/armazon.md`.
 
@@ -85,7 +86,8 @@ dice cuál corrige (`result.txt:<n>`) le cambia la etiqueta—.
   fichero de `comun/`, `compartido/` o `unidades/`, solo si su `redactado_por` nombra a una
   persona, y de sus criterios, solo el que cita su línea de `ORIGINAL.md` o una entrada de una
   persona: los demás los escribió un contrato. Para el cómo vale además un hecho del proyecto:
-  `obra/stack.md`, el código de una unidad firmada, una restricción del almacén. Una entrada de `DECISIONS.md` cuyo `decided_by`
+  `obra/stack.md`, `obra/patrones/`, el código de una unidad firmada, una restricción del almacén.
+  Una entrada de `DECISIONS.md` cuyo `decided_by`
   es una persona vale en lo que la entrada le atribuye; cualquier otra decisión, o una regla que
   escribió una decisión, no es fuente. Si no se sostiene, es una `inclinada` o un `juicio`
   disfrazado, y importa: por esa palabra decide quien lee después cuánto mirar.
@@ -115,8 +117,8 @@ sitio ya calcula; una llamada a un modelo fuera del arnés, o una herramienta es
 el arnés ya da. Apartarse a propósito se dice en el fichero de la unidad, con su porqué:
 apartarse sin decirlo es el hallazgo.
 
-**¿Sigue los «Patrones»?** Cada patrón que le aplica, de `stack.md` o de su zona —cómo se manejan los errores, cómo se
-pagina, cómo se autoriza, cómo se piden los datos—, contra su código. Ahí no basta con decirlo
+**¿Sigue los «Patrones»?** Cada patrón que le aplica, de `stack.md` o de su zona —cómo se manejan
+los errores, cómo se pagina, cómo se autoriza, cómo se piden los datos—, contra su código. Ahí no basta con decirlo
 en su fichero: apartarse de un patrón pide una entrada nueva en `DECISIONS.md` que sustituya a
 la suya (`supersedes`); sin ella, es el hallazgo.
 

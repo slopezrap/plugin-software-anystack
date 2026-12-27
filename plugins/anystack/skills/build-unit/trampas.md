@@ -43,6 +43,10 @@ escribirla:
    el que solo vale al tocar una parte     obra/patrones/<zona>.md: su línea, con su DEC-nnn.
    —las rutas y la API de una sección,     Una zona nueva, además, su fila en «Por zona» de
    un motor, un flujo, una capa entera—    «Patrones»: qué se toca cuando hay que leerla
+   el que nació en una sección y vale      la zona de su capa, no la de la sección: nadie abre
+   para cualquier pantalla, o para         la de avisos para hacer cuotas. Un componente de
+   cualquier código del servidor           diálogo, el foco, la forma de una ruta, un candado.
+                                           Si una línea mezcla las dos cosas, se parte
    una orden                               «Órdenes canónicas» de obra/stack.md: su llamada,
                                            qué hace en una o dos líneas, y su trampa
    lo demás de esa orden —variantes,       su sección de obra/ordenes.md. Una bandera nueva
@@ -53,11 +57,17 @@ escribirla:
    lo que ya no es cierto                  fuera
 ```
 
-Si `stack.md` pasa de 40.000, no se firma así: saca a su zona o a `obra/ordenes.md` lo que no
-vale para cualquier unidad, empezando por lo tuyo, hasta que quepa. Se mueve, no se resume ni se
-borra: cada línea que sale está entera en su destino, y se comprueba con `Grep` antes de seguir. Es
-mover un texto, no decidir: no lleva entrada en `DECISIONS.md`, y un `written_to` que dice
-`stack.md/Patrones` vale también para lo que está en su zona. Un producto anterior a este tope,
-muy por encima, lo reparte entero la siguiente `/higiene`: la unidad solo coloca lo suyo.
+Si `stack.md` pasa de 40.000 y en `HEAD` no pasaba —`git show HEAD:obra/stack.md | wc -m`—, no se
+firma así: saca a su zona o a `obra/ordenes.md` lo que no vale para cualquier unidad, empezando por
+lo tuyo, hasta que quepa. Si en `HEAD` ya pasaba, la unidad solo coloca lo suyo, y lo reparte entero
+la siguiente `/higiene`. Se mueve, no se resume ni se borra: cada línea que sale está entera en su
+destino, y se comprueba con `Grep` antes de seguir. Es mover un texto, no decidir: no lleva entrada
+en `DECISIONS.md`, y un `written_to` que dice `stack.md/Patrones` vale también para lo que está en
+su zona.
+
+En un producto anterior a las zonas, la primera línea que va a una crea lo que falta, copiado de
+`${CLAUDE_PLUGIN_ROOT}/templates/producto/`: «Por zona», con su párrafo, de `obra/stack.md`; y las
+líneas de `obra/patrones/` de `CLAUDE.md` —en «Dónde está cada cosa» y en «Compact instructions»—.
+Sin ellas, quien no corre `/build-unit` no sabe que esos ficheros existen ni que obligan.
 
 Un fichero de zona que pase de 20.000 se parte en dos zonas, cada una con su fila.

@@ -49,18 +49,18 @@ paso 1, que no lo escribe—, y `vuelta`, las vueltas de arreglos ya gastadas: a
 único que dice por dónde seguir. Si era una vuelta de arreglos, la razón nombra los bloqueos que
 siguieron abiertos.
 
-**4. Commitea todo lo suyo que no es código de producto**, ruta a ruta: lo de esta unidad que
-quede en el árbol tras el stash —`evidence/<ID>/`, lo que cambió en `blueprint/`, el literal
-de maqueta que corrigió su contrato (`apoyo/criterios.md` §2), lo que escribió en `obra/`, lo que
-movió a `history/` y la memoria de `validate-runtime`—, y comprueba
-con `git status` que no queda nada suyo. Dos cosas que se olvidan: si le retiró la prueba a otra, la
-salida de su `evidence/<otra>/` ya no está preparada, y se añade aunque la carpeta no exista
-—`git add history/<otra>/<fecha> evidence/<otra>`—; y una orden de `obra/stack.md` que corre código
-que acabas de apartar se deja como estaba, con ella apuntada en `result.txt`: la siguiente unidad la
-daría por buena. De un fichero con cambios de otro, solo tus trozos:
-`apoyo/commit-a-trozos.md`. Lo de otra sesión sin commitear en `blueprint/` o `design/` no se
-toca. Mensaje: `<ID>: bloqueada — <razón corta>`. Lo decidido en esta unidad vale aunque ella
-no se haya cerrado, y la línea `bloqueada:` solo cuenta commiteada.
+**4. Commitea todo lo suyo que no es código de producto**, ruta a ruta: lo de esta unidad que quede
+en el árbol tras el stash —`evidence/<ID>/`, lo que cambió en `blueprint/`, el literal de maqueta
+que corrigió su contrato (`apoyo/criterios.md` §2), lo que escribió en `obra/`, lo que movió a
+`history/` y la memoria de `validate-runtime`—, y comprueba con `git status` que no queda nada suyo.
+Dos cosas que se olvidan: si le retiró la prueba a otra, la salida de su `evidence/<otra>/` ya no
+está preparada, y se añade aunque la carpeta no exista
+—`git add history/<otra>/<fecha> evidence/<otra>`—; y una orden de `obra/stack.md`, o su variante en `obra/ordenes.md`, que corre
+código que acabas de apartar se deja como estaba, con ella apuntada en `result.txt`: la siguiente
+unidad la daría por buena. De un fichero con cambios de otro, solo tus trozos:
+`apoyo/commit-a-trozos.md`. Lo de otra sesión sin commitear en `blueprint/` o `design/` no se toca.
+Mensaje: `<ID>: bloqueada — <razón corta>`. Lo decidido en esta unidad vale aunque ella no se haya
+cerrado, y la línea `bloqueada:` solo cuenta commiteada.
 
 **5. Reinicia el almacén y el runtime locales**, con `<COMMAND_RESET>` de `obra/stack.md`, y
 para el servidor que arrancaste: una migración o una semilla a medias de esta unidad no puede
@@ -159,8 +159,8 @@ depende de cuántos stashes haya encima:
   `git show <commit del stash>^3:<ruta>`: júntalos a mano antes del punto 4, que suelta el stash.
 - Si ese commit ya no existe —otra máquina, se soltó—, no hay código que recuperar: construye
   la unidad desde su `result.txt`, que dice qué capas estaban cerradas y qué costó.
-- La orden de `obra/stack.md` que el bloqueo dejó como estaba, si la hubo, vuelve con su código:
-  está en `result.txt`.
+- La orden de `obra/stack.md` o de `obra/ordenes.md` que el bloqueo dejó como estaba, si la hubo,
+  vuelve con su código: está en `result.txt`.
 
 **3. Corre la suite entera antes de seguir**, con la salida a `evidence/<ID>/suite-retomada-<n>.log`
 y cada rojo esperado que traiga en su línea `pendiente:`: con ella compara `cierre`, no con la de

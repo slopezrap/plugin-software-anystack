@@ -66,12 +66,12 @@ el formato separa las líneas —la coma de un JSON—, la nueva va antes de la 
 
 ## Órdenes canónicas
 
-Una trampa que muerde al correr una orden va en una línea de comentario junto a ella (forma y
-sitio: `trampas.md` de `/build-unit`). Lo que una orden necesite contar más allá de una o dos
-líneas, en su sección de `obra/ordenes.md`, y aquí se dice que está allí. Cada orden es una sola, sin cadenas ni una variable
-delante (`VAR=… orden`): la que necesite varios pasos o una variable —el reinicio, la espera del
-CI, otro fichero de configuración— es un guion en `obra/` o un script del fichero de paquetes, y
-aquí va su llamada.
+Una trampa que muerde al correr una orden va en una línea de comentario junto a ella (forma y sitio:
+`trampas.md` de `/build-unit`). Lo que una orden necesite contar más allá de una o dos líneas, en su
+sección de `obra/ordenes.md`, y aquí se dice que está allí. Cada orden es una sola, sin cadenas ni
+una variable delante (`VAR=… orden`): la que necesite varios pasos o una variable —el reinicio, la
+espera del CI, otro fichero de configuración— es un guion en `obra/` o un script del fichero de
+paquetes, y aquí va su llamada.
 
 ```bash
 # instalar dependencias

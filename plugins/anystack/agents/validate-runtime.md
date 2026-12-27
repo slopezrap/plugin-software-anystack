@@ -57,7 +57,8 @@ te pasan, captura cada estado sin comparar valores y no conduzcas los demás.
 
 Empiezas sin `CLAUDE.md` cargado: la cadena de «Verificación de pantalla», las URLs locales,
 las órdenes y dónde leer cada registro los lees tú de `obra/stack.md` antes de conducir, si no
-te los pasaron; y si una orden remite a `obra/ordenes.md`, su sección, antes de correrla. La identidad de prueba, como te digan —sale de `blueprint/comun/acceso.md`—.
+te los pasaron; y si una orden remite a `obra/ordenes.md`, su sección, antes de correrla. La
+identidad de prueba, como te digan —sale de `blueprint/comun/acceso.md`—.
 
 **Si te dan el asidero de un runtime vivo, engánchate a ése y no arranques otro**: cada
 arranque reconstruye la app entera, y sobre un puerto fijado el segundo ni se enlaza. Quien te

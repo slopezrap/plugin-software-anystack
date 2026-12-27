@@ -90,7 +90,7 @@ Y tres cosas de conjunto, que también contestas con hechos:
   revisara; de `PRODUCT.md`, solo si su `status` es `approved` y ninguna decisión posterior a
   su `approved_through` cambió esa línea; de un fichero de `comun/`, `compartido/` o
   `unidades/`, solo si su `redactado_por` nombra a una persona. Para el cómo vale además un
-  hecho del proyecto: `obra/stack.md`, el código de una unidad firmada, una restricción del
+  hecho del proyecto: `obra/stack.md`, `obra/patrones/`, el código de una unidad firmada, una restricción del
   almacén. Una entrada de `DECISIONS.md` cuyo `decided_by` es una persona vale en lo que la
   entrada le atribuye; cualquier otra decisión, o una regla que escribió una decisión, no es
   fuente. Y lo que toca dinero, datos personales, borrado, seguridad o algo visible fuera del
