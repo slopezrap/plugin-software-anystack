@@ -8,6 +8,8 @@ commit ni hacer pasar en tu máquina lo que fallará en cuanto falte.
 
 ---
 
+**Índice:** Bloquear · Una fundación que falta · Retomar.
+
 ## Bloquear
 
 **1. La razón, escrita para quien no estaba.** Qué falla, cómo se reproduce —la orden—, qué se

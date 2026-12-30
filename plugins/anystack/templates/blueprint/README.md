@@ -19,6 +19,8 @@ blueprint/
     acceso.md       roles, matriz de permisos, sesión, identidades de prueba  PERM-n
     errores.md      la forma común de un error y sus tipos                    ERR-<tipo>
     armazon.md      marco, navegación, componentes, rutas, API, tokens       ARM-n
+    agentes.md      el principal, los bloques, el estado. Solo si hay        AGE-n
+                    agentes que trabajan para una persona
 
   compartido/     lo que usan dos o más unidades. Un fichero por cosa;
                   se lee solo si la unidad lo nombra en su `uses`
@@ -28,6 +30,8 @@ blueprint/
     ENG-<motor>.md       un motor de reglas, de cálculo o con modelo
     PIPE-<flujo>.md      un flujo que mueve dato al almacén
     AGT-<arnes>.md       con qué se construye todo motor que llama a un modelo
+    BLQ-<bloque>.md      un trabajo de agentes: quién hace, qué comprueba el código, quién revisa
+    EST-<obra>.md        si es una fábrica: los ficheros de cada obra que produce, que no son éstos
     JOUR-<recorrido>.md  un recorrido que cruza varias pantallas
 
   unidades/       una unidad = un fichero, que se entiende solo
@@ -43,16 +47,19 @@ blueprint/
   `JOUR-*`, que declara él en `pantallas:` las que cruza: una unidad no lo nombra en su `uses`,
   y quien la construye busca allí su ID.
 - **Las reglas llevan ID también dentro de un fichero**, y se citan con la ruta corta:
-  `PERM-2`, `CORE-1`, `ERR-conflicto`, `DOM-pedido/INV-1`, `DOM-pedido/TR-2`, `ENG-precio/R-2`.
+  `PERM-2`, `CORE-1`, `ERR-conflicto`, `DOM-pedido/INV-1`, `DOM-pedido/TR-2`, `ENG-precio/R-2`,
+  `AGE-3`, `EST-curso/FI-2`.
   `uses` sirve para cargar el fichero; el cuerpo de la unidad cita los ID concretos que le
   aplican, y solo ésos se prueban en ella.
-- **Lo que es de una sola unidad vive en su fichero**, en una sección `## Lo propio: <qué>`
+- **Lo que es de una sola unidad vive en su fichero** —salvo un recorrido y un `BLQ-*`, que van siempre
+  a `compartido/`—, en una sección `## Lo propio: <qué>`
   —una entidad, una integración, un motor, un flujo—, con la misma forma y los mismos nombres
   de campo que su molde de `compartido/`, y se cita sin prefijo de fichero: `INV-1`, `F-2`,
   `R-1`. Sube a `compartido/` tal cual cuando lo necesita una segunda, o cuando lo nombra en su
   `uses` otro fichero de `compartido/`: es una mudanza, no un cambio de contrato, y no retira
   ninguna prueba.
-- **Un fichero de `compartido/` puede usar otro** —un flujo usa una entidad—, con su propio `uses`.
+- **Un fichero de `compartido/` puede usar otro** —un flujo usa una entidad—, con su propio `uses`; y
+  dos pueden usarse entre sí: `uses` dice qué se lee, no un orden.
 - **Prosa, y un bloque YAML solo para lo que se prueba tal cual**: el contrato de un dato, una
   política de reintentos, un umbral.
 - **`after:` va en una sola línea** en la cabecera de cada unidad, y el fichero empieza por su
@@ -66,7 +73,8 @@ los pedidos de otro, ni en la lista ni pidiendo su id», sí.
 
 Las **palabras-señal** son un hueco con forma de palabra dentro de una regla o un criterio:
 *razonable, adecuado, apropiado, suficiente, rápido, fácil, robusto, flexible, intuitivo, según
-corresponda, si procede, etc.* Lo mismo una cifra —un límite, un volumen, un plazo— sin origen.
+corresponda, si procede, etc.* Lo mismo una cifra —un límite, un volumen, un plazo— sin origen. Una
+estimación sin medir lo tiene si lleva su decisión y dice qué prueba la confirma.
 
 Cada zona contesta su pregunta y cede el resto: `PRODUCT.md` no habla de tablas ni de
 frameworks; una entidad no habla de pantallas; una pantalla no esconde reglas de negocio; un

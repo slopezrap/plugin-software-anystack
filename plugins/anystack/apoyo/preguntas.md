@@ -7,6 +7,10 @@
 > pueden dar también a otra herramienta para que redacte el documento de partida: lo que salga
 > se baja con `/blueprint <ruta>`.
 
+**Índice:** 1 producto · 2 arquitectura · 3 dominio · 4 aplicación · 5 lógica central · 6 recorridos ·
+7 permisos · 8 estados · 9 errores · 10 integraciones · 11 datos · 12 motores · 13 agentes · 14 pipelines ·
+15 interfaz · 16 shell · 17 casos de uso · 18 plan · 19 stack · 20 checklist.
+
 ## Para quien responda
 
 Responde con ejemplos concretos. Cuando hables de datos, usa valores ficticios pero realistas.
@@ -24,7 +28,7 @@ los ficheros del blueprint.
 
 Explica el producto como se lo explicarías a la persona que lo va a usar:
 
-- ¿Cómo se llama y qué problema concreto resuelve?
+- ¿Cómo se llama —si aún no tiene nombre, dilo— y qué problema concreto resuelve?
 - ¿Quién lo usa? Para cada tipo de usuario, ¿qué objetivo persigue, qué sabe hacer hoy y qué limitaciones tiene?
 - ¿Qué resultado observable debe obtener cada usuario al usarlo?
 - ¿Qué hace que sea preferible a hacerlo manualmente o con una alternativa existente?
@@ -32,7 +36,7 @@ Explica el producto como se lo explicarías a la persona que lo va a usar:
 - ¿Qué queda expresamente fuera de la primera versión, aunque parezca útil?
 - ¿Qué reglas de negocio no se pueden romper? Para cada una, describe por qué existe, cuándo se aplica, un ejemplo válido, uno inválido y cómo una persona comprobaría que se cumple.
 - ¿Qué tono debe tener el producto? ¿Qué expresiones o formas de hablar deben evitarse? ¿Hay textos, avisos o términos que deban usarse siempre?
-- ¿Qué restricciones legales, sectoriales, de privacidad, seguridad o accesibilidad existen?
+- ¿Qué restricciones legales, sectoriales, de privacidad, seguridad o accesibilidad existen? De cada norma, dónde se puede leer; la que nadie ha contrastado, dicha así.
 - ¿Cómo se medirá que la primera versión ha tenido éxito?
 - ¿Qué supuestos se están haciendo y cuáles son las dudas todavía abiertas?
 
@@ -131,6 +135,7 @@ La lógica de permisos define quién puede hacer qué, sobre qué recurso y bajo
 - ¿Qué ve la persona cuando se le deniega una acción y qué respuesta recibe la integración o API?
 - ¿Qué intentos o acciones requieren registro de auditoría?
 - Define, como mínimo, un caso permitido y otro denegado por cada permiso crítico.
+- ¿Hay alguien sin cuenta que tenga algo suyo, como una conversación o un carrito? ¿Qué lo identifica, cuánto dura y qué pasa en otro dispositivo?
 
 ## 8. Estados, transiciones y concurrencia
 
@@ -170,7 +175,7 @@ Para cada error relevante, describe:
 
 Describe cada sistema externo: APIs, webhooks, colas, correo, pagos, almacenamiento, analítica, mapas, modelos de IA u otros proveedores.
 
-- ¿Qué sistema es, para qué se usa y en qué dirección fluye la información?
+- ¿Qué sistema es, para qué se usa y en qué dirección fluye la información? Si aún no se sabe cuál, dilo, con lo que necesitas de él y quién puede contestarlo.
 - ¿Qué la activa y qué datos entran y salen? Incluye campos necesarios, tipos lógicos y reglas.
 - ¿Cómo se autentica? Nombra solo variables de entorno o mecanismos, nunca secretos reales.
 - ¿Qué límite de tiempo se acepta y cómo se reintenta?
@@ -193,7 +198,7 @@ Esta sección es esencial. Declara qué dato es canónico, cómo se genera y có
 - Para cada valor importante que se muestra, indica de dónde sale en el almacén, cómo llega por API, servicio o modelo de lectura y dónde se ve en web o móvil. Debe ser posible comprobar que es el mismo valor para el mismo contexto de usuario, organización y permiso.
 - ¿Cómo se generan datos reales para desarrollo y verificación: migración, semilla, trabajo, escritura por API, acción de usuario, reproducción de eventos o transición de estado?
 - ¿Qué escenarios reales deben poder crearse: vacío, éxito, error, permiso denegado, conflicto y datos antiguos o desactualizados?
-- ¿Hay datos personales, sensibles o regulados? Indica retención, borrado, exportación, cifrado, acceso y auditoría.
+- ¿Hay datos personales, sensibles o regulados? Indica retención, borrado, exportación, cifrado, acceso y auditoría. Si son de salud, de menores o de otra categoría especial, di cuáles, cómo se pide el consentimiento, qué pasa si se retira y qué proveedores los reciben.
 - ¿Hay cachés, proyecciones o modelos de lectura? ¿Cómo se invalidan o reconstruyen?
 
 ## 12. Motores de reglas, cálculo o agentes
@@ -216,20 +221,45 @@ Para cada motor, responde:
 
 ## 13. Agentes: el arnés de todo lo que llama a un modelo
 
-> Va a: `compartido/AGT-<arnes>.md`; el framework de agentes y su versión, a «Stack» de `obra/stack.md`, que fija `/init-build`.
+> Va a: `compartido/AGT-<arnes>.md`; el framework de agentes y su versión, y el núcleo ya hecho si lo hay, a «Stack» de `obra/stack.md`, que fija `/init-build`.
 
-Si algún motor usa IA, esta capa dice lo que comparten todos: cómo se construye, se equipa, se controla y se mide cualquier agente, para que el quinto se haga igual que el primero y no con su propio bucle, su propia forma de fallar y sus propios puntos ciegos. Lo que decide cada motor está en la sección anterior; aquí va lo común. El framework de agentes y su versión exacta no van al blueprint. Si ningún motor usa IA, dilo y explica por qué: la capa se declara como no aplicable.
+Si algún motor usa IA, esta capa dice lo que comparten todos: cómo se construye, se equipa, se controla y se mide cualquier agente, para que el quinto se haga igual que el primero y no con su propio bucle, su propia forma de fallar y sus propios puntos ciegos. Lo que decide cada motor está en la sección anterior; aquí va lo común. El framework de agentes, el núcleo ya hecho si lo hay, y sus versiones exactas no van al blueprint. Si ni un motor ni ningún otro trabajo usa IA, dilo y explica por qué: la capa se declara como no aplicable, en una línea de lo que queda fuera de la v1.
 
 Responde:
 
 - ¿Cómo se llega al modelo: por qué pasarela o proveedor, y con qué alias lo pide cada motor? Ningún motor nombra un modelo concreto.
 - ¿Por qué controles pasa toda llamada al modelo y todo lo que devuelve una herramienta? Qué datos pueden salir y hacia qué proveedor, qué presupuesto y cuántos pasos o llamadas como máximo por ejecución, cómo se impide que un texto leído de fuera se tome como una instrucción, y qué error o alternativa da cada control cuando rechaza.
-- ¿Qué herramientas puede usar cada agente? Para cada una: qué hace, si solo lee o puede cambiar algo, qué datos salen y hacia dónde, y a qué destinos puede llegar. Y de dónde sale: si ya la trae el framework de agentes, si la ofrece el proveedor del modelo en su lado —una búsqueda web, por ejemplo—, si viene en un paquete o un servidor MCP, o si hay que escribirla. No des por hecho que una viene incluida: compruébalo en la documentación oficial de la versión que se vaya a usar. Y si la ejecuta el proveedor, su resultado no pasa por tus controles: di cómo se controla o qué riesgo se acepta.
+- ¿Qué herramientas puede usar cada agente? Para cada una: qué hace, cuándo no debe usarse, si solo lee o puede cambiar algo, qué datos salen y hacia dónde, y a qué destinos puede llegar. Y de dónde sale: si ya la trae el framework de agentes, si la ofrece el proveedor del modelo en su lado —una búsqueda web, por ejemplo—, si viene en un paquete o un servidor MCP, o si hay que escribirla. No des por hecho que una viene incluida: compruébalo en la documentación oficial de la versión que se vaya a usar. Y si la ejecuta el proveedor, su resultado no pasa por tus controles: di cómo se controla o qué riesgo se acepta.
 - ¿Qué trae el framework por su cuenta sin que nadie lo pida —herramientas de ficheros que escriben o borran, un subagente que hereda todas las herramientas, ejecutar comandos— y qué se queda y qué se cierra?
+- ¿Qué tienen que decir las instrucciones de cada agente? Una frase por regla, no el texto: qué hace siempre, qué no hace nunca y qué hace ante la duda.
 - ¿Hay subagentes? Para cada uno, ¿por qué existe —el trabajo no cabe en el contexto del principal, necesita otras herramientas u otro modelo— y qué herramientas tiene, aunque sean ninguna?
 - Cuando el agente termina, ¿una persona revisa lo que produjo como borrador o propuesta, o el agente se detiene a esperar a que alguien responda?
 - ¿Dónde vive lo que el agente necesita saber —procedimientos, conocimiento aprendido— y quién puede cambiarlo? ¿Puede el agente proponer cambios a su propio conocimiento, y quién los aprueba?
-- Si un agente procesa un documento, busca, clasifica, resume o responde, ¿cómo se mide si acertó con el tráfico real, y no solo antes de lanzarlo? ¿Qué modelo de **otro fabricante** revisa lo que produce, con qué criterios y sobre qué parte de las ejecuciones? ¿Quién confirma o corrige ese juicio, desde qué pantalla, y qué ve de los datos reales? ¿Dónde se guardan los casos confirmados, y en qué momentos se vuelven a pasar para que un cambio de instrucciones, de modelo o de framework no rompa ninguno sin que se note? ¿Pueden salir esos datos reales hacia ese segundo proveedor, cuánto puede costar ese juez, y qué pasa con esos casos cuando hay que borrar datos personales?
+- Si un agente procesa un documento, busca, clasifica, resume o responde, ¿cómo se mide si acertó con el tráfico real, y no solo antes de lanzarlo? ¿Qué modelo de **otro fabricante** revisa lo que produce, con qué criterios y sobre qué parte de las ejecuciones? ¿Quién confirma o corrige ese juicio, desde qué pantalla, y qué ve de los datos reales? ¿Dónde se guardan los casos confirmados, y en qué momentos se vuelven a pasar para que un cambio de instrucciones, de modelo o de framework no rompa ninguno sin que se note? ¿Pueden salir esos datos reales hacia ese segundo proveedor, cuánto puede costar ese juez, y qué pasa con esos casos cuando hay que borrar datos personales? Si un juez es demasiado para este producto, ¿lee una persona todo lo que sale, o se aplaza, y hasta qué fecha o cuántas ejecuciones? ¿Qué no puede fallar ni una sola vez? ¿Quién trae los primeros casos y, si llevan fotos o documentos, quién los da?
+
+### Si los agentes trabajan para una persona
+
+> Va a: las reglas, a `comun/agentes.md`; cada trabajo, a `compartido/BLQ-<bloque>.md`; los ficheros de lo que producen, a `compartido/EST-<obra>.md`; el principal y cada agente, a su fila de `compartido/AGT-<arnes>.md`, con quién paga, los topes, qué abre un turno, qué decide el principal, cómo contesta y qué se hace sin él; la charla, los encargos y cuánto se guardan, a `DOM-conversacion` y `DOM-encargo`; quién puede leer, tomar o aprobar, a `comun/acceso.md`; las pantallas, a su unidad.
+
+Hay un agente principal, que lleva el chat y decide, y trabajos que encarga a otros: uno hace, el código comprueba y otro revisa. Si hay un chat o encargos, siempre hay principal; si el camino es casi fijo, es uno pequeño y barato. Si no hay agentes, o solo se llama a un modelo para una decisión suelta, dilo en una línea: esta parte no aplica.
+
+- ¿Con quién habla la persona? ¿Hay un principal por persona, por cliente, por proyecto o por conversación, y quién no puede ver la charla de quién? Si en una misma conversación escriben varias personas, ¿quién manda cuando piden lo contrario? ¿Puede alguien del equipo tomarla y contestar en vez del principal, y cuándo se le recuerda que la tiene?
+- ¿Qué pone en marcha al principal sin que nadie le escriba: una hora, un botón de una pantalla, un correo que llega, un pago? ¿En qué conversación entra? Si no hay chat, ¿en qué pantalla pregunta y avisa?
+- ¿Qué trabajos encarga el principal? Para cada uno: quién lo hace, qué entrega y con qué forma, qué puede comprobar el código sin un modelo, quién lo revisa y contra qué, y cuántas veces se corrige antes de que decida el principal. Y si quien lo hace no puede, porque falta un dato o no está claro, ¿qué entrega y a quién va?
+- ¿Es una fábrica, es decir, los agentes dejan en cada encargo una obra en ficheros? Entonces, ¿cómo se llama esa obra y qué carpetas y ficheros tiene, con los nombres de su oficio? No es la estructura con la que se construye este producto: es la de lo que él produce.
+- De cada fichero de esa obra: para qué es, quién lo escribe —uno solo—, quién lo lee, qué forma puede comprobar el código, quién lo revisa y cuánto puede crecer. ¿Cuál manda si dos no dicen lo mismo? Cuando uno crece demasiado, ¿quién lo ordena, quién valida que no cambió nada y qué no se puede perder?
+- ¿Dónde vive cada obra, quién la ve, cómo se vuelve a una versión anterior y qué se conserva al borrarla?
+- ¿Qué ficheros mira quien revisa, y contra qué los compara?
+- ¿Hay algún trabajo sin revisor? ¿Cómo se sabe entonces que está bien?
+- ¿Qué decide el principal solo y qué tiene que preguntar a la persona? ¿Contesta con sus palabras, o nada puede salir sin revisar?
+- ¿Qué sale fuera o no se puede deshacer: cobrar, borrar, escribir a alguien de fuera? ¿Qué persona lo aprueba: cada vez, o con un permiso de antes, y con qué límites? ¿Dónde se da y se retira ese permiso? ¿Sale algo ya aprobado a una hora fija? Cuando una persona tiene que aprobar, ¿cuánto se la espera y qué pasa si no contesta?
+- ¿Qué se ve de lo que está pasando: quién trabaja, en qué paso, desde cuándo, qué espera y qué falta?
+- ¿Qué pasa si se corta, se agota la cuota o la persona escribe con un trabajo a medias? ¿Quién paga el modelo —la dueña, cada usuario o el producto—, con qué clave, con qué tope y qué pasa al agotarse o al cambiar de cuenta? ¿Hace falta además un tope por día, uno para quien escribe sin cuenta o un aviso antes de llegar? ¿Quién pone ese tope, y desde dónde?
+- Sin cuota, sin modelo, fuera de plazo o agotados sus límites, el principal no puede decidir: ¿qué hace entonces el código, y dónde se avisa, fuera de la charla?
+- ¿Cuántas personas y cuántos encargos hay a la vez? ¿Qué encargo necesita que acabe otro? Si alguien cambia de idea a mitad, ¿qué se para, qué vale de lo hecho y qué se rehace?
+- ¿Quién le escribe: gente de confianza o cualquiera? ¿Qué no debe poder hacer ni leer ningún agente, se lo pida quien se lo pida?
+- ¿Cuánto tiempo se guarda la charla, quién puede leerla y qué se borra si lo piden?
+- ¿Qué pantallas hacen falta: el chat, los encargos con su estado, la obra, aprobar o pedir cambios, lo que espera a una persona, tomar y devolver la conversación, dar y retirar un permiso, parar, el gasto? ¿También en el móvil?
 
 ## 14. Pipelines y procesos que alimentan los datos
 
@@ -319,7 +349,7 @@ Para cada unidad, indica:
 - Qué evidencia debe quedar: salida de pruebas, logs, consultas, respuesta de API, capturas, grabaciones o trazas de decisión.
 - Qué datos reales se necesitan antes de verificarla y cómo se crearán de forma repetible.
 
-Incluye como cimientos separados, cuando apliquen, el esquema inicial, autenticación, shell compartido y cualquier motor o pipeline que vaya a ser usado por más de una unidad o que tenga reglas o garantías propias que se puedan comprobar aparte (dos reglas o más con su precedencia, un cálculo por ventanas o con más de una transformación, un grafo de agente, o reintentos). No crees cimientos especulativos: si algo solo lo usa una pantalla y no tiene criterios propios, puede construirse dentro de esa pantalla.
+Incluye como cimientos separados, cuando apliquen, el esquema inicial, autenticación, shell compartido y cualquier motor o pipeline que vaya a ser usado por más de una unidad o que tenga reglas o garantías propias que se puedan comprobar aparte (dos reglas o más con su precedencia, un cálculo por ventanas o con más de una transformación, un grafo de agente, o reintentos); y, si hay un principal que encarga trabajo a otros agentes, el núcleo que lo hace posible: uno si ya existe hecho, o dos si hay que escribirlo —los controles y el gasto, la conversación, el estado y las caídas; y el ciclo de los trabajos, con sus esperas y su revisión—; detrás, la pantalla del chat —o, sin chat, la de los encargos— y el primer trabajo con su revisor. No crees cimientos especulativos: si algo solo lo usa una pantalla y no tiene criterios propios, puede construirse dentro de esa pantalla.
 
 ## 19. Stack, comandos y operación local
 
@@ -344,7 +374,9 @@ Para poder construir y verificar sin adivinar, aporta:
 - [ ] Los errores indican mensaje, recuperación, respuesta técnica y registro.
 - [ ] Las integraciones declaran fallo, timeout, reintento, idempotencia y observabilidad.
 - [ ] Los cálculos, reglas y uso de IA tienen un contrato, trazabilidad y evidencia apropiada.
-- [ ] Si hay agentes, comparten un arnés: alias en vez de modelo, controles por los que pasa toda llamada, y cada herramienta con su origen comprobado en la documentación. Y lo que juzgan —un documento, una búsqueda, una clasificación, una respuesta— se mide con tráfico real: un modelo de otro fabricante lo revisa, una persona confirma o corrige, y lo confirmado pasa a ser un caso de prueba.
+- [ ] Si los agentes trabajan para una persona, está dicho quién es el principal, cada trabajo con quien lo hace, lo que comprueba el código y quien lo revisa sin haberlo hecho, qué estado se ve y qué persona aprueba lo que sale fuera.
+- [ ] Si es una fábrica, está la estructura de ficheros de lo que produce, con los nombres de su oficio y un solo dueño por fichero.
+- [ ] Si hay agentes, comparten un arnés: alias en vez de modelo, controles por los que pasa toda llamada, y cada herramienta con su origen comprobado en la documentación. Y lo que juzgan —un documento, una búsqueda, una clasificación, una respuesta— se mide con tráfico real: un modelo de otro fabricante lo revisa, una persona confirma o corrige, y lo confirmado pasa a ser un caso de prueba; o, sin juez, una persona lo lee todo, o se aplaza hasta una fecha o un número de ejecuciones, con su decisión.
 - [ ] Los pipelines tienen activación, fuente, destino, idempotencia, reproceso, frescura, escala y runbook.
 - [ ] Cada pantalla declara estados, accesibilidad, responsive, datos reales y navegación.
 - [ ] El shell, las rutas, los componentes compartidos y las APIs internas están definidos una vez.

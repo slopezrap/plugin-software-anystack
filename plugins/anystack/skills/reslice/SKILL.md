@@ -103,7 +103,8 @@ ningún hecho observable, no.
 **Reglas de `compartido/` que cambiaron.** Por el ID de la regla —`DOM-pedido/INV-2`,
 `INT-pasarela/F-1`—, no por el fichero: `Grep` de ese ID en `blueprint/unidades/`. Quien usa el
 fichero y cita otra regla no cae. Lo que cambia sin ID propio —el `umbral` o los `limites` de
-un `ENG-*`, el `tiempo_de_espera_ms` o los `reintentos` de un `INT-*`— cambia para toda unidad
+un `ENG-*`, el `tiempo_de_espera_ms` o los `reintentos` de un `INT-*`, las `vueltas`, el
+`esquema_de_salida`, `a_la_vez` o `hacia_fuera` de un `BLQ-*`, o el `hacia_fuera` del principal en su `AGT-*`— cambia para toda unidad
 que cita ese fichero. Una regla que solo se amplió no cambió: una fila más en una tabla —salvo
 en una con precedencia, las reglas de un motor o las guardas del arnés, donde una fila nueva
 cambia lo que deciden las demás—, una entrada nueva en la navegación, un campo que nadie usaba.
@@ -112,7 +113,7 @@ los criterios, frase a frase. Una regla que solo se mudó —de una unidad a `co
 mismo contenido— no cambia ningún contrato.
 
 **Reglas de `comun/` que cambiaron.** Las que tienen ID y alguien cita —`PERM-2`, `ARM-3`,
-`CORE-1`—, igual: por el ID. Lo que no cita nadie porque vale para todas —la forma común de un
+`CORE-1`, `AGE-4`—, igual: por el ID. Lo que no cita nadie porque vale para todas —la forma común de un
 error, lo que cumple toda pantalla— no se deduce: **hace falta un `reopens:` escrito.** Si el
 cambio no trae su decisión, nombra tú las unidades con evidencia que ese cambio alcanza de
 verdad en la entrada de esta pasada (abajo), con el apoyo que tengas —casi siempre `juicio:`—,

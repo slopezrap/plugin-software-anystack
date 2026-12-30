@@ -161,7 +161,8 @@ de un motor de fundación—:
                          igualdad desde input_value y las reglas. En un motor de fundación
                          sin quien guarde aún su salida, input_value y engine_value;
                          stored_value y same_value, en la unidad que lo guarda
-   motor con modelo      que passed/total llegue al umbral, que el punto de control se leyó
+   motor con modelo      que passed/total llegue al umbral, sin ningún caso mal de los de
+                         no_puede_fallar, que el punto de control se leyó
                          del almacén, que la alternativa se disparó, y que lo ligado —leído
                          del agente en ejecución— no lleva nada sin declarar. Los casos
                          provisionales del conjunto son, sin un cambio, los de
@@ -169,11 +170,19 @@ de un motor de fundación—:
                          construyó el motor—, y cada uno cita la línea de la que sale: abre
                          dos y comprueba que la línea dice eso. Y ninguno más: un caso no
                          provisional sale de la línea de ORIGINAL.md de su de_partida, o lo
-                         confirmó una persona en la pantalla de revisión
+                         confirmó una persona, en la pantalla de revisión o al aprobar
    eval_loop             si la unidad cierra el bucle de evaluación: el proveedor del juez no
                          está entre los del agente y los dos salen de las trazas; la etiqueta
                          promovida difiere del veredicto del juez; los casos que tumbaron la
-                         compuerta incluyen el promovido; y el caso se retiró por su estado
+                         compuerta incluyen el promovido; y el caso se retiró por su estado. Con
+                         en_vivo.sin_juez, y su decisión irreversible, sin lo que es del juez
+   bloque de agentes     con agentes de verdad: la salida que rechazó el código, el fallo que cazó
+                         quien revisa y su cierre, otra conversación y sin herramientas de
+                         escribir; el estado, igual en lo que recibió el principal, en el
+                         almacén y en la pantalla; los ficheros de su EST-*, con ninguno de más; y
+                         lo que salió fuera, con el sí de una persona y una sola vez, leído del
+                         proveedor. Y su evaluación, si la declara, como la de un motor con
+                         modelo: eval_result en result.json, con engine: BLQ-<bloque>
    flujo con reintentos  el registro que aterrizó en la cola muerta, buscado en el almacén
 ```
 

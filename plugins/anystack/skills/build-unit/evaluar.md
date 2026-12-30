@@ -6,6 +6,9 @@ abriera otra revisión entera, la unidad no terminaría nunca.
 
 ---
 
+**Índice:** Evaluar (6): antes de lanzar, qué se lanza, mientras leen · Triaje (7): lo que bloquea, quién pone
+la etiqueta, cómo se escribe · Arreglar (8) · Cierre (9).
+
 ## Evaluar (paso 6)
 
 ### Antes de lanzar

@@ -3,7 +3,7 @@ name: new-unit
 description: Añade al blueprint algo que el producto aún no hace (una pantalla, una funcionalidad, un módulo) — decide si es unidad nueva, trozo de otra o ya existe, escribe sus reglas y su fichero con la forma que /build-unit necesita, lo comprueba contra el plan entero y lo reconcilia. Úsala con la obra empezada, cuando la persona pida una capacidad nueva.
 disable-model-invocation: true
 argument-hint: "<qué quieres que haga el producto, en tus palabras>"
-allowed-tools: Read, Grep, Glob, Bash(git *), Bash(grep *)
+allowed-tools: Read, Grep, Glob, Bash(git *), Bash(grep *), Bash(python3 *)
 ---
 
 # /new-unit
@@ -51,7 +51,9 @@ normal—, es `grep -rnE` y `find`, una orden por llamada.
 - los moldes que vayas a usar: `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/unidades/unidad.md`, y
   para un fichero nuevo de `compartido/`, el suyo en
   `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/compartido/`: `DOM-entidad.md`, `DATA-vista.md`,
-  `INT-sistema.md`, `ENG-motor.md`, `PIPE-flujo.md`, `AGT-arnes.md` o `JOUR-recorrido.md`.
+  `INT-sistema.md`, `ENG-motor.md`, `PIPE-flujo.md`, `AGT-arnes.md`, `BLQ-bloque.md`,
+  `EST-estructura.md` o `JOUR-recorrido.md`. Si trae el primer chat o el primer bloque de agentes, también
+  `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/comun/agentes.md`.
 
 ## 3. Qué es esto — la decisión que más pesa
 
@@ -103,8 +105,8 @@ que aplique, una de tres:
   no invalida nada; cambiar lo que una regla ya significaba, sí. Si le cambia el significado a
   quien la cita, mejor una regla nueva.
 - **No existe** → regla nueva, con su ID, donde dice `cortar.md` §«Qué va en cada zona»: en el
-  fichero de la unidad si es solo suya, en `compartido/` si la usan dos, en `comun/` si vale para
-  todo; un `BR-*` nuevo, en `PRODUCT.md`. Que pase el test de la frase.
+  fichero de la unidad si es solo suya —un `BLQ-*` va siempre a `compartido/`—, en
+  `compartido/` si la usan dos, en `comun/` si vale para todo; un `BR-*` nuevo, en `PRODUCT.md`. Que pase el test de la frase.
 
 Tres cosas que se cuelan siempre en una unidad añadida tarde:
 
@@ -143,10 +145,12 @@ petición va como criterio al final de su lista —lleve o no la marca—, para 
 ya tienen test. Si la unidad ya tiene criterios, cada afirmación que añadiste lleva el suyo, y
 cada acción nueva sus bordes, también al final (`criterios.md` §2–§3).
 
-**Y comprueba lo que tocaste**, con el alcance de lo escrito y con `Grep`, no de memoria: cada
-puntero resuelve; cada ID que creaste lo cita alguien; un paso, una variante o un criterio que
-habla de reintentos, de permisos o de un estado cita su regla; `after` sigue sin ciclos; y la
-lista «Antes de darla por buena» del molde, que se juzga desde allí y no se queda en el fichero.
+**Y comprueba lo que tocaste.** Primero el guion, desde la raíz del repo:
+`python3 "${CLAUDE_PLUGIN_ROOT}/apoyo/comprobar.py"`: lo suyo, arreglado; un fallo que ya
+estaba, dicho; y un nombre del mundo que se parece a un ID se deja. Después, con el alcance de lo escrito y
+con `Grep`, no de memoria: cada ID que creaste lo cita alguien; un paso, una variante o un criterio que
+habla de reintentos, de permisos o de un estado cita su regla; si es `ui` y hay armazón, está en su
+`after`; sin `python3`, que cada puntero resuelve y `after` sigue sin ciclos; y la lista «Antes de darla por buena» del molde, que se juzga desde allí y no se queda en el fichero.
 Lo que salga se arregla aquí.
 
 ## 6. Registrar, diseñar, commitear, reconciliar

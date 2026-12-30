@@ -29,6 +29,9 @@ Vale igual al empezar el producto —no habrá nada que retirar— que con todo 
     9 Cierre        otra llamada, cuando todo el lote esté firmado otra vez
 ```
 
+**Dos cosas que no se saltan, aunque el contexto se compacte:** antes de escribir encima de una maqueta,
+se archiva la que había (paso 6); y tras el commit va `anystack:reslice`, en el momento (paso 7).
+
 Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md` en el paso 1 —qué está
 firmado, el candado y el rediseño abierto—, y en el paso 9, con su `cierre.md`,
 `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md` y
@@ -206,6 +209,9 @@ por pantalla y ancho; nace privado, y la persona lo abre por su enlace. Si `list
 enciende, y elige para quién, quien administra la organización, en claude.ai, ajustes de Artefactos,
 «Tipos de artefactos». Dilo, y sigue con lo que haya.
 Una sesión sin terminal, `claude -p`, no tiene artefactos.
+
+**Las unidades con la misma `route` son una sola pantalla**: una maqueta con los estados de todas, y el mismo
+`design_ref` en cada una; todas van en el lote.
 
 Dale —a cada uno, si son dos—, por pantalla:
 

@@ -98,12 +98,12 @@ la persona que lo dice.
                                                         con la misma forma que en compartido/
 ```
 
-Un recorrido va siempre a `compartido/`. Un motor o un flujo con un solo consumidor va también
+Un recorrido y un `BLQ-*` van siempre a `compartido/`. Un motor o un flujo con un solo consumidor va también
 a `compartido/` si se gana una fundación propia (abajo, en «unidades/»).
 
 **Los ID.** Cada regla lleva el suyo y se cita con la ruta corta: `BR-2`, `CORE-1`, `PERM-3`,
 `ERR-conflicto`, `ARM-4`, `DOM-pedido/INV-1`, `DOM-pedido/TR-2`, `DOM-pedido/VU-1`,
-`ENG-precio/R-2`, `INT-pasarela/F-1`. Lo de «Lo propio» de una unidad se cita sin prefijo:
+`ENG-precio/R-2`, `INT-pasarela/F-1`, `AGE-3`, `EST-curso/FI-2`. Lo de «Lo propio» de una unidad se cita sin prefijo:
 `INV-1`. Una unidad nombra en `uses` los apartados de `compartido/` que necesita —salvo los
 recorridos: un `JOUR-*` dice él qué pantallas cruza, y ninguna unidad lo nombra— y, en su
 cuerpo, los ID concretos que le aplican. El nombre de cada apartado de `compartido/` es su ID, en
@@ -144,7 +144,7 @@ restricción de negocio de verdad.
 
 ### 1. Qué es
 
-`<NOMBRE>` es `<DOS_O_TRES_FRASES>`: qué problema resuelve, qué tarea deja completar, qué
+`<NOMBRE — si no lo tiene, uno de trabajo, [propuesta]>` es `<DOS_O_TRES_FRASES>`: qué problema resuelve, qué tarea deja completar, qué
 resultado observable obtiene quien lo usa y en qué se diferencia de hacerlo a mano.
 
 ### 2. Por qué existe
@@ -185,7 +185,7 @@ suyo está guardado».
 
 Lo innegociable —legal, de cumplimiento, de privacidad, de seguridad, de accesibilidad; una
 tecnología impuesta, un presupuesto, una región, una conexión intermitente, unos dispositivos, un
-plazo, el equipo que hay—, cada una con de dónde viene.
+plazo, el equipo que hay—, cada una con de dónde viene; una norma, con su página oficial o «sin contrastar».
 
 ### 10. Calidad, con número
 
@@ -248,6 +248,7 @@ exportar— lleva su propio `PERM-n`.
 
 - **Cómo se entra:** `<…>` · **Cuánto dura y cómo caduca:** `<número, y qué ve el usuario>`
 - **Cómo se sale:** `<qué se invalida>` · **Cómo se recupera el acceso:** `<lo hace el producto · lo hace el proveedor de identidad>`
+- **Quien no tiene cuenta pero sí algo suyo:** `<qué lo identifica, cuánto dura y qué pasa en otro dispositivo — o no hay nadie así>`
 
 Sin sesión, «no aplica», con su porqué.
 
@@ -279,7 +280,7 @@ Una por rol, y una segunda que demuestra lo que la primera no debe ver.
 
 | Tipo | Cuándo | Qué puede hacer el usuario | Respuesta del servicio | Registro |
 |---|---|---|---|---|
-| `ERR-validacion` · `ERR-permiso` · `ERR-no-encontrado` · `ERR-conflicto` · `ERR-red` · `ERR-servidor` · `ERR-integracion` | | | | |
+| `ERR-validacion` · `ERR-permiso` · `ERR-no-encontrado` · `ERR-conflicto` · `ERR-red` · `ERR-servidor` · `ERR-sesion` · `ERR-tope` · `ERR-integracion` | | | | |
 
 Quita el que el producto no tenga y añade el que le falte. Ningún mensaje afirma lo que su
 condición no sostiene.
@@ -297,6 +298,22 @@ aplica».
 - **ARM-6 — Tokens y formato:** el fichero de tokens y el módulo de formato, «la fija /init-build»; aquí solo la regla: las pantallas usan tokens, nunca valores sueltos, y dos pantallas no enseñan el mismo valor con formato distinto.
 - **ARM-7 — Lo que cumple toda pantalla:** estados `cargando`, `vacio`, `error` y `lleno` · accesibilidad `<teclado, etiquetas, contraste, lector de pantalla, tamaño de los objetivos táctiles>` · adaptación `<los cortes de ancho y qué cambia>` · idiomas `<los de PRODUCT.md y de dónde salen los textos>`
 
+## comun/agentes.md
+
+Solo si hay agentes que trabajan para una persona —un chat, o encargos que otros hacen por
+detrás—; si no, «no aplica» y por qué. Las reglas de partida, ajustadas a este producto:
+
+- **AGE-1 — Un solo principal por conversación:** hay uno por `<persona · cliente · proyecto · conversación>`; los demás hablan con él y nunca con la persona, y nadie ve la charla de otro. Si alguien del equipo puede tomar la conversación, `<quién, y cuándo se le recuerda>`: mientras, el principal lee, no contesta ni empieza nada nuevo, lo que estaba en marcha acaba, y al devolvérsela sabe todo lo que se dijo. Sin chat, pregunta y avisa en la pantalla de lo que espera a una persona. Si escriben varias personas, manda `<quién>`.
+- **AGE-2 — Decide el principal; el código comprueba:** lo que llega sin que nadie escriba, una hora, un botón o un suceso, es un aviso para él; parar, aprobar y tomar la conversación van directos al código, y lo ya aprobado sale a su hora sin esperarle. Solo sin cuota, sin modelo, fuera de plazo o agotados sus límites actúa el código, con el camino seguro declarado, y avisa fuera de la charla; sin chat, en la pantalla de lo que espera a una persona, marcado como del producto.
+- **AGE-3 — Bloques:** uno hace, el código comprueba y otro, que empieza de cero, revisa; uno sin revisor dice por qué. Un fallo se discute una vez.
+- **AGE-4 — El principal sabe siempre el estado:** quién trabaja, en qué y desde cuándo, paso —también en cola y apartado—, vuelta, qué espera, su última orden y qué falta; lo escribe el código, y es el que ve la persona. Lo recibe al empezar cada turno y, si cambió, antes de una orden que abre, cierra, aprueba o saca algo; parar y dar un recado van siempre.
+- **AGE-5 — Cada orden tiene contestación:** a quién fue, si llegó y cómo acabó.
+- **AGE-6 — El núcleo no conoce los bloques:** y corre en un servidor. Cuál es, en `AGT-*`.
+- **AGE-7 — La obra vive donde está declarado:** en los ficheros de `EST-<obra>` si es una fábrica; si no, en su `DOM-*`. Dos encargos no escriben lo mismo a la vez: el segundo queda en cola.
+- **AGE-8 — Cada agente, solo con lo de su ficha:** `<quién le escribe, y qué no puede hacer ni leer nadie>`. Lo que sale fuera o no se deshace —cobrar, borrar, escribir a alguien de fuera— lo aprueba una persona, `<quién: cada vez, o con un permiso de antes y sus límites>`, y lo ejecuta el código, una sola vez; si tras un corte no se sabe si salió, no se repite.
+
+Cada una con un caso que vale y uno que se rechaza, de este producto. Y en `compartido/`, un `DOM-conversacion`, un `DOM-encargo` con los campos de AGE-4 y la `DATA-*` que los enseña.
+
 ## compartido/
 
 Un apartado por cosa. Cada uno empieza con su ID y, en `uses`, los otros apartados de
@@ -311,7 +328,7 @@ Un apartado por cosa. Cada uno empieza con su ID y, en `uses`, los otros apartad
 - **Ciclo de vida:** nace en `<estado>`; | Estado | Qué significa | Lo ve el usuario | Se guarda | Final |; transiciones permitidas, `TR-n`: | De | Con | A | Quién | Condición | Efecto |; prohibidas, `TP-n`: | De | A | Por qué | Error —el tipo— |. Sin estados: «No tiene estados», o «No tiene: solo se crea y se lee».
 - **A la vez y a destiempo:** `<qué pasa si dos acciones tocan lo mismo a la vez; y si el cliente va atrasado o sin conexión>`
 - **Dato:**
-  - almacén: `<la clase —relacional, documental, eventos, estado, libro mayor, sistema externo, ficheros—, nunca el motor>` · recursos · propiedad `<usuario · inquilino · global · sistema>` · datos personales `<cuáles, quién los ve, si van cifrados, qué se audita y qué pasa al borrar y al exportar>` · conservación `<cuánto se guarda, y qué desaparece y qué se queda al borrar el registro o la cuenta de su dueño>`
+  - almacén: `<la clase —relacional, documental, eventos, estado, libro mayor, sistema externo, ficheros—, nunca el motor>` · recursos · propiedad `<usuario · inquilino · global · sistema>` · datos personales `<cuáles, quién los ve, si van cifrados, qué se audita y qué pasa al borrar y al exportar; si son de una categoría especial —salud, menores—, cuáles, cómo se pide el consentimiento y qué INT-* los recibe>` · conservación `<cuánto se guarda, y qué desaparece y qué se queda al borrar el registro o la cuenta de su dueño>`
   - camino de escritura `<la acción o el PIPE-* que escribe>` · cómo se genera `<migración · semilla · relleno · trabajo · escritura por la API · acción de usuario · reproducción de eventos>`
   - campos: | Campo | Tipo lógico —con unidad, precisión, moneda o zona— | Obligatorio | Único | Cambia | Por defecto | Regla —y su límite— |
   - un valor calculado dice dónde queda guardado, o «se recalcula» y qué `ENG-*` lo hace.
@@ -329,7 +346,7 @@ Una lectura que junta o agrega entidades. `uses: [DOM-…]`.
 
 ### INT-`<sistema>` — `<NOMBRE_DEL_SISTEMA_DE_FUERA>`
 
-- **Para qué se usa y qué la dispara:** `<…>` · **De dónde sale:** `<…>`
+- **Para qué se usa y qué la dispara:** `<…>` · **De dónde sale:** `<…>`. Si aún no se sabe cuál es, «sin nombrar»: solo lo que el producto necesita de él, y sus números, «al conocerlo».
 - **Contrato:** dirección `<saliente · entrante · las dos>` · protocolo `<http · webhook · cola · sdk · fichero>` · tiempo de espera `<ms>` · reintentos `<política y máximo>` · idempotencia `<la clave que reconoce una repetición>` · límites `<con número, y qué se hace al llegar>` · es fuente de la verdad de `<nada · qué dato>`
 - **Lo que se manda y lo que vuelve:** | Se manda | Tipo lógico | Obligatorio | Regla | y | Vuelve | Tipo lógico | Para qué se usa dentro |; qué dato sale del producto hacia fuera, y si es personal.
 - **Secretos y entornos:** el nombre de la variable —nunca su valor— y cómo se autentica · su entorno de pruebas y cómo se obtiene · contra qué se comprueba.
@@ -347,7 +364,7 @@ El único sitio donde vive una decisión o un cálculo.
 - **Versión, y qué pasa al cambiarla** `<recalcular · rellenar · fijar lo ya cerrado · volver a pasar el conjunto de referencia>`, **traza de decisión** `<dónde queda qué entró, qué regla ganó y qué salió>` y **al fallar** `<su ERR-tipo y su modo degradado>`.
 - **Si es de reglas:** | R-n | Regla | Cita | Condición | Resultado | Prioridad |; orden y conflicto; el resultado si no casa ninguna; y los casos de borde —el valor frontera, una entrada que falta—.
 - **Si es de cálculo:** | T-n | Transformación | Entrada | Fórmula | Salida | Unidad y precisión |; ventana, agregación, reproceso, exactitud —representación, redondeo, cuándo se redondea, moneda—, invariantes y un ejemplo resuelto con sus entradas y su valor, y otro justo en el borde de cada umbral.
-- **Si es de agentes:** patrón `<llamada única · grafo fijo · bucle de agente>`, alias de modelo —nunca un modelo—, el estado y su punto de control —dónde se guarda y con qué clave—, herramientas y subagentes —del catálogo de `AGT-*`—, instrucciones con versión, esquema de salida cerrado, el verificador en código, límites de pasos, llamadas y presupuesto, criterio de parada; la evaluación —conjunto de referencia, de dónde salen los casos de partida (los trae la persona, o los escribe un agente que no construye el motor, provisionales hasta que ella los confirme), criterios, umbral y su parte en vivo—; la alternativa determinista si falla; y el grafo: sus nodos, | N-n | Nodo | Papel | Lee del estado | Escribe | Alcanza |, y sus aristas, | E-n | De | A | Condición |.
+- **Si es de agentes:** patrón `<llamada única · grafo fijo · bucle de agente>`, alias de modelo —nunca un modelo—, el estado y su punto de control —dónde se guarda y con qué clave—, herramientas y subagentes —del catálogo de `AGT-*`—, instrucciones con versión, esquema de salida cerrado, el verificador en código, límites de pasos, llamadas y presupuesto, criterio de parada; la evaluación —conjunto de referencia, de dónde salen los casos de partida (los trae la persona, o los escribe un agente que no construye el motor, provisionales hasta que ella los confirme), criterios, umbral, lo que no puede fallar ni una vez y su parte en vivo—; la alternativa determinista si falla; y el grafo: sus nodos, | N-n | Nodo | Papel | Lee del estado | Escribe | Alcanza |, y sus aristas, | E-n | De | A | Condición |.
 
 ### PIPE-`<flujo>` — `<NOMBRE>`
 
@@ -361,13 +378,37 @@ El único sitio donde vive una decisión o un cálculo.
 
 ### AGT-`<arnes>` — con qué se construye todo motor que llama a un modelo
 
-Solo si algún motor llama a un modelo; si no, «no aplica» y por qué.
+Solo si algún motor llama a un modelo, hay algún `BLQ-*` o hay un principal; si no, «no aplica» y por qué.
 
-- **Acceso al modelo:** por qué pasarela o proveedor, y por alias —el framework y su versión van a «Para /init-build»—.
+- **Acceso al modelo:** por qué pasarela o proveedor, y por alias —el framework y su versión van a «Para /init-build»—. **Quién paga**, con qué credencial —su nombre, nunca el valor—, con qué tope —por periodo y, si hacen falta, por día y por visitante; o quién lo pone y dónde, y sin él nada empieza—, cuándo se avisa, el precio de cada alias, con cuándo se miró, y lo que se reserva antes de llamar, y qué pasa al agotarse y al cambiar de cuenta. **El núcleo**, si hay un principal: en «Para /init-build», si la persona nombró uno hecho; si no, «sin fijar: lo resuelve /init-build».
+- **Los agentes, uno a uno**, si hay un principal, él el primero: para qué está, con quién habla, patrón, alias, sus herramientas —ninguna más—, sus instrucciones y cuándo empieza otra conversación, con qué recibe la nueva.
+- **El principal**, además: qué le abre un turno —la persona, un encargo que acaba, una hora, un botón o un suceso de fuera y en qué conversación—, qué decide solo y qué pregunta, si contesta con sus palabras o solo manda enviar lo aprobado, lo que manda fuera él sin un bloque y quién lo aprueba, sus límites por turno, el camino seguro cuando no puede decidir, y cómo se sabe si acierta. Si el camino es casi fijo, es pequeño y barato, pero lo hay.
+- **Qué dice cada `PROMPT-n`:** una frase por regla, no el texto.
 - **Guardas:** por qué controles pasa toda llamada y todo lo que vuelve de una herramienta —qué dato sale y hacia dónde, presupuesto, máximo de pasos, que un texto de fuera no se tome como instrucción—, y qué responde cada una al rechazar.
-- **Catálogo de herramientas:** cada una con qué hace, su efecto —leer, medir, crear un artefacto, cambiar algo—, qué dato sale y adónde, y de dónde viene —el framework, el proveedor, un paquete o un MCP, o escribirla—, comprobado en su documentación.
+- **Catálogo de herramientas:** cada una con qué hace, cuándo no se usa y cuándo se niega, su efecto —leer, medir, crear un artefacto, cambiar algo—, qué dato sale y adónde, y de dónde viene —el framework, el proveedor, un paquete o un MCP, o escribirla—, comprobado en su documentación.
 - **Lo que trae el framework por su cuenta**, y qué se queda y qué se cierra · **Subagentes**, cada uno con por qué existe y sus herramientas · **Espera humana:** `<la persona revisa el artefacto · el agente se para a esperar>` · **Dónde vive lo que el agente sabe** y quién lo cambia.
-- **Evaluación con tráfico real:** el juez —de **otro fabricante**—, con su rúbrica y sobre qué parte de las ejecuciones; quién confirma o corrige y desde qué pantalla; dónde se guardan los casos confirmados y cuándo se vuelven a pasar; si el dato real puede salir hacia ese proveedor, cuánto cuesta el juez y qué pasa con los casos al borrar datos personales.
+- **Evaluación con tráfico real:** el juez —de **otro fabricante**—, con su rúbrica y sobre qué parte de las ejecuciones; quién confirma o corrige y desde qué pantalla; dónde se guardan los casos confirmados y cuándo se vuelven a pasar; si el dato real puede salir hacia ese proveedor, cuánto cuesta el juez y qué pasa con los casos al borrar datos personales. Vale sin juez si una persona lee todo lo que sale, o si se aplaza hasta una fecha o un número de ejecuciones, con su decisión irreversible.
+
+### BLQ-`<bloque>` — `<DE QUÉ, A QUÉ>`
+
+Uno por trabajo que el principal encarga a otros agentes. Una decisión suelta que llama el código no es un bloque: es un `ENG-*`.
+
+- **Qué entrega:** `<…>` · **De dónde sale:** `<…>` · **Hace:** `<agente, o nadie si solo mira lo que ya hicieron otros>` · **Comprueba el código:** `<lo que se decide sin modelo; con dos reglas o más, su ENG-*; y cada cosa, qué dato mira>` · **Revisa:** `<otro, de cero, sin herramientas de escribir, y contra qué>` · **Aprueba:** `<la persona, el principal o nadie; lo que sale fuera, siempre una persona; en qué caso, cuánto se la espera y qué pasa si no contesta>`
+- **Entra** `<qué recibe>` · **sale** `<con qué forma cerrada>` · **si no puede** `<qué entrega y a quién va>` · **lee, escribe y mira quien revisa:** `<FI-n, o DOM-x/VU-n si no deja ficheros; quien revisa, la entrega entera y todo con lo que la compara>` · **cada fallo de quien revisa** `<qué, en qué fichero y línea o en qué campo, y cuándo se cierra>`
+- **Vueltas:** `<N>`; agotadas, o agotados los límites, decide `<el principal: qué opciones tiene>` · **límites** `<pasos y gasto, por encargo>` · **repetirlo es seguro** por `<qué clave, y cómo distingue un doble clic de un segundo intento>`. Los números que nadie dijo, un valor de partida con una sola decisión para todos y qué los confirma.
+- **Cada salida tiene su transición** en `DOM-encargo`: hecho, sin resultado, vueltas agotadas, fallo discutido, apartado y vuelto a pedir. Lo que el principal no puede olvidar lo comprueba el código.
+- **Necesita antes** `<otro bloque o nada>` · **a la vez** `<N, y por qué clave>` · **si cambia el encargo a mitad** `<qué se para, qué vale, qué se rehace>`
+- **Hacia fuera**, solo si algo sale fuera o no se deshace: `<qué, cuándo —al aprobarse, o a la hora de su PIPE-*—, por qué INT-*, y quién lo aprueba: cada vez, o con un permiso de antes, PERM-n y sus límites>`
+- **Pasos que se ven** `<en palabras de la persona>` · **sin revisor, porque:** `<solo si no lo hay>`
+- **Cómo se sabe si acierta**, si es un juicio que el código no decide: casos de partida, quién los trae y quién da sus fotos o documentos, criterios y umbral, lo que no puede fallar ni una vez, y qué parte se mira con tráfico real.
+
+### EST-`<obra>` — los ficheros de `<LO_QUE_PRODUCE_LA_FÁBRICA>`
+
+Solo si el producto es una fábrica: agentes que en cada encargo dejan una obra en ficheros. Es la estructura de esa obra, con los nombres de su oficio; `blueprint/` es la de este documento, y no se copia.
+
+- **Una obra es** `<…>` · **quién la ve** `<PERM-n>` · **el árbol**, y dónde vive · **qué lee cada encargo** `<…>`
+- **FI-1:** `<fichero>` · para qué · **lo escribe** `<uno solo: el principal, un agente, el código, o la persona al subirlo>` · lo leen · la forma que comprueba el código · quién lo revisa · cuánto puede crecer.
+- **Si dos no dicen lo mismo, manda** `<el orden>` · **versiones** `<…, y cómo se vuelve atrás>` · **cuando uno crece**, lo mide el código, lo ordena `<quién>`, lo valida `<otro>` y no se pierde `<qué>` · **al borrar una obra** `<…>` · **los moldes:** dónde viven, «la fija /init-build»
 
 ### JOUR-`<recorrido>` — `<NOMBRE>`
 
@@ -388,20 +429,34 @@ Cada `BR-*` lo hace cierto al menos una unidad que lo cita; lo que nadie cita no
 **Las fundaciones** van antes que quien las necesita, y cada unidad que necesita una la lleva en
 su `after`:
 
-- **el esquema base**, que crea el almacén desde cero;
+- **el esquema base**, que crea el almacén desde cero; cada tabla, la primera unidad que la escribe;
 - **identidad y sesión**, si hay usuarios: sin pantalla, prueba cada `PERM-*`, que la API
   rechaza una sesión caducada aunque la pantalla aún la tenga, que la credencial no sale nunca en
-  una URL ni en un registro, y que un intento fallido deja rastro;
+  una URL —salvo un enlace de un solo uso que caduca— ni en un registro, y que un intento fallido deja rastro;
 - **el armazón**, si hay más de una pantalla: toda unidad `ui` lo lleva en su `after`;
 - **un motor o un flujo**, solo si lo usa más de una unidad o tiene criterios que se comprueban
   aparte: un motor de reglas con dos reglas o más, uno de cálculo con ventana o con más de una
   transformación, un grafo de agente, o un flujo con reintentos;
+- **el núcleo de agentes**, si hay un principal, con el arnés y el cálculo del gasto dentro: una unidad
+  si la persona nombró uno hecho; si no, dos —el arnés con sus guardas y el gasto, la conversación, el
+  estado y las caídas; y el ciclo de bloques, con sus esperas y su revisión—. En este orden: lo que comprueba el código, si es un `ENG-*` que se gana la fundación; el
+  núcleo; la pantalla del chat —o, sin chat, la de los encargos con lo que espera a una persona—; y el primer bloque con su revisor, en la unidad de la pantalla donde se
+  ve. La pantalla del gasto, detrás, salvo que el tope lo ponga una persona: entonces ponerlo va delante del
+  primer bloque. Parar y seguir, antes de lo que tiene que obedecerlo. Las demás de quien dirige agentes, cada una su unidad o «no aplica»:
+  los encargos con su estado, la obra, aprobar o pedir cambios, lo que espera a una persona con su aviso,
+  tomar y devolver la conversación, dar, ver y retirar un permiso de antes, parar y seguir;
 - **el arnés de agentes**, si lo usan motores de más de una unidad; con uno solo y sin bucle de
   evaluación, vive en esa unidad, en «Lo propio».
 
-**La pantalla de revisión del bucle de evaluación**, si lo hay, es siempre una unidad `ui`
-propia —ahí una persona confirma o corrige—, justo detrás del primer motor que produce
-ejecuciones reales.
+**La pantalla de revisión del bucle de evaluación**, si lo hay, es una unidad `ui` propia —ahí una
+persona confirma o corrige—, justo detrás del primer motor o bloque que produce ejecuciones reales;
+sobra si la persona ya acepta o edita cada artefacto: sus primeras aprobaciones confirman los casos de
+partida. El `DOM-*` de
+esos casos lo crea la primera unidad con algo que evaluar.
+
+**Varias unidades pueden compartir ruta**: la primera es dueña de los estados y del diseño, y las demás
+declaran solo lo que añaden. Una regla que necesita algo posterior la completa la unidad que lo trae, dicho
+en su «Hace cierta».
 
 **Las pantallas de sesión** —entrar, salir, caducar, recuperar el acceso—, si se entra desde una
 pantalla, son una unidad `ui` propia, que ninguna otra reimplementa. Por cada motor o flujo con
@@ -426,10 +481,10 @@ design_ref:                                  # vacío: lo escribe /design-ref
 - **Qué consigue el actor:** como `<actor>`, `<qué consigue>`, para `<beneficio>`.
   - **Llega desde:** `<pantalla, evento o enlace>`, con `<el dato que ya tiene que existir>`.
   - **Al terminar:** queda guardado `<…>`, responde `<…>`, deja en el registro `<…, o «nada»>`, se ve `<…>` y se va a `<…>`.
-  - **Hace cierta:** `<BR-n>`: dónde ocurre el caso que vale y qué rechaza el que no se permite —o «ninguna»—.
+  - **Hace cierta:** `<BR-n, o el AGE-n que construye esta unidad>`: dónde ocurre el caso que vale y qué rechaza el que no se permite —o «ninguna»—.
   - **Mide:** `<el número de PRODUCT.md §10 o la métrica de §11 que se comprueba aquí, con su valor — o «nada»>`.
 - **Cómo ocurre:** los pasos, en orden; las **variantes**, | Cuándo | Qué pasa | Cómo acaba |; **lo que valida al entrar**, | Campo | Tipo lógico | Obligatorio | Regla |; y si es una sola transacción y si repetirla es seguro, con la clave que reconoce una repetición.
-- **Qué usa y por qué:** dato `<DOM-x/VU-n, DATA-y/VU-n>` · reglas de la entidad `<DOM-x/INV-n, la DOM-x/TR-n que ejecuta, las DOM-x/TP-n prohibidas>` · reglas de todo el sistema `<CORE-n>` · integración `<INT-y/F-n>` · motor `<ENG-z/R-n>` · flujo `<PIPE-w>` · arnés `<AGT-…>` · armazón `<ARM-n>`; lo que no use, «no aplica porque…».
+- **Qué usa y por qué:** dato `<DOM-x/VU-n, DATA-y/VU-n>` · reglas de la entidad `<DOM-x/INV-n, la DOM-x/TR-n que ejecuta, las DOM-x/TP-n prohibidas>` · reglas de todo el sistema `<CORE-n>` · integración `<INT-y/F-n>` · motor `<ENG-z/R-n>` · flujo `<PIPE-w>` · arnés, bloques y ficheros de agentes `<AGT-…, BLQ-…, EST-…/FI-n, AGE-n>` · armazón `<ARM-n>`; lo que no use, «no aplica porque…».
 - **Quién puede:** `<PERM-n>`: quién puede y quién no, en una frase; y lo que no puede ver la segunda identidad.
 - **Estados de pantalla:** | Estado | Qué se ve | Qué se puede hacer | para cargando, vacío, error y lleno —y obsoleto, si toca—; en cuál se abre; cada acción que se deshabilita, con cuándo.
 - **Qué puede fallar:** `ERR-1`, `ERR-2`…, cada uno con su tipo de `comun/errores.md`, cuándo ocurre —la condición, que es también cómo se provoca, y la `TP-n` o el `F-n` de donde viene—, el mensaje literal que se ve, qué puede hacer, qué responde y si persiste algo, qué queda en el registro y qué no pasa.
@@ -460,7 +515,7 @@ Lo que no va al blueprint, tal como lo dijo la persona; lo que no dijo, `[pregun
 - **Despliegue y entornos:** dónde corre el piloto, el destino de producción, los entornos y cómo se promueven los cambios.
 - **Operación:** quién opera, copias y cómo se prueba una restauración, y los riesgos técnicos.
 - **Observabilidad, compromisos y presupuesto:** registros, métricas y alertas, nivel de servicio, coste y volumen aceptables, y cómo te enteras de que algo se ha roto.
-- **Stack:** runtime, backend, frontend, móvil, almacén, migraciones, pruebas, verificación visual, el framework de agentes si lo hay, y las direcciones locales.
+- **Stack:** runtime, backend, frontend, móvil, almacén, migraciones, pruebas, verificación visual, el framework de agentes si lo hay, el núcleo de agentes si la persona nombró uno hecho, y las direcciones locales.
 - **La API propia, los tokens y el formato** (`ARM-5`, `ARM-6`) y dónde vive cada componente (`ARM-3`), si la persona dijo algo.
 - **Órdenes:** instalar, preparar, arrancar, migrar, cargar datos, lint, pruebas, build, smoke —solo las que dijo la persona—.
 - **Dónde leer los registros:** navegador, servidor, trabajos, base de datos, móvil y proveedores.
@@ -519,7 +574,7 @@ checklist— y la parte de `blueprint.md` a la que va cada uno. Es el «Va a» d
 | 10 | Integraciones y proveedores externos | `INT-<sistema>`; lo que hay que pedir fuera, a «Para /init-build» |
 | 11 | Datos, fuente de verdad y privacidad | El «Dato» del `DOM-*` —también el borrado—; una vista que cruza entidades, a su `DATA-*`; el camino de cada valor hasta la pantalla, a su `VU-n` y a «Lo que se ve» de la unidad que lo pinta |
 | 12 | Motores de reglas, cálculo o agentes | `ENG-<motor>` |
-| 13 | Agentes: el arnés | `AGT-<arnes>`; el framework y su versión, a «Para /init-build», en «Stack» |
+| 13 | Agentes: el arnés | `AGT-<arnes>`; el framework y su versión, y el núcleo ya hecho si lo hay, a «Para /init-build», en «Stack». Si trabajan para una persona: las reglas, a `comun/agentes.md`; cada trabajo, a `BLQ-<bloque>`; los ficheros de lo que producen, a `EST-<obra>`; el principal y cada agente, a su fila de `AGT-<arnes>`, con quién paga, los topes, qué abre un turno y qué se hace sin él; la charla y los encargos, a `DOM-conversacion` y `DOM-encargo`; quién puede, a su `PERM-n`; cada pantalla, a su unidad |
 | 14 | Pipelines y procesos | `PIPE-<flujo>` |
 | 15 | Interfaz, experiencia y diseño visual | Cada pantalla, a su unidad: «Estados de pantalla» y «Lo que se ve»; cómo se comprobará, a su «Cómo se comprueba», si lo pidió la persona; lo común —tokens, responsive, accesibilidad—, a `comun/armazon.md`; la marca, al final de «Para /init-build», para `/design-ref` |
 | 16 | Shell compartido, navegación y contratos comunes | `comun/armazon.md`; idioma y accesibilidad, a `ARM-7` |
@@ -540,7 +595,8 @@ checklist— y la parte de `blueprint.md` a la que va cada uno. Es el «Va a» d
 - [ ] Los errores indican mensaje, recuperación, respuesta técnica y registro.
 - [ ] Las integraciones declaran fallo, timeout, reintento, idempotencia y observabilidad.
 - [ ] Los cálculos, reglas y uso de IA tienen un contrato, trazabilidad y evidencia apropiada.
-- [ ] Si hay agentes, comparten un arnés: alias en vez de modelo, controles por los que pasa toda llamada, y cada herramienta con su origen comprobado en la documentación. Y lo que juzgan —un documento, una búsqueda, una clasificación, una respuesta— se mide con tráfico real: un modelo de otro fabricante lo revisa, una persona confirma o corrige, y lo confirmado pasa a ser un caso de prueba.
+- [ ] Si los agentes trabajan para una persona: un principal, un `BLQ-*` por trabajo con su revisor o su porqué, el estado de `AGE-4` y la persona que aprueba lo que sale fuera. Si es una fábrica, su `EST-*`, con un dueño por fichero y los nombres de su oficio, no los de `blueprint/`.
+- [ ] Si hay agentes, comparten un arnés: alias en vez de modelo, controles por los que pasa toda llamada, y cada herramienta con su origen comprobado en la documentación. Y lo que juzgan —un documento, una búsqueda, una clasificación, una respuesta— se mide con tráfico real: un modelo de otro fabricante lo revisa, una persona confirma o corrige, y lo confirmado pasa a ser un caso de prueba; o, sin juez, una persona lo lee todo, o se aplaza hasta una fecha o un número de ejecuciones, con su decisión.
 - [ ] Los pipelines tienen activación, fuente, destino, idempotencia, reproceso, frescura, escala y runbook.
 - [ ] Cada pantalla declara estados, accesibilidad, responsive, datos reales y navegación.
 - [ ] El shell, las rutas, los componentes compartidos y las APIs internas están definidos una vez.
@@ -550,7 +606,7 @@ checklist— y la parte de `blueprint.md` a la que va cada uno. Es el «Va a» d
 - [ ] Nada de `QUE-TENEMOS.md` se ha perdido: cada cosa está en su apartado, en «Lo que no encaja» o en «Anexo: material original».
 - [ ] La cabecera dice de qué sale y quién lo escribió, y «Revisado por» está en «sin revisar»; las palabras de la persona van tal cual, lo que no dijo lleva su marca, y cada corte y cada decisión del modelo, `[propuesta]`.
 - [ ] Cada `BR-*` lo cita al menos una unidad, con sus dos casos en su «Hace cierta»; cada número de calidad y cada métrica, una unidad que lo «Mide» o una decisión que diga por qué no.
-- [ ] Cada apartado de `compartido/` lo usan dos unidades o más —o es un recorrido, o se gana una fundación, o lo nombra otro de `compartido/`—; cada `uses` nombra apartados que existen, y cada ID citado existe donde se dice.
+- [ ] Cada apartado de `compartido/` lo usan dos unidades o más —o es un recorrido o un `BLQ-*`, o se gana una fundación, o lo nombra otro de `compartido/`—; cada `uses` nombra apartados que existen, y cada ID citado existe donde se dice.
 - [ ] `after` solo nombra unidades que existen, en una línea y sin ciclos.
 - [ ] Ninguna regla lleva palabras-señal, ninguna cifra va sin su origen, y cada rango dice si su extremo entra.
 - [ ] Ni diseño, ni tecnología, ni órdenes inventadas, ni secretos; y los criterios, solo los de la persona.

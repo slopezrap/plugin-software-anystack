@@ -18,6 +18,9 @@ escribe aquí según ocurre, y quien retoma lee el disco, no su memoria.
 
 ---
 
+**Índice:** 1 el cursor · 2 la bitácora de cada unidad, su estado y las carpetas de las pasadas · 3 el mapa ·
+4 los mensajes de commit, y la señal · 5 lo que se lee de `DECISIONS.md` · 6 Google Drive.
+
 ## 1. El cursor: `AHORA.md`
 
 En la raíz del producto, fuera de git —va en `.gitignore`—: es de esta máquina y de este

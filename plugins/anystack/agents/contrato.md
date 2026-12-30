@@ -72,7 +72,10 @@ negación por la segunda identidad; cada lado de cada `BR-*` que hace cierto; ca
 `ui_states` y cada acción que se deshabilita; el número que dice medir; lo que cita de
 `compartido/` sin copiarlo —cada regla de motor, `R-n` o `T-n`, con su precedencia, su
 resultado por defecto y sus casos de borde, y el `ejemplo_resuelto`, o el `umbral` y la
-`alternativa`, del motor; cada garantía, reintento, frescura y volumen del flujo que trae; las
+`alternativa`, del motor; cada garantía, reintento, frescura y volumen del flujo que trae; de un `BLQ-*`, lo que
+rechaza el código, el fallo que caza quien revisa, sus vueltas, qué entrega si no puede, cuántos a la vez,
+qué pasa si cambia el encargo, su `umbral` y su `no_puede_fallar`, y lo que él o el principal hacen hacia
+fuera; cada `FI-n` que escribe y cada `AGE-n` que hace cierto; las
 `guardas` del arnés por el que corre; los filtros, el orden y la paginación de la vista que
 pinta—; y lo que dibuja su `design_ref`. Un texto que la maqueta dibuja y que el blueprint
 también fija —el de una regla, un `ERR-n`, los «Textos» de la unidad— dice lo mismo en los dos.

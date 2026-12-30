@@ -3,7 +3,7 @@ name: audit-blueprint
 description: Con el blueprint ya escrito —por /blueprint o a mano—, repasa que nada del original se pierda y que cada regla llegue a una unidad que la prueba (vertical), y que cada fichero cumpla su molde y los ficheros cuadren entre sí (horizontal). Arregla lo que es un hecho, pregunta o decide lo que es intención, y se relanza hasta que sale en verde. Se ejecuta en sesión nueva, después de /blueprint y antes de /init-build, y otra vez cada vez que el blueprint cambie antes de arrancar.
 disable-model-invocation: true
 argument-hint: "[entera = otra pasada de cero, aunque ya haya una]"
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(mkdir *), Bash(grep *)
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(mkdir *), Bash(grep *), Bash(python3 *)
 ---
 
 # /audit-blueprint
@@ -22,6 +22,9 @@ después:
    HORIZONTAL   ¿está bien cada fichero, y       cada uno contra su molde, y los que hablan
                 cuadran entre sí?                de lo mismo, diciendo lo mismo
 ```
+
+**Al acabar, aunque el contexto se compacte:** la línea de veredicto en `result.txt` —`en verde`, `no en
+verde` o `en verde, pendiente de fuera`—, un commit y para (§4): no se construye nada.
 
 Va en una sesión nueva o tras `/clear`: quien acaba de escribir el blueprint ya se convenció
 de él.
@@ -98,7 +101,7 @@ asignada en lo que declara una unidad concreta, de donde saldrán.
 - cada actor, con al menos una unidad o un recorrido que sea suyo;
 - cada `BR-*`, con una unidad que lo cite y que diga en su «Hace cierta» dónde ocurre el caso
   que vale —un paso o una variante— y qué rechaza **su contraejemplo** —una variante o un
-  `ERR-n`—;
+  `ERR-n`—. Y cada frase de la regla, no solo sus dos ejemplos: quién la hace cierta;
 - cada cosa del fuera de alcance, sin ninguna unidad que la construya;
 - cada número de calidad y cada métrica, en el «Mide» de una unidad concreta, o con una
   decisión que diga por qué no.
@@ -115,9 +118,16 @@ asignada en lo que declara una unidad concreta, de donde saldrán.
   provoca y lo que pasa entonces**, escritos: de ahí sale su criterio, y lo citado sin eso sale
   en verde. Si ya tiene criterios, cada uno con el suyo;
 - sus `ui_states`, cada uno descrito en «Estados de pantalla»;
+- con lo que construyen las de su `after`, y nada posterior, se puede probar entera; la parte de una regla
+  que espera a otra unidad, dicha en las dos;
 - algo que se vea, pronto, como manda `cortar.md`.
 
 ## 2. Horizontal: cada fichero, y los ficheros entre sí
+
+Primero el guion, desde la raíz del repo, con su salida a `result.txt`:
+`python3 "${CLAUDE_PLUGIN_ROOT}/apoyo/comprobar.py"`. Lo que dice es un hecho, y se
+arregla; salvo un nombre del mundo o de otro producto que se parece a un ID: ése se deja, y se dice. Lo que él
+mira —su cabecera lo cuenta, y qué no— no lo repitas a mano, salvo que no haya `python3`.
 
 **a. Cada fichero contra su molde.** El molde está en `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/`,
 con la misma ruta que el fichero; en `compartido/` lleva el nombre de su patrón sin los `<>`
@@ -134,7 +144,7 @@ y el de toda unidad es `unidades/unidad.md`.
 - los campos de aprobación de `PRODUCT.md`, vacíos hasta que una persona lo aprueba: vacíos no
   son un hallazgo, y rellenarlos no es tuyo;
 - ninguna pregunta abierta de `PRODUCT.md` pendiente: cada `Q-n` está contestada, decidida con
-  su entrada, o fuera de la v1; una que espera a la persona no cuenta como verde;
+  su entrada, o fuera de la v1; una que espera a la persona no cuenta como verde, salvo como «pendiente de fuera» (paso 4);
 - cada sección del molde, presente o con su «no aplica» y su porqué —salvo «Lo propio» de una
   unidad, que solo está si tiene algo—;
 - la lista «Antes de darlo por bueno» del final de su molde —en el de unidad, «Antes de darla
@@ -148,8 +158,9 @@ aplica, o hallazgo.
 **b. Los punteros.** Cada fichero nombrado en un `uses` existe; cada ID citado existe una sola
 vez; cada unidad de un `after` o de un `pantallas:` existe, y `after` no tiene ciclos. Y al
 revés: un fichero de `compartido/` que nadie usa, o una regla que nadie cita —¿falta la unidad
-que la usa, o sobra?—; y uno que usa una sola unidad, que debería vivir en ella, en su sección
-«Lo propio» —salvo que se gane una fundación propia, sea un recorrido o lo nombre en su `uses`
+que la usa, o sobra?—; abre cada regla citada y mira que dice lo que se le atribuye, que un ID puede existir
+y hablar de otra cosa; y uno que usa una sola unidad, que debería vivir en ella, en su sección
+«Lo propio» —salvo que se gane una fundación propia, sea un recorrido o un `BLQ-*`, o lo nombre en su `uses`
 otro fichero de `compartido/`—. Y el paso, la variante o el criterio que habla de reintentos, de
 permisos o de un estado sin citar la regla que lo gobierna. Y las fundaciones de `cortar.md`:
 si hay armazón, toda unidad `ui` lo tiene en su `after`; si hay pantallas de sesión, ninguna
@@ -166,6 +177,8 @@ otra unidad dibuja su propio inicio de sesión.
                                  en la entidad y en la unidad
    acceso        ↔ recorridos    ningún paso que un permiso haga imposible; cada permiso con
                                  su caso de negación
+   plazo         ↔ quien lo corre cada borrado, aviso y reintento a una hora, con qué lo ejecuta y la
+                                 unidad que lo construye
    ciclo de vida ↔ errores       cada transición prohibida con su error, y ese error existe
    un error      ↔ su condición  el mensaje no afirma lo que la condición no sostiene:
                                  «alguien lo cambió» cuando solo caducó es un mensaje falso
@@ -175,6 +188,14 @@ otra unidad dibuja su propio inicio de sesión.
                                  motor coincide con el tipo con que la entidad lo guarda
    integración   ↔ errores       cada integración con su fallo, su espera y su reintento
    arnés         ↔ motores       si un motor llama a un modelo, va por el arnés
+   bloque        ↔ arnés         cada agente con su fila, y sus herramientas en el catálogo; está dicho
+                                 quién paga y con qué tope
+   hacia fuera   ↔ acceso        lo que sale fuera o no se deshace lo aprueba una persona, con su
+                                 PERM-n; si es con permiso de antes, con sus límites
+   bloque        ↔ estructura    cada fichero que lee o escribe tiene su FI-n, con un solo dueño, y
+                                 ninguno copia blueprint/ si la fábrica no hace software
+   estado        ↔ pantalla      los campos de AGE-4 salen de su DOM-encargo, y ninguna pantalla los
+                                 calcula por su cuenta
    armazón       ↔ pantallas     el inventario compartido es el que usan las pantallas
    PRODUCT       ↔ pantallas     las palabras obligatorias y las prohibidas, respetadas
    DECISIONS     ↔ todo          cada trip_wire nombra una comprobación que existe; y cada
@@ -207,6 +228,10 @@ existe pero se queda en la generalidad —«se validan los datos», «se informa
 hueco con forma de respuesta. Lo que su «Va a» manda bajo la marca del contrato —criterios,
 cómo se comprueba— solo se mira si el original lo trae; si no, la respuesta está en lo que la
 unidad declara, de donde saldrá. La tabla va a `result.txt`, apartado a apartado.
+
+**g. Con agentes, andado en papel.** Solo si existe `blueprint/comun/agentes.md`: el ensayo de
+`${CLAUDE_PLUGIN_ROOT}/apoyo/ensayo-agentes.md`, entero. Las listas de arriba dicen que cada
+pieza está; esto, que un encargo llega al final. Cada hueco es un hallazgo.
 
 **Si el blueprint es grande**, el mapa del 1a, las listas del 2a y las preguntas del 2f se
 pueden repartir en lectores —agentes `Explore`, uno por zona o por apartado del original,
@@ -250,9 +275,12 @@ un arreglo.
 - **`result.txt`**: la tabla del 1a, cada punto con lo que salió, qué arreglaste, qué
   preguntaste y qué decidiste. Y una línea que empiece por `en verde` o por
   `no en verde`, con lo que queda. En verde quiere decir que ningún punto deja un hallazgo
-  abierto.
-- Un commit `blueprint: repaso <AAAA-MM-DD>` con lo que tocaste en `blueprint/`, la carpeta de
-  evidencia y, si retiraste alguna prueba, lo que movió a `history/`; a mano, nunca `-A`.
+  abierto. `en verde, pendiente de fuera: <qué>`, si lo único que falta solo puede darlo la persona o un
+  tercero —una cuenta, qué sistema es, una norma por contrastar—: lo apuntas en «Lo que hay que pedir fuera»
+  de `obra/stack-infra.md`, con la unidad que espera por ello —sin ese fichero, porque no corrió `/arranque`,
+  en esa misma línea—, y no impide seguir con las demás.
+- Un commit `blueprint: repaso <AAAA-MM-DD>` con lo que tocaste en `blueprint/`, `obra/stack-infra.md` si
+  apuntaste algo que pedir fuera, la carpeta de evidencia y, si retiraste alguna prueba, lo que movió a `history/`; a mano, nunca `-A`.
 - Di, corto: si está en verde; lo perdido que recuperaste; lo que preguntaste y lo que
   decidiste —las irreversibles y las de `juicio` primero, con su `trip_wire`—; y el siguiente
   paso. Si no está en verde, contestar lo que queda y relanzarla, que será un repaso. Si lo

@@ -13,6 +13,10 @@ ve se compara contra valores que tú anotaste antes; y la evidencia la abres tú
 
 ---
 
+**Índice:** 1 antes de arrancar · 2 anota los valores · 3 mírala tú · 4 `validate-runtime` · 5 que la
+pantalla escriba · 6 el camino infeliz · 7 un motor, un flujo o un bloque de agentes · 8 abre la evidencia ·
+9 lo que salga.
+
 ## 1. Antes de arrancar
 
 - Deja listo el objetivo con `<COMMAND_PREPARE_TARGET>`, y otra vez después de cada arranque
@@ -164,7 +168,9 @@ donde debía.
 
 ## 6. Lo declarado: el camino infeliz
 
-Deriva la batería de `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md` con su alcance de `/build-unit`
+Deriva la batería de `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`
+—y, si existe `blueprint/comun/agentes.md`,
+`${CLAUDE_PLUGIN_ROOT}/apoyo/bateria-agentes.md`—, con su alcance de `/build-unit`
 —o el de una reconstrucción acotada— («Alcance según quién la corre») y pásasela a
 `validate-runtime` junto a los criterios, sobre el runtime que ya está vivo: son unas acciones
 más, no otro arranque —salvo lo del reloj movido, en su instancia aparte (`bateria.md`)—.
@@ -186,6 +192,9 @@ Su prueba no es que una llamada salga bien: es que su evidencia declarada quede 
   suite: si no, la suite de otra unidad ensuciaría la evidencia de ésta ya firmada y la haría
   pasar por «a medias». Y si esta unidad guarda la salida de un motor de fundación que le dejó
   esa deuda, su entrada con `stored_value` y `same_value`, por la misma corrida.
+- Bloque de agentes: lo de `apoyo/bateria-agentes.md`, con agentes de verdad y leído del almacén y
+  del registro; y su evaluación, si la declara, como la de un motor con modelo: `eval_result` en `result.json`, con
+  `engine: BLQ-<bloque>`; si es de una fábrica, con dos obras, para ver que salen con la misma estructura.
 - Motor con modelo: su evaluación —conjunto, umbral, `passed/total`—, el punto de control leído
   del almacén, la alternativa disparada y el perímetro leído del agente en ejecución. Y si esta
   unidad cierra el bucle de evaluación, su `eval_loop`. Cuántos casos del conjunto siguen

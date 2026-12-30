@@ -2,7 +2,7 @@
 name: init-build
 description: Deja el producto listo para construir — pide aprobar PRODUCT.md, comprueba los punteros del blueprint, resuelve de una vez lo que falte, fija las órdenes del proyecto en stack.md y pide el visto bueno de lo irreversible antes de construir nada. Se ejecuta una vez, después de /audit-blueprint y antes de la primera unidad.
 disable-model-invocation: true
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(ls *), Bash(grep *)
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(git *), Bash(ls *), Bash(grep *), Bash(python3 *)
 ---
 
 # /init-build
@@ -54,7 +54,7 @@ Antes de nada:
   antes de sus arreglos—, dilo —lo que encuentre `/audit-blueprint` es más barato antes de arrancar
   que aquí— y sigue.
 
-**Se lee completo:** `PRODUCT.md`; `comun/`, los cuatro; `ORIGINAL.md` y el documento que
+**Se lee completo:** `PRODUCT.md`; `comun/`, entero; `ORIGINAL.md` y el documento que
 nombre. De ahí sale la diferencia entre `derivada` y `juicio`: un hueco que aquí sale `juicio:`
 es casi siempre uno que no se leyó bien, y antes de llamarlo así se vuelve a buscar en el
 original. Lo técnico del original lo baja el paso 4, línea a línea: lo marcado «para
@@ -79,11 +79,16 @@ defecto: todo repo cuyo `obra/stack.md` no diga `Modo: con pausas`—
 
 ## 2. Comprobar los punteros
 
+Con el guion, desde la raíz del repo: `python3 "${CLAUDE_PLUGIN_ROOT}/apoyo/comprobar.py"`. Lo que
+dice se arregla aquí; salvo un nombre del mundo o de otro producto que se parece a un ID: ése se deja, y se
+dice. Sin `python3`, a mano:
+
 - cada fichero nombrado en un `uses` —de una unidad o de otro fichero de `compartido/`— existe;
 - cada ID citado en el cuerpo de una unidad existe en el fichero que nombra;
 - cada unidad de un `after` y de un `pantallas:` existe, y `after` no tiene ciclos;
-- cada `id` de cabecera coincide con el nombre de su fichero, con sus mayúsculas, y es único;
-- si hay armazón, toda unidad `ui` lo tiene en su `after`.
+- cada `id` de cabecera coincide con el nombre de su fichero, con sus mayúsculas, y es único.
+
+Y siempre, que el guion no lo mira: si hay armazón, toda unidad `ui` lo tiene en su `after`.
 
 Una cita rota es un hecho: se arregla aquí.
 
@@ -128,12 +133,24 @@ Se decide cuando:
   oficial, nunca de memoria, porque lo que un framework trae por defecto cambia de una versión a
   otra;
 - un motor con modelo cuya salida es un juicio y nadie la mide con tráfico real: le toca su
-  `en_vivo` con números y su pantalla de revisión como unidad, o un «no aplica» que diga cómo
-  decide el acierto su verificador;
+  `en_vivo` con números y su pantalla de revisión como unidad, salvo que baste la aprobación de cada
+  artefacto (`cortar.md`); su `sin_juez` con una decisión irreversible que diga quién lo lee todo o hasta
+  cuándo se aplaza (`AGT-*`, EVAL); o un «no aplica» que diga cómo decide el
+  acierto su verificador;
+- agentes que trabajan para una persona y falta algo de esto: `comun/agentes.md`;
+  quién paga el modelo y su tope; el principal sin sus límites o sin su `si_no_puede`; un `BLQ-*` sin
+  revisor ni su porqué, sin `vueltas` o `limites` con números, o sin arnés; algo que sale fuera sin la
+  persona que lo aprueba; un agente sin su fila; un `PROMPT-n` sin sus reglas; o una fábrica sin su
+  `EST-*`;
+- el núcleo de agentes está «sin fijar». El plugin no trae ninguno: es el que nombre `ORIGINAL.md` u
+  `obra/stack.md` o, si no, el que se encuentre hecho y pase la documentación oficial de su versión
+  contra `comun/agentes.md`; y si ninguno sirve, propio. Va a «Stack» en el paso 4, con su decisión
+  `irreversible: true`; el `nucleo_de_agentes` del `AGT-*` pasa a decir `stack.md`, y sus unidades quedan como
+  dice `cortar.md`: una si está hecho, dos si es propio;
 - un motor o un flujo que se gana la fundación y no la tiene, o lo contrario —la regla de
   `cortar.md`—;
-- algo de `compartido/` que usa una sola unidad, o algo repetido en dos unidades que debería
-  estar allí;
+- algo de `compartido/` que usa una sola unidad y no es un recorrido ni un `BLQ-*`, o algo
+  repetido en dos unidades que debería estar allí;
 - falta el almacén, el modelo de permisos o la plataforma de una unidad; dos ficheros se
   contradicen;
 - un huérfano del paso 2;
@@ -164,7 +181,8 @@ escritura le pide permiso; si la deniega, no se escriben por otra vía: se dice 
 con el cambio exacto, para que lo aplique la persona.
 
 - **Stack**: runtime, frameworks, estado en cliente, enrutado, almacén, tests, URLs, despliegue,
-  el framework de agentes con su versión exacta si algún motor llama a un modelo, y el soporte
+  el framework de agentes con su versión exacta si algún motor llama a un modelo, hay algún
+  `BLQ-*` o hay un principal; el núcleo de agentes, si lo hay; y el soporte
   de navegadores si hay web —si nada lo dice, «Baseline Widely available» como `juicio:`—.
 - **Órdenes**: todas las del molde, cada una resuelta o «no aplica»; la del reloj, además,
   «la construye la primera unidad que decide con la hora». Un runner de test por capa:
@@ -179,10 +197,13 @@ con el cambio exacto, para que lo aplique la persona.
   cambia lo que hacen las demás.
 - **Dónde leer los registros**, una línea por fuente.
 - **Los huecos marcados «la fija /init-build»**: el fichero de tokens y la convención de la API
-  en `comun/armazon.md`, dónde vivirá cada componente compartido, cada número `sin fijar` de la
-  calidad de `PRODUCT.md` con su entrada en `DECISIONS.md`, y en el `AGT-*`,
-  `lo_que_trae_el_framework` y cada `doc_ref`, de la documentación de la versión fijada. Los marcados «la fija
-  /build-unit» —la consulta, la sonda, el selector de cada unidad— los fija quien la construye.
+  en `comun/armazon.md`, dónde vivirá cada componente compartido, los códigos y los niveles de
+  `comun/errores.md`, la orden de cada `PIPE-*`, cada número `sin fijar` de la
+  calidad de `PRODUCT.md` con su entrada en `DECISIONS.md`, en el `AGT-*`,
+  `lo_que_trae_el_framework` y cada `doc_ref`, de la documentación de la versión fijada, `frontera`, las
+  rutas de instrucciones y procedimientos y el `donde` de la compuerta; y en el `EST-*`, la ruta de los
+  moldes. Los marcados «la fija /build-unit» —la consulta, la sonda, el selector de
+  cada unidad— los fija quien la construye.
 - **La cadena de verificación de cada plataforma que declare el producto.** No se decide: se
   comprueba. Escribe solo lo que tu listado de herramientas o `ToolSearch` confirme conectado
   en esta sesión, o «sin verificación automática, revisión manual»: un eslabón prometido y no
@@ -242,6 +263,10 @@ en `stack-infra.md`, en `stack.md` o en `DECISIONS.md`, o se dice por qué no—
 lo diga, se decide con su apoyo como lo demás.
 
 ## 5. Cerrar
+
+Ningún hueco de los tuyos se queda: `python3 "${CLAUDE_PLUGIN_ROOT}/apoyo/comprobar.py" --tras-init-build`,
+que ahora también cuenta los «la fija /init-build»; sin `python3`,
+`grep -rnE "(fija|resuelve) /init-build" blueprint`.
 
 Comprueba que el mapa sale: con las búsquedas de `estado.md` §3, di cuántas unidades hay y
 cuál es el frente. Si no se puede calcular —un `after` partido en varias líneas, un ID que no

@@ -7,6 +7,8 @@ cualquier skill que reescriba una regla que otras unidades citan (`decidir.md` �
 
 ---
 
+**Índice:** Retirar la prueba · A quién se le retira · Rehacer, entera o acotada.
+
 ## Retirar la prueba
 
 Cuando tienes en la mano el hecho de que la evidencia de una unidad ya no prueba lo que dice

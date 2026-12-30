@@ -20,10 +20,10 @@ Como `<ACTOR>`, `<QUÉ_CONSIGUE>`, para `<BENEFICIO>`.
 - **Llega desde:** `<pantalla, evento o enlace>`, con `<el dato que ya tiene que existir>`.
 - **Al terminar:** queda guardado `<QUÉ_CAMBIA>`, responde `<QUÉ>`, deja en el registro `<QUÉ,
   o «nada»>`, se ve `<QUÉ_AVISO>` y se va a `<DESTINO>`.
-- **Hace cierta:** `<BR-n>`: el caso que vale ocurre en `<el paso o la variante>`; el que no se
+- **Hace cierta:** `<BR-n, o el AGE-n que construye esta unidad>`: el caso que vale ocurre en `<el paso o la variante>`; el que no se
   permite lo rechaza `<la variante o el ERR-n>`. O «ninguna».
 - **Mide:** `<el número de PRODUCT.md §10 o la métrica de §11 que se comprueba aquí, con su
-  valor — o «nada»>`
+  valor o «sin fijar» — o «nada»>`
 
 ## Cómo ocurre
 
@@ -56,7 +56,8 @@ propio» de abajo, sin prefijo—, o «no aplica porque…».
 - **Integración:** `<INT-y/F-1 — o no aplica porque…>`
 - **Motor:** `<ENG-z/R-1 — o no aplica porque…>`
 - **Flujo:** `<PIPE-w — o no aplica porque…>`
-- **Arnés de agentes:** `<AGT-… — o no aplica porque ningún motor de esta unidad llama a un modelo>`
+- **Arnés y bloques de agentes:** `<AGT-…, BLQ-…, EST-…/FI-n, AGE-n — o no aplica porque nada de esta unidad llama a un modelo>` Sin ningún agente
+  en el producto, esta línea se borra.
 - **Armazón:** `<ARM-1, ARM-3 — los componentes compartidos que usa>`
 
 ## Quién puede
@@ -66,6 +67,9 @@ de prueba: `<QUÉ>`.
 
 ## Estados de pantalla
 
+Sin pantalla, esta sección y «Lo que se ve» dicen «No tiene pantalla», y nada más. Si la ruta la abrió otra
+unidad, los estados son de aquélla: aquí, y en `ui_states`, solo los que ésta añade.
+
 | Estado | Qué se ve | Qué se puede hacer |
 |---|---|---|
 | cargando | `<…>` | `<…>` |
@@ -74,7 +78,7 @@ de prueba: `<QUÉ>`.
 | lleno | `<contenido>` | `<acciones>` |
 
 Se abre en `<ESTADO>`. Si el dato puede llegar tarde, también `obsoleto`; el que no tenga de
-los cuatro, fuera, con su porqué aquí. Y cada acción que se deshabilita, con cuándo. Lo que ve
+los cuatro, fuera, con su porqué aquí, salvo si la ruta la abrió otra. Y cada acción que se deshabilita, con cuándo. Lo que ve
 quien no tiene permiso no es un estado: lo dice el «Al denegar» de su `PERM-*`.
 
 ## Qué puede fallar
@@ -162,14 +166,14 @@ limpio: "sin errores en la consola, sin 5xx ni excepciones sin controlar, sin re
   (`blueprint/README.md`), y lo que hacen —reintentar, autorizar, cambiar de estado— cita la
   regla que lo gobierna. Igual cada criterio que ya tenga.
 - Cada `BR-*` de «Hace cierta» tiene aquí su caso que vale y el que no se permite, y lo que
-  «Mide», su número.
+  «Mide», su número o «sin fijar».
 - Hasta su contrato, «Criterios» y «Cómo se comprueba» llevan su marca, y debajo solo lo que
   trae una persona, con su línea. Después, cada afirmación observable tiene su criterio
   (`apoyo/criterios.md` §2): cada variante, cada `ERR-n`, cada transición prohibida, cada
   permiso con su caso de negación, cada lado de cada `BR-*`, cada estado.
 - Cada transición prohibida y cada fallo de integración que cita tienen su `ERR-n`.
 - Con pantalla, cada estado de `ui_states` está descrito, y el que falta de los cuatro dice por
-  qué.
+  qué, salvo si la ruta la abrió otra.
 - Cada dato que se ve tiene su fila de valor único, citada en «Lo que se ve», con su origen en
   el almacén y en la API.
 - Lo que decide o calcula cita la regla de su motor, sin copiarla en «Cómo ocurre».

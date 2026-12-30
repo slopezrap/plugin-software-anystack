@@ -1,5 +1,5 @@
 ---
-product_name: "<NOMBRE>"
+product_name: "<NOMBRE>"   # si nadie se lo ha puesto, uno de trabajo, con su decisión
 status: draft            # draft · approved: solo con el sí explícito de una persona que lo ha leído
 approved_by:             # estos tres, vacíos hasta entonces: los escribe la aprobación, nadie más
 last_reviewed:
@@ -77,7 +77,7 @@ Lo innegociable: legal, de cumplimiento, de privacidad, de seguridad o de accesi
 tecnología impuesta, un presupuesto, una región, una conexión intermitente, unos dispositivos,
 un plazo o el equipo que hay.
 
-- `<RESTRICCIÓN, Y DE DÓNDE VIENE>`
+- `<RESTRICCIÓN, Y DE DÓNDE VIENE — una norma, con la página oficial donde se leyó, o «sin contrastar»>`
 
 ## 10. Calidad, con número
 
@@ -108,7 +108,7 @@ Los riesgos técnicos y de operación van a `obra/stack-infra.md`, que rellena `
 
 Una pregunta abierta sobre la que se construye la contestará, sin decirlo, la primera unidad
 que la toque. Antes de construir, cada una se contesta, se decide con su DEC-nnn o se deja
-fuera de la v1.
+fuera de la v1. Un sistema de fuera que aún no se sabe cuál es se decide así: su `INT-*`, «sin nombrar».
 
 | ID | Pregunta | Qué cambia si no se resuelve | Decisión |
 |---|---|---|---|

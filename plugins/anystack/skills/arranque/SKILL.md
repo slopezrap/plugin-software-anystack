@@ -108,7 +108,8 @@ uno en uno, leyendo cada uno con `Read` y escribiéndolo con `Write`.
 | `DECISIONS.md` | `blueprint/DECISIONS.md` |
 | `comun/reglas.md`, `acceso.md`, `errores.md`, `armazon.md` | `blueprint/comun/` |
 
-`comun/armazon.md` se copia también sin pantallas. Los moldes de `compartido/` y de `unidades/`
+`comun/armazon.md` se copia también sin pantallas. `comun/agentes.md` no: lo escribe quien rellena
+el blueprint, si hay agentes que trabajan para una persona. Los moldes de `compartido/` y de `unidades/`
 no se copian: los abre quien escribe cada fichero —`/blueprint`, o una persona, desde
 `${CLAUDE_PLUGIN_ROOT}/templates/blueprint/`—.
 

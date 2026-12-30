@@ -9,6 +9,9 @@ redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 > El contrato con algo que no controlas: una API de terceros, un webhook, una cola, pagos,
 > correo, almacenamiento, un proveedor de modelos. Lo que más importa es qué pasa cuando el
 > otro lado falla, tarda o responde raro.
+>
+> Si aún no se sabe cuál es, su nombre es `sin nombrar`: se escribe solo lo que el producto necesita de él,
+> y sus números quedan «al conocerlo». Su unidad no se firma hasta entonces.
 
 **Para qué se usa y qué la dispara:** `<…>` · **De dónde sale:** `<BR-n, o la línea de ORIGINAL.md>`
 

@@ -130,7 +130,7 @@ repository you can afford to lose.
 
 ## Requirements and cost
 
-- Claude Code with plugins, git, `python3` (for the `rm -rf` guard), and Node.js for `npx`. The stack of the product is up to you.
+- Claude Code with plugins, git, `python3` (for the `rm -rf` guard and the blueprint checker), and Node.js for `npx`. The stack of the product is up to you.
 - It is thorough and therefore slow and costly: in a real trial, about one to two hours and
   around US$40 of usage per unit. Use `/anystack:build-loop <n>` with a small *n*.
 

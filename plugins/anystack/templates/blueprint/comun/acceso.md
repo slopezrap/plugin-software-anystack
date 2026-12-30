@@ -28,6 +28,8 @@ enviar, exportar— lleva su propio `PERM-n`.
 - **Cuánto dura y cómo caduca:** `<NÚMERO_Y_QUÉ_VE_EL_USUARIO>`
 - **Cómo se sale:** `<QUÉ_SE_INVALIDA>`
 - **Cómo se recupera el acceso:** `<EL_PRODUCTO_LO_HACE · LO_HACE_EL_PROVEEDOR_DE_IDENTIDAD>`
+- **Quien no tiene cuenta pero sí algo suyo** —una conversación, un carrito—: `<qué lo identifica,
+  cuánto dura y qué pasa en otro dispositivo · se borra si no hay nadie así>`
 
 Sin sesión —una API sin usuarios, una herramienta sin entrada—: «no aplica», con su porqué.
 

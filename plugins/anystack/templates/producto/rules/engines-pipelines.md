@@ -29,6 +29,10 @@ paths:
   solo cuando una variable le dice dónde: si no, cada suite reescribiría la evidencia de
   unidades ya firmadas.
 
+**Bloque de agentes (`BLQ-*`)**: sobre el núcleo que dice su `AGT-*`, que no se toca ni nombra a ningún
+bloque ni carpeta. Primero el verificador, en seco; el estado lo escribe solo el código, con los campos
+de `AGE-4`; y cada agente se abre solo con las herramientas de su ficha.
+
 **Motor con modelo**: por el arnés (`AGT-*`). Las guardas deterministas —`esquema_de_salida`,
 `verificador`, la `alternativa` forzada bajando los `limites`, el perímetro de `herramientas`—
 se prueban primero y en seco, en milisegundos; el `conjunto_de_referencia`, después. Sus casos

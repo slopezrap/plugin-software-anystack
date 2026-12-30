@@ -28,6 +28,7 @@ en `obra/ordenes.md`; lo que la obra no ejecuta, en `obra/stack-infra.md`.
   nunca un cliente directo repartido por el código; y el proveedor del juez, si hay evaluación
   en vivo>`
 - Framework de agentes, si lo hay: `<NOMBRE Y VERSIÓN EXACTA — fijada>`
+- Núcleo de agentes, si hay un principal: `<EL YA HECHO, DE DÓNDE Y SU VERSIÓN EXACTA · PROPIO>`
 
 ## Patrones
 

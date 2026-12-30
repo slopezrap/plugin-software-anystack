@@ -15,7 +15,10 @@
   entero —cada alias reapuntado desde la firma sigue en otro fabricante que el juez, el conjunto
   de referencia solo perdió casos por su retirada o por la regla de conservación del dato, cada
   sitio de su `donde` corre de verdad la compuerta, y la cola de revisión no lleva parada más de
-  su `caduca_a`—. De un flujo: idempotencia, orden, reproceso y relleno, lotes, frescura,
+  su `caduca_a`—. De un bloque de agentes: que nada acabe sin su revisor ni
+  salga fuera sin el sí de una persona, que el
+  principal reciba el estado de ese momento, que cada agente tenga solo lo de su ficha y que el núcleo
+  no nombre ningún bloque ni carpeta. De un flujo: idempotencia, orden, reproceso y relleno, lotes, frescura,
   volumen, reintentos y cola muerta. Y si el producto llama a un modelo, **las listas y
   expresiones hechas a mano que deciden sobre lenguaje libre** y han ido creciendo fallo a
   fallo: salen como candidatas a un motor, con el caso que lo enseñó. Aquí no se cambian: es un

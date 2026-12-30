@@ -3,6 +3,9 @@
 La escala con que se decide lo que nadie escribió, y dónde se escribe lo decidido. Lo abre toda
 skill que decide algo, antes de su primera decisión.
 
+**Índice:** 1 la escala · 2 lo irreversible · 3 el cómo que escapa de la unidad · 4 dónde aterriza · 5 hecho o
+intención · 6 cómo se lee `DECISIONS.md` · 7 lo que sí para · 8 modo autónomo.
+
 Una pregunta de producto no para la obra: una oleada corre sin nadie delante. Lo que falta se
 decide desde la finalidad declarada, eligiendo lo que más calidad le dé al producto. Lo único que no se inventa es el
 apoyo que se tuvo, y eso se dice tal cual.
@@ -25,9 +28,9 @@ apoyo que se tuvo, y eso se dice tal cual.
                               las palabras §8 y las restricciones §9
 ```
 
-La etiqueta va en `decided_by`; en las dos primeras, la línea citada, con su `fichero:línea`,
-va en `measured_by`, que es lo que abre quien revisa para comprobarla. Una `derivada:` con el
-`measured_by` vacío se trata como un juicio.
+La etiqueta va en `decided_by`; en las dos primeras, la línea citada, con su `fichero:línea` —y, si
+esa línea es un párrafo largo, las palabras que cuentan—, va en `measured_by`, que es lo que
+abre quien revisa para comprobarla. Una `derivada:` con el `measured_by` vacío se trata como un juicio.
 
 Las tres deciden; ninguna bloquea. **Llamar `derivada` a un juicio es el único fallo grave**:
 quien revisa decide cuánto mirar por esa palabra. Si no tienes línea, dilo; no busques una que
@@ -273,7 +276,8 @@ Lo que eliges en su lugar es tuyo, y no puede parecer de la persona:
 ```
    de producto    a DECISIONS.md, con el `trigger` que le pondría su skill —otras lo
                   leen— y `decided_by: "juicio: modo autónomo — <la pregunta>; <por
-                  qué>"`, la opción que descartas, su trip_wire y su written_to. Nunca
+                  qué>"` —o `inclinada: modo autónomo — …`, con su `measured_by`, si una
+                  línea inclina—, la opción que descartas, su trip_wire y su written_to. Nunca
                   a su nombre, tampoco donde la skill diga «a su nombre» o «decided_by
                   la persona»; y nunca fuente de una `derivada` (§1)
    de proceder    cuántas unidades entran, repaso o entera, con qué herramienta: no es

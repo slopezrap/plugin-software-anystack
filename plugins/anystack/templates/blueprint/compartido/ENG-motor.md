@@ -5,6 +5,9 @@ uses: [DOM-<entidad>]     # también el ENG-* o PIPE-* que reutilice, el INT-* q
 redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 ---
 
+<!-- Para quien rellena; no se copia. Índice: Frontera · Si es rules_engine · Si es compute_engine · Si es
+agent_graph · Cómo se prueba · Antes de darlo por bueno. De los tres «Si es», se queda uno. -->
+
 # ENG-<motor> — `<NOMBRE>`
 
 > Un motor es el **único sitio** donde vive una decisión o un cálculo. Quien lo necesita lo
@@ -13,7 +16,7 @@ redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 > **`kind` es una lista cerrada**, porque de él depende cómo se prueba: un tipo inventado no
 > tiene forma de prueba y nada lo demostraría. Si llama a un modelo es un `agent_graph` y debe
 > un conjunto de referencia con su umbral; si no, es determinista y debe tres literales
-> observados.
+> observados. Un cálculo con un umbral es `compute_engine`: el umbral es otra `T-n`.
 >
 > Para rellenar: borra las secciones de los otros dos tipos, y esta línea.
 
@@ -111,12 +114,14 @@ limites: { max_pasos: <N>, max_llamadas_al_modelo: <N>, presupuesto: "<CANTIDAD_
 criterio_de_parada: "<qué cuenta como terminado — los topes duros son los límites>"
 evaluacion:
   conjunto_de_referencia: "<ruta, o el DOM-* que lo guarda cuando hay evaluación en vivo>"
-  de_partida: "<persona: la línea de ORIGINAL.md que trae los casos | agente: los escribe uno que no construye el motor, provisionales hasta que una persona los confirme | lista: los términos, excepciones y tests de la lista a mano que sustituye>"
+  de_partida: "<persona: la línea de ORIGINAL.md que trae los casos | agente: los escribe uno que no construye el motor, provisionales hasta que una persona los confirme, en la pantalla de revisión o con sus primeras N aprobaciones | lista: los términos, excepciones y tests de la lista a mano que sustituye>"
   criterios: ["<CRITERIO>", "<CRITERIO>"]     # la rúbrica, con su versión
   umbral: <N>                           # la parte del conjunto que tiene que pasar, entre 0 y 1
+  no_puede_fallar: ["<CRITERIO>"]       # el que no admite ni un caso mal, aparte del umbral; se borra si no hay ninguno
   en_vivo:                              # AGT/EVAL: tráfico real, juez de otro fabricante, una persona confirma
     juzgado: "<qué parte de las ejecuciones reales lee el juez — un número>"
     revisado: "todo lo que el juez suspende + <qué parte de lo que aprueba — un número>"
+    sin_juez: null                      # AGT/EVAL: «lo lee todo una persona» o «aplazado hasta <fecha o número de ejecuciones>», con su DEC-nnn; y juzgado, a null
     no_aplica_porque: null              # solo si el verificador decide si acertó —recalcula el valor desde el origen—, no solo la forma: di cómo, y juzgado y revisado a null
 alternativa: "<el camino determinista cuando el grafo falla o no llega al umbral>"
 ```
@@ -206,4 +211,5 @@ es una lista con una entrada por motor que prueba la unidad, cada una con la for
   de parada, instrucciones con versión, esquema de salida, verificador, punto de control,
   conjunto de referencia con umbral y alternativa.
 - Con modelo y una salida que es un juicio —extrae, busca, clasifica, resume, responde—:
-  `en_vivo` con números, o un `no_aplica_porque` que diga cómo decide el acierto su verificador.
+  `en_vivo` con números, su `sin_juez` con su decisión, o un `no_aplica_porque` que diga cómo decide
+  el acierto su verificador.

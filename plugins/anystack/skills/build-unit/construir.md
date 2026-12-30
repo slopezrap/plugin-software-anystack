@@ -4,6 +4,10 @@ Lo abre el paso 3, y vale igual para el código que escribe un arreglo del paso 
 capa tiene que llevar para que la revisión no lo devuelva y la siguiente unidad pueda apoyarse
 en ella.
 
+**Índice**, en este orden: módulos y su tamaño · lo compartido, restricciones y secretos · estados de
+pantalla, datos falsos y tokens · lo que genera dato · listas sobre lenguaje libre · la suite sin modelo ·
+bloque de agentes · conjunto de referencia · el reloj · el esqueleto y las reglas de cada zona.
+
 - **Cada capa, en su propio módulo**: el dominio, separado de los adaptadores y nunca dentro
   del manejador de la API ni del componente. Antes de abrir cada capa, vuelve a buscar qué
   existe ya, ahora por lo que hace y no por el nombre que le darías tú.
@@ -44,15 +48,18 @@ en ella.
 - **La suite no llama a un modelo**: los tests prueban en seco lo que decide el código, y lo
   que solo el modelo hace cierto lo prueba la evaluación de su motor
   (`.claude/rules/engines-pipelines.md`).
-- **El conjunto de referencia de un motor con modelo no lo escribes tú**: te examinarías a ti
+- **Un bloque de agentes (`BLQ-*`)** se escribe sobre el núcleo que dice su `AGT-*`, sin tocarlo: sus agentes,
+  como dice su fila de `AGT-*`, sus instrucciones y su verificador, con la prueba en seco de lo que rechaza el código. Quien revisa va
+  en la misma unidad que quien hace.
+- **El conjunto de referencia de un motor con modelo, o de un bloque, no lo escribes tú**: te examinarías a ti
   mismo. Si su `de_partida` dice `persona`, son los casos que trae; si no los trae, o dice
   `agente`, antes de escribir el motor lanza un agente `general-purpose` con este encargo y
   nada más:
 
-  > Lee entero `blueprint/compartido/<ENG-…>.md` —o la sección «Lo propio» de
+  > Lee entero `blueprint/compartido/<ENG-… o BLQ-…>.md` —o la sección «Lo propio» de
   > `blueprint/unidades/<ID>-….md`—, lo que nombre su `uses`, `blueprint/PRODUCT.md` y
   > `blueprint/ORIGINAL.md`. No abras código, ni instrucciones de ningún agente, ni
-  > `evidence/`. Escribe el conjunto de partida de ese motor: por cada regla, cada criterio de
+  > `evidence/`. Escribe el conjunto de partida de ese motor o bloque: por cada regla, cada criterio de
   > su rúbrica, su resultado por defecto y cada borde que declara, al menos un caso —la
   > entrada, la salida de referencia con la forma de su `esquema_de_salida`, y la línea escrita
   > de la que sale esa referencia, con su `fichero:línea`—. Si la respuesta correcta de un
@@ -64,7 +71,8 @@ en ella.
   `conjunto_de_referencia` sin cambiar una entrada ni una referencia, cada caso marcado
   `provisional`. Ni entonces ni al arreglar tocas un caso: si crees que uno está mal, es un
   hecho o una intención, y va por `decidir.md` §5, a la vista. Lo «sin referencia», a
-  `pendiente:`. Una persona los confirma o corrige en la pantalla de revisión, cuando exista.
+  `pendiente:`. Una persona los confirma o corrige en la pantalla de revisión, cuando exista, o con sus primeras
+  aprobaciones, si `de_partida` lo dice.
   Si `evidence/<ID>/conjunto-de-partida.md` ya existe, no lo relances. En una reconstrucción el
   conjunto no se rehace: copia ese fichero de `history/<ID>/<la fecha más reciente>/` a la
   carpeta nueva; si cambió una regla del motor, el mismo encargo solo para ella, y su respuesta

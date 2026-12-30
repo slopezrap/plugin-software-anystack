@@ -76,7 +76,9 @@ y al siguiente.
 ## 3. El borde de la costura
 
 Lo declarado ya se provocó dentro de la unidad, en su prueba en vivo. Lo que no prueba nadie es
-el borde entre dos: con `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md` y su alcance de `/fit-unit`, el
+el borde entre dos: con `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`
+—y, si existe `blueprint/comun/agentes.md`,
+`${CLAUDE_PLUGIN_ROOT}/apoyo/bateria-agentes.md`— y su alcance de `/fit-unit`, el
 dato vacío, a medias o caducado que la anterior deja, y la transición prohibida que cruza dos
 pantallas, que ninguna puede ejercitar sola. Una pregunta por tramo. Sin anterior construida, no
 hay borde.

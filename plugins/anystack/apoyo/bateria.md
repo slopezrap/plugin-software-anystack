@@ -11,6 +11,9 @@ pasar; cada entidad lista sus transiciones prohibidas con su error; cada permiso
 puede. Nadie la corre como batería, y por eso un error declarado que ninguna unidad cita se
 queda sin provocar nunca, con todas las pantallas en verde.
 
+**Índice:** Las tres reglas · De qué se deriva: error, entidad, permiso, integración, flujo, vista, motor,
+bloque, arnés · Cómo se ejecuta · El veredicto · Alcance según quién la corre.
+
 ## Las tres reglas que la mantienen honesta
 
 ```
@@ -99,7 +102,10 @@ pondría al revés; la segunda página, con una semilla que la llene; y ese volu
 sus invariantes, y qué hace al fallar. Si promete determinismo, la misma entrada dos veces da lo
 mismo; si promete explicar su decisión, la traza nombra la regla que ganó. Si declara un
 conjunto de referencia con umbral, córrelo: su prueba no es que una llamada salga bien, es la
-evaluación en el umbral o por encima, con sus números.
+evaluación en el umbral o por encima, con sus números, y ningún caso mal en `no_puede_fallar`.
+
+**Un bloque (`BLQ-*`) y las reglas `AGE-n`**: `apoyo/bateria-agentes.md` del plugin, solo si existe
+`blueprint/comun/agentes.md`.
 
 **El arnés (`AGT-*`), sobre todo motor con modelo** — sale de sus guardas, de lo que cierra del
 framework de agentes y de los destinos de su catálogo; lo que no declara no se provoca:
@@ -125,7 +131,8 @@ framework de agentes y de los destinos de su catálogo; lo que no declara no se 
   la del juez; `<COMMAND_EVAL_GATE>` se pone en rojo nombrando ese caso —una compuerta que sigue
   en verde no lee los casos promovidos, y el bucle gira sin proteger nada—; después se retira
   por su estado. Y la salud del juez: con su `se_reabre_en` bajado a cero en ese entorno, una
-  corrección basta para que todo lo juzgado vaya a una persona.
+  corrección basta para que todo lo juzgado vaya a una persona. Sin juez (`en_vivo.sin_juez`), lo
+  mismo sin lo que es del juez; aplazado, solo su conjunto de partida en el umbral.
 
 **Los estados de pantalla** ya los cubre la prueba en vivo de cada unidad contra su diseño. No
 se repiten aquí, salvo que ese diseño haya cambiado: entonces son de `/design-ref`.

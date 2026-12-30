@@ -69,6 +69,9 @@ almacen:
   recursos: ["<tabla_o_colección>"]
   propiedad: "<usuario | inquilino | global | sistema>"
   datos_personales: <true | false>    # si true: qué campos, quién los ve, si van cifrados, qué queda auditado y qué pasa al borrar y al exportar
+  categoria_especial: "<salud, alergias, menores… — qué campos>"     # estos tres se borran si no toca
+  consentimiento: "<cómo se pide, dónde queda y qué pasa si se retira>"
+  encargados: ["<el INT-* que recibe este dato>"]
   conservacion: "<CUÁNTO SE GUARDA, Y QUÉ DESAPARECE Y QUÉ SE QUEDA CUANDO SE BORRA EL REGISTRO O LA CUENTA DE SU DUEÑO>"
 camino_de_escritura: ["<la acción o el PIPE-* que escribe>", "<recurso>"]
 como_se_genera: "<migración | semilla | relleno | trabajo | escritura por la API | acción de usuario | reproducción de eventos>"
@@ -119,6 +122,8 @@ escenarios:
 - Lo que se conserva y lo que se borra está dicho, con número, también al borrar el registro o
   la cuenta de su dueño.
 - Cada dato visible tiene su fila de valor único.
+- Cada atributo, estado, condición de una transición y métrica que sale de aquí tiene su campo en la tabla.
+- Cada plazo —borrar, recordar, reintentar— dice qué lo ejecuta y qué unidad lo construye.
 - Lo que se guarda y lo que se ve de cada estado no se contradicen.
 - La semilla crea cada escenario que una unidad tiene que provocar: vacío, lleno, de otro, y el
   de error, conflicto o desactualizado si los tiene.

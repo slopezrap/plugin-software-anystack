@@ -5,6 +5,9 @@
 > una oleada (`/build-loop` §2) o el que hace una unidad en su `/build-unit` (paso 1)— y cómo
 > se retoma. Es el único sitio donde se dice; los demás ficheros apuntan aquí.
 
+**Índice:** 1 la marca · 2 de qué se derivan, con los bordes · 3 los números no se reutilizan · 4 el contrato de
+una oleada, y cómo se retoma · 5 el de una sola unidad.
+
 Un criterio es el detalle comprobable de lo que la unidad ya declara. Escrito al cortar el
 plan, llega antes de saber lo bastante —sin diseño, sin las vecinas que se construyen a la
 vez— y se construye contra un texto que nadie volvió a mirar. Por eso `/blueprint` escribe toda
@@ -24,7 +27,8 @@ y «Cómo se comprueba». La trae el molde, y se queda en toda unidad que escrib
 Debajo de la marca va solo lo que dijo una persona, porque es intención suya y no se deja para
 después: los criterios que trae el original —o la petición de `/new-unit`—, ya numerados y cada
 uno con su línea (`ORIGINAL.md:<n>`, o el `DEC-nnn` de la petición); y en «Cómo se comprueba»,
-lo que ella pide comprobar, con su línea. Ningún ejemplo del molde.
+lo que ella pide comprobar, con su línea. Ningún ejemplo del molde. Una regla dicha en prosa —«no más
+de dos a la vez»— es un `BR-*`, no un criterio: criterio es lo que ella escribió como comprobación.
 
 Mientras está la marca, `/audit-blueprint`, `/init-build` y `/design-ref` no echan de menos lo
 que falta debajo: juzgan lo declarado, y los criterios que ya haya, como cualquier criterio.
@@ -48,7 +52,11 @@ afirmado sin criterio no tiene test ni prueba en vivo, y se firma sin existir.
 - lo que cita de `compartido/` sin copiarlo: cada regla de motor —`R-n`, `T-n`— con su
   precedencia, su resultado por defecto y sus casos de borde, y el `ejemplo_resuelto`, o el
   `umbral` y la `alternativa`, del motor; cada garantía, reintento, frescura y volumen del flujo
-  que trae; las `guardas` del arnés por el que corre; los filtros, el orden y la paginación de
+  que trae; cada fila de un `BLQ-*` —la salida que rechaza el código, el
+  fallo que caza quien revisa, las vueltas agotadas, `salida_sin_resultado`, `a_la_vez`,
+  `si_cambia_el_encargo`, su `umbral` y su `no_puede_fallar` y, si lo tiene él o el principal,
+  `hacia_fuera`: sin el sí, y cortado a mitad—, cada `FI-n`
+  que escribe, con su forma y su dueño, y cada `AGE-n` que hace cierto; las `guardas` del arnés por el que corre; los filtros, el orden y la paginación de
   la vista que pinta;
 - en una `ui`, lo que dibuja su `design_ref`: sus estados, sus controles obligatorios y sus
   textos. Un texto que también fija el blueprint —el de una regla, un `ERR-n`, los «Textos» de
@@ -104,7 +112,7 @@ origen entre paréntesis: el ID de la regla de la que sale —`(ERR-2)`, `(DOM-p
 `(Lo que valida)`, `(Cómo ocurre)` para una variante, `(ui_states)`, `(Mide)`, `(design_ref)`,
 `(borde: <clase>)` en un criterio de borde, con el ID de su regla detrás si lo tiene; y lo de
 `compartido/` sin ID propio, su fichero y su campo: `(ENG-<motor>/umbral)`,
-`(PIPE-<flujo>/reintentos)`. Por esa cita se sabe qué criterios toca un cambio de regla o de
+`(PIPE-<flujo>/reintentos)`, `(BLQ-<bloque>/vueltas)`; un fichero, `(EST-<obra>/FI-2)`. Por esa cita se sabe qué criterios toca un cambio de regla o de
 diseño (§3), y quien revisa ve de dónde viene cada uno. Lo que promete de una respuesta o de un
 formato es como lo fija «Patrones» de `obra/stack.md`, con lo que esa línea pide.
 

@@ -21,6 +21,10 @@ da por hecho que otra corrió no corre cuando hace falta.
 **Corre una vez**: si un hallazgo obliga a reconstruir una unidad, ésta vuelve por su
 `/build-unit`, y esta pasada no se relanza.
 
+**Tres cosas que no se saltan, aunque el contexto se compacte:** si arreglar algo cambia lo que afirma
+la evidencia de una firmada, no se toca su código: se le retira la prueba y vuelve por su
+`/build-unit`; al acabar hay un commit; y si tocó `blueprint/` o retiró una prueba, `anystack:reslice`.
+
 **No produce ningún documento, pero escribe según avanza**: el contexto se compacta a mitad y
 sin avisar, y esta pasada no tiene cursor. Al empezar abre
 `evidence/AUDIT-<AAAA-MM-DD>-<commit>/result.txt` —el nombre, y su primera línea `alcance:` con
@@ -37,7 +41,9 @@ hechos no se vuelven a pedir ni a andar; si no, se empieza de nuevo en esa carpe
 normal—, es `grep -rnE` y `find`, una orden por llamada.
 
 Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`,
-`${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`,
+`${CLAUDE_PLUGIN_ROOT}/apoyo/decidir.md`, `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`
+—y, si existe `blueprint/comun/agentes.md`,
+`${CLAUDE_PLUGIN_ROOT}/apoyo/bateria-agentes.md`—,
 `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/retirar-prueba.md` y
 `${CLAUDE_PLUGIN_ROOT}/skills/build-unit/prueba-en-vivo.md`.
 
@@ -81,6 +87,8 @@ Abre con `Read` cuando toque: `${CLAUDE_PLUGIN_ROOT}/apoyo/estado.md`,
                        cómo provocar un fallo, frescura, volumen, umbral, límites, corridas
                        de confirmación, salud del juez— → lo que lleva prosa nadie lo
                        midió: es lo que hay que provocar
+                       Y cada BLQ-*: quién lo encarga, quién lo revisa, y si los dos están
+                       construidos; y cada FI-n, quién lo escribe y quién lo lee
    5. los recorridos   cada JOUR-*: pantallas, pasos, ramas, cómo termina → un paso a una
                        pantalla que no existe · una pantalla a la que no llega ninguno ·
                        un final que nada produce

@@ -1,6 +1,6 @@
 ---
 id: PIPE-<flujo>
-uses: [DOM-<entidad>]     # lo que escribe; también el ENG-* cuyas reglas aplica, el INT-* del que lee y el PIPE-* cuya etapa reutilice
+uses: [DOM-<entidad>]     # lo que escribe; también el ENG-* cuyas reglas aplica, el INT-* del que lee o al que manda y el PIPE-* cuya etapa reutilice
 redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 ---
 
@@ -13,6 +13,10 @@ redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 >
 > Todo lo que escribe sale por un camino real —uno de los de `como_se_genera` de su `DOM-*`, que
 > lo nombra en su `camino_de_escritura`—, y un flujo que no puede demostrar que corrió no ha corrido.
+>
+> Si lo que hace es mandar algo fuera, a una hora o por un evento, su destino es el registro de lo mandado, en su
+> `DOM-*`; el `INT-*` al que manda va en `uses`; y no reintenta lo que no se sabe si salió. Lo que
+> ya está fuera y lo que se intenta se guardan aparte. No se rellena: `soportado: false`, y por qué.
 
 **Qué mueve y para qué:** `<…>` · **De dónde sale:** `<BR-n, o la línea de ORIGINAL.md>`
 
@@ -20,13 +24,13 @@ redactado_por: "<PERSONA | /blueprint o /new-unit AAAA-MM-DD>"
 disparo:
   clase: "<horario | evento | acción de usuario | API | manual | reproceso>"
   cuando: "<la expresión del horario, el evento o tema, o quién lo lanza>"
-  lanzar_una_corrida: "<la orden real que lanza una ahora, para probarlo; con clase: horario, además cómo se hace que su programador dispare una ahora>"
+  lanzar_una_corrida: "<la orden real que lanza una ahora, para probarlo; con clase: horario, además cómo se hace que su programador dispare una ahora — la fija /init-build>"
 origen: ["<la tabla, el flujo de eventos, el endpoint o el INT-* del que lee>"]
 transformacion: ["<normalizar>", "<agregar>", "<aplicar ENG-<motor>>"]
 destino: { almacen: "<clase de almacén>", recurso: "<tabla, colección o proyección>" }
 garantias:
   orden: "<ninguno | por clave | global — y qué se rompe sin él>"
-  entrega: "<al menos una vez | exactamente una vez>"
+  entrega: "<al menos una vez | exactamente una vez | como mucho una vez: lo dudoso no se repite>"
   clave_de_idempotencia: "<campo o clave compuesta>"    # una restricción única real en su DOM-*
 relleno:
   soportado: true
@@ -46,7 +50,7 @@ volumen:
   tamano_de_lote: <N>
   concurrencia: <N>
   se_rompe_en: "<qué se rompe con diez veces más — con la orden que lo midió, o el literal «sin medir»>"
-registro_de_corridas: "<dónde queda cada corrida, con registros que entran y salen, duración y retraso>"
+registro_de_corridas: "<el DOM-* donde queda cada corrida, con registros que entran y salen, duración y retraso>"
 como_se_demuestra_que_corrio: "<el identificador de corrida o la consulta que enseña la última buena>"
 ```
 

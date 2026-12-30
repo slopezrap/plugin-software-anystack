@@ -3,6 +3,9 @@
 Qué es una unidad, qué va en cada zona del blueprint, qué se gana una fundación, en qué orden se
 construye y lo que falta siempre. Lo abren las skills que escriben o revisan el plan.
 
+**Índice:** Qué es una unidad · Qué va en cada zona · Algo que se vea, cuanto antes · Las fundaciones, con las
+de agentes · Una ruta, o una regla, hecha por varias unidades · El esqueleto andante · Lo que falta siempre.
+
 ## Qué es una unidad
 
 Una capacidad que un actor completa de principio a fin, con criterios propios que alguien puede
@@ -33,7 +36,8 @@ cita. Lo que nadie cita no se construye.
    ¿vale para todo el producto?                    comun/        se lee en cada unidad: corto
    ¿lo usan dos unidades o más, o lo nombra en     compartido/   un fichero por cosa
     su `uses` otro fichero de compartido/?
-   ¿es de una sola?                                en su fichero de unidad
+   ¿es de una sola?                                en su fichero de unidad; un recorrido y un
+                                                   BLQ-*, siempre en compartido/
 ```
 
 Mientras no lo use una segunda ni lo nombre otro fichero de `compartido/`, se queda en la
@@ -53,11 +57,14 @@ que necesita una la lleva en su `after`.
 
 - **El esquema base.** Crea el almacén desde cero. Cita `comun/reglas.md`, pero no el dato
   de una entidad: todavía no hay API ni cliente, así que no puede cumplir honestamente un
-  contrato de valor único. Ese contrato lo llevan las unidades que leen y escriben por él.
+  contrato de valor único. Ese contrato lo llevan las unidades que leen y escriben por él. Cada
+  tabla la crea la primera unidad que la escribe, o la primera que la lee, si va antes; un dato fijo que no
+  escribe nadie lo carga la migración de esa unidad.
 - **Identidad y sesión**, si hay usuarios: construye la identidad, la sesión y sus servicios, y
   los prueba sin pantalla. Cita `PERM-*` y el `DOM-*` que guarda identidad y sesión. Además
   de cada `PERM-*`, prueba que la API rechaza una sesión caducada o cerrada aunque la pantalla
-  aún la tenga, que la credencial no sale nunca en una URL, un registro ni la evidencia, y que
+  aún la tenga, que la credencial no sale nunca en una URL —salvo un enlace de un solo uso que
+  caduca, con su plazo—, un registro ni la evidencia, y que
   un intento fallido deja rastro.
 - **El armazón**, si el producto tiene más de una pantalla: el marco, la navegación, el
   inventario de componentes y el enganche de los tokens, una vez. Cita los `ARM-*`, y toda
@@ -89,15 +96,47 @@ que necesita una la lleva en su `after`.
 ```
 
   Lo que decide es un valor de su fichero, no que el campo exista: los moldes traen todos
-  los campos. Con un solo consumidor, la fundación va justo delante de él en `order`, y ese
-  consumidor ya es su camino real.
+  los campos. Con un solo consumidor, la fundación va justo delante de él en `order` —salvo con
+  agentes, abajo—, y ese consumidor ya es su camino real.
 
 - **El arnés de agentes** se cuenta por los motores con modelo que corren sobre él: si son de
   más de una unidad, es fundación, y su camino real es el primero de esos motores corriendo por
   él. Con uno solo y sin bucle de evaluación, vive en esa unidad, en su sección «Lo propio».
-- **La pantalla de revisión del bucle de evaluación** no se cuenta así: siempre es una unidad
-  `ui` propia —una persona confirma o corrige ahí, y eso es un criterio propio—, justo detrás
-  del primer motor que produce ejecuciones reales.
+- **El núcleo de agentes**, si hay un principal (`comun/agentes.md`), sin pantalla: las conversaciones,
+  el ciclo de un bloque, el estado y las caídas, con el arnés y el cálculo del gasto dentro, aunque
+  tenga `ventana`. Uno ya hecho es una fundación, que lo instala y lo prueba. Si no lo hay, o está «sin
+  fijar», son dos: el arnés con sus guardas y el gasto, la conversación, el estado y las caídas; y el
+  ciclo de bloques, con sus esperas y su revisión. Se prueba con un bloque de ejemplo que solo está en
+  las pruebas; su camino real lo debe la unidad del primer `BLQ-*`; sin ninguno, la pantalla del chat, y
+  entonces la segunda mitad no se construye.
+- **Con agentes, en este orden**: lo que comprueba el código, si es un `ENG-*` que se gana la fundación;
+  el núcleo; la pantalla del chat —o, sin chat, la de los encargos con lo que espera a una persona—; el
+  primer `BLQ-*`. La pantalla del gasto, detrás; pero si el tope lo pone una persona, ponerlo va delante del
+  primer `BLQ-*`: sin él no se trabaja. Y parar y seguir, antes de todo lo que tiene que obedecerlo: el
+  núcleo y cualquier flujo que saque algo.
+- **Cada bloque** (`BLQ-*`) vive en la unidad de la pantalla donde se ve su resultado; se gana una
+  fundación si lo usan dos. El revisor va en la misma unidad que quien hace: sin él no está acabado. Si
+  dos se ven en la misma pantalla, son dos unidades con la misma ruta (abajo).
+- **Las pantallas que necesita quien dirige agentes.** De cada una, su unidad, o «no aplica, porque…» en `ARM-2`:
+  el chat; los encargos con su estado (`AGE-4`); la obra con sus ficheros, si es una fábrica; aprobar o
+  pedir cambios; lo que espera a una persona, con su aviso; tomar y devolver la conversación, si alguien
+  puede (`AGE-1`); dar, ver y retirar un permiso de antes, que se guarda en su `DOM-*` con quién, desde
+  cuándo y sus límites; parar y seguir; y el gasto, si lo paga quien la usa.
+- **Los casos de evaluación**: su `DOM-*` lo crea la primera unidad con algo que evaluar, con los de
+  partida.
+- **La pantalla de revisión del bucle de evaluación** no se cuenta así: es una unidad `ui` propia
+  —una persona confirma o corrige ahí, y eso es un criterio propio—, justo detrás del primer motor
+  o bloque que produce ejecuciones reales. Añade la cola, el veredicto y la compuerta. Si la persona
+  ya acepta o edita cada artefacto, ésa es la revisión: no hay pantalla, y la compuerta la monta la unidad
+  que crea los casos. Los de partida que escribió un agente siguen provisionales hasta sus primeras N
+  aprobaciones, que los confirman o los sustituyen; N, en `de_partida`.
+
+## Una ruta, o una regla, hecha por varias unidades
+
+- **Varias unidades pueden compartir ruta.** La primera es dueña de los estados y del diseño; las demás la
+  llevan en su `after`, apuntan a la misma maqueta y declaran solo lo que añaden.
+- **Una regla que necesita algo que aún no existe** la completa la unidad que lo trae, dicho en su «Hace
+  cierta»; la primera dice qué parte deja sin hacer y cuál la recoge.
 
 ## El esqueleto andante
 

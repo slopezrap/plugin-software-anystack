@@ -175,8 +175,8 @@ En un solo mensaje, todas las lecturas a la vez:
 
 - su fichero de unidad, entero;
 - cada fichero de su `uses`, y los que ésos nombren en el suyo;
-- `blueprint/comun/`, los cuatro, sea la unidad del tipo que sea —`armazon.md` trae la
-  convención de la API, `ARM-5`—;
+- `blueprint/comun/`, los cuatro y `agentes.md` si está, sea la unidad del tipo que sea
+  —`armazon.md` trae la convención de la API, `ARM-5`—;
 - `blueprint/PRODUCT.md`, entero: es lo único que dice para qué se construye lo demás;
 - `obra/stack.md`, con `Read` aunque ya esté cargado: la copia del arranque no trae lo que otra
   unidad de esta oleada escribió en «Patrones», el cómo ya decidido. Y de su tabla «Por zona»,
@@ -260,9 +260,11 @@ higiene, que casi siempre lo aplaza.
 ## 5. Probar en vivo
 
 Si la unidad tiene algo que arrancar —una pantalla, o un servicio con endpoints aunque no tenga
-vista— o trae un motor o un flujo, abre
-`prueba-en-vivo.md` y `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`, y recorre el primero entero: su
-§6 dice qué sacar del segundo. Solo se salta este paso una unidad sin nada de eso: un esquema,
+vista— o trae un motor, un flujo, un bloque de agentes o su núcleo, abre
+`prueba-en-vivo.md` y `${CLAUDE_PLUGIN_ROOT}/apoyo/bateria.md`
+—y, si existe `blueprint/comun/agentes.md`,
+`${CLAUDE_PLUGIN_ROOT}/apoyo/bateria-agentes.md`—, y recorre el primero entero: su
+§6 dice qué sacar de lo demás. Solo se salta este paso una unidad sin nada de eso: un esquema,
 un módulo interno.
 
 Si en este paso cambió código, corre la suite entera otra vez antes de evaluar, a un fichero
